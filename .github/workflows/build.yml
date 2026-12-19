@@ -1,6 +1,6 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V1.6
+# 版本：Beta V1.7
 # 更新日期：2026-12-19
 # 机型：六机型共用（Multi-Profile）
 # 作者：CarrolChen
@@ -8,6 +8,7 @@
 # V1.5 修复：dl 清理仅处理顶层文件，避免误删 dl/go-mod-cache 中小于 1KB 的 Go 源码；
 #           缓存 key 升级为 v2，废弃已被污染的旧缓存
 # V1.6 修复：移除 kenzok8 small 源中与官方包重名的 natmap 相关包，避免 natmap 因 Kconfig 递归依赖被丢弃
+# V1.7 修复：修补上游 package-dumpinfo.mk，正确输出 Default-Variant，使 uci-firewall 默认选 firewall4，避免 firewall/firewall4 冲突
 # ============================================================
 name: Build ZWRT Firmware
 
@@ -85,6 +86,23 @@ jobs:
           echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
           echo "tag=zwrt-${DATE}-${SHA}" >> "$GITHUB_OUTPUT"
 
+      - name: Patch package metadata (firewall4 default provider)
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("zwrt/include/package-dumpinfo.mk")
+          s = p.read_text()
+          old = """$(if $(VARIANT),Build-Variant: $(VARIANT)
+          $(if $(DEFAULT_VARIANT),Default-Variant: $(VARIANT)
+          ))Section: $(SECTION)"""
+          new = """$(if $(VARIANT),Build-Variant: $(VARIANT)
+          )$(if $(DEFAULT_VARIANT),Default-Variant: $(if $(VARIANT),$(VARIANT),default)
+          )Section: $(SECTION)"""
+          if old not in s:
+              raise SystemExit("patch target not found or already patched")
+          p.write_text(s.replace(old, new, 1))
+          PY
+
       # 必须在 git clone 之后恢复缓存，否则非空 zwrt/ 目录会导致 git clone 失败
       - name: Restore ccache & dl cache
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.enable_ccache }}
@@ -136,6 +154,10 @@ jobs:
           fi
           cd zwrt
           make defconfig
+          if grep -q '^CONFIG_PACKAGE_firewall=y$' .config && grep -q '^CONFIG_PACKAGE_firewall4=y$' .config; then
+            echo "::error::firewall 与 firewall4 同时被选中，请检查 uci-firewall 虚拟包提供者"
+            exit 1
+          fi
 
       - name: Download sources
         working-directory: zwrt
