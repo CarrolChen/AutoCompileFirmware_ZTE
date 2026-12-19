@@ -1,12 +1,13 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V1.5
+# 版本：Beta V1.6
 # 更新日期：2026-12-19
 # 机型：六机型共用（Multi-Profile）
 # 作者：CarrolChen
 # V1.4 新增：追加 kenzok8（openwrt-packages + small-package）插件源
 # V1.5 修复：dl 清理仅处理顶层文件，避免误删 dl/go-mod-cache 中小于 1KB 的 Go 源码；
 #           缓存 key 升级为 v2，废弃已被污染的旧缓存
+# V1.6 修复：移除 kenzok8 small 源中与官方包重名的 natmap 相关包，避免 natmap 因 Kconfig 递归依赖被丢弃
 # ============================================================
 name: Build ZWRT Firmware
 
@@ -117,6 +118,8 @@ jobs:
         run: |
           ./scripts/feeds update -a
           ./scripts/feeds install -a
+          # kenzok8 small 源的 openwrt-natmap 实际声明 Package/natmap，与官方 packages 源重名，会导致 natmap 的 Kconfig 递归依赖被丢弃
+          rm -rf package/feeds/small/openwrt-natmap package/feeds/small/luci-app-natmap
 
       - name: Apply .config
         env:
