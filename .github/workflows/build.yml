@@ -1,6 +1,6 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V1.9
+# 版本：Beta V2.0
 # 更新日期：2026-12-21
 # 机型：六机型共用（Multi-Profile）
 # 作者：CarrolChen
@@ -12,6 +12,8 @@
 # V1.8 新增：追加 rtp2httpd 官方源（跟随 main 最新版），用于 IPTV 组播/RTSP 转 HTTP
 # V1.9 修复：ZWRT 默认 feeds 已内置 rtp2httpd 3.16.0 与 luci-app-rtp2httpd，禁止再加同名第三方源；
 #           改为在 feeds update 后原地覆盖为上游最新 release（Makefile.versioned，当前 3.17.2），避免重名冲突
+# V2.0 修复：Maofan 与 Vantage 都注册 admin/dashboard，Maofan 覆盖导致 Vantage 仪表盘及其 Tailscale/Traffic 磁贴不可见；
+#           构建时把 Vantage 仪表盘迁移到 状态→Vantage Dashboard（admin/status/vantage），保留 Maofan 为主页，两者都可见
 # ============================================================
 name: Build ZWRT Firmware
 
@@ -156,6 +158,33 @@ jobs:
           # kenzok8 small 源的 openwrt-natmap 实际声明 Package/natmap，与官方 packages 源重名，会导致 natmap 的 Kconfig 递归依赖被丢弃
           rm -rf package/feeds/small/openwrt-natmap package/feeds/small/luci-app-natmap
 
+      - name: Patch LuCI menu conflict (Vantage dashboard vs Maofan home)
+        working-directory: zwrt
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          # Maofan 与 Vantage 都注册 admin/dashboard，按文件名后者覆盖前者；
+          # 将 Vantage 仪表盘迁移到 Status -> Vantage Dashboard，保留 Maofan 为首页。
+          targets = list(Path("feeds/vantage").rglob("zz-luci-app-vantage.json"))
+          if not targets:
+              raise SystemExit("zz-luci-app-vantage.json not found")
+          for p in targets:
+              data = json.loads(p.read_text())
+              if "admin/dashboard" in data:
+                  data["admin/status/vantage"] = data.pop("admin/dashboard")
+                  data["admin/status/vantage"]["title"] = "Vantage Dashboard"
+                  data["admin/status/vantage"]["order"] = 3
+              p.write_text(json.dumps(data, ensure_ascii=False, indent="\t") + "\n")
+              print(f"patched Vantage menu: {p}")
+
+          maofan = list(Path("feeds/maofan").rglob("zzz-luci-app-maofan.json"))
+          if not maofan:
+              raise SystemExit("zzz-luci-app-maofan.json not found")
+          print(f"Maofan dashboard kept at admin/dashboard: {maofan[0]}")
+          PY
+
       - name: Apply .config
         env:
           CONFIG_FILE: ${{ inputs.config_file || 'configs/my.config' }}
@@ -175,6 +204,12 @@ jobs:
             echo "::error::firewall 与 firewall4 同时被选中，请检查 uci-firewall 虚拟包提供者"
             exit 1
           fi
+          for pkg in luci-app-zmesh luci-app-package-manager luci-app-rtp2httpd luci-app-vantage luci-app-vantage-tailscale luci-app-vantage-traffic luci-app-maofan; do
+            if ! grep -q "^CONFIG_PACKAGE_${pkg}=y$" .config; then
+              echo "::error::关键前端包 ${pkg} 经 make defconfig 后未进入 .config，请检查包名或 feeds"
+              exit 1
+            fi
+          done
 
       - name: Download sources
         working-directory: zwrt
