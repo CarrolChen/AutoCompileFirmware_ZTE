@@ -1,6 +1,6 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V1.8
+# 版本：Beta V1.9
 # 更新日期：2026-12-21
 # 机型：六机型共用（Multi-Profile）
 # 作者：CarrolChen
@@ -10,6 +10,8 @@
 # V1.6 修复：移除 kenzok8 small 源中与官方包重名的 natmap 相关包，避免 natmap 因 Kconfig 递归依赖被丢弃
 # V1.7 修复：修补上游 package-dumpinfo.mk，正确输出 Default-Variant，使 uci-firewall 默认选 firewall4，避免 firewall/firewall4 冲突
 # V1.8 新增：追加 rtp2httpd 官方源（跟随 main 最新版），用于 IPTV 组播/RTSP 转 HTTP
+# V1.9 修复：ZWRT 默认 feeds 已内置 rtp2httpd 3.16.0 与 luci-app-rtp2httpd，禁止再加同名第三方源；
+#           改为在 feeds update 后原地覆盖为上游最新 release（Makefile.versioned，当前 3.17.2），避免重名冲突
 # ============================================================
 name: Build ZWRT Firmware
 
@@ -126,7 +128,6 @@ jobs:
           echo "src-git maofan https://github.com/huladabang/luci-theme-maofan.git;main" >> feeds.conf.default
           echo "src-git kenzok8 https://github.com/kenzok8/openwrt-packages.git;master" >> feeds.conf.default
           echo "src-git small https://github.com/kenzok8/small-package.git;main" >> feeds.conf.default
-          echo "src-git rtp2httpd https://github.com/stackia/rtp2httpd.git" >> feeds.conf.default
 
           # 【方式 B】直接克隆单个第三方插件仓库到 package/custom/：
           # mkdir -p package/custom
@@ -137,6 +138,20 @@ jobs:
         working-directory: zwrt
         run: |
           ./scripts/feeds update -a
+
+          # ZWRT 默认 feeds 已内置 rtp2httpd（旧版 3.16.0）和 luci-app-rtp2httpd；
+          # 不能追加同名 src-git 源，否则会出现重复包定义/递归依赖风险。
+          # 这里原地替换为上游最新 release 的 versioned 包定义（当前 3.17.2），既追新又不产生重名包。
+          git clone --depth=1 https://github.com/stackia/rtp2httpd.git /tmp/rtp2httpd-upstream
+          rm -rf feeds/packages/net/rtp2httpd
+          mkdir -p feeds/packages/net/rtp2httpd
+          cp -a /tmp/rtp2httpd-upstream/openwrt-support/rtp2httpd/. feeds/packages/net/rtp2httpd/
+          mv feeds/packages/net/rtp2httpd/Makefile.versioned feeds/packages/net/rtp2httpd/Makefile
+          rm -rf feeds/luci/applications/luci-app-rtp2httpd
+          mkdir -p feeds/luci/applications/luci-app-rtp2httpd
+          cp -a /tmp/rtp2httpd-upstream/openwrt-support/luci-app-rtp2httpd/. feeds/luci/applications/luci-app-rtp2httpd/
+          mv feeds/luci/applications/luci-app-rtp2httpd/Makefile.versioned feeds/luci/applications/luci-app-rtp2httpd/Makefile
+
           ./scripts/feeds install -a
           # kenzok8 small 源的 openwrt-natmap 实际声明 Package/natmap，与官方 packages 源重名，会导致 natmap 的 Kconfig 递归依赖被丢弃
           rm -rf package/feeds/small/openwrt-natmap package/feeds/small/luci-app-natmap
