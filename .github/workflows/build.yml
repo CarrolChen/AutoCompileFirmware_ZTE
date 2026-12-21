@@ -1,7 +1,7 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V1.7
-# 更新日期：2026-12-19
+# 版本：Beta V1.8
+# 更新日期：2026-12-21
 # 机型：六机型共用（Multi-Profile）
 # 作者：CarrolChen
 # V1.4 新增：追加 kenzok8（openwrt-packages + small-package）插件源
@@ -9,6 +9,7 @@
 #           缓存 key 升级为 v2，废弃已被污染的旧缓存
 # V1.6 修复：移除 kenzok8 small 源中与官方包重名的 natmap 相关包，避免 natmap 因 Kconfig 递归依赖被丢弃
 # V1.7 修复：修补上游 package-dumpinfo.mk，正确输出 Default-Variant，使 uci-firewall 默认选 firewall4，避免 firewall/firewall4 冲突
+# V1.8 新增：追加 rtp2httpd 官方源（跟随 main 最新版），用于 IPTV 组播/RTSP 转 HTTP
 # ============================================================
 name: Build ZWRT Firmware
 
@@ -125,6 +126,7 @@ jobs:
           echo "src-git maofan https://github.com/huladabang/luci-theme-maofan.git;main" >> feeds.conf.default
           echo "src-git kenzok8 https://github.com/kenzok8/openwrt-packages.git;master" >> feeds.conf.default
           echo "src-git small https://github.com/kenzok8/small-package.git;main" >> feeds.conf.default
+          echo "src-git rtp2httpd https://github.com/stackia/rtp2httpd.git" >> feeds.conf.default
 
           # 【方式 B】直接克隆单个第三方插件仓库到 package/custom/：
           # mkdir -p package/custom
