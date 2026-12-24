@@ -1,7 +1,7 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V2.1
-# 更新日期：2026-12-23
+# 版本：Beta V2.2
+# 更新日期：2026-12-24
 # 机型：六机型共用（Multi-Profile）
 # 作者：CarrolChen
 # V1.4 新增：追加 kenzok8（openwrt-packages + small-package）插件源
@@ -15,6 +15,9 @@
 # V2.0 修复：Maofan 与 Vantage 都注册 admin/dashboard，Maofan 覆盖导致 Vantage 仪表盘及其 Tailscale/Traffic 磁贴不可见；
 #           构建时把 Vantage 仪表盘迁移到 状态→Vantage Dashboard（admin/status/vantage），保留 Maofan 为主页，两者都可见
 # V2.1 新增：lusion 主题源（https://github.com/cheneylaw/luci-theme-lusion，main 分支）
+# V2.2 修复：smartisan 与 lusion 均为单包仓库（根目录即包 Makefile，无子包目录），不能作为 feeds 源；
+#           否则 feeds index 生成失败（index missing），包被忽略导致 luci-theme-lusion 未进入 .config；
+#           改为浅克隆到 package/custom/ 作为本地包，并将 luci-theme-smartisan 加入关键包校验
 # ============================================================
 name: Build ZWRT Firmware
 
@@ -126,16 +129,18 @@ jobs:
         working-directory: zwrt
         run: |
           # 【方式 A】追加第三方插件源到 feeds.conf.default（已按主题用途命名，上游仓库不变）
+          # 注意：smartisan 与 lusion 是单包仓库（根目录就是包 Makefile，没有子包目录），
+          # 不能作为 src-git feed 使用，否则 feeds index 生成失败（index missing），改为下面方式 B 本地包克隆。
           echo "src-git vantage https://github.com/anothaDev/luci-theme-vantage.git;main" >> feeds.conf.default
-          echo "src-git smartisan https://github.com/AndroidDeals/luci-theme-smartisan.git;main" >> feeds.conf.default
           echo "src-git maofan https://github.com/huladabang/luci-theme-maofan.git;main" >> feeds.conf.default
-          echo "src-git lusion https://github.com/cheneylaw/luci-theme-lusion.git;main" >> feeds.conf.default
           echo "src-git kenzok8 https://github.com/kenzok8/openwrt-packages.git;master" >> feeds.conf.default
           echo "src-git small https://github.com/kenzok8/small-package.git;main" >> feeds.conf.default
 
-          # 【方式 B】直接克隆单个第三方插件仓库到 package/custom/：
-          # mkdir -p package/custom
-          # git clone --depth=1 https://github.com/<owner>/<plugin-repo>.git package/custom/<plugin-repo>
+          # 【方式 B】单包主题仓库直接浅克隆到 package/custom/ 作为本地包参与编译
+          mkdir -p package/custom
+          rm -rf package/custom/luci-theme-smartisan package/custom/luci-theme-lusion
+          git clone --depth=1 -b main https://github.com/AndroidDeals/luci-theme-smartisan.git package/custom/luci-theme-smartisan
+          git clone --depth=1 -b main https://github.com/cheneylaw/luci-theme-lusion.git package/custom/luci-theme-lusion
           true
 
       - name: Update & install feeds
@@ -206,7 +211,7 @@ jobs:
             echo "::error::firewall 与 firewall4 同时被选中，请检查 uci-firewall 虚拟包提供者"
             exit 1
           fi
-          for pkg in luci-app-zmesh luci-app-package-manager luci-app-rtp2httpd luci-app-vantage luci-app-vantage-tailscale luci-app-vantage-traffic luci-app-maofan luci-theme-lusion; do
+          for pkg in luci-app-zmesh luci-app-package-manager luci-app-rtp2httpd luci-app-vantage luci-app-vantage-tailscale luci-app-vantage-traffic luci-app-maofan luci-theme-smartisan luci-theme-lusion; do
             if ! grep -q "^CONFIG_PACKAGE_${pkg}=y$" .config; then
               echo "::error::关键前端包 ${pkg} 经 make defconfig 后未进入 .config，请检查包名或 feeds"
               exit 1
