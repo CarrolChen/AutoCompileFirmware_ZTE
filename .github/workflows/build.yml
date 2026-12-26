@@ -1,18 +1,25 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V4.0
+# 版本：Beta V5.0
 # 更新日期：2026-12-26
 # 机型：7 款实机按硬件能力分为 3 组，由同一工作流按严格三阶段执行：
 #   第 1 阶段 prepare      ：sync.yml 检测到上游有推送后调用本工作流；prepare 锁定上游 next
-#                            的完整 SHA、短 SHA 与 Release tag，3 个编译阶段共用同一提交；
+#                            的完整 SHA、短 SHA 与 Release tag，后续阶段共用同一提交；
 #   第 2 阶段 shared-plugins：使用 configs/my_shared.config，固定 CONFIG_ALL_KMODS=y，
-#                            一次编译全部共用插件与全量 kmods 单独包并上传 artifact；
-#   第 3 阶段 build        ：在 shared-plugins 成功之后，按 3 份配置同时启动 3 个矩阵 job
-#                            并发编译各自机型固件（不是串行等待）：
+#                            一次性编译全部共用插件、全量 kmods 与内核/镜像工装：
+#                              - carrolchen-imagebuilder.tar.zst（ImageBuilder 镜像工装，内含预编译内核/DTB/host 工具）
+#                              - carrolchen-kmods-packages.tar.zst（全量 kmod ipk）
+#                              - carrolchen-plugins-packages.tar.zst（全部通用插件 ipk）
+#   第 3 阶段 build        ：在 shared-plugins 成功之后，按 3 份分组配置同时启动 3 个矩阵 job
+#                            并发组装各自机型固件（3 组并发；每组内逐机型出固件）：
 #                              - wifi-fttr：有 WiFi + 下联光口组（4 款）→ configs/my_wifi_fttr.config
 #                              - wifi-only：只有 WiFi 无下联光口组（1 款）→ configs/my_wifi_only.config
 #                              - nowifi   ：无 WiFi + 无下联光口组（2 款）→ configs/my_nowifi.config
-#   第 4 阶段 publish      ：3 组固件 + 第 2 阶段插件包合并发布到同一个 Release。
+#                            第 3 阶段不再克隆 ZWRT、不再编译任何包：解包第 2 阶段 ImageBuilder 工装，
+#                            把第 2 阶段已编好的 ipk 放进工装 packages/，按分组配置逐个机型执行
+#                            make image 组装 squashfs-sysupgrade.bin，并用预编译内核 + 该机型 rootfs
+#                            直接组装 initramfs.itb（工具脚本 scripts/build_initramfs_itb.sh）。
+#   第 4 阶段 publish      ：3 组共 7 款机型固件 + 第 2 阶段插件包合并发布到同一个 Release。
 # 作者：CarrolChen
 # V1.4 新增：追加 kenzok8（openwrt-packages + small-package）插件源
 # V1.5 修复：dl 清理仅处理顶层文件，避免误删 dl/go-mod-cache 中小于 1KB 的 Go 源码；
@@ -32,15 +39,16 @@
 #           并同步改写 sha256sums / profiles.json 中的文件名；固件内部版本标识仍为 ZWRT，Release tag 命名不变）
 # V2.4 变更：all_kmods 默认改为 true（全量 kmod 归档随每次发布产出）；Collect artifacts 为 kmods 归档追加 sha256 校验行。
 # V3.0 变更：新增 prepare job；build 改为 matrix 并发；新增 publish 合并；共享附件按配置类加前缀。
-# V4.0 变更（严格三阶段）：
-#   1) 新增 shared-plugins job：在 3 组固件编译之前，先用 configs/my_shared.config 编译一次全部共用插件 +
-#      CONFIG_ALL_KMODS=y 全量 kmods，产物为 carrolchen-kmods-packages.tar.zst 与
-#      carrolchen-plugins-packages.tar.zst；所有固件 job 通过 needs 等待其完成；
-#   2) 机型拆为 3 组：wifi-fttr（4 款，有 WiFi + 下联光口）/ wifi-only（1 款 F7615TV3，只有 WiFi 无下联光口）/
-#      nowifi（2 款，无 WiFi + 无下联光口）；build 矩阵三个 job 在 shared-plugins 完成后同时开始并发编译；
-#   3) 第 3 阶段固件 job 不再注入 CONFIG_ALL_KMODS，不再各自打包 kmods 归档；kmods 归档只由第 2 阶段产出一次并全组共用；
-#   4) 附件前缀扩展为 carrolchen-wifi-fttr-* / carrolchen-wifi-only-* / carrolchen-nowifi-*；
-#      profiles.json 合并 3 组，sha256sums 在 publish 统一重算。Release tag 仍保持 zwrt-YYYYMMDD-短SHA 不变。
+# V4.0 变更：第 2 阶段先编共用插件+全量 kmods；第 3 阶段按 3 组配置并发编译；第 4 阶段统一发布。
+# V5.0 变更（时间优先，第 3 阶段不重复编包）：
+#   1) 第 2 阶段在 configs/my_shared.config 中开启 CONFIG_IB=y（关闭 IB_STANDALONE）、分离 XZ initramfs，
+#      执行 make target/install 产出 ImageBuilder 镜像工装 carrolchen-imagebuilder.tar.zst（内含预编译内核/DTB/host 工具）；
+#      同时仍打包 carrolchen-kmods-packages.tar.zst 与 carrolchen-plugins-packages.tar.zst；
+#   2) 第 3 阶段不再克隆 ZWRT / feeds / make world：3 个分组矩阵 job 解包 IB 工装，把第 2 阶段 ipk 放入
+#      imagebuilder/packages/，按组内机型逐个执行 make image PROFILE=<机型> PACKAGES=<该组配置选择的包>
+#      生成 squashfs-sysupgrade.bin；再用 scripts/build_initramfs_itb.sh 复用预编译内核与 rootfs 生成 initramfs.itb；
+#   3) 第 3 阶段不重新编译任何软件包或内核，3 组并发、每组内按机型出各自固件（共 7 款，不是 3 个固件）；
+#   4) 第 4 阶段 publish 校验 7 款机型的 sysupgrade + initramfs，并与第 2 阶段插件包合并发布同一个 Release。
 # ============================================================
 name: Build ZWRT Firmware
 
@@ -48,7 +56,7 @@ on:
   workflow_dispatch:
     inputs:
       enable_ccache:
-        description: "启用 ccache + dl 缓存加速（第 2 阶段共用构建 + 第 3 阶段 3 组固件并行，首次建缓存，后续大幅提速）"
+        description: "启用 ccache + dl 缓存加速（仅第 2 阶段共用构建使用；第 3 阶段只做 ImageBuilder 镜像组装）"
         type: boolean
         default: true
   # 定时同步已拆到 sync.yml，本工作流不再挂 schedule
@@ -101,10 +109,10 @@ jobs:
           echo "发布标签：zwrt-${DATE}-${SHORT}"
 
   # ---------------------------------------------------------------------------
-  # 第 2 阶段：编译共用插件与全量 kmods（all_kmods=true，只编译一次）
+  # 第 2 阶段：编译共用插件、全量 kmods 与 ImageBuilder 镜像工装（只编译一次）
   # ---------------------------------------------------------------------------
   shared-plugins:
-    name: 第2阶段 · 编译共用插件与全量 kmods（all_kmods=true）
+    name: 第2阶段 · 编译共用插件 + 全量 kmods + ImageBuilder 工装（all_kmods=true）
     needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 360
@@ -131,7 +139,7 @@ jobs:
             libssl-dev libtool libyaml-dev lld llvm ninja-build p7zip p7zip-full patch \
             pkgconf python3 python3-pip python3-ply python3-docutils python3-pyelftools \
             qemu-utils re2c rsync scons squashfs-tools subversion swig texinfo time \
-            uglifyjs upx-ucl unzip wget xmlto xsltproc xxd zlib1g-dev zstd
+            uglifyjs upx-ucl unzip wget xmlto xsltproc xxd xz-utils zlib1g-dev zstd
 
       - name: Clone fxfall/ZWRT (next @ pinned commit)
         run: |
@@ -161,9 +169,10 @@ jobs:
           path: |
             zwrt/.ccache
             zwrt/dl
-          key: zwrt-cache-v4-shared-${{ needs.prepare.outputs.short }}-${{ github.run_id }}
+          key: zwrt-cache-v5-shared-${{ needs.prepare.outputs.short }}-${{ github.run_id }}
           restore-keys: |
-            zwrt-cache-v4-shared-${{ needs.prepare.outputs.short }}-
+            zwrt-cache-v5-shared-${{ needs.prepare.outputs.short }}-
+            zwrt-cache-v5-shared-
             zwrt-cache-v4-shared-
 
       - name: Add custom feeds / plugins (optional)
@@ -233,7 +242,7 @@ jobs:
           print(f"Maofan dashboard kept at admin/dashboard: {maofan[0]}")
           PY
 
-      - name: Apply shared .config (all_kmods=true, 第2阶段)
+      - name: Apply shared .config (all_kmods=true + ImageBuilder, 第2阶段)
         env:
           ENABLE_CCACHE: ${{ inputs.enable_ccache }}
         run: |
@@ -248,6 +257,18 @@ jobs:
           make defconfig
           if ! grep -q '^CONFIG_ALL_KMODS=y$' .config; then
             echo "::error::第 2 阶段 make defconfig 后 CONFIG_ALL_KMODS 未生效"
+            exit 1
+          fi
+          if ! grep -q '^CONFIG_IB=y$' .config; then
+            echo "::error::第 2 阶段 make defconfig 后 CONFIG_IB 未生效（无法产出 ImageBuilder 工装）"
+            exit 1
+          fi
+          if grep -q '^CONFIG_IB_STANDALONE=y$' .config; then
+            echo "::error::CONFIG_IB_STANDALONE 不应开启（ipk 由 kmods/plugins 归档单独提供）"
+            exit 1
+          fi
+          if ! grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y$' .config; then
+            echo "::error::第 2 阶段未开启分离 initramfs，无法在第 3 阶段用预编译内核组装 initramfs.itb"
             exit 1
           fi
           if grep -q '^CONFIG_PACKAGE_firewall=y$' .config && grep -q '^CONFIG_PACKAGE_firewall4=y$' .config; then
@@ -268,7 +289,7 @@ jobs:
           make download -j$(nproc)
           find dl -maxdepth 1 -type f -size -1024c -exec rm -f {} \;
 
-      - name: Build shared packages (package/compile, all_kmods=true)
+      - name: Build shared packages + ImageBuilder kit (第2阶段，只编译一次)
         working-directory: zwrt
         env:
           ENABLE_CCACHE: ${{ inputs.enable_ccache }}
@@ -277,18 +298,21 @@ jobs:
           if [ "${ENABLE_CCACHE}" = "true" ]; then
             CCACHE_DIR="$PWD/.ccache" ccache -z || true
           fi
-          # 只编译工具链 / 内核 / 全部插件与全部 kmod 包，不生成固件根文件系统镜像；
-          # prepare -> target/compile -> package/compile 顺序显式保证工具链与内核先就绪，
-          # 三组固件 job 必须等本 job 成功后才开始。
+          # prepare -> target/compile -> package/compile -> target/install：
+          #   - 前 3 步编译工具链、内核、全部插件与全部 kmod ipk；
+          #   - target/install 在 CONFIG_IB=y 下额外产出 ImageBuilder 工装（tar.zst），
+          #     并把预编译内核/DTB 安装到工装所需位置；
+          #   - 第 3 阶段只下载该工装与 ipk 归档做镜像组装，不再编译任何包。
           make -j$(nproc) prepare || make -j1 V=s prepare
           make -j$(nproc) target/compile || make -j1 V=s target/compile
           make -j$(nproc) package/compile || make -j1 V=s package/compile
+          make -j$(nproc) target/install || make -j1 V=s target/install
           if [ "${ENABLE_CCACHE}" = "true" ]; then
             echo "===== 第2阶段 ccache 命中率统计 ====="
             CCACHE_DIR="$PWD/.ccache" ccache -s || true
           fi
 
-      - name: Collect shared plugin artifacts
+      - name: Collect shared plugin + ImageBuilder artifacts
         run: |
           set -euo pipefail
           mkdir -p release
@@ -303,14 +327,23 @@ jobs:
             echo "::error::第 2 阶段产物缺少 ${PLUGIN_ROOT}/${PLUGIN_ARCH}"
             exit 1
           fi
+          IB_TAR="$(find zwrt/bin/targets/zte/zx279133 -maxdepth 1 -type f -name '*imagebuilder*.tar.zst' | head -n1 || true)"
+          if [ -z "${IB_TAR}" ] || [ ! -s "${IB_TAR}" ]; then
+            echo "::error::第 2 阶段未产出 ImageBuilder 工装 tar.zst（请检查 CONFIG_IB=y 与 target/install 日志）"
+            exit 1
+          fi
+
           KMOD_COUNT=$(find "${KMOD_DIR}" -type f -name '*.ipk' | wc -l)
           PLUGIN_COUNT=$(find "${PLUGIN_ROOT}/${PLUGIN_ARCH}" -type f -name '*.ipk' | wc -l)
           echo "第 2 阶段产出：kmod ipk=${KMOD_COUNT} 个，插件 ipk=${PLUGIN_COUNT} 个"
+          echo "ImageBuilder 工装：${IB_TAR}（$(stat -c%s "${IB_TAR}") 字节）"
           if [ "${KMOD_COUNT}" -lt 1 ] || [ "${PLUGIN_COUNT}" -lt 1 ]; then
             echo "::error::第 2 阶段插件包数量为 0，打包中止"
             exit 1
           fi
 
+          # ImageBuilder 镜像工装（第 3 阶段直接解包复用，不重复编包）
+          cp -v "${IB_TAR}" release/carrolchen-imagebuilder.tar.zst
           # 全量内核模块归档（保留原文件名约定，门户按 kmods 分类展示）
           tar -C zwrt/bin/targets/zte/zx279133 -cf - packages \
             | zstd -T0 -9 -o release/carrolchen-kmods-packages.tar.zst
@@ -318,7 +351,14 @@ jobs:
           tar -C "${PLUGIN_ROOT}" -cf - "${PLUGIN_ARCH}" \
             | zstd -T0 -9 -o release/carrolchen-plugins-packages.tar.zst
 
-          for f in release/carrolchen-kmods-packages.tar.zst release/carrolchen-plugins-packages.tar.zst; do
+          # 构建元信息（第 3 阶段按组加前缀后随 Release 发布）
+          for b in version.buildinfo feeds.buildinfo; do
+            if [ -f "zwrt/bin/targets/zte/zx279133/${b}" ]; then
+              cp -v "zwrt/bin/targets/zte/zx279133/${b}" "release/carrolchen-${b}"
+            fi
+          done
+
+          for f in release/carrolchen-imagebuilder.tar.zst release/carrolchen-kmods-packages.tar.zst release/carrolchen-plugins-packages.tar.zst; do
             SIZE=$(stat -c%s "$f")
             echo "$f：$((SIZE / 1024 / 1024)) MB"
             if [ "${SIZE}" -lt 1048576 ]; then
@@ -328,7 +368,7 @@ jobs:
           done
           ls -lh release/
 
-      - name: Upload shared plugin artifacts
+      - name: Upload shared plugin + ImageBuilder artifacts
         uses: actions/upload-artifact@v4
         with:
           name: shared-plugins
@@ -337,13 +377,13 @@ jobs:
           retention-days: 3
 
   # ---------------------------------------------------------------------------
-  # 第 3 阶段：3 份配置矩阵并发编译固件（必须等第 2 阶段完成，三组同时启动）
+  # 第 3 阶段：3 组矩阵并发，用第 2 阶段 ImageBuilder 工装 + ipk 逐机型组装固件（不编包）
   # ---------------------------------------------------------------------------
   build:
-    name: 第3阶段 · 并发编译 · ${{ matrix.label }}
+    name: 第3阶段 · 并发组装 · ${{ matrix.label }}
     needs: [prepare, shared-plugins]
     runs-on: ubuntu-24.04
-    timeout-minutes: 360
+    timeout-minutes: 120
     strategy:
       # 任意一组失败时不取消另外两组，便于一次拿到三组完整日志；publish 不会发布半成品
       fail-fast: false
@@ -352,241 +392,171 @@ jobs:
           - id: wifi-fttr
             label: "有 WiFi + 下联光口组（4 款）"
             config: configs/my_wifi_fttr.config
-            extra_critical_pkgs: "luci-app-zmesh luci-app-zte-fttr"
-            ccache_maxsize: 2G
+            devices: "zte_g7615 zte_g7615av5 zte_g7615v2 zte_g7715v5"
           - id: wifi-only
             label: "只有 WiFi 无下联光口组（1 款）"
             config: configs/my_wifi_only.config
-            extra_critical_pkgs: "luci-app-zmesh"
-            ccache_maxsize: 2G
+            devices: "zte_f7615tv3"
           - id: nowifi
             label: "无 WiFi + 无下联光口组（2 款）"
             config: configs/my_nowifi.config
-            extra_critical_pkgs: ""
-            ccache_maxsize: 2G
-    env:
-      CCACHE_MAXSIZE: ${{ matrix.ccache_maxsize }}
+            devices: "star_sg350h zte_f7005mv3"
 
     steps:
       - name: Checkout config repo
         uses: actions/checkout@v4
+
+      - name: Download shared ImageBuilder + ipk artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: shared-plugins
+          path: artifacts/shared
 
       - name: Free disk space
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost
           df -h
 
-      - name: Install build dependencies
+      - name: Install ImageBuilder host dependencies
         run: |
           sudo apt-get update -y
           sudo apt-get install -y \
-            ack antlr3 asciidoc autoconf automake autopoint binutils bison build-essential \
-            bzip2 ccache clang cmake cpio curl device-tree-compiler file flex gawk gettext \
-            gcc-multilib g++-multilib git gperf haveged help2man intltool \
-            lib32gcc-s1 libc6-dev-i386 libelf-dev libglib2.0-dev libgmp3-dev libltdl-dev \
-            libmpc-dev libmpfr-dev libncurses-dev libpython3-dev libreadline-dev \
-            libssl-dev libtool libyaml-dev lld llvm ninja-build p7zip p7zip-full patch \
-            pkgconf python3 python3-pip python3-ply python3-docutils python3-pyelftools \
-            qemu-utils re2c rsync scons squashfs-tools subversion swig texinfo time \
-            uglifyjs upx-ucl unzip wget xmlto xsltproc xxd zlib1g-dev zstd
+            build-essential bc bison bzip2 cpio curl diffutils file flex gawk gettext git \
+            libelf-dev libncurses-dev libssl-dev patch perl pkgconf python3 python3-pyelftools \
+            rsync squashfs-tools tar unzip wget xz-utils zlib1g-dev zstd
 
-      - name: Clone fxfall/ZWRT (next @ pinned commit)
+      - name: Unpack ImageBuilder kit + load prebuilt ipk（不编译）
         run: |
           set -euo pipefail
-          WANT="${{ needs.prepare.outputs.sha }}"
-          mkdir -p zwrt
-          git -C zwrt init -q
-          git -C zwrt remote add origin https://github.com/fxfall/ZWRT.git
-          if git -C zwrt fetch --depth=1 origin "${WANT}"; then
-            git -C zwrt checkout -q --detach FETCH_HEAD
-          else
-            echo "::warning::按指定 SHA 浅抓取失败，回退为浅克隆 next 分支"
-            rm -rf zwrt
-            git clone --depth=1 -b next https://github.com/fxfall/ZWRT.git zwrt
-          fi
-          ACTUAL="$(git -C zwrt rev-parse HEAD)"
-          echo "checked out ${ACTUAL}"
-          if [ "${ACTUAL}" != "${WANT}" ]; then
-            echo "::error::实际检出的上游提交 ${ACTUAL} 与 prepare 阶段锁定的 ${WANT} 不一致"
+          mkdir -p imagebuilder
+          tar --use-compress-program=unzstd -xf artifacts/shared/carrolchen-imagebuilder.tar.zst \
+            -C imagebuilder --strip-components=1
+          test -f imagebuilder/rules.mk
+          test -f imagebuilder/scripts/mkits.sh
+          if ! grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y$' imagebuilder/.config; then
+            echo "::error::ImageBuilder 工装 .config 未开启分离 initramfs，无法组装 initramfs.itb"
             exit 1
           fi
+          grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS=y$' imagebuilder/.config
 
-      # 必须在 git clone 之后恢复缓存，否则非空 zwrt/ 目录会导致 git clone 失败；
-      # 三组分别使用 zwrt-cache-v4-<id>-* 主前缀，匹配不到历史缓存时回退复用第 2 阶段 shared 缓存。
-      - name: Restore ccache & dl cache (group)
-        if: ${{ inputs.enable_ccache }}
-        uses: actions/cache@v4
-        with:
-          path: |
-            zwrt/.ccache
-            zwrt/dl
-          key: zwrt-cache-v4-${{ matrix.id }}-${{ needs.prepare.outputs.short }}-${{ github.run_id }}
-          restore-keys: |
-            zwrt-cache-v4-${{ matrix.id }}-${{ needs.prepare.outputs.short }}-
-            zwrt-cache-v4-${{ matrix.id }}-
-            zwrt-cache-v4-shared-${{ needs.prepare.outputs.short }}-
+          rm -rf /tmp/zwrt-ipk
+          mkdir -p /tmp/zwrt-ipk/kmods /tmp/zwrt-ipk/plugins imagebuilder/packages
+          tar --use-compress-program=unzstd -xf artifacts/shared/carrolchen-kmods-packages.tar.zst -C /tmp/zwrt-ipk/kmods
+          tar --use-compress-program=unzstd -xf artifacts/shared/carrolchen-plugins-packages.tar.zst -C /tmp/zwrt-ipk/plugins
+          # 把第 2 阶段产出的全部 ipk 平铺放入 ImageBuilder/packages（IB 的本地仓库目录）
+          find /tmp/zwrt-ipk \( -type f -o -type l \) -name '*.ipk' -exec cp -L {} imagebuilder/packages/ +
+          IPK_COUNT=$(find imagebuilder/packages -maxdepth 1 -type f -name '*.ipk' | wc -l)
+          echo "装载到 ImageBuilder packages/ 的 ipk 数量：${IPK_COUNT}"
+          if [ "${IPK_COUNT}" -lt 1 ]; then
+            echo "::error::ImageBuilder packages/ 中没有任何 ipk"
+            exit 1
+          fi
+          ls imagebuilder/packages/libc_*.ipk >/dev/null
+          ls imagebuilder/packages/kernel_*.ipk >/dev/null
 
-      - name: Add custom feeds / plugins (optional)
-        working-directory: zwrt
-        run: |
-          # 【方式 A】追加第三方插件源到 feeds.conf.default（已按主题用途命名，上游仓库不变）
-          # 注意：smartisan 与 lusion 是单包仓库（根目录就是包 Makefile，没有子包目录），
-          # 不能作为 src-git feed 使用，否则 feeds index 生成失败（index missing），改为下面方式 B 本地包克隆。
-          echo "src-git vantage https://github.com/anothaDev/luci-theme-vantage.git;main" >> feeds.conf.default
-          echo "src-git maofan https://github.com/huladabang/luci-theme-maofan.git;main" >> feeds.conf.default
-          echo "src-git kenzok8 https://github.com/kenzok8/openwrt-packages.git;master" >> feeds.conf.default
-          echo "src-git small https://github.com/kenzok8/small-package.git;main" >> feeds.conf.default
+          # 本地离线仓库：只使用第 2 阶段产出的 ipk，禁止访问在线 feed
+          cat > imagebuilder/repositories.conf <<'EOF'
+          src imagebuilder file:packages
+          EOF
+          ls -lh artifacts/shared/
 
-          # 【方式 B】单包主题仓库直接浅克隆到 package/custom/ 作为本地包参与编译
-          mkdir -p package/custom
-          rm -rf package/custom/luci-theme-smartisan package/custom/luci-theme-lusion
-          git clone --depth=1 -b main https://github.com/AndroidDeals/luci-theme-smartisan.git package/custom/luci-theme-smartisan
-          git clone --depth=1 -b main https://github.com/cheneylaw/luci-theme-lusion.git package/custom/luci-theme-lusion
-          true
-
-      - name: Update & install feeds
-        working-directory: zwrt
-        run: |
-          ./scripts/feeds update -a
-
-          # ZWRT 默认 feeds 已内置 rtp2httpd（旧版 3.16.0）和 luci-app-rtp2httpd；
-          # 不能追加同名 src-git 源，否则会出现重复包定义/递归依赖风险。
-          # 这里原地替换为上游最新 release 的 versioned 包定义（当前 3.17.2），既追新又不产生重名包。
-          git clone --depth=1 https://github.com/stackia/rtp2httpd.git /tmp/rtp2httpd-upstream
-          rm -rf feeds/packages/net/rtp2httpd
-          mkdir -p feeds/packages/net/rtp2httpd
-          cp -a /tmp/rtp2httpd-upstream/openwrt-support/rtp2httpd/. feeds/packages/net/rtp2httpd/
-          mv feeds/packages/net/rtp2httpd/Makefile.versioned feeds/packages/net/rtp2httpd/Makefile
-          rm -rf feeds/luci/applications/luci-app-rtp2httpd
-          mkdir -p feeds/luci/applications/luci-app-rtp2httpd
-          cp -a /tmp/rtp2httpd-upstream/openwrt-support/luci-app-rtp2httpd/. feeds/luci/applications/luci-app-rtp2httpd/
-          mv feeds/luci/applications/luci-app-rtp2httpd/Makefile.versioned feeds/luci/applications/luci-app-rtp2httpd/Makefile
-
-          ./scripts/feeds install -a
-          # kenzok8 small 源的 openwrt-natmap 实际声明 Package/natmap，与官方 packages 源重名，会导致 natmap 的 Kconfig 递归依赖被丢弃
-          rm -rf package/feeds/small/openwrt-natmap package/feeds/small/luci-app-natmap
-
-      - name: Patch LuCI menu conflict (Vantage dashboard vs Maofan home)
-        working-directory: zwrt
-        run: |
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-
-          # Maofan 与 Vantage 都注册 admin/dashboard，按文件名后者覆盖前者；
-          # 将 Vantage 仪表盘迁移到 Status -> Vantage Dashboard，保留 Maofan 为首页。
-          targets = list(Path("feeds/vantage").rglob("zz-luci-app-vantage.json"))
-          if not targets:
-              raise SystemExit("zz-luci-app-vantage.json not found")
-          for p in targets:
-              data = json.loads(p.read_text())
-              if "admin/dashboard" in data:
-                  data["admin/status/vantage"] = data.pop("admin/dashboard")
-                  data["admin/status/vantage"]["title"] = "Vantage Dashboard"
-                  data["admin/status/vantage"]["order"] = 3
-              p.write_text(json.dumps(data, ensure_ascii=False, indent="\t") + "\n")
-              print(f"patched Vantage menu: {p}")
-
-          maofan = list(Path("feeds/maofan").rglob("zzz-luci-app-maofan.json"))
-          if not maofan:
-              raise SystemExit("zzz-luci-app-maofan.json not found")
-          print(f"Maofan dashboard kept at admin/dashboard: {maofan[0]}")
-          PY
-
-      - name: Apply .config (第3阶段分组配置，不启用 ALL_KMODS)
+      - name: Assemble per-device firmware (ImageBuilder only, no recompilation)
         env:
+          CONFIG_ID: ${{ matrix.id }}
           CONFIG_FILE: ${{ matrix.config }}
-          ENABLE_CCACHE: ${{ inputs.enable_ccache }}
-          EXTRA_CRITICAL_PKGS: ${{ matrix.extra_critical_pkgs }}
+          DEVICES: ${{ matrix.devices }}
         run: |
           set -euo pipefail
+          mkdir -p out release
           if grep -q '^CONFIG_ALL_KMODS=y$' "${CONFIG_FILE}"; then
             echo "::error::分组配置 ${CONFIG_FILE} 不应包含 CONFIG_ALL_KMODS=y（all_kmods 只允许在第 2 阶段）"
             exit 1
           fi
-          cp "${CONFIG_FILE}" zwrt/.config
-          if [ "${ENABLE_CCACHE}" = "true" ]; then
-            printf '\nCONFIG_DEVEL=y\nCONFIG_CCACHE=y\n' >> zwrt/.config
-          fi
-          cd zwrt
-          make defconfig
-          if grep -q '^CONFIG_ALL_KMODS=y$' .config; then
-            echo "::error::第 3 阶段 ${CONFIG_FILE} 经 make defconfig 后意外启用了 CONFIG_ALL_KMODS"
-            exit 1
-          fi
-          if grep -q '^CONFIG_PACKAGE_firewall=y$' .config && grep -q '^CONFIG_PACKAGE_firewall4=y$' .config; then
-            echo "::error::firewall 与 firewall4 同时被选中，请检查 uci-firewall 虚拟包提供者"
-            exit 1
-          fi
-          CRITICAL_PKGS="luci-app-package-manager luci-app-rtp2httpd luci-app-vantage luci-app-vantage-tailscale luci-app-vantage-traffic luci-app-maofan luci-theme-smartisan luci-theme-lusion ${EXTRA_CRITICAL_PKGS}"
-          for pkg in ${CRITICAL_PKGS}; do
-            if ! grep -q "^CONFIG_PACKAGE_${pkg}=y$" .config; then
-              echo "::error::关键前端包 ${pkg} 经 make defconfig 后未进入 .config，请检查包名或 feeds（配置：${CONFIG_FILE}）"
-              exit 1
-            fi
+          # 该组机型固件要安装的插件集合 = 第 2 阶段已编好的 ipk 中本组配置选择的包；
+          # profile 自带 DEVICE_PACKAGES 由 ImageBuilder 的 .profiles.mk 自动追加。
+          PKGS="$(sed -n 's/^CONFIG_PACKAGE_\([^=]*\)=y$/\1/p' "${CONFIG_FILE}" | LC_ALL=C sort -u | tr '\n' ' ')"
+          PKG_COUNT=$(echo ${PKGS} | wc -w)
+          echo "分组 ${CONFIG_ID}：${CONFIG_FILE} 选择包 ${PKG_COUNT} 个；机型：${DEVICES}"
+
+          cd imagebuilder
+          for slug in ${DEVICES}; do
+            echo "===== 组装 ${slug}（${CONFIG_ID}）====="
+            rm -rf "../out/${slug}"
+            mkdir -p "../out/${slug}"
+            make image PROFILE="${slug}" PACKAGES="${PKGS}" \
+              BIN_DIR="$PWD/../out/${slug}" -j"$(nproc)"
+            ls "../out/${slug}"/*-"${slug}"-squashfs-sysupgrade.bin >/dev/null
+            # 复用预编译内核 + 本机型 rootfs 直接生成 initramfs.itb（不编译内核）
+            bash ../scripts/build_initramfs_itb.sh \
+              --imagebuilder "$PWD" \
+              --outdir "$PWD/../out/${slug}" \
+              --slug "${slug}"
           done
-
-      - name: Download sources
-        working-directory: zwrt
-        run: |
-          make download -j$(nproc)
-          find dl -maxdepth 1 -type f -size -1024c -exec rm -f {} \;
-
-      - name: Build firmware
-        working-directory: zwrt
-        env:
-          ENABLE_CCACHE: ${{ inputs.enable_ccache }}
-        run: |
-          set -euo pipefail
-          if [ "${ENABLE_CCACHE}" = "true" ]; then
-            CCACHE_DIR="$PWD/.ccache" ccache -z || true
-          fi
-          make -j$(nproc) || make -j1 V=s
-          if [ "${ENABLE_CCACHE}" = "true" ]; then
-            echo "===== ccache 命中率统计 ====="
-            CCACHE_DIR="$PWD/.ccache" ccache -s || true
-          fi
 
       - name: Collect artifacts
         env:
           CONFIG_ID: ${{ matrix.id }}
+          CONFIG_FILE: ${{ matrix.config }}
+          DEVICES: ${{ matrix.devices }}
         run: |
           set -euo pipefail
-          mkdir -p release
-          find zwrt/bin/targets/zte/zx279133 -maxdepth 1 -type f -exec cp -v {} release/ \;
-
-          # 发布附件文件名前缀：zwrt- → carrolchen-（只改发布附件文件名，不改固件内部版本标识）
           shopt -s nullglob
-          for f in release/zwrt-*; do
-            b="$(basename "$f")"
-            mv -v "$f" "release/carrolchen-${b#zwrt-}"
+          for slug in ${DEVICES}; do
+            for f in out/${slug}/*; do
+              b="$(basename "$f")"
+              case "$b" in
+                profiles.json|sha256sums) continue ;;
+                rootfs.cpio.gz|rootfs.tar.gz)
+                  nb="carrolchen-${CONFIG_ID}-${slug}-${b}" ;;
+                zwrt-*)
+                  # 发布附件文件名前缀：zwrt- → carrolchen-（只改发布附件名，不改固件内部版本标识）
+                  nb="carrolchen-${b#zwrt-}" ;;
+                *)
+                  nb="carrolchen-${CONFIG_ID}-${slug}-${b}" ;;
+              esac
+              cp -v "$f" "release/${nb}"
+            done
           done
           shopt -u nullglob
 
-          # profiles.json 里记录的文件名同步改写
-          if [ -f release/profiles.json ]; then
-            sed -i 's/"zwrt-zte-/"carrolchen-zte-/g' release/profiles.json
-          fi
+          # 合并该组各机型 profiles.json（改写其中的 zwrt- 文件名）
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
 
-          # 并发矩阵：共享元数据 / 归档按配置类加前缀，避免 publish 合并时同名覆盖
-          # （kmods 归档已在第 2 阶段 shared-plugins 一次生成，此处不再打包）
-          for f in release/carrolchen-*-rootfs.cpio.gz; do
-            [ -e "$f" ] || continue
-            b="$(basename "$f")"
-            mv -v "$f" "release/carrolchen-${CONFIG_ID}-${b#carrolchen-}"
-          done
-          for f in release/carrolchen-*.manifest; do
-            [ -e "$f" ] || continue
-            b="$(basename "$f")"
-            mv -v "$f" "release/carrolchen-${CONFIG_ID}-${b#carrolchen-}"
-          done
-          for b in config.buildinfo feeds.buildinfo version.buildinfo; do
-            if [ -f "release/${b}" ]; then
-              mv -v "release/${b}" "release/carrolchen-${CONFIG_ID}-${b}"
+          merged = None
+          files = sorted(Path("out").glob("*/profiles.json"))
+          if not files:
+              raise SystemExit("missing per-device profiles.json")
+          for p in files:
+              doc = json.loads(p.read_text(encoding="utf-8").replace("zwrt-zte-", "carrolchen-zte-"))
+              if merged is None:
+                  merged = doc
+              else:
+                  merged.setdefault("profiles", {}).update(doc.get("profiles", {}))
+                  merged["default_packages"] = sorted(
+                      set(merged.get("default_packages", [])) | set(doc.get("default_packages", []))
+                  )
+                  merged["source_date_epoch"] = max(
+                      int(merged.get("source_date_epoch", 0)),
+                      int(doc.get("source_date_epoch", 0)),
+                  )
+          Path("release/profiles.json").write_text(
+              json.dumps(merged, ensure_ascii=False, separators=(",", ":")) + "\n",
+              encoding="utf-8",
+          )
+          print("group profiles:", ", ".join(sorted(merged.get("profiles", {}).keys())))
+          PY
+
+          # 组级构建元信息
+          cp -v "${CONFIG_FILE}" "release/carrolchen-${CONFIG_ID}-config.buildinfo"
+          for b in version.buildinfo feeds.buildinfo; do
+            if [ -f "artifacts/shared/carrolchen-${b}" ]; then
+              cp -v "artifacts/shared/carrolchen-${b}" "release/carrolchen-${CONFIG_ID}-${b}"
             fi
           done
 
-          # profiles.json 与 sha256sums 由 publish job 统一合并 / 重算，避免三组互相覆盖
+          # profiles.json 与 sha256sums 由 publish job 统一合并 / 重算，避免各组互相覆盖
           rm -f release/sha256sums
           ls -lh release/
 
@@ -599,7 +569,7 @@ jobs:
           retention-days: 3
 
   # ---------------------------------------------------------------------------
-  # 第 4 阶段：合并第 2 阶段插件包 + 第 3 阶段三组固件并发布同一个 Release
+  # 第 4 阶段：合并第 2 阶段插件包 + 第 3 阶段三组共 7 款机型固件并发布同一个 Release
   # ---------------------------------------------------------------------------
   publish:
     name: 第4阶段 · 合并产物并发布 Release
@@ -639,14 +609,14 @@ jobs:
           mkdir -p release
           shopt -s nullglob
 
-          # 先放入第 2 阶段共用插件包（全量 kmods 与通用插件各一份，全组共用）
-          for f in artifacts/shared/*; do
-            b="$(basename "$f")"
-            if [ -e "release/${b}" ]; then
-              echo "::error::共享插件产物出现重名文件：${b}"
+          # 只发布第 2 阶段的插件包（ImageBuilder 工装与中间 buildinfo 不随 Release 发布）
+          for b in carrolchen-kmods-packages.tar.zst carrolchen-plugins-packages.tar.zst; do
+            f="artifacts/shared/${b}"
+            if [ ! -f "${f}" ]; then
+              echo "::error::缺少第 2 阶段产物：${b}"
               exit 1
             fi
-            cp -v "$f" "release/${b}"
+            cp -v "${f}" "release/${b}"
           done
 
           # 再合并第 3 阶段三组固件产物
@@ -655,6 +625,7 @@ jobs:
               b="$(basename "$f")"
               case "$b" in
                 profiles.json|sha256sums) continue ;;
+                carrolchen-imagebuilder.tar.zst) continue ;;
               esac
               if [ -e "release/${b}" ]; then
                 echo "::error::并发产物出现重名文件：${b}（请检查 Collect artifacts 的类前缀规则）"
@@ -693,7 +664,7 @@ jobs:
           print("merged profiles:", ", ".join(sorted(merged.get("profiles", {}).keys())))
           PY
 
-          # 统一重算 sha256sums（覆盖 3 组固件、类前缀共享附件与第 2 阶段插件包）
+          # 统一重算 sha256sums（覆盖 3 组共 7 款机型固件、类前缀共享附件与第 2 阶段插件包）
           rm -f release/sha256sums
           (
             cd release
@@ -710,6 +681,10 @@ jobs:
           # 校验第 2 阶段共用插件包均已进入最终发布目录
           ls release/carrolchen-kmods-packages.tar.zst >/dev/null
           ls release/carrolchen-plugins-packages.tar.zst >/dev/null
+          if ls release/carrolchen-imagebuilder.tar.zst >/dev/null 2>&1; then
+            echo "::error::ImageBuilder 工装不应作为 Release 附件发布"
+            exit 1
+          fi
 
           echo "===== 最终待发布附件 ====="
           ls -lh release/
@@ -724,5 +699,5 @@ jobs:
             - Config: `configs/my_wifi_fttr.config`（有 WiFi + 下联光口组：`zte_g7615` / `zte_g7615av5` / `zte_g7615v2` / `zte_g7715v5`）
             - Config: `configs/my_wifi_only.config`（只有 WiFi 无下联光口组：`zte_f7615tv3`）
             - Config: `configs/my_nowifi.config`（无 WiFi + 无下联光口组：`star_sg350h` / `zte_f7005mv3`）
-            - Build: 第 2 阶段 `shared-plugins`（all_kmods=true）先编译全部共用插件 → 第 3 阶段 3 组配置矩阵并发编译 → 第 4 阶段 `publish` 合并为同一个 Release
+            - Build: 第 2 阶段 `shared-plugins`（all_kmods=true）一次编译全部共用插件 + 全量 kmods + ImageBuilder 镜像工装 → 第 3 阶段 3 组配置矩阵并发，复用第 2 阶段 ipk 逐机型组装 7 款固件（不重复编包）→ 第 4 阶段 `publish` 合并为同一个 Release
           files: release/*
