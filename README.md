@@ -41,7 +41,7 @@
 | 构建加速 | ccache（`CCACHE_COMPILERCHECK=content`、上限 4 GB）与 `zwrt/dl` 源码缓存，key 带 `v2` 版本号，配置变更时自动分代 |
 | 固件可定制 | 追加第三方 feeds、本地单包主题仓库、菜单冲突修补、包名强校验；关键前端包缺失会在 `make defconfig` 后直接失败 |
 | 可追溯发布 | 每次构建生成唯一 Release，Tag 内嵌上游短 SHA；`sha256sums` / `profiles.json` 与发布附件同名同步改写 |
-| 可视化门户 | 纯标准库 Python 生成静态站，内嵌数据，展示构建状态、35 款机型对照表、7 款实机下载按钮、刷机指南、Release 历史与全量附件浏览器 |
+| 可视化门户 | 纯标准库 Python 生成静态站，内嵌数据，展示构建状态、35 款机型对照表、7 款实机下载按钮、全量 kmods 归档、刷机指南、Release 历史与全量附件浏览器 |
 
 ---
 
@@ -70,8 +70,8 @@ flowchart LR
 AutoCompileFirmware_ZTE/
 ├── .github/
 │   └── workflows/
-│       ├── build.yml          # Build ZWRT Firmware：主编译 + 发布 Release（Beta V2.3）
-│       ├── sync.yml           # Sync ZWRT Source：每 4h 检查上游，有更新才触发编译（Beta V1.3）
+│       ├── build.yml          # Build ZWRT Firmware：主编译 + 发布 Release（Beta V2.4）
+│       ├── sync.yml           # Sync ZWRT Source：每 4h 检查上游，有更新才触发编译（Beta V1.4）
 │       └── pages.yml          # Deploy Pages Portal：生成并部署下载门户
 ├── configs/
 │   ├── my.config              # 多机型固件配置（7 款实机 profile，211 项包选择）
@@ -121,7 +121,7 @@ AutoCompileFirmware_ZTE/
 | --- | --- | --- | --- |
 | `config_file` | string | `configs/my.config` | 使用的固件配置文件路径（相对仓库根） |
 | `enable_ccache` | boolean | `true` | 启用 ccache + `dl` 缓存加速；首次建缓存，后续大幅提速 |
-| `all_kmods` | boolean | `false` | 打包全部内核模块为 `carrolchen-kmods-packages.tar.zst`。**默认关闭**：全量扫描会选中内核不支持的隐藏模块，易导致编译失败 |
+| `all_kmods` | boolean | `true` | 打包全部内核模块为 `carrolchen-kmods-packages.tar.zst`。**默认开启**：随每次编译产出并进入下载门户；需逐项关闭时可在单次手动触发时取消勾选。全量编译耗时与磁盘占用明显高于常规构建 |
 
 3. 工作流完成后自动发布 Release，并自动触发 `pages.yml` 重建下载门户。
 
@@ -133,7 +133,7 @@ AutoCompileFirmware_ZTE/
 
 ## 6. 工作流说明
 
-### 6.1 `build.yml` — Build ZWRT Firmware（Beta V2.3）
+### 6.1 `build.yml` — Build ZWRT Firmware（Beta V2.4）
 
 - **触发方式**：仅 `workflow_dispatch`（手动）与 `workflow_call`（被 `sync.yml` 调用）。普通 `push` 不会触发编译。
 - **运行环境**：`ubuntu-24.04`，`timeout-minutes: 360`，权限 `contents: write`（发布 Release）。
@@ -149,23 +149,23 @@ AutoCompileFirmware_ZTE/
 | Add custom feeds / plugins | 追加 feeds：`vantage`、`maofan`、`kenzok8`、`small`；单包主题仓库 `luci-theme-smartisan`、`luci-theme-lusion` 浅克隆到 `package/custom/` 作为本地包 |
 | Update & install feeds | `feeds update -a`；用 [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd) 最新 release 原地覆盖 ZWRT 内置的 `rtp2httpd` 与 `luci-app-rtp2httpd`；删除 `small` 源中重名的 `openwrt-natmap` / `luci-app-natmap` |
 | Patch LuCI menu conflict | 将 Vantage 仪表盘从 `admin/dashboard` 迁移到 `admin/status/vantage`，保留 Maofan 为首页，两者共存 |
-| Apply .config | 复制配置文件，按参数追加 `CONFIG_DEVEL=y` / `CONFIG_CCACHE=y` / `CONFIG_ALL_KMODS=y`，执行 `make defconfig` 并做冲突与关键包检查 |
+| Apply .config | 复制配置文件，按参数追加 `CONFIG_DEVEL=y` / `CONFIG_CCACHE=y` / `CONFIG_ALL_KMODS=y`（`all_kmods` 默认 `true`），执行 `make defconfig` 并做冲突与关键包检查 |
 | Download sources | `make download -j$(nproc)`，清理 `dl/` 顶层小于 1 KB 的异常文件 |
 | Build firmware | `make -j$(nproc)`，失败时回退 `make -j1 V=s` 输出详细日志；输出 ccache 命中统计 |
-| Collect artifacts | 收集 `zwrt/bin/targets/zte/zx279133` 顶层产物到 `release/`；可选打包 kmods（小于 1 MB 直接判失败）；把 `zwrt-*` 附件改名为 `carrolchen-*` 并同步改写 `sha256sums` / `profiles.json` |
+| Collect artifacts | 收集 `zwrt/bin/targets/zte/zx279133` 顶层产物到 `release/`；`all_kmods=true` 时把 `packages/` 打包为 kmods 归档（小于 1 MB 直接判失败）；把 `zwrt-*` 附件改名为 `carrolchen-*`，同步改写 `sha256sums` / `profiles.json`，并把 kmods 归档的 SHA256 追加进 `sha256sums` |
 | Publish GitHub Release | 使用 `softprops/action-gh-release@v2` 发布，`tag_name` 为 `zwrt-<YYYYMMDD>-<sha>`，正文记录上游来源与配置文件 |
 
 - **关键构建校验**（`Apply .config` 步骤内，任一不满足立即失败）：
   - `CONFIG_PACKAGE_firewall=y` 与 `CONFIG_PACKAGE_firewall4=y` 不可同时出现；
   - `make defconfig` 后以下关键前端包必须为 `=y`：`luci-app-zmesh`、`luci-app-package-manager`、`luci-app-rtp2httpd`、`luci-app-vantage`、`luci-app-vantage-tailscale`、`luci-app-vantage-traffic`、`luci-app-maofan`、`luci-theme-smartisan`、`luci-theme-lusion`。
 
-### 6.2 `sync.yml` — Sync ZWRT Source（Beta V1.3）
+### 6.2 `sync.yml` — Sync ZWRT Source（Beta V1.4）
 
 - **触发方式**：`schedule`（`0 */4 * * *`）+ `workflow_dispatch`。
 - **判定逻辑**：
   1. `git ls-remote https://github.com/fxfall/ZWRT.git refs/heads/next` 读取上游最新 SHA；
   2. 读取本仓库 `releases/latest` 的 `tag_name`；
-  3. 若尚无 Release，或最新 Tag 不以 `-<上游短SHA>` 结尾，则 `changed=true`，调用 `build.yml`（`config_file: configs/my.config`、`enable_ccache: true`、`all_kmods: false`）；否则跳过。
+  3. 若尚无 Release，或最新 Tag 不以 `-<上游短SHA>` 结尾，则 `changed=true`，调用 `build.yml`（`config_file: configs/my.config`、`enable_ccache: true`、`all_kmods: true`）；否则跳过。
 - **权限**：`contents: write`、`actions: read`。
 
 ### 6.3 `pages.yml` — Deploy Pages Portal
@@ -213,10 +213,10 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 | `carrolchen-zte-zx27913x-<slug>-initramfs.itb` | 按机型 | 内存引导包：TTL / TFTP 加载运行，不写闪存，断电即复原 |
 | `carrolchen-zte-zx279133-rootfs.cpio.gz` | 共享 | 通用 rootfs 归档 |
 | `carrolchen-zte-zx279133.manifest` | 共享 | 本次构建安装的全部软件包与版本清单 |
-| `carrolchen-kmods-packages.tar.zst` | 共享（可选） | 全量 kmods 归档，仅 `all_kmods=true` 时生成 |
+| `carrolchen-kmods-packages.tar.zst` | 共享 | 全量 kmods 归档，默认随每次构建产出（`all_kmods=true`）；解压后为 `packages/` 目录，含本次构建全部 `kmod-*` `.ipk`；其 SHA256 已追加进 `sha256sums` |
 | `profiles.json` | 共享 | 目标平台 profile / 镜像元数据（文件名不变） |
 | `config.buildinfo` / `feeds.buildinfo` / `version.buildinfo` | 共享 | 配置摘要、feeds 版本与版本标识（文件名不变） |
-| `sha256sums` | 共享 | 全部附件 SHA256 清单（无扩展名，文件名不变） |
+| `sha256sums` | 共享 | 全部附件 SHA256 清单（无扩展名，文件名不变；含 kmods 归档校验行） |
 
 - **历史兼容**：2026-12-26 之前的旧 Release 附件仍为 `zwrt-` 前缀，不做追溯改名；门户 `ASSET_RE` 同时兼容两种前缀：
   ```text
@@ -228,14 +228,15 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 
 ## 8. 固件配置（configs/my.config）
 
-- **当前版本**：Beta V2.3（2026-12-26）。
+- **当前版本**：Beta V2.4（2026-12-26）。
 - **目标平台**：`CONFIG_TARGET_zte=y`、`CONFIG_TARGET_zte_zx279133=y`，开启 `CONFIG_TARGET_MULTI_PROFILE=y` 与 `CONFIG_TARGET_PER_DEVICE_ROOTFS=y`。
 - **编译机型（7 款实机 profile）**：`star_sg350h`、`zte_f7005mv3`、`zte_f7615tv3`、`zte_g7615`、`zte_g7615av5`、`zte_g7615v2`、`zte_g7715v5`。
 - **插件策略**：7 款机型插件配置完全公用，各机型自带的 `DEVICE_PACKAGES`（Wi-Fi 驱动等）按机型自动附加到各自 rootfs；当前共约 211 项包选择。
 - **配置要点**：
   - `CONFIG_DEVEL=y` 与 `CONFIG_CCACHE=y` 必须成对出现；工作流在 `enable_ccache=true` 时还会自动追加；
+  - 全量 kmod 能力依赖：`CONFIG_DRIVER_11AC_SUPPORT=y`、`CONFIG_DRIVER_11AX_SUPPORT=y`、`CONFIG_DRIVER_11BE_SUPPORT=y`、`CONFIG_USE_RFKILL=y`、`CONFIG_KERNEL_XDP_SOCKETS=y`（`CONFIG_ALL_KMODS=y` 由工作流按 `all_kmods` 参数注入）；
   - 包名与 ZWRT 当前源码对齐（如 `luci-app-zmesh`、`luci-app-package-manager`），清理了失效包名；
-  - 主题与仪表盘依赖的第三方源在 `build.yml` 中准备（见 [6.1](#61-buildyml--build-zwrt-firmwarebeta-v23)），因此单独把 `my.config` 拿到原生 OpenWrt 编译会缺少对应包。
+  - 主题与仪表盘依赖的第三方源在 `build.yml` 中准备（见 [6.1](#61-buildyml--build-zwrt-firmwarebeta-v24)），因此单独把 `my.config` 拿到原生 OpenWrt 编译会缺少对应包。
 
 ---
 
@@ -346,7 +347,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 - **页面模块**：
   1. **构建状态卡**：最新 Release 的上游提交、实时比对的 `fxfall/ZWRT@next` 最新提交、本仓库最新 Release 摘要；
   2. **固件下载表**：35 款机型全表，支持标签筛选（全部 / ★ 我的实机 / 上游已验证 / 按 SoC）与关键词搜索；7 款实机带 `sysupgrade.bin` / `initramfs.itb` 下载按钮；
-  3. **校验与构建元数据**：`sha256sums`、`profiles.json`、`*.buildinfo`、`rootfs.cpio.gz`、`.manifest` 等共享附件卡片，附「复制链接」；
+  3. **共享附件（校验 / 元数据 / 全量内核模块）**：`carrolchen-kmods-packages.tar.zst`、`sha256sums`、`profiles.json`、`*.buildinfo`、`rootfs.cpio.gz`、`.manifest` 等共享附件卡片，附「复制链接」；
   4. **刷机与使用指南**：首次刷入（TTL / TFTP）、日常升级（LuCI / SSH）、文件说明与 Release 命名三个标签页；
   5. **Release 历史**：Tag、上游提交、Tag 日期、附件数、已构建机型、北京时间发布时间、`sha256sums` 链接；
   6. **全量文件浏览器**：最新 Release 全部附件按类别分组并支持筛选 / 复制链接；
@@ -424,7 +425,7 @@ python -m http.server 8080 --directory site
 | `Deploy Pages Portal` 在 `Configure Pages` 报 `Resource not accessible by integration` | `GITHUB_TOKEN` 无权自动开启 Pages。到 **Settings → Pages → Source** 手动选 **GitHub Actions** 后重新推送 / 手动 dispatch 一次即可 |
 | `Apply .config` 报关键包未进入 `.config` | 包名拼写与当前 ZWRT / feeds 不一致，或该包所在 feeds 未成功拉取；检查 `Add custom feeds / plugins` 与 `Update & install feeds` 日志 |
 | `firewall` 与 `firewall4` 同时被选中 | `include/package-dumpinfo.mk` 的 `Default-Variant` 补丁未生效，或 `uci-firewall` 默认提供者异常；补丁目标字符串变化时需同步更新 `Patch package metadata` 步骤 |
-| 全量 kmod 打包失败 / 编译失败 | `all_kmods=true` 会选中内核无对应 `.ko` 的隐藏模块；保持默认 `false`，确需全量时改用逐项勾选 `kmod-*` 包 |
+| 全量 kmod 打包失败 / 编译失败 | `all_kmods` 默认开启，已补齐 `DRIVER_11AC/11AX/11BE_SUPPORT`、`USE_RFKILL`、`KERNEL_XDP_SOCKETS` 等能力依赖，上游 `next` 也已带 `573-device-coredump` / `574-sound-modules` 与 `kmod-polynomial` 路径修正；若上游后续源码变动再次出现缺 `.ko` 的隐藏模块，可在单次手动触发时取消勾选 `all_kmods` 降级，并在日志中定位具体包名后逐项处理 |
 | 匿名调用 GitHub API 报 403 / 429 | 匿名 API 限流（60 次/小时）；本地运行生成器时设置环境变量 `GITHUB_TOKEN`，或使用 `--releases-json` / `--upstream-commit-json` 离线模拟 |
 | 本地 Python `urllib` 访问 raw 偶发 SSL 超时 | 脚本已内置超时与重试；必要时重跑或改用 API JSON 离线模式 |
 | 门户中旧 Release 附件还是 `zwrt-` 前缀 | 属预期：2026-12-26 之前的 Release 未追溯改名，门户 `ASSET_RE` 已兼容新旧两种前缀 |
