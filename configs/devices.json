@@ -326,8 +326,8 @@
       "upstream_artifacts": "sysupgrade.bin + initramfs.itb",
       "doc_title": "刷机方案总览",
       "doc_path": "docs/flashing/README.md",
-      "owned": false,
-      "owned_note": ""
+      "owned": true,
+      "owned_note": "电信版 1 台（原厂未拆封）"
     },
     {
       "slug": "skyworth_sk-d847n",
