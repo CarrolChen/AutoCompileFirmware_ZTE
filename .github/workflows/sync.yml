@@ -1,20 +1,23 @@
 # ============================================================
-# ZWRT 固件云编译（sync工作流）
-# 版本：Beta V1.5
+# ZWRT 固件云编译（sync 工作流）
+# 版本：Beta V1.6
 # 更新日期：2026-12-26
-# 机型：7 款，按硬件能力分为两份配置，由 build.yml 矩阵并发编译
+# 机型：7 款，按硬件能力分为 3 组（wifi-fttr / wifi-only / nowifi），由 build.yml 按严格三阶段执行
 # 作者：CarrolChen
 # V1.4 变更：调用 build.yml 时 all_kmods 默认 true，上游同步触发的构建也产出全量 kmods 归档
-# V1.5 变更：
-#   1) 不再透传单一 config_file；build.yml 内部固定使用 configs/my_wifi.config 与 configs/my_nowifi.config 双配置；
-#   2) 每次上游更新只触发一次 build.yml，由 build.yml 的 matrix 并发启动两组编译任务（同时开始，而非串行等待），
-#      两组完成后由 publish job 合并为同一个 Release；Tag 仍为 zwrt-YYYYMMDD-短SHA。
+# V1.5 变更：不再透传单一 config_file；每次上游更新只触发一次 build.yml，由 build.yml 矩阵并发编译
+# V1.6 变更：
+#   1) 匹配 build.yml Beta V4.0 的三阶段流程：上游有推送 -> 触发一次 build.yml -> 第 2 阶段
+#      shared-plugins（固定 all_kmods=true，先编译全部共用插件与全量 kmods）-> 第 3 阶段按
+#      configs/my_wifi_fttr.config、configs/my_wifi_only.config、configs/my_nowifi.config
+#      三份配置同时并发编译 -> 第 4 阶段 publish 合并发布同一个 Release；
+#   2) all_kmods 已内聚到 build.yml 第 2 阶段固定开启，本工作流不再透传 config_file / all_kmods；
+#   3) 判断依据仍为最新 Release tag（zwrt-YYYYMMDD-短SHA）中是否包含上游最新短 SHA。
 # ============================================================
 name: Sync ZWRT Source
 
 # 每 4 小时检查一次上游 fxfall/ZWRT 的 next 分支。
-# 有更新才调用 build.yml 并发编译两组固件并发布；没更新就空跑几秒退出，不占用编译额度。
-# 判断依据是最新 Release 的 tag（形如 zwrt-20261216-a1b2c3d）里带的短 SHA。
+# 有更新才调用 build.yml 执行三阶段编译并发布；没更新就空跑几秒退出，不占用编译额度。
 
 on:
   schedule:
@@ -29,7 +32,7 @@ permissions:
 
 jobs:
   check:
-    name: 检查上游更新
+    name: 第1步 · 检查上游是否有新推送
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -72,15 +75,14 @@ jobs:
             echo "Release 已包含上游最新提交，跳过"
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            echo "上游有更新，触发编译（build.yml 将并发启动 wifi / nowifi 两组矩阵任务）"
+            echo "上游有更新：触发一次 build.yml（第 2 阶段先编共用插件，第 3 阶段三组固件同时并发编译）"
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
   build:
-    name: 并发编译两组固件并发布
+    name: 调用三阶段编译并发布（共用插件 → 三组固件并发 → 合并发布）
     needs: check
     if: needs.check.outputs.changed == 'true'
     uses: ./.github/workflows/build.yml
     with:
       enable_ccache: true
-      all_kmods: true
