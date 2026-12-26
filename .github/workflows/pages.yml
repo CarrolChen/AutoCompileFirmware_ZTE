@@ -5,6 +5,7 @@ name: Deploy Pages Portal
 #   * 修改门户数据 / 脚本 / 本工作流时自动重建
 #   * 也可以在 Actions 页面手动触发（workflow_dispatch）
 # 前置条件：仓库 Settings → Pages → Build and deployment → Source 需为 GitHub Actions（首次需人工开启）
+# 附件命名：2026-12-26 起为 carrolchen-<target>-<slug>-<kind>，历史 Release 的 zwrt- 前缀由 ASSET_RE 兼容
 on:
   workflow_run:
     workflows: ["Build ZWRT Firmware"]
@@ -14,6 +15,7 @@ on:
     paths:
       - "configs/devices.json"
       - "scripts/build_pages_site.py"
+      - "scripts/portal_assets/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
