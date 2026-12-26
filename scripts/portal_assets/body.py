@@ -52,7 +52,7 @@ BODY_HTML = r"""
 </div>
 <p class="muted small hidden" id="deviceEmpty">没有匹配的机型，换个关键词或筛选条件试试。</p>
 
-<h2>校验与构建元数据 <span class="muted small" id="sharedSummary"></span></h2>
+<h2>共享附件（校验 / 元数据 / 全量内核模块） <span class="muted small" id="sharedSummary"></span></h2>
 <div class="cards" id="sharedCards"></div>
 
 <h2>刷机与使用指南</h2>
@@ -72,7 +72,7 @@ BODY_HTML = r"""
       <li>在确认备份无误后，下载对应机型的 <code>sysupgrade.bin</code>（正式升级包），用 WinSCP（SCP 协议，<code>192.168.1.1</code>，用户 <code>root</code>）传到设备 <code>/tmp</code>，再在 SSH 终端执行：</li>
     </ol>
 <pre><code>sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgrade.bin</code></pre>
-    <p class="muted small"><code>-n</code> 表示不保留原厂配置（首次从原厂迁移必须加）。设备会自动写入闪存并重启，等待 2~3 分钟即可。注意各机型的 SoC 前缀不同：G7615（V1，ZX279132 四核）的产物是 <code>carrolchen-zte-zx279132-zte_g7615-…</code>，其余 5 款是 <code>carrolchen-zte-zx279133-…</code>，以本页下载按钮给出的文件名为准（2026-12-26 之前的旧 Release 附件仍是 <code>zwrt-zte-…</code> 前缀，下载后按实际文件名执行即可）。</p>
+    <p class="muted small"><code>-n</code> 表示不保留原厂配置（首次从原厂迁移必须加）。设备会自动写入闪存并重启，等待 2~3 分钟即可。注意各机型的 SoC 前缀不同：G7615（V1，ZX279132 四核）的产物是 <code>carrolchen-zte-zx279132-zte_g7615-…</code>，其余 6 款是 <code>carrolchen-zte-zx279133-…</code>，以本页下载按钮给出的文件名为准（2026-12-26 之前的旧 Release 附件仍是 <code>zwrt-zte-…</code> 前缀，下载后按实际文件名执行即可）。</p>
     <h4>我的实机 · 上游刷机教程</h4>
     <div class="chips" id="ownedDocs"></div>
   </div>
@@ -111,7 +111,7 @@ sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgra
           <tr><td><code>profiles.json</code></td><td>目标平台的 profile / 镜像元数据。</td></tr>
           <tr><td><code>config.buildinfo</code> / <code>feeds.buildinfo</code> / <code>version.buildinfo</code></td><td>本次构建的 .config 摘要、feeds 版本与版本标识。</td></tr>
           <tr><td><code>sha256sums</code></td><td>全部固件与附件的 SHA256 校验清单（该文件没有扩展名）。</td></tr>
-          <tr><td><code>carrolchen-kmods-packages.tar.zst</code></td><td>全量内核模块归档（仅手动触发工作流时勾选 <code>all_kmods=true</code> 才会出现）。</td></tr>
+          <tr><td><code>carrolchen-kmods-packages.tar.zst</code></td><td>全量内核模块归档（默认随每次构建产出，<code>all_kmods=true</code>）；解压后为 <code>packages/</code> 目录，内含本次构建的全部 kmod <code>.ipk</code>。</td></tr>
         </tbody>
       </table>
     </div>
@@ -123,8 +123,8 @@ sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgra
       <li>短 SHA：当次编译所用的 <code>fxfall/ZWRT@next</code> 提交（如 <code>f12059a</code>），与 Release 正文 <code>- Source: fxfall/ZWRT@next (f12059a)</code> 一致。</li>
       <li>该命名格式后续可能会调整；本页与 <code>scripts/build_pages_site.py</code> 顶部把解析规则集中在 <code>TAG_RE</code> / <code>ASSET_RE</code> / <code>SOURCE_RE</code> 三个正则里，改命名只需改这里。</li>
     </ul>
-    <h4>为什么只有 6 款机型能下载？</h4>
-    <p>本仓库按 <code>configs/my.config</code> 编译，只勾选了维护者名下实机对应的 6 个 profile，因此其余机型在表中只展示上游适配状态与文档、没有下载按钮。需要别的机型：fork 本仓库 → 在自己的 <code>configs/my.config</code> 里加上 <code>CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_&lt;slug&gt;=y</code> → 在 Actions 页手动触发 <code>Build ZWRT Firmware</code>（<code>workflow_dispatch</code>）。</p>
+    <h4>为什么只有 7 款机型能下载？</h4>
+    <p>本仓库按 <code>configs/my.config</code> 编译，只勾选了维护者名下实机对应的 7 个 profile，因此其余机型在表中只展示上游适配状态与文档、没有下载按钮。需要别的机型：fork 本仓库 → 在自己的 <code>configs/my.config</code> 里加上 <code>CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_&lt;slug&gt;=y</code> → 在 Actions 页手动触发 <code>Build ZWRT Firmware</code>（<code>workflow_dispatch</code>）。</p>
   </div>
 </div>
 
