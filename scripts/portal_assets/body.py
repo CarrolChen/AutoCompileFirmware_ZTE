@@ -70,8 +70,8 @@ BODY_HTML = r"""
       <li>进入临时系统后<strong>第一时间做只读备份</strong>（各 mtd 分区 / 原厂参数），按机型归档保存。</li>
       <li>在确认备份无误后，下载对应机型的 <code>sysupgrade.bin</code>（正式升级包），用 WinSCP（SCP 协议，<code>192.168.1.1</code>，用户 <code>root</code>）传到设备 <code>/tmp</code>，再在 SSH 终端执行：</li>
     </ol>
-<pre><code>sysupgrade -n /tmp/zwrt-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgrade.bin</code></pre>
-    <p class="muted small"><code>-n</code> 表示不保留原厂配置（首次从原厂迁移必须加）。设备会自动写入闪存并重启，等待 2~3 分钟即可。注意各机型的 SoC 前缀不同：G7615（V1，ZX279132 四核）的产物是 <code>zwrt-zte-zx279132-zte_g7615-…</code>，其余 5 款是 <code>zwrt-zte-zx279133-…</code>，以本页下载按钮给出的文件名为准。</p>
+<pre><code>sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgrade.bin</code></pre>
+    <p class="muted small"><code>-n</code> 表示不保留原厂配置（首次从原厂迁移必须加）。设备会自动写入闪存并重启，等待 2~3 分钟即可。注意各机型的 SoC 前缀不同：G7615（V1，ZX279132 四核）的产物是 <code>carrolchen-zte-zx279132-zte_g7615-…</code>，其余 5 款是 <code>carrolchen-zte-zx279133-…</code>，以本页下载按钮给出的文件名为准（2026-12-26 之前的旧 Release 附件仍是 <code>zwrt-zte-…</code> 前缀，下载后按实际文件名执行即可）。</p>
     <h4>我的实机 · 上游刷机教程</h4>
     <div class="chips" id="ownedDocs"></div>
   </div>
@@ -86,10 +86,11 @@ BODY_HTML = r"""
     <p>登录 LuCI → <b>系统 → 备份 / 升级 → 刷写新固件</b> → 选择 <code>…-squashfs-sysupgrade.bin</code>。同系版本之间升级可保留配置；跨大版本或遇到异常时请取消「保留配置」。</p>
     <h4>3. SSH 命令行升级</h4>
 <pre><code># 同系版本升级（保留配置）
-sysupgrade /tmp/zwrt-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgrade.bin
+sysupgrade /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgrade.bin
 
 # 不保留配置（跨版本 / 配置异常时）
-sysupgrade -n /tmp/zwrt-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgrade.bin</code></pre>
+sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgrade.bin</code></pre>
+    <p class="muted small">旧 Release（2026-12-26 之前）的附件名仍是 <code>zwrt-zte-…</code> 前缀，把上面命令里的文件名换成你实际下载的文件即可。</p>
     <h4>4. initramfs.itb 是什么？</h4>
     <p><code>initramfs.itb</code> 只运行在内存中，断电即恢复原状，不会写闪存。可用于：首次刷入前的临时系统、测试新固件、或闪存系统起不来时救砖。</p>
   </div>
@@ -102,17 +103,18 @@ sysupgrade -n /tmp/zwrt-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgrade.bin
       <table>
         <thead><tr><th>附件</th><th>说明</th></tr></thead>
         <tbody>
-          <tr><td><code>zwrt-zte-zx27913x-&lt;slug&gt;-squashfs-sysupgrade.bin</code></td><td>写闪存的正式升级包（squashfs rootfs + 内核），首次刷入与日常升级都用它。</td></tr>
-          <tr><td><code>zwrt-zte-zx27913x-&lt;slug&gt;-initramfs.itb</code></td><td>内存引导包：TTL / TFTP 加载进内存运行，不写闪存，断电即恢复。</td></tr>
-          <tr><td><code>zwrt-zte-zx279133-rootfs.cpio.gz</code></td><td>通用 rootfs 归档（各机型共用），供研究或手工打包使用。</td></tr>
-          <tr><td><code>zwrt-zte-zx279133.manifest</code></td><td>该目标平台本次构建安装的全部软件包与版本清单。</td></tr>
+          <tr><td><code>carrolchen-zte-zx27913x-&lt;slug&gt;-squashfs-sysupgrade.bin</code></td><td>写闪存的正式升级包（squashfs rootfs + 内核），首次刷入与日常升级都用它。</td></tr>
+          <tr><td><code>carrolchen-zte-zx27913x-&lt;slug&gt;-initramfs.itb</code></td><td>内存引导包：TTL / TFTP 加载进内存运行，不写闪存，断电即恢复。</td></tr>
+          <tr><td><code>carrolchen-zte-zx279133-rootfs.cpio.gz</code></td><td>通用 rootfs 归档（各机型共用），供研究或手工打包使用。</td></tr>
+          <tr><td><code>carrolchen-zte-zx279133.manifest</code></td><td>该目标平台本次构建安装的全部软件包与版本清单。</td></tr>
           <tr><td><code>profiles.json</code></td><td>目标平台的 profile / 镜像元数据。</td></tr>
           <tr><td><code>config.buildinfo</code> / <code>feeds.buildinfo</code> / <code>version.buildinfo</code></td><td>本次构建的 .config 摘要、feeds 版本与版本标识。</td></tr>
           <tr><td><code>sha256sums</code></td><td>全部固件与附件的 SHA256 校验清单（该文件没有扩展名）。</td></tr>
-          <tr><td><code>zwrt-kmods-packages.tar.zst</code></td><td>全量内核模块归档（仅手动触发工作流时勾选 <code>all_kmods=true</code> 才会出现）。</td></tr>
+          <tr><td><code>carrolchen-kmods-packages.tar.zst</code></td><td>全量内核模块归档（仅手动触发工作流时勾选 <code>all_kmods=true</code> 才会出现）。</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="muted small">附件文件名前缀：2026-12-26 起新构建的固件/元数据附件统一用 <code>carrolchen-</code> 前缀（由 build.yml 在「Collect artifacts」步骤把 OpenWrt 原生的 <code>zwrt-</code> 文件名改名而来，固件内部版本标识不变）；此前旧 Release 的附件仍保留 <code>zwrt-</code> 前缀，本页两种前缀都能识别。</p>
     <h4>Release / Tag 命名规则</h4>
     <p>当前命名：<code>zwrt-&lt;YYYYMMDD&gt;-&lt;上游短 SHA&gt;</code>，例如 <code>zwrt-20261225-f12059a</code>：</p>
     <ul>
