@@ -68,7 +68,7 @@ KIND_MAP = {"squashfs-sysupgrade.bin": "sysupgrade", "initramfs.itb": "initramfs
 SOURCE_RE = re.compile(r"fxfall/ZWRT@(?P<branch>[A-Za-z0-9._\-/]+)`?\s*\(`?(?P<sha>[0-9a-fA-F]{7,40})")
 CONFIG_RE = re.compile(r"Config:\s*`?(?P<cfg>[^\s`]+)")
 
-SHARED_KINDS = ("sha256", "manifest", "profiles", "buildinfo", "rootfs", "kmods", "other")
+SHARED_KINDS = ("sha256", "manifest", "profiles", "buildinfo", "rootfs", "kmods", "plugins", "other")
 
 
 def human_size(num: int | float | None) -> str:
@@ -102,7 +102,11 @@ def classify_shared(name: str) -> str:
         return "buildinfo"
     if low.startswith("rootfs.") or "-rootfs." in low:
         return "rootfs"
-    if "kmods" in low or low.endswith(".tar.zst"):
+    if "kmods" in low:
+        return "kmods"
+    if "plugins" in low:
+        return "plugins"
+    if low.endswith(".tar.zst"):
         return "kmods"
     return "other"
 
@@ -303,7 +307,7 @@ def build_payload(
 
     # 最新 Release 的附件分组（页面“全量文件浏览器”用）
     def asset_group(kind: str) -> str:
-        if kind in ("sysupgrade", "initramfs", "rootfs", "kmods", "other"):
+        if kind in ("sysupgrade", "initramfs", "rootfs", "kmods", "plugins", "other"):
             return kind
         return "meta" if kind in ("sha256", "manifest", "profiles", "buildinfo") else "other"
 
@@ -366,7 +370,13 @@ def build_payload(
         "build_workflow_url": f"https://github.com/{repo}/actions/workflows/build.yml",
         "sync_workflow_url": f"https://github.com/{repo}/actions/workflows/sync.yml",
         "pages_workflow_url": f"https://github.com/{repo}/actions/workflows/pages.yml",
-        "config_file_url": f"https://github.com/{repo}/blob/main/configs/my.config",
+        "config_file_url": f"https://github.com/{repo}/tree/main/configs",
+        "config_files": [
+            "configs/my_shared.config",
+            "configs/my_wifi_fttr.config",
+            "configs/my_wifi_only.config",
+            "configs/my_nowifi.config",
+        ],
         "devices_file_url": f"https://github.com/{repo}/blob/main/configs/devices.json",
         "upstream_repo": opts.upstream_repo,
         "upstream_branch": opts.upstream_branch,
@@ -387,7 +397,7 @@ def build_payload(
         "upstream_sha_short": (latest["upstream_sha"] or "")[:7],
         "upstream_sha_source": latest["upstream_sha_source"],
         "upstream_branch_recorded": latest["upstream_branch"] or opts.upstream_branch,
-        "config_file": latest["config_file"] or "configs/my.config",
+        "config_file": "configs/my_wifi_fttr.config / configs/my_wifi_only.config / configs/my_nowifi.config",
         "remote_upstream": remote_upstream,
         "stats": stats,
         "owned_title": devices_doc.get("owned_title") or "我的实机 · 已持有",
