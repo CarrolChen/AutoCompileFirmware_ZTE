@@ -64,12 +64,44 @@ CSS = r"""
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 1.5rem 1rem 3rem;
+      /* 顶部留出一条空带给右上角的主题切换悬浮按钮 */
+      padding: 3.2rem 1rem 3rem;
       color: var(--text);
       background: var(--bg);
       line-height: 1.55;
       transition: background-color .15s ease, color .15s ease;
     }
+    /* 右上角固定的浅色 / 深色切换按钮（点击自主切换） */
+    .theme-fab {
+      position: fixed;
+      top: .85rem;
+      right: 1rem;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .42rem .85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: .84rem;
+      font-weight: 600;
+      font-family: inherit;
+      line-height: 1.2;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(31, 35, 40, 0.14), 0 0 0 1px var(--border-soft);
+      transition: background-color .15s ease, border-color .15s ease, transform .12s ease, box-shadow .15s ease;
+    }
+    .theme-fab:hover {
+      background: var(--bg-alt);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(31, 35, 40, 0.2);
+    }
+    .theme-fab:active { transform: translateY(0); }
+    .theme-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    [data-theme="dark"] .theme-fab { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--border); }
     header {
       display: flex;
       justify-content: space-between;
@@ -295,7 +327,8 @@ CSS = r"""
     }
     .hidden { display: none !important; }
     @media (max-width: 720px) {
-      body { padding: 1rem .6rem 2.5rem; }
+      body { padding: 3rem .6rem 2.5rem; }
+      .theme-fab { top: .6rem; right: .6rem; padding: .34rem .7rem; font-size: .8rem; }
       h1 { font-size: 1.35rem; }
       th, td { padding: .5rem .55rem; }
     }

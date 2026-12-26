@@ -14,9 +14,10 @@ BODY_HTML = r"""
     <a class="btn btn-sm" id="lnkReleases" target="_blank" rel="noopener">全部 Releases</a>
     <a class="btn btn-sm" id="lnkActions" target="_blank" rel="noopener">Actions 构建记录</a>
     <a class="btn btn-sm" id="lnkSibling" target="_blank" rel="noopener">姊妹站 · U-Boot 引导中心</a>
-    <button type="button" class="btn btn-sm" id="themeToggle" title="切换浅色 / 深色主题">🌙 深色</button>
   </div>
 </header>
+
+<button type="button" class="theme-fab" id="themeToggle" title="切换浅色 / 深色主题" aria-label="切换浅色 / 深色主题">🌙 深色</button>
 
 <noscript>
   <div class="notice">本站点是数据内嵌的单页应用，需要启用 JavaScript 才能渲染机型表与下载按钮。你也可以直接打开 <a href="releases.json">releases.json</a> 或前往 GitHub Releases 下载。</div>
