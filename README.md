@@ -6,7 +6,7 @@
 [![Downloads Portal](https://img.shields.io/badge/portal-carrolchen.github.io%2FAutoCompileFirmware__ZTE-2ea44f)](https://carrolchen.github.io/AutoCompileFirmware_ZTE/)
 [![Release](https://img.shields.io/github/v/release/CarrolChen/AutoCompileFirmware_ZTE?label=latest%20release)](https://github.com/CarrolChen/AutoCompileFirmware_ZTE/releases)
 
-基于 [fxfall/ZWRT](https://github.com/fxfall/ZWRT)（`next` 分支）的 **GitHub Actions 云编译仓库**：用一份多机型配置在云端编出 6 款自持中兴 / 星网锐捷 ZX27913x 光猫与路由器的 ZWRT（ImmortalWrt 系）固件，自动发布到 GitHub Releases，并提供数据内嵌的 **GitHub Pages 固件下载门户**。
+基于 [fxfall/ZWRT](https://github.com/fxfall/ZWRT)（`next` 分支）的 **GitHub Actions 云编译仓库**：用一份多机型配置在云端编出 7 款自持中兴 / 星网锐捷 ZX27913x 光猫与路由器的 ZWRT（ImmortalWrt 系）固件，自动发布到 GitHub Releases，并提供数据内嵌的 **GitHub Pages 固件下载门户**。
 
 > 本项目是**个人自用配置与自动化脚本**，供同样持有 ZX279131 / ZX279132 / ZX279133 平台设备的同学参考。刷机有风险，相关风险与后果请自行评估。
 
@@ -36,12 +36,12 @@
 
 | 能力 | 说明 |
 | --- | --- |
-| 多机型一次编译 | `CONFIG_TARGET_MULTI_PROFILE` + `CONFIG_TARGET_PER_DEVICE_ROOTFS`，一份配置编出 6 款实机的独立 rootfs 镜像（`sysupgrade.bin` + `initramfs.itb`） |
+| 多机型一次编译 | `CONFIG_TARGET_MULTI_PROFILE` + `CONFIG_TARGET_PER_DEVICE_ROOTFS`，一份配置编出 7 款实机的独立 rootfs 镜像（`sysupgrade.bin` + `initramfs.itb`） |
 | 上游持续跟随 | `sync.yml` 每 4 小时比对 `fxfall/ZWRT@next` 最新提交与最近 Release 内的短 SHA，有更新才调用 `build.yml` 编译发布，避免空耗 Actions 额度 |
 | 构建加速 | ccache（`CCACHE_COMPILERCHECK=content`、上限 4 GB）与 `zwrt/dl` 源码缓存，key 带 `v2` 版本号，配置变更时自动分代 |
 | 固件可定制 | 追加第三方 feeds、本地单包主题仓库、菜单冲突修补、包名强校验；关键前端包缺失会在 `make defconfig` 后直接失败 |
 | 可追溯发布 | 每次构建生成唯一 Release，Tag 内嵌上游短 SHA；`sha256sums` / `profiles.json` 与发布附件同名同步改写 |
-| 可视化门户 | 纯标准库 Python 生成静态站，内嵌数据，展示构建状态、35 款机型对照表、6 款实机下载按钮、刷机指南、Release 历史与全量附件浏览器 |
+| 可视化门户 | 纯标准库 Python 生成静态站，内嵌数据，展示构建状态、35 款机型对照表、7 款实机下载按钮、刷机指南、Release 历史与全量附件浏览器 |
 
 ---
 
@@ -74,8 +74,8 @@ AutoCompileFirmware_ZTE/
 │       ├── sync.yml           # Sync ZWRT Source：每 4h 检查上游，有更新才触发编译（Beta V1.3）
 │       └── pages.yml          # Deploy Pages Portal：生成并部署下载门户
 ├── configs/
-│   ├── my.config              # 多机型固件配置（6 款实机 profile，211 项包选择）
-│   └── devices.json           # 机型注册表：35 款机型元数据 + 6 款实机标记
+│   ├── my.config              # 多机型固件配置（7 款实机 profile，211 项包选择）
+│   └── devices.json           # 机型注册表：35 款机型元数据 + 7 款实机标记
 ├── scripts/
 │   ├── build_pages_site.py    # 门户生成器（纯标准库，产出 index.html / releases.json / .nojekyll）
 │   └── portal_assets/
@@ -107,7 +107,7 @@ AutoCompileFirmware_ZTE/
 
 ### 5.1 只想下载固件
 
-1. 打开下载门户，在「固件下载」表中找到自己的机型（带 **★ 我的实机** 徽章的 6 款才提供下载按钮）。
+1. 打开下载门户，在「固件下载」表中找到自己的机型（带 **★ 我的实机** 徽章的 7 款才提供下载按钮）。
 2. 下载 `...-squashfs-sysupgrade.bin`（写闪存的正式升级包）与/或 `...-initramfs.itb`（TTL / TFTP 内存引导包）。
 3. 下载 `sha256sums` 校验完整性：`sha256sum -c sha256sums --ignore-missing`（Windows 可用 `certutil -hashfile <文件> SHA256` 手动比对）。
 4. **首次刷入前请先读上游刷机文档**，按机型对应教程完成备份后再动手。
@@ -228,10 +228,10 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 
 ## 8. 固件配置（configs/my.config）
 
-- **当前版本**：Beta V2.2（2026-12-24）。
+- **当前版本**：Beta V2.3（2026-12-26）。
 - **目标平台**：`CONFIG_TARGET_zte=y`、`CONFIG_TARGET_zte_zx279133=y`，开启 `CONFIG_TARGET_MULTI_PROFILE=y` 与 `CONFIG_TARGET_PER_DEVICE_ROOTFS=y`。
-- **编译机型（6 款实机 profile）**：`star_sg350h`、`zte_f7005mv3`、`zte_g7615`、`zte_g7615av5`、`zte_g7615v2`、`zte_g7715v5`。
-- **插件策略**：6 款机型插件配置完全公用，各机型自带的 `DEVICE_PACKAGES`（Wi-Fi 驱动等）按机型自动附加到各自 rootfs；当前共约 211 项包选择。
+- **编译机型（7 款实机 profile）**：`star_sg350h`、`zte_f7005mv3`、`zte_f7615tv3`、`zte_g7615`、`zte_g7615av5`、`zte_g7615v2`、`zte_g7715v5`。
+- **插件策略**：7 款机型插件配置完全公用，各机型自带的 `DEVICE_PACKAGES`（Wi-Fi 驱动等）按机型自动附加到各自 rootfs；当前共约 211 项包选择。
 - **配置要点**：
   - `CONFIG_DEVEL=y` 与 `CONFIG_CCACHE=y` 必须成对出现；工作流在 `enable_ccache=true` 时还会自动追加；
   - 包名与 ZWRT 当前源码对齐（如 `luci-app-zmesh`、`luci-app-package-manager`），清理了失效包名；
@@ -282,7 +282,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 | `testing` | 🔵 上游测试中 | 已有镜像与教程，仍在测试完善 |
 | `ram_only` | 🧪 上游仅内存版 | 仅提供 `initramfs.itb` 内存启动，尚未放开写闪存 |
 
-**实机持有口径**：`owned: true` 表示维护者实际持有该机型（当前 6 款），门户会显示「★ 我的实机」与「✓ 已实机（持有）」徽章；其余 29 款标注「未持有 · 未实机验证」，**仅展示上游适配状态与刷机文档，本仓库不为其产出构建产物**。
+**实机持有口径**：`owned: true` 表示维护者实际持有该机型（当前 7 款），门户会显示「★ 我的实机」与「✓ 已实机（持有）」徽章；其余 28 款标注「未持有 · 未实机验证」，**仅展示上游适配状态与刷机文档，本仓库不为其产出构建产物**。
 
 ---
 
@@ -290,18 +290,19 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 
 > 说明：★ = 维护者持有实机（本仓库已编译，门户提供下载按钮）；其余机型仅收录上游适配状态与文档链接。文档路径相对 [fxfall/ZWRT@next](https://github.com/fxfall/ZWRT/tree/next)。
 
-### 10.1 我的实机（6 款，已编译）
+### 10.1 我的实机（7 款，已编译）
 
 | 机型 | Profile (`slug`) | SoC | 上游适配 | 实机备注 | 上游刷机文档 |
 | --- | --- | --- | --- | --- | --- |
 | ★ 星网锐捷 STAR SG350H | `star_sg350h` | zx279133 | 🟢 已验证 | 已刷 ZWRT + zwrt-uboot，完成 SSH 只读备份与 WebUI 验收 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sg350h.md) |
 | ★ 中兴 ZXHN F7005MV3 | `zte_f7005mv3` | zx279133 | 🟢 已验证 | 移动版，未拆封 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-f7005mv3.md) |
+| ★ 中兴 ZXHN F7615TV3 | `zte_f7615tv3` | zx279133 | 🔵 测试中 | 电信版 1 台（原厂未拆封） | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
 | ★ 中兴 ZXHN G7615AV5 | `zte_g7615av5` | zx279133 | 🟢 已验证 | 移动 FTTR 版 6 台 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7615av5.md) |
 | ★ 中兴 ZXHN G7715V5 | `zte_g7715v5` | zx279133 | 🟡 部分可用 | 移动 3 台 + 联通 1 台（Wi-Fi 7 QCN9224） | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7715v5.md) |
 | ★ 中兴 ZXHN G7615 | `zte_g7615` | zx279132 | 🔵 测试中 | 电信 10 台 + 联通 3 台（ZX279132 四核） | [TTL 与引导教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7615.md) |
 | ★ 中兴 ZXHN G7615V2 | `zte_g7615v2` | zx279133 | 🔵 测试中 | 电信 9 台 + 联通 1 台 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7615v2.md) |
 
-### 10.2 未持有 · 未实机验证（29 款）
+### 10.2 未持有 · 未实机验证（28 款）
 
 | 机型 | Profile (`slug`) | SoC | 上游适配 | 上游刷机文档 |
 | --- | --- | --- | --- | --- |
@@ -335,7 +336,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 | 中兴 ZXEN G100S/G100P-17N3 | `zte_g100s-17n3` | zx279133 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
 | 中兴 ZXHN G7611V2 | `zte_g7611v2` | zx279133 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
 
-**统计**：共 35 款（zx279133 × 29、zx279132 × 4、zx279131 × 1、zx279128 × 1）；上游状态：已验证 15、部分可用 6、测试中 9、仅内存版 5。
+**统计**：共 35 款（zx279133 × 29、zx279132 × 4、zx279131 × 1、zx279128 × 1）；上游状态：已验证 15、部分可用 6、测试中 9、仅内存版 5；其中维护者实机 7 款、未持有 28 款。
 
 ---
 
@@ -345,7 +346,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 - **技术形态**：纯 Python 标准库生成器 + 单文件静态 HTML（数据内嵌于 `window.INITIAL_DATA`，同时输出 `releases.json` 供前端刷新 / 二次消费），零前端构建链、零第三方依赖。
 - **页面模块**：
   1. **构建状态卡**：最新 Release 的上游提交、实时比对的 `fxfall/ZWRT@next` 最新提交、本仓库最新 Release 摘要；
-  2. **固件下载表**：35 款机型全表，支持标签筛选（全部 / ★ 我的实机 / 上游已验证 / 按 SoC）与关键词搜索；6 款实机带 `sysupgrade.bin` / `initramfs.itb` 下载按钮；
+  2. **固件下载表**：35 款机型全表，支持标签筛选（全部 / ★ 我的实机 / 上游已验证 / 按 SoC）与关键词搜索；7 款实机带 `sysupgrade.bin` / `initramfs.itb` 下载按钮；
   3. **校验与构建元数据**：`sha256sums`、`profiles.json`、`*.buildinfo`、`rootfs.cpio.gz`、`.manifest` 等共享附件卡片，附「复制链接」；
   4. **刷机与使用指南**：首次刷入（TTL / TFTP）、日常升级（LuCI / SSH）、文件说明与 Release 命名三个标签页；
   5. **Release 历史**：Tag、上游提交、Tag 日期、附件数、已构建机型、北京时间发布时间、`sha256sums` 链接；
