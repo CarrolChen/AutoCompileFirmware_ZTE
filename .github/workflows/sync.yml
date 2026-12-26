@@ -1,9 +1,11 @@
 # ============================================================
 # ZWRT 固件云编译（sync 工作流）
-# 版本：Beta V1.6
+# 版本：Beta V1.7
 # 更新日期：2026-12-26
 # 机型：7 款，按硬件能力分为 3 组（wifi-fttr / wifi-only / nowifi），由 build.yml 按严格三阶段执行
 # 作者：CarrolChen
+# V1.7 变更：匹配 build.yml Beta V5.0：上游有推送 -> 触发一次 build.yml -> 第 2 阶段编译共用插件 + 全量 kmods +
+#           ImageBuilder 工装 -> 第 3 阶段 3 组并发复用预编译 ipk 逐机型组装固件（不重复编包）-> 第 4 阶段统一发布。
 # V1.4 变更：调用 build.yml 时 all_kmods 默认 true，上游同步触发的构建也产出全量 kmods 归档
 # V1.5 变更：不再透传单一 config_file；每次上游更新只触发一次 build.yml，由 build.yml 矩阵并发编译
 # V1.6 变更：
@@ -75,12 +77,12 @@ jobs:
             echo "Release 已包含上游最新提交，跳过"
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            echo "上游有更新：触发一次 build.yml（第 2 阶段先编共用插件，第 3 阶段三组固件同时并发编译）"
+            echo "上游有更新：触发一次 build.yml（第 2 阶段先编共用插件+工装，第 3 阶段三组并发组装 7 款机型固件）"
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
   build:
-    name: 调用三阶段编译并发布（共用插件 → 三组固件并发 → 合并发布）
+    name: 调用三阶段构建并发布（公共插件+工装 → 三组并发组装 → 合并发布）
     needs: check
     if: needs.check.outputs.changed == 'true'
     uses: ./.github/workflows/build.yml
