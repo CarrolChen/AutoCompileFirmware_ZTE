@@ -1,108 +1,532 @@
-# ZWRT 固件云编译（CarrolChen 自用）
+# ZWRT 固件云编译（AutoCompileFirmware_ZTE）
 
-基于 [fxfall/ZWRT](https://github.com/fxfall/ZWRT) `next` 分支的 GitHub Actions 云编译仓库，只为自己名下的 7 款中兴光猫实机产出固件，并同步发布到 [GitHub Releases](https://github.com/CarrolChen/AutoCompileFirmware_ZTE/releases) 与 [固件下载门户](https://carrolchen.github.io/AutoCompileFirmware_ZTE/)。
+[![Upstream](https://img.shields.io/badge/upstream-fxfall%2FZWRT%40next-blue)](https://github.com/fxfall/ZWRT/tree/next)
+[![Build](https://img.shields.io/github/actions/workflow/status/CarrolChen/AutoCompileFirmware_ZTE/build.yml?branch=main&label=Build%20ZWRT%20Firmware)](https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions/workflows/build.yml)
+[![Pages](https://img.shields.io/github/actions/workflow/status/CarrolChen/AutoCompileFirmware_ZTE/pages.yml?branch=main&label=Deploy%20Pages%20Portal)](https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions/workflows/pages.yml)
+[![Downloads Portal](https://img.shields.io/badge/portal-carrolchen.github.io%2FAutoCompileFirmware__ZTE-2ea44f)](https://carrolchen.github.io/AutoCompileFirmware_ZTE/)
+[![Release](https://img.shields.io/github/v/release/CarrolChen/AutoCompileFirmware_ZTE?label=latest%20release)](https://github.com/CarrolChen/AutoCompileFirmware_ZTE/releases)
 
-当前版本：**Beta V4.0**（三分组 + 严格三阶段流水线）。
+基于 [fxfall/ZWRT](https://github.com/fxfall/ZWRT)（`next` 分支）的 **GitHub Actions 云编译仓库**：按硬件能力将 7 款自持中兴 / 星网锐捷 ZX27913x 光猫与路由器拆成 **3 组配置**，严格按「同步检测 → 共用插件与 ImageBuilder 工装编译（`all_kmods=true`）→ 3 组矩阵并发复用预编译 ipk 逐机型组装固件（不重复编包）→ 合并发布」执行，并提供数据内嵌的 **GitHub Pages 固件下载门户**（当前 Beta V5.0）。
 
----
-
-## 一、机型分组（按硬件能力，3 份配置）
-
-| 分组 ID | 分组 | 配置文件 | 机型（7 款） | 说明 |
-|---|---|---|---|---|
-| `wifi-fttr` | 有 WiFi + 有下联光口 | `configs/my_wifi_fttr.config` | `zte_g7615`（G7615 V1）、`zte_g7615av5`、`zte_g7615v2`、`zte_g7715v5` | 保留 `luci-app-zte-fttr` / `zte-fttrd` 与 WiFi 相关插件 |
-| `wifi-only` | 只有 WiFi、无下联光口 | `configs/my_wifi_only.config` | `zte_f7615tv3` | 相对 `wifi-fttr` 仅去掉 `luci-app-zte-fttr` / `zte-fttrd`，保留 WiFi 插件与 `luci-app-zmesh` |
-| `nowifi` | 无 WiFi + 无下联光口 | `configs/my_nowifi.config` | `star_sg350h`、`zte_f7005mv3` | 在上一组基础上去掉 WiFi / 无线中继 / FTTR 相关插件及对应中文语言包 |
-
-补充配置文件：`configs/my_shared.config`（第 2 阶段共用插件编译专用，含 7 款 profile 与 `CONFIG_ALL_KMODS=y`，不用于发布固件镜像）。
-
-> G7615 V1（`zte_g7615`）按实机确认具备 WiFi + 下联光口，已固定归入 `wifi-fttr` 组。
+> 本项目是**个人自用配置与自动化脚本**，供同样持有 ZX279131 / ZX279132 / ZX279133 平台设备的同学参考。刷机有风险，相关风险与后果请自行评估。
 
 ---
 
-## 二、触发与三阶段编译流程
+## 目录
+
+- [1. 项目定位与能力](#1-项目定位与能力)
+- [2. 整体架构与三阶段流程](#2-整体架构与三阶段流程)
+- [3. 仓库结构](#3-仓库结构)
+- [4. 快捷入口](#4-快捷入口)
+- [5. 快速开始](#5-快速开始)
+- [6. 工作流说明](#6-工作流说明)
+- [7. 命名规范（Release / Tag / 附件）](#7-命名规范release--tag--附件)
+- [8. 固件配置（3 份分组配置 + 1 份共用插件配置）](#8-固件配置3-份分组配置--1-份共用插件配置)
+- [9. 机型注册表（configs/devices.json）](#9-机型注册表configsdevicesjson)
+- [10. 支持的 35 款机型与适配状态](#10-支持的-35-款机型与适配状态)
+- [11. 下载门户（GitHub Pages）](#11-下载门户github-pages)
+- [12. 二次开发与 Fork 指南](#12-二次开发与-fork-指南)
+- [13. 故障排查与已知约束](#13-故障排查与已知约束)
+- [14. 安全须知](#14-安全须知)
+- [15. 致谢与声明](#15-致谢与声明)
+
+---
+
+## 1. 项目定位与能力
+
+| 能力 | 说明 |
+| --- | --- |
+| 严格三阶段构建 | `sync.yml` 检测上游有推送后只调用一次 `build.yml`：**第 2 阶段** `shared-plugins` 固定 `CONFIG_ALL_KMODS=y` 一次编译全部共用插件、全量 kmods 与 ImageBuilder 工装；**第 3 阶段** `needs: [prepare, shared-plugins]` 等待成功后，用 `strategy.matrix` 让 3 组配置**同时并发**组装；**第 4 阶段** `publish` 合并发布 |
+| 三组硬件能力配置 | `my_wifi_fttr.config`（有 WiFi + 下联光口，4 款）、`my_wifi_only.config`（只有 WiFi 无下联光口，1 款）、`my_nowifi.config`（无 WiFi + 无下联光口，2 款）；`my_shared.config`（7 款 profile 全集，供第 2 阶段编译共用插件、内核与 ImageBuilder 工装） |
+| 每组按机型出固件 | 第 3 阶段不是只出 3 个固件，而是 3 个分组 job 各自按组内机型逐个执行 ImageBuilder `make image PROFILE=<机型>`，对应生成 `squashfs-sysupgrade.bin` 与 `initramfs.itb`；7 款实机共 7 套固件合并到同一个 Release |
+| 共用插件与内核只编一次 | 第 2 阶段以 `configs/my_shared.config`（全 7 款 profile + 211 条插件选择 + `CONFIG_ALL_KMODS=y` + `CONFIG_IB=y`）执行 `prepare → target/compile → package/compile → target/install`，产出 `carrolchen-imagebuilder.tar.zst`（镜像工装）、`carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`；第 3 阶段只解包工装并装入这些预编译 ipk，**不克隆 ZWRT、不跑 feeds、不执行 `make world`、不重复编包** |
+| ImageBuilder 镜像工装 | 第 2 阶段打开 `CONFIG_IB=y`（关闭 `IB_STANDALONE`）与分离 XZ initramfs，`target/install` 产出含预编译内核/DTB/host 工具的 ImageBuilder；第 3 阶段用 `scripts/build_initramfs_itb.sh` 直接复用预编译内核 + 每机型 rootfs 组装 `initramfs.itb`，不重编内核 |
+| 上游持续跟随 | `sync.yml` 每 4 小时比对 `fxfall/ZWRT@next` 最新提交与最近 Release 内的短 SHA，有更新才触发一次 `build.yml`；`prepare` job 锁定同一上游 SHA / Tag，四个阶段共用同一提交 |
+| 构建加速 | 把耗时最大的编译集中到第 2 阶段一次完成：ccache 写入 `zwrt-cache-v5-shared-*`、`zwrt/dl` 缓存共享；第 3 阶段 3 组并发只做镜像组装（解包 IB、opkg 安装预编译 ipk、squashfs、FIT） |
+| 固件可定制 | 追加第三方 feeds、本地单包主题仓库、菜单冲突修补、关键包强校验；第 2 阶段统一编译全部插件，分组差异只体现在第 3 阶段传入 ImageBuilder 的 `PACKAGES` 列表 |
+| 可追溯发布 | 同一上游提交只对应一个 Release，Tag 内嵌上游短 SHA；7 款机型各自 `profiles.json` 分组合并后再统一合并，`sha256sums` 在合并后统一重算 |
+| 可视化门户 | 纯标准库 Python 生成静态站，内嵌数据，展示构建状态、35 款机型对照表、7 款实机下载按钮、共用插件包与全量 kmods 归档、刷机指南、Release 历史与全量附件浏览器 |
+
+---
+
+## 2. 整体架构与三阶段流程
 
 ```mermaid
 flowchart TD
-    A[sync.yml 每 4h 检查 fxfall/ZWRT@next] -->|发现新提交| B[调用 build.yml 一次]
-    B --> P[第1阶段 prepare：锁定 SHA / 短SHA / Release tag]
-    P --> S[第2阶段 shared-plugins：my_shared.config + all_kmods=true<br/>先编译全部共用插件与全量 kmods 单独包]
-    S -->|needs: shared-plugins 成功后同时启动| W1[第3阶段 wifi-fttr：4 款并发编译]
-    S --> W2[第3阶段 wifi-only：1 款并发编译]
-    S --> W3[第3阶段 nowifi：2 款并发编译]
-    W1 --> PUB[第4阶段 publish：合并 3 组固件 + 第2阶段插件包，统一重算 sha256sums 并发布]
-    W2 --> PUB
-    W3 --> PUB
+    UP["fxfall/ZWRT@next"] -->|"sync.yml 每 4h 比对<br/>仅上游有新推送时触发一次"| P0["build.yml · 第1阶段 prepare<br/>锁定上游完整 SHA / 短SHA / Tag"]
+    P0 --> P2["build.yml · 第2阶段 shared-plugins<br/>configs/my_shared.config<br/>CONFIG_ALL_KMODS=y + CONFIG_IB=y（固定）<br/>make prepare → target/compile → package/compile → target/install"]
+    P2 -->|"upload-artifact<br/>shared-plugins"| A2["carrolchen-imagebuilder.tar.zst（镜像工装）<br/>carrolchen-kmods-packages.tar.zst<br/>carrolchen-plugins-packages.tar.zst"]
+    P2 -->|"needs: [prepare, shared-plugins]<br/>第3阶段 3 组同时启动（matrix 并发）<br/>解包 IB + 装入第2阶段 ipk + 逐机型 make image（不编包）"| B1["并发 job · wifi-fttr<br/>configs/my_wifi_fttr.config（4 款）"]
+    P2 -->|"needs: [prepare, shared-plugins]"| B2["并发 job · wifi-only<br/>configs/my_wifi_only.config（1 款）"]
+    P2 -->|"needs: [prepare, shared-plugins]"| B3["并发 job · nowifi<br/>configs/my_nowifi.config（2 款）"]
+    B1 -->|"upload-artifact build-wifi-fttr"| PUB["build.yml · 第4阶段 publish<br/>合并 3 组 profiles.json / 重算 sha256sums"]
+    B2 -->|"upload-artifact build-wifi-only"| PUB
+    B3 -->|"upload-artifact build-nowifi"| PUB
+    A2 -->|"2 个插件包进入 Release，IB 工装不发布"| PUB
+    PUB -->|"发布附件（carrolchen- 前缀）"| REL["GitHub Releases<br/>Tag: zwrt-YYYYMMDD-短SHA"]
+    REL -->|"workflow_run 成功后触发"| P["pages.yml<br/>Deploy Pages Portal"]
+    DEV["configs/devices.json<br/>35 款机型注册表"] --> P
+    P -->|"python scripts/build_pages_site.py"| SITE["site/index.html<br/>site/releases.json"]
+    SITE -->|"actions/deploy-pages"| GH["GitHub Pages<br/>carrolchen.github.io/AutoCompileFirmware_ZTE"]
+    REL -.->|"Releases API 实时读取"| P
+    UP -.->|"Commits API 实时比对"| P
 ```
 
-### 第 1 步：上游同步触发（`sync.yml` Beta V1.6）
+**严格顺序说明（与任务流程一一对应）**：
 
-- 每 4 小时（北京时间 00/04/08/12/16/20 点）检查一次 `fxfall/ZWRT@next` 最新 SHA；
-- 与最新 Release tag（`zwrt-YYYYMMDD-短SHA`）比对，确认上游有代码推送后，**只调用一次** `build.yml`；
-- 触发时不再传 `config_file` / `all_kmods`，三阶段和分组全部由 `build.yml` 内部固定执行。
+1. **第 1 步 · 检测上游推送**：`sync.yml` 每 4 小时读取 `fxfall/ZWRT@next` 的最新 SHA，与最新 Release 的 Tag 后缀比对；只有上游有新推送才调用一次 `build.yml`。
+2. **第 2 步 · 编译共用插件 + 全量 kmods + 镜像工装**：`shared-plugins` job 使用 `configs/my_shared.config`，固定 `CONFIG_ALL_KMODS=y`，依次执行 `make prepare`、`make target/compile`、`make package/compile`、`make target/install`；在 `CONFIG_IB=y` 下产出 ImageBuilder 镜像工装（含预编译内核 / DTB / host 工具），同时把全部 kmod ipk 与通用插件 ipk 打成归档并上传 `shared-plugins` artifact。**只有该 job 成功，第 3 阶段才会启动。**
+3. **第 3 步 · 3 组并发、每组逐机型组装固件（不再编包）**：`build` job 设置 `needs: [prepare, shared-plugins]` 与 `strategy.matrix`（3 项，`fail-fast: false`）；每组 runner 解包 ImageBuilder 工装，把第 2 阶段的全部 `.ipk` 平铺放入 `imagebuilder/packages/`，然后按组内机型循环执行 `make image PROFILE=<机型> PACKAGES="<该组配置选中的包>"` 生成 `squashfs-sysupgrade.bin`，再调用 `scripts/build_initramfs_itb.sh` 用预编译内核 + 本次 rootfs 组装 `initramfs.itb`。第 3 阶段不克隆上游、不跑 feeds、不编译任何软件包或内核。
+4. **第 4 步 · 合并发布**：`publish` job 设置 `needs: [prepare, shared-plugins, build]`，合并 3 组共 7 款机型固件 + 第 2 阶段两个插件包，合并 `profiles.json`，统一重算 `sha256sums`，发布同一个 Release。
 
-### 第 2 步：共用插件先编译（`shared-plugins` job）
+> **关于 GitHub Actions 隔离的说明**：每个 job 运行在独立 runner 上，因此第 2 阶段用 ImageBuilder 工装 + 全部预编译 ipk 把构建结果固化到 `shared-plugins` artifact；第 3 阶段解包工装即可完成镜像组装，不依赖 runner 间共享编译目录，也不需要重新编译工具链、插件或内核。3 个分组 job 真正并发、互不污染；`publish` 只发布完整成功的 3 组产物。
+---
 
-- 必须等 `prepare` 完成；
-- 使用 `configs/my_shared.config`，并固定追加 `CONFIG_ALL_KMODS=y`；
-- 按 `make prepare` → `make target/compile` → `make package/compile` 顺序编译工具链、内核、全部插件与全量 kmod 包（不生成三组固件镜像）；
-- 产出并上传 artifact：`carrolchen-kmods-packages.tar.zst`（全量 kmod ipk）与 `carrolchen-plugins-packages.tar.zst`（全部通用插件 ipk）。
+## 3. 仓库结构
 
-### 第 3 步：三组固件同时并发编译（`build` 矩阵 job）
+```text
+AutoCompileFirmware_ZTE/
+├── .github/
+│   └── workflows/
+│       ├── build.yml          # Build ZWRT Firmware：prepare → shared-plugins → 3 组并发 ImageBuilder 组装 → publish（Beta V5.0）
+│       ├── sync.yml           # Sync ZWRT Source：每 4h 检查上游，有更新才调用一次 build.yml（Beta V1.7）
+│       └── pages.yml          # Deploy Pages Portal：生成并部署下载门户
+├── configs/
+│   ├── my_shared.config       # 第 2 阶段专用：7 款 profile + 211 条包选择 + CONFIG_ALL_KMODS=y + CONFIG_IB=y
+│   ├── my_wifi_fttr.config    # 有 WiFi + 有下联光口组（4 款，211 条 CONFIG_PACKAGE_* 选择）
+│   ├── my_wifi_only.config    # 只有 WiFi 无下联光口组（1 款 F7615TV3，209 条选择，剔除 2 个 FTTR 包）
+│   ├── my_nowifi.config       # 无 WiFi + 无下联光口组（2 款，196 条选择，剔除 15 条 WiFi/FTTR 相关包）
+│   └── devices.json           # 机型注册表：35 款机型元数据 + 7 款实机标记
+├── scripts/
+│   ├── build_initramfs_itb.sh # 第 3 阶段：复用预编译内核 + IB rootfs 直接组装 initramfs.itb
+│   ├── build_pages_site.py    # 门户生成器（纯标准库，产出 index.html / releases.json / .nojekyll）
+│   └── portal_assets/
+│       ├── __init__.py
+│       ├── template.py        # HTML 外壳与 <script> 注入
+│       ├── css.py             # 浅色 / 深色主题变量与组件样式
+│       ├── body.py            # 页面 HTML 骨架（状态卡 / 机型表 / 指南 / 历史）
+│       └── js.py              # 前端逻辑（渲染、筛选、指南切换、主题、远端刷新）
+└── README.md
+```
 
-- `needs: [prepare, shared-plugins]`：只有第 2 步全部成功后才启动；
-- 矩阵 3 项通过 GitHub Actions 并发启动，分别执行 `wifi-fttr`、`wifi-only`、`nowifi` 三份配置，**不是串行**；
-- 三组固件 job 均不启用 `CONFIG_ALL_KMODS`，也不再各自打包 kmods；
-- `fail-fast: false`：任意一组失败不取消另外两组，但 `publish` 不会发布半成品。
-
-### 第 4 步：合并发布（`publish` job）
-
-- `needs: [prepare, shared-plugins, build]`；
-- 下载第 2 阶段插件包 artifact 与三组固件 artifact；
-- 合并三组 `profiles.json`（7 款机型）、统一重算 `sha256sums`；
-- 校验 7 款机型的 `squashfs-sysupgrade.bin` / `initramfs.itb` 与两个插件归档齐全后，发布到同一个 Release（tag 保持 `zwrt-YYYYMMDD-短SHA`）。
-
-### 关于 Runner 隔离与“共用插件”的说明
-
-GitHub 托管 runner 之间不共享构建目录，因此第 2 阶段编出的 ipk 以 artifact 固化并随 Release 发布，**不会直接挂载进第 3 阶段 rootfs**；第 3 阶段通过 shared cache `restore-keys` 复用第 2 阶段的 `dl` 与 ccache 来减少重复下载与编译，并在各自固件编译时按分组配置构建所需包。这是托管 runner 上可落地的严格三阶段实现。
+> 历史沿革：`configs/my.config`（单一 7 款配置）已在 V3.0 拆分删除；V3.0 的 `configs/my_wifi.config`（5 款混编）已在 V4.0 拆为 `my_wifi_fttr.config`（4 款）与 `my_wifi_only.config`（1 款）并删除。旧 Release 正文里的 `configs/my.config` / `configs/my_wifi.config` 链接属于历史记录。
 
 ---
 
-## 三、发布附件命名
+## 4. 快捷入口
 
-| 附件 | 说明 |
-|---|---|
-| `carrolchen-zte-zx279132-zte_g7615-squashfs-sysupgrade.bin` / `-initramfs.itb` | G7615 V1 固件 |
-| `carrolchen-zte-zx279133-<slug>-squashfs-sysupgrade.bin` / `-initramfs.itb` | 其余 6 款固件 |
-| `carrolchen-<wifi-fttr\|wifi-only\|nowifi>-zte-zx279133-rootfs.cpio.gz` | 三组 rootfs 归档 |
-| `carrolchen-<wifi-fttr\|wifi-only\|nowifi>-zte-zx279133.manifest` | 三组软件包清单 |
-| `carrolchen-<wifi-fttr\|wifi-only\|nowifi>-config/feeds/version.buildinfo` | 三组构建信息 |
-| `profiles.json` | 三组合并后的 7 款机型元数据 |
-| `carrolchen-kmods-packages.tar.zst` | 第 2 阶段全量 kmod ipk 归档（三组共用） |
-| `carrolchen-plugins-packages.tar.zst` | 第 2 阶段通用插件 ipk 归档（三组共用） |
-| `sha256sums` | 统一重算的 SHA256 校验清单 |
-
-2026-12-26 起发布附件前缀为 `carrolchen-`（固件内部版本标识仍为 ZWRT）；门户与解析器同时兼容旧的 `zwrt-` 前缀。
+| 入口 | 地址 |
+| --- | --- |
+| 固件下载门户 | <https://carrolchen.github.io/AutoCompileFirmware_ZTE/> |
+| 仓库 Releases | <https://github.com/CarrolChen/AutoCompileFirmware_ZTE/releases> |
+| Actions 构建记录 | <https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions> |
+| 姊妹站 · U-Boot 引导中心 | <https://carrolchen.github.io/AutoCompileUboot_ZTE/>（仓库：[AutoCompileUboot_ZTE](https://github.com/CarrolChen/AutoCompileUboot_ZTE)） |
+| 上游固件仓库 | <https://github.com/fxfall/ZWRT>（`next` 分支） |
+| 上游刷机文档 | <https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md> |
+| 上游 U-Boot 仓库 | <https://github.com/fxfall/zwrt-uboot> |
 
 ---
 
-## 四、门户与脚本
+## 5. 快速开始
 
-- `scripts/build_pages_site.py`：读取 Release API 与 `configs/devices.json`，生成单文件门户；
-- `scripts/portal_assets/{body,js,css,template}.py`：门户静态资源与前端逻辑；
-- `.github/workflows/pages.yml`：构建工作流完成后或修改门户相关文件时自动重建并部署 GitHub Pages。
+### 5.1 只想下载固件
+
+1. 打开下载门户，在「固件下载」表中找到自己的机型（带 **★ 我的实机** 徽章的 7 款才提供下载按钮）。
+2. 下载 `...-squashfs-sysupgrade.bin`（写闪存的正式升级包）与/或 `...-initramfs.itb`（TTL / TFTP 内存引导包）。
+3. 下载 `sha256sums` 校验完整性：`sha256sum -c sha256sums --ignore-missing`（Windows 可用 `certutil -hashfile <文件> SHA256` 手动比对）。
+4. 如需离线安装额外插件，可下载第 2 阶段共享插件包：`carrolchen-kmods-packages.tar.zst`（全量内核模块）与 `carrolchen-plugins-packages.tar.zst`（全部通用插件 ipk），三组固件共用。
+5. **首次刷入前请先读上游刷机文档**，按机型对应教程完成备份后再动手。
+
+### 5.2 手动触发一次编译（维护者）
+
+1. 进入 **Actions → Build ZWRT Firmware → Run workflow**。
+2. 填写参数（只有 1 个，直接运行即可）：
+
+| 参数 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `enable_ccache` | boolean | `true` | 仅第 2 阶段 `shared-plugins` 使用：启用 ccache + `dl` 缓存加速；第 3 阶段只做 ImageBuilder 镜像组装，不编译 |
+
+> 说明：V3.0 的 `config_file` 输入已移除（由第 3 阶段 3 组配置矩阵固定调度）；`all_kmods` 输入也已移除——第 2 阶段 `shared-plugins` **固定开启** `CONFIG_ALL_KMODS=y`，无需手工勾选，也不能在分组配置里单独关闭。
+
+3. 工作流会严格按顺序自动执行：`prepare` → `shared-plugins`（第 2 阶段：编译共用插件与全量 kmods + ImageBuilder 工装）→ `build` 矩阵 3 组**同时并发**组装固件（不重复编包）→ `publish` 合并发布。
+4. 任意阶段失败都会阻止 `publish` 发布半成品；`build` 三组设置 `fail-fast: false`，某一组失败时另外两组仍会跑完以便查看完整日志。
+5. 发布成功后自动触发 `pages.yml` 重建下载门户。
+
+### 5.3 定时同步上游
+
+`sync.yml` 已按 `cron: "0 */4 * * *"`（UTC，即北京时间 00/04/08/12/16/20 点）自动运行，无需人工干预；也可以在 Actions 页手动触发一次检查。检测到上游 `next` 分支有新提交时，只调用一次 `build.yml`，由 `build.yml` 严格执行上述三阶段流程。
 
 ---
 
-## 五、故障排查
+## 6. 工作流说明
 
-- **第 2 阶段失败**：第 3 阶段不会启动，也不会发布；优先查看 `shared-plugins` 日志中的 `make prepare / target/compile / package/compile` 报错；
-- **分组配置出现 `CONFIG_ALL_KMODS=y`**：工作流会直接报错退出，all_kmods 只允许出现在第 2 阶段；
-- **关键包缺失**：工作流会在 `make defconfig` 后断言 `luci-app-package-manager / luci-app-rtp2httpd / luci-app-vantage-* / luci-app-maofan / luci-theme-smartisan / luci-theme-lusion` 等关键包；
-- **重跑方式**：Actions → `Build ZWRT Firmware` → `Run workflow`；`sync.yml` 自动触发只在上游有新提交时发生。
+### 6.1 `build.yml` — Build ZWRT Firmware（Beta V5.0）
+
+- **触发方式**：仅 `workflow_dispatch`（手动）与 `workflow_call`（被 `sync.yml` 调用）。普通 `push` 不会触发编译。
+- **并发控制**：工作流级 `concurrency.group = zwrt-firmware-build`，`cancel-in-progress: false`，同一时刻只跑一套编译，后来的触发排队等待，避免多组矩阵撞车。
+- **权限**：`contents: write`。
+- **Job 依赖图**：`prepare` → `shared-plugins` → `build`（matrix 3 项，并发）→ `publish`；`build` 的 `needs: [prepare, shared-plugins]` 是硬约束，保证 3 组共 7 款固件一定在第 2 阶段插件、内核与 ImageBuilder 工装全部完成后才开始组装。
+
+| Job | 阶段 | 作用 |
+| --- | --- | --- |
+| `prepare` | 第 1 阶段 | `git ls-remote` 读取 `fxfall/ZWRT@next` 最新完整 SHA，生成 7 位短 SHA 与 `tag=zwrt-<北京时间 YYYYMMDD>-<短SHA>`，作为工作流 `outputs` 供后续所有 job 共用 |
+| `shared-plugins` | 第 2 阶段 | 使用 `configs/my_shared.config`，固定 `CONFIG_ALL_KMODS=y` + `CONFIG_IB=y`，执行 `make prepare → make target/compile → make package/compile → make target/install`；产出 `carrolchen-imagebuilder.tar.zst`（镜像工装）、`carrolchen-kmods-packages.tar.zst`、`carrolchen-plugins-packages.tar.zst` 并上传 `shared-plugins` artifact |
+| `build`（矩阵） | 第 3 阶段 | `fail-fast: false`；`needs: [prepare, shared-plugins]`；三个矩阵任务分别解包同一份 ImageBuilder 工装、装入同一批第 2 阶段 ipk，再按各自分组配置逐个机型 `make image` 组装并上传 `build-wifi-fttr` / `build-wifi-only` / `build-nowifi` artifact；**不克隆 ZWRT、不跑 feeds、不编译任何包或内核、不启用 ALL_KMODS** |
+| `publish` | 第 4 阶段 | 下载 `shared-plugins` 与 3 组 `build-*` artifacts；只取 2 个插件包、跳过 ImageBuilder 工装；合并 3 份 `profiles.json` 为一份；统一重算 `sha256sums`；校验 7 款机型的 `sysupgrade.bin` 与 `initramfs.itb` 齐全后发布同一个 Release |
+
+- **第 2 阶段 `shared-plugins` 关键步骤**：
+
+| 步骤 | 作用 |
+| --- | --- |
+| Checkout / Free disk space / Install build dependencies | 检出本仓库并准备 OpenWrt 编译环境（含 `ccache`、`zstd`、`squashfs-tools` 等） |
+| Clone fxfall/ZWRT (next @ pinned commit) | 按 `prepare` 锁定的完整 SHA 浅抓取并 detached checkout，校验 HEAD 一致 |
+| Restore ccache & dl cache (shared) | 恢复/保存 `zwrt/.ccache` 与 `zwrt/dl`，key 为 `zwrt-cache-v5-shared-<短SHA>-<run_id>` |
+| Add custom feeds / plugins | 追加 feeds：`vantage`、`maofan`、`kenzok8`、`small`；单包主题仓库 `luci-theme-smartisan`、`luci-theme-lusion` 浅克隆到 `package/custom/` |
+| Update & install feeds | `feeds update -a`；用 [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd) 最新 release 原地覆盖内置 `rtp2httpd` / `luci-app-rtp2httpd`；删除 `small` 源中重名的 `openwrt-natmap` / `luci-app-natmap` |
+| Patch LuCI menu conflict | 将 Vantage 仪表盘从 `admin/dashboard` 迁移到 `admin/status/vantage`，保留 Maofan 为首页，两者共存 |
+| Apply shared .config | 复制 `configs/my_shared.config`，按参数追加 `CONFIG_DEVEL=y` / `CONFIG_CCACHE=y`，**固定追加 `CONFIG_ALL_KMODS=y`**；`make defconfig` 后校验 `CONFIG_ALL_KMODS=y`、`CONFIG_IB=y`、关闭 `IB_STANDALONE`、`CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y`、firewall/firewall4 不冲突、10 个关键包为 `=y` |
+| Download sources | `make download -j$(nproc)`，清理 `dl/` 顶层小于 1 KB 的异常文件 |
+| Build shared packages + ImageBuilder kit | 依次执行 `make prepare` → `make target/compile` → `make package/compile` → `make target/install`（均并行执行，失败各自回退 `make -j1 V=s`）；`target/install` 在 `CONFIG_IB=y` 下同时产出 ImageBuilder 工装 tar.zst |
+| Collect shared artifacts | 校验 ImageBuilder tar.zst 存在且非空；打包 `carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`；校验 3 个归档均 ≥ 1 MB |
+| Upload shared artifacts | 上传 `shared-plugins` artifact（保留 3 天） |
+
+- **第 3 阶段矩阵配置（3 组并发；组内按机型逐个组装）**：
+
+| `id` | 展示名 | 配置文件 | 组内机型 |
+| --- | --- | --- | --- |
+| `wifi-fttr` | 有 WiFi + 下联光口组（4 款） | `configs/my_wifi_fttr.config` | `zte_g7615` / `zte_g7615av5` / `zte_g7615v2` / `zte_g7715v5` |
+| `wifi-only` | 只有 WiFi 无下联光口组（1 款） | `configs/my_wifi_only.config` | `zte_f7615tv3` |
+| `nowifi` | 无 WiFi + 无下联光口组（2 款） | `configs/my_nowifi.config` | `star_sg350h` / `zte_f7005mv3` |
+
+- **第 3 阶段 `build` job 主要步骤**：
+  - **Checkout config repo**：只需要本仓库的循环脚本、`configs/*.config` 与 `scripts/build_initramfs_itb.sh`，**不克隆 ZWRT、不准备 feeds、不执行任何编译**；
+  - **Download shared artifact**：下载第 2 阶段的 ImageBuilder 工装 + kmods/plugins 两个 ipk 归档；
+  - **Unpack ImageBuilder kit + load prebuilt ipk**：解包工装到 `imagebuilder/`；把 kmods/plugins 归档中的全部 `.ipk` 平铺复制到 `imagebuilder/packages/`；校验 `libc_*.ipk` 与 `kernel_*.ipk` 存在；把 `imagebuilder/repositories.conf` 改写为仅本地 `src imagebuilder file:packages`，禁止访问在线 feed；
+  - **Assemble per-device firmware**：断言分组配置不含 `CONFIG_ALL_KMODS=y`；从分组配置提取 `CONFIG_PACKAGE_*=y` 作为 `PACKAGES`，按组内机型逐个执行 `make image PROFILE=<机型> PACKAGES=<该组包列表> BIN_DIR=<该机型输出目录>`；随后调用 `scripts/build_initramfs_itb.sh` 用预编译内核 + 本次 rootfs 生成 `initramfs.itb`；
+  - **Collect artifacts**：把 `zwrt-*` 改名为 `carrolchen-*`（固件内部版本标识仍为 ZWRT）；`rootfs.cpio.gz` 等无机型名附件加 `carrolchen-<group>-<slug>-` 前缀，避免组内/组间冲突；合并该组各机型 `profiles.json`（改写文件名并合并 profiles/default_packages）；复制组级 `config/version/feeds.buildinfo`；删除 `sha256sums` 留待 `publish` 统一重算；
+  - **Upload build artifacts**：上传 `build-<id>` artifact（保留 3 天）。
+
+- **第 4 阶段 `publish` 合并规则**：
+  1. 下载 `shared-plugins`（只取 `carrolchen-kmods-packages.tar.zst`、`carrolchen-plugins-packages.tar.zst`，跳过 ImageBuilder 工装与中间 buildinfo）与 3 组 `build-*` artifacts；
+  2. 先拷贝第 2 阶段插件包到 `release/`；再逐个拷贝 3 组固件产物（跳过 `profiles.json` / `sha256sums` / ImageBuilder 工装），若出现未预期重名文件立即失败；
+  3. 合并三份 `profiles.json` 的 `profiles` 映射，合并 `default_packages`、取较大的 `source_date_epoch`，输出一份包含 7 款机型的 `profiles.json`；
+  4. 在 `release/` 内用 `sha256sum` 对除 `sha256sums` 外的所有文件统一重算校验清单（覆盖 3 组共 7 款机型固件、类前缀共享附件与两个插件包）；
+  5. 校验 7 款机型的 `*-squashfs-sysupgrade.bin` 与 `*-initramfs.itb`、2 个插件包均存在，且 ImageBuilder 工装未混入 Release 后，用 `softprops/action-gh-release@v2` 发布到 `prepare` 锁定的 Tag。
+
+- **关键构建校验（任一不满足立即失败）**：
+  - 第 2 阶段：`CONFIG_ALL_KMODS=y`、`CONFIG_IB=y`、`CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y` 必须生效；`CONFIG_IB_STANDALONE` 不得开启；`firewall` / `firewall4` 不可同时开；10 个关键包必须为 `=y`；ImageBuilder tar.zst 与两个 ipk 归档均须存在且 ≥ 1 MB。
+  - 第 3 阶段：分组配置不得包含 `CONFIG_ALL_KMODS=y`；工装 `.config` 必须为分离 initramfs；`packages/` 中必须装入了 ipk 且含 `libc_*.ipk` / `kernel_*.ipk`；每款机型必须产出 `*-squashfs-sysupgrade.bin` 与 `*-initramfs.itb`。
+
+### 6.2 `sync.yml` — Sync ZWRT Source（Beta V1.7）
+
+- **触发方式**：`schedule`（`0 */4 * * *`）+ `workflow_dispatch`。
+- **判定逻辑**：
+  1. `git ls-remote https://github.com/fxfall/ZWRT.git refs/heads/next` 读取上游最新 SHA；
+  2. 读取本仓库 `releases/latest` 的 `tag_name`；
+  3. 若尚无 Release，或最新 Tag 不以 `-<上游短SHA>` 结尾，则 `changed=true`，调用一次 `build.yml`（只传 `enable_ccache: true`）；否则跳过；
+  4. `build.yml` 内部严格按 `prepare → shared-plugins（编译插件+全量 kmods+ImageBuilder 工装）→ 3 组并发组装（不重复编包）→ publish` 执行。`sync.yml` 不直接调用矩阵，也不传 `config_file` / `all_kmods`。
+- **权限**：`contents: write`、`actions: read`。
+
+### 6.3 `pages.yml` — Deploy Pages Portal
+
+- **触发方式**：
+  - `workflow_run`：`Build ZWRT Firmware` 成功结束后自动重建；
+  - `push` 到 `main` 且改动以下任一文件：`configs/devices.json`、`scripts/build_pages_site.py`、`scripts/portal_assets/**`、`.github/workflows/pages.yml`；
+  - `workflow_dispatch` 手动触发。
+- **步骤**：Checkout → Setup Python 3.12 → `actions/configure-pages@v5` → 运行生成器 → `actions/upload-pages-artifact@v3` → `actions/deploy-pages@v4`。
+- **权限与并发**：`contents: read`、`pages: write`、`id-token: write`；并发组 `pages`，`cancel-in-progress: false`。
+- **首次启用前置条件**：仓库 **Settings → Pages → Build and deployment → Source** 必须手动设为 **GitHub Actions**。`GITHUB_TOKEN` 无权自动开启 Pages（`configure-pages` 的 `enablement: true` 会报 `Resource not accessible by integration`），这一步每个新 Fork / 新仓库都需人工设置一次。
 
 ---
 
-## 六、刷机安全
+## 7. 命名规范（Release / Tag / 附件）
 
-TTL 只接 GND / TX / RX（3.3V），**严禁接 VCC 电源脚**；刷机前先备份原厂全部分区，**严禁擦写原厂校准分区**（wlan / parameter tags / usercfg 等）。详细刷机步骤见上游 [docs/flashing/README.md](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md)。
+### 7.1 Release Tag（固定不变）
+
+```text
+zwrt-<YYYYMMDD>-<上游短SHA>
+例：zwrt-20261225-f12059a
+```
+
+| 字段 | 含义 |
+| --- | --- |
+| `zwrt-` 前缀 | 固定前缀，标识上游 ZWRT；**不随附件前缀调整而改变** |
+| `YYYYMMDD` | `prepare` job 读取上游提交时的**北京时间日期**（不是 Release 发布时间） |
+| 短 SHA | 当次第 2 阶段与第 3 阶段三组组装共同使用的上游提交 7 位短 SHA，与 Release 正文 `- Source:` 一致 |
+
+- Release 名称：`ZWRT <tag>`。
+- Release 正文模板：
+  ```markdown
+  - Source: `fxfall/ZWRT@next` (`<完整 SHA>`)
+  - Config: `configs/my_wifi_fttr.config`（有 WiFi + 下联光口组：`zte_g7615` / `zte_g7615av5` / `zte_g7615v2` / `zte_g7715v5`）
+  - Config: `configs/my_wifi_only.config`（只有 WiFi 无下联光口组：`zte_f7615tv3`）
+  - Config: `configs/my_nowifi.config`（无 WiFi + 无下联光口组：`star_sg350h` / `zte_f7005mv3`）
+  - Build: 第 2 阶段 `shared-plugins`（all_kmods=true）一次编译全部共用插件 + 全量 kmods + ImageBuilder 镜像工装 → 第 3 阶段 3 组配置矩阵并发，复用第 2 阶段 ipk 逐机型组装 7 款固件（不重复编包）→ 第 4 阶段 `publish` 合并为同一个 Release
+  ```
+- 解析正则（`scripts/build_pages_site.py` 顶部）：`TAG_RE = ^zwrt-(?P<date>\d{8})-(?P<sha>[0-9a-fA-F]{7,40})$`。
+
+### 7.2 附件文件名（`carrolchen-` 前缀 + 分组类前缀）
+
+自 **Beta V2.3** 起，`Collect artifacts` 步骤把 OpenWrt 原生 `zwrt-*` 发布附件统一改名为 `carrolchen-*`；自 **Beta V4.0** 起，三组并发生成的共享附件再加 `<wifi-fttr|wifi-only|nowifi>` 类前缀，避免合并冲突；自 **Beta V5.0** 起，第 3 阶段改为 ImageBuilder 按机型组装，`rootfs.cpio.gz` 按机型加 `<group>-<slug>` 前缀。**固件内部版本标识（`VERSION_DIST=ZWRT`）不变**，仅改发布附件的文件名。
+
+| 附件 | 范围 | 说明 |
+| --- | --- | --- |
+| `carrolchen-zte-zx27913x-<slug>-squashfs-sysupgrade.bin` | 按机型（7 款） | 写闪存的正式升级包（squashfs rootfs + 内核） |
+| `carrolchen-zte-zx27913x-<slug>-initramfs.itb` | 按机型（7 款） | 内存引导包：TTL / TFTP 加载运行，不写闪存，断电即复原；由第 3 阶段 `scripts/build_initramfs_itb.sh` 复用预编译内核 + rootfs 生成 |
+| `carrolchen-zte-zx27913x-<slug>.manifest` | 按机型（7 款） | 每款机型本次构建安装的全部软件包与版本清单（由 `zwrt-*` 改名而来） |
+| `carrolchen-kmods-packages.tar.zst` | **第 2 阶段 · 三组共用一份** | 全量内核模块归档（固定 `all_kmods=true`）；解压后为 `packages/` 目录，内含全部 `kmod-*` `.ipk`。由 `shared-plugins` job 一次产出 |
+| `carrolchen-plugins-packages.tar.zst` | **第 2 阶段 · 三组共用一份** | 全部通用插件 ipk 归档（`aarch64_cortex-a53/{base,packages,luci,routing,telephony,...}`）；由 `shared-plugins` job 一次产出 |
+| `carrolchen-<wifi-fttr\|wifi-only\|nowifi>-<slug>-rootfs.cpio.gz` | 按机型（7 款） | 每款机型各自的 rootfs 归档（第 3 阶段 ImageBuilder 组装产出；若同时产出 `rootfs.tar.gz` 也按同样规则加组前缀与 slug） |
+| `carrolchen-<wifi-fttr\|wifi-only\|nowifi>-config.buildinfo` / `…-feeds.buildinfo` / `…-version.buildinfo` | 按分组共享 | 三组各自的配置摘要、feeds 版本与版本标识 |
+| `profiles.json` | 合并共享 | 三组机型 profile / 镜像元数据合并后的单文件（7 款），文件名不变 |
+| `sha256sums` | 合并共享 | `publish` job 对最终全部附件统一重算的 SHA256 清单（无扩展名，文件名不变） |
+
+- **历史兼容**：2026-12-26 之前的旧 Release 附件仍为 `zwrt-` 前缀且没有类前缀，不做追溯改名；V3.0 的旧 Release 共享附件为 `carrolchen-wifi-*` / `carrolchen-nowifi-*`；本页 `ASSET_RE` 同时兼容 `zwrt-` / `carrolchen-` 两种固件前缀；`classify_shared()` 依据 `kmods`、`plugins`、`-rootfs.`、`.manifest`、`.buildinfo` 等特征识别共享附件，并把 `carrolchen-kmods-packages.tar.zst` / `carrolchen-plugins-packages.tar.zst` 分别归类为 `kmods` / `plugins` 展示。
+- 各机型 SoC 前缀以实际产物为准（例如 `zte_g7615` 的产物前缀为 `carrolchen-zte-zx279132-zte_g7615-…`，其余 6 款多为 `carrolchen-zte-zx279133-…`）。
+
+---
+
+## 8. 固件配置（3 份分组配置 + 1 份共用插件配置）
+
+- **当前版本**：Beta V5.0（2026-12-26），采用「1 份共用插件 + ImageBuilder 工装配置 + 3 份分组固件配置」；第 3 阶段不再重复编包，只做 ImageBuilder 镜像组装。
+- **目标平台**：均为 `CONFIG_TARGET_zte=y`、`CONFIG_TARGET_zte_zx279133=y`，开启 `CONFIG_TARGET_MULTI_PROFILE=y` 与 `CONFIG_TARGET_PER_DEVICE_ROOTFS=y`。
+
+| 配置文件 | 用途 / 分组 | 编译机型（实机 profile） | 数量 | 包选择策略 |
+| --- | --- | --- | --- | --- |
+| `configs/my_shared.config` | **第 2 阶段共用插件与 ImageBuilder 工装专用**（不发布该配置的固件镜像） | 7 款实机 profile 全部纳入（用于目标内核 / 依赖解析） | 7 | 211 条 `CONFIG_PACKAGE_*` 选择 + **`CONFIG_ALL_KMODS=y`** + **`CONFIG_IB=y`** + 分离 XZ initramfs；执行 `prepare → target/compile → package/compile → target/install` 产出工装与插件 ipk |
+| `configs/my_wifi_fttr.config` | 有 WiFi + 有下联光口组（FTTR） | `zte_g7615`（G7615 V1）、`zte_g7615av5`、`zte_g7615v2`、`zte_g7715v5` | 4 | 保留全部基础插件 + WiFi / FTTR 插件（`luci-app-dawn`、`luci-app-wifihistory`、`luci-app-wifischedule`、`wifischedule`、`luci-app-ledtrig-rssi`、`rssileds`、`wifi-scripts`、`luci-app-vantage-aps`、`luci-app-zmesh`、`luci-app-zte-fttr`、`zte-fttrd` 及对应中文语言包）；共 211 条 `CONFIG_PACKAGE_*`，**不设置 ALL_KMODS** |
+| `configs/my_wifi_only.config` | 只有 WiFi 无下联光口组 | `zte_f7615tv3`（F7615TV3） | 1 | 保留 WiFi 相关插件（含 `luci-app-zmesh` 等），剔除下联光口专用的 `luci-app-zte-fttr`、`zte-fttrd`；共 209 条 `CONFIG_PACKAGE_*`，**不设置 ALL_KMODS** |
+| `configs/my_nowifi.config` | 无 WiFi + 无下联光口组 | `star_sg350h`、`zte_f7005mv3` | 2 | 共用路由、PON 管理、IPTV、USB、VPN、监控等基础插件；剔除 15 条 WiFi / FTTR 用户态包及 4 个中文语言包；共 196 条 `CONFIG_PACKAGE_*`，**不设置 ALL_KMODS** |
+
+- **分组归属依据**： 
+  - `zte_g7615`（G7615 V1）按实机硬件具备 **WiFi + 下联光口**，明确归入 `my_wifi_fttr.config`；该组配置层显式保留 `zte-fttrd` / `luci-app-zte-fttr`，不依赖上游 profile 的 `DEVICE_PACKAGES` 是否自动附加；
+  - `zte_f7615tv3`（F7615TV3）按上游 profile 含 WiFi 驱动 / wpad / zte-wlan-caldata / zmesh、**不含** `zte-fttrd` / `luci-app-zte-fttr`，归入 `my_wifi_only.config`（只有 WiFi 无下联光口）；
+  - `star_sg350h`、`zte_f7005mv3` 无 WiFi、无下联光口，归入 `my_nowifi.config`。
+- **`my_wifi_only.config` 相对 `my_wifi_fttr.config` 移除的包**：`CONFIG_PACKAGE_luci-app-zte-fttr=y`、`CONFIG_PACKAGE_zte-fttrd=y`（共 2 条；WiFi 插件与 `luci-app-zmesh` 保留）。
+- **`my_nowifi.config` 相对 `my_wifi_fttr.config` 移除的包（15 条）**：`luci-app-dawn`、`luci-app-wifihistory`、`luci-app-wifischedule`、`wifischedule`、`luci-app-ledtrig-rssi`、`rssileds`、`wifi-scripts`、`luci-app-vantage-aps`、`luci-app-zmesh`、`luci-app-zte-fttr`、`zte-fttrd`，以及 `luci-i18n-vantage-aps-zh-cn`、`luci-i18n-wifihistory-zh-cn`、`luci-i18n-wifischedule-zh-cn`、`luci-i18n-zmesh-zh-cn`。
+- **配置要点**：
+  - `CONFIG_DEVEL=y` 与 `CONFIG_CCACHE=y` 必须成对出现；工作流在 `enable_ccache=true` 时还会自动追加；
+  - 全量 kmod 能力依赖（四份配置均保留）：`CONFIG_DRIVER_11AC_SUPPORT=y`、`CONFIG_DRIVER_11AX_SUPPORT=y`、`CONFIG_DRIVER_11BE_SUPPORT=y`、`CONFIG_USE_RFKILL=y`、`CONFIG_KERNEL_XDP_SOCKETS=y`；
+  - **只有 `my_shared.config`** 包含 `CONFIG_ALL_KMODS=y`，且工作流第 2 阶段还会再次强制追加；任何分组配置出现 `CONFIG_ALL_KMODS=y` 都会在第 3 阶段被直接拦截；
+  - 主题与仪表盘依赖的第三方源只在 `build.yml` 第 2 阶段准备（第 3 阶段只做 ImageBuilder 镜像组装，不克隆/不跑 feeds），因此单独把配置文件拿到原生 OpenWrt 编译会缺少对应包。
+- **调整分组 / 增删插件**：修改对应分组配置的 `CONFIG_TARGET_DEVICE_...` 与包选择；改动后确保同一机型只出现在一份分组配置中，并把新增插件同步到 `configs/my_shared.config`（保证第 2 阶段也会编译它），同时检查 `build.yml` 中矩阵的 `extra_critical_pkgs` 是否仍匹配（例如从 `wifi-fttr` 组移除 FTTR 插件后，应同步去掉 `luci-app-zte-fttr` 的强制校验）。
+
+---
+
+## 9. 机型注册表（configs/devices.json）
+
+门户数据源之一，`schema: 1`，共 **35 款** ZWRT 支持机型，数据整理自上游 [fxfall/ZWRT README](https://github.com/fxfall/ZWRT/blob/next/README.md)「支持机型与适配状态」及维护者个人实机档案。
+
+```jsonc
+{
+  "schema": 1,
+  "maintainer": "CarrolChen",
+  "source": "https://github.com/fxfall/ZWRT (next 分支 README「支持机型与适配状态」)",
+  "owned_title": "我的实机 · 已持有",
+  "unowned_title": "未持有 · 未实机验证",
+  "devices": [
+    {
+      "slug": "star_sg350h",              // OpenWrt profile 名（与固件附件中的 <slug> 对应）
+      "name": "星网锐捷 STAR SG350H",     // 展示名
+      "alias": "兼容 SG351 / SG350 v1.1", // 别名 / 兼容型号说明
+      "soc": "zx279133",                  // SoC（zx279128 / zx279131 / zx279132 / zx279133）
+      "cores": "双核",
+      "hw": "512M / 256M NAND",           // 内存 / 闪存类型
+      "category": "pon-nowifi",           // pon-nowifi / pon-wifi / pon-zx279131 / router
+      "wifi_label": "",                   // Wi-Fi 芯片与制式（无则留空）
+      "upstream_status": "verified",      // verified / partial / testing / ram_only
+      "upstream_status_label": "已验证",
+      "upstream_note": "上游实测结论摘要",
+      "upstream_artifacts": "sysupgrade.bin + initramfs.itb",
+      "doc_title": "TTL 刷机教程",
+      "doc_path": "docs/flashing/ttl-flash-sg350h.md", // 相对 fxfall/ZWRT 仓库的文档路径
+      "owned": true,                      // 是否为维护者持有的实机
+      "owned_note": "我的实机档案：…"       // 实机备注（仅 owned=true 时展示）
+    }
+  ]
+}
+```
+
+**上游适配状态口径**（沿用 `fxfall/ZWRT` README）：
+
+| 值 | 展示 | 含义 |
+| --- | --- | --- |
+| `verified` | 🟢 上游已验证 | 上游社区真机验证通过，主要功能可用 |
+| `partial` | 🟡 上游部分可用 | 可启动 / 部分功能可用，存在已知待修复项 |
+| `testing` | 🔵 上游测试中 | 已有镜像与教程，仍在测试完善 |
+| `ram_only` | 🧪 上游仅内存版 | 仅提供 `initramfs.itb` 内存启动，尚未放开写闪存 |
+
+**实机持有口径**：`owned: true` 表示维护者实际持有该机型（当前 7 款），门户会显示「★ 我的实机」与「✓ 已实机（持有）」徽章；其余 28 款标注「未持有 · 未实机验证」，**仅展示上游适配状态与刷机文档，本仓库不为其产出构建产物**。
+
+---
+
+## 10. 支持的 35 款机型与适配状态
+
+> 说明：★ = 维护者持有实机（本仓库已编译，门户提供下载按钮）；其余机型仅收录上游适配状态与文档链接。文档路径相对 [fxfall/ZWRT@next](https://github.com/fxfall/ZWRT/tree/next)。
+
+### 10.1 我的实机（7 款，已编译）
+
+| 机型 | Profile (`slug`) | 编译分组 | SoC | 上游适配 | 实机备注 | 上游刷机文档 |
+| --- | --- | --- | --- | --- | --- | --- |
+| ★ 星网锐捷 STAR SG350H | `star_sg350h` | 无 WiFi + 无下联光口 | zx279133 | 🟢 已验证 | 已刷 ZWRT + zwrt-uboot，完成 SSH 只读备份与 WebUI 验收 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sg350h.md) |
+| ★ 中兴 ZXHN F7005MV3 | `zte_f7005mv3` | 无 WiFi + 无下联光口 | zx279133 | 🟢 已验证 | 移动版，未拆封 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-f7005mv3.md) |
+| ★ 中兴 ZXHN F7615TV3 | `zte_f7615tv3` | 只有 WiFi 无下联光口 | zx279133 | 🔵 测试中 | 电信版 1 台（原厂未拆封） | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
+| ★ 中兴 ZXHN G7615 | `zte_g7615` | 有 WiFi + 下联光口 | zx279132 | 🔵 测试中 | 电信 10 台 + 联通 3 台（ZX279132 四核，有 WiFi + 下联光口） | [TTL 与引导教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7615.md) |
+| ★ 中兴 ZXHN G7615AV5 | `zte_g7615av5` | 有 WiFi + 下联光口 | zx279133 | 🟢 已验证 | 移动 FTTR 版 6 台 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7615av5.md) |
+| ★ 中兴 ZXHN G7615V2 | `zte_g7615v2` | 有 WiFi + 下联光口 | zx279133 | 🔵 测试中 | 电信 9 台 + 联通 1 台 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7615v2.md) |
+| ★ 中兴 ZXHN G7715V5 | `zte_g7715v5` | 有 WiFi + 下联光口 | zx279133 | 🟡 部分可用 | 移动 3 台 + 联通 1 台（Wi-Fi 7 QCN9224） | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7715v5.md) |
+
+### 10.2 未持有 · 未实机验证（28 款）
+
+| 机型 | Profile (`slug`) | SoC | 上游适配 | 上游刷机文档 |
+| --- | --- | --- | --- | --- |
+| 中移铁通 CMDC HX5-9saLite | `cmdc_hx5-9salite` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-hx5-9salite.md) |
+| 中国移动 CMDC HX5-FM1Pro | `cmdc_hx5-fm1pro` | zx279132 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7615.md) |
+| 创维 Skyworth SK-D840L | `skyworth_sk-d840l` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sk-d840l.md) |
+| 创维 Skyworth SK-D840N | `skyworth_sk-d840n` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sk-d840n.md) |
+| 创维 Skyworth SK-D847N | `skyworth_sk-d847n` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sk-d847n.md) |
+| 星网锐捷 STAR SG651H | `star_sg651h` | zx279133 | 🟢 已验证 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
+| 中兴 ZXHN F7005TV3 | `zte_f7005tv3` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-f7005tv3.md) |
+| 中兴 ZXHN F7615MV3 | `zte_f7615mv3` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-f7615mv3.md) |
+| 中兴 ZXHN F7615MV30 | `zte_f7615mv30` | zx279133 | 🟢 已验证 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
+| 中兴 ZXHN G7615A | `zte_g7615a` | zx279132 | 🟢 已验证 | [Syzygy 刷机说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7615.md) |
+| 中兴 ZXSLC SR1010 | `zte_zxslc-sr1010` | zx279133 | 🟢 已验证 | [双分区直刷教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sr1010.md) |
+| 中兴 ZXSLC SR1010 Max | `zte_zxslc-sr1010-max` | zx279133 | 🟢 已验证 | [单槽扩容刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sr1010.md) |
+| 中移铁通 CMDC DCMG150 | `cmdc_dcmg150` | zx279133 | 🟡 部分可用 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-dcmg150.md) |
+| 中兴 ZXHN F7015TV3 | `zte_f7015tv3` | zx279133 | 🟡 部分可用 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
+| 中兴 ZXHN HX5-FM1Pro | `zte_hx5_fm1pro` | zx279132 | 🟡 部分可用 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
+| 中兴 ZXHN Z500（电信定制版） | `zte_zxhn-z500` | zx279128 | 🟡 部分可用 | [TTL/TFTP 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-zxhn-z500.md) |
+| 中兴 问天 BE7200 MAX（ZXSLC SR7420） | `zte_zxslc-sr7420` | zx279133 | 🟡 部分可用 | [命令行首刷教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sr7420.md) |
+| 创维 Skyworth SK-D841N | `skyworth_sk-d841n` | zx279133 | 🔵 测试中 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
+| 创维 Skyworth SK-D849L | `skyworth_sk-d849l` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sk-d849l.md) |
+| 创维 Skyworth SK-D849N CU | `skyworth_sk-d849n-cu` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sk-d849n-cu.md) |
+| 中兴 ZXHN F7015MV3 | `zte_f7015mv3` | zx279133 | 🔵 测试中 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
+| 中兴 ZXHN F7015UV3b | `zte_f7015uv3b` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-f7015uv3b.md) |
+| 中兴 ZXHN F7615UV3b | `zte_f7615uv3b` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-f7615uv3b.md) |
+| 中国移动 FXM6000（繁星 FTTR） | `cmcc_fxm6000` | zx279133 | 🧪 仅内存版 | [调试与刷机说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-fxm6000.md) |
+| 锐捷 Ruijie T60G | `ruijie_t60g` | zx279131 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
+| 星网锐捷 STAR SG659HZ | `star_sg659hz` | zx279133 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
+| 中兴 ZXEN G100S/G100P-17N3 | `zte_g100s-17n3` | zx279133 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
+| 中兴 ZXHN G7611V2 | `zte_g7611v2` | zx279133 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
+
+**统计**：共 35 款（zx279133 × 29、zx279132 × 4、zx279131 × 1、zx279128 × 1）；上游状态：已验证 15、部分可用 6、测试中 9、仅内存版 5；其中维护者实机 7 款（有 WiFi + 下联光口 4 款、只有 WiFi 无下联光口 1 款、无 WiFi + 无下联光口 2 款）、未持有 28 款。
+
+---
+
+## 11. 下载门户（GitHub Pages）
+
+- **线上地址**：<https://carrolchen.github.io/AutoCompileFirmware_ZTE/>
+- **技术形态**：纯 Python 标准库生成器 + 单文件静态 HTML（数据内嵌于 `window.INITIAL_DATA`，同时输出 `releases.json` 供前端刷新 / 二次消费），零前端构建链、零第三方依赖。
+- **页面模块**：
+  1. **构建状态卡**：最新 Release 的上游提交、实时比对的 `fxfall/ZWRT@next` 最新提交、本仓库最新 Release 摘要；
+  2. **固件下载表**：35 款机型全表，支持标签筛选（全部 / ★ 我的实机 / 上游已验证 / 按 SoC）与关键词搜索；7 款实机带 `sysupgrade.bin` / `initramfs.itb` 下载按钮；
+  3. **共享附件（校验 / 元数据 / 共用插件与内核模块）**：`sha256sums`、合并后的 `profiles.json`、按组的 `*.buildinfo`、按机型的 `rootfs.cpio.gz` / `.manifest`、第 2 阶段共用 `carrolchen-kmods-packages.tar.zst`（`kmods` 卡片）与 `carrolchen-plugins-packages.tar.zst`（`plugins` 卡片），附「复制链接」；
+  4. **刷机与使用指南**：首次刷入（TTL / TFTP）、日常升级（LuCI / SSH）、文件说明与 Release 命名三个标签页；
+  5. **Release 历史**：Tag、上游提交、Tag 日期、附件数、已构建机型、北京时间发布时间、`sha256sums` 链接；
+  6. **全量文件浏览器**：最新 Release 全部附件按类别分组（含 `plugins` / `kmods` 归档）并支持筛选 / 复制链接；
+  7. **浅色 / 深色主题**：右上角悬浮按钮一键切换，选择持久化到 `localStorage`（key：`zwrt-portal-theme`）。
+- **数据来源**：
+  - `configs/devices.json`（机型与实机标记）；
+  - GitHub Releases API（发布记录与附件，需 Token，工作流用 `GITHUB_TOKEN`）；
+  - GitHub Commits API（`fxfall/ZWRT@next` 最新提交，用于「上游有新提交」提示与页面上的「↻ 刷新检查」）。
+- **本地预览**：
+
+```bash
+# 在线生成（需要能访问 GitHub API，建议设置 GITHUB_TOKEN 避免匿名 60 次/小时限流）
+python scripts/build_pages_site.py --site-dir site
+
+# 离线模拟（使用本地抓取的 API JSON，不发起网络请求）
+python scripts/build_pages_site.py \
+  --devices configs/devices.json \
+  --releases-json sample-releases.json \
+  --upstream-commit-json sample-upstream-commit.json \
+  --site-dir site
+
+# 本地起个静态服务器查看
+python -m http.server 8080 --directory site
+```
+
+- **生成器参数**：
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--site-dir` | `site` | 输出目录（写入 `index.html`、`releases.json`、`.nojekyll`） |
+| `--devices` | `configs/devices.json` | 机型注册表路径 |
+| `--builder-repo` | `CarrolChen/AutoCompileFirmware_ZTE` | 固件云编译仓库 `owner/repo` |
+| `--upstream-repo` | `fxfall/ZWRT` | 上游固件仓库 `owner/repo` |
+| `--upstream-branch` | `next` | 上游分支名 |
+| `--sibling-repo` | `CarrolChen/AutoCompileUboot_ZTE` | 姊妹仓库（页脚 / 导航链接） |
+| `--site-url` | `https://carrolchen.github.io/AutoCompileFirmware_ZTE/` | 站点地址 |
+| `--token` | 环境变量 `GITHUB_TOKEN` | GitHub Token |
+| `--releases-json` | 无 | 离线模拟：读取本地 Releases API JSON |
+| `--upstream-commit-json` | 无 | 离线模拟：读取本地 commit API JSON |
+| `--skip-remote-upstream` | 否 | 跳过上游最新提交的实时查询 |
+| `--max-releases` | `20` | Release 历史最多展示条数 |
+| `--generated-at` | 当前时间 | 覆盖生成时间（ISO 8601，测试用） |
+
+- **相关文档**：刷机前必读上游 [docs/flashing/README.md](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md)（分区方案、TTL 接线、备份清单、救砖路径）。
+
+---
+
+## 12. 二次开发与 Fork 指南
+
+### 12.1 换掉实机清单 / 编自己的机型
+
+1. 按机型硬件能力修改对应的分组配置：`configs/my_wifi_fttr.config`（有 WiFi + 下联光口）、`configs/my_wifi_only.config`（只有 WiFi 无下联光口）、`configs/my_nowifi.config`（无 WiFi + 无下联光口）中的 `CONFIG_TARGET_DEVICE_...`；同一机型只能出现在一份分组配置中。
+2. 如果你新增 / 替换了插件，请同步更新 `configs/my_shared.config`，确保第 2 阶段 `shared-plugins` 也会编译它；否则第 3 阶段分组固件会无法使用共享插件集的完整性校验假设。
+3. 若你去掉了某些主题 / 插件，请同步调整 `build.yml` 中第 2 阶段 `shared-plugins` 的关键包列表，以及第 3 阶段矩阵的 `extra_critical_pkgs`（`wifi-fttr` 额外校验 `luci-app-zmesh luci-app-zte-fttr`；`wifi-only` 额外校验 `luci-app-zmesh`；`nowifi` 为空），避免校验误报。
+4. 在 Actions 手动运行 `Build ZWRT Firmware` 验证：先确认第 2 阶段 `shared-plugins` 成功产出 ImageBuilder 工装与两个 ipk 归档 tar.zst，再确认第 3 阶段三个矩阵 job 均成功，最后由 `publish` 自动合并发布。
+5. 更新 `configs/devices.json`：修改对应机型的 `owned` 字段与 `owned_note`，必要时补充 / 调整机型条目（字段说明见 [第 9 节](#9-机型注册表configsdevicesjson)）；推送后 `pages.yml` 会自动重建门户。
+6. 如果不需要门户或想换站点地址，可删除 `.github/workflows/pages.yml`，并把 `scripts/portal_assets/body.py` 中写死的按钮文案 / 指南内容改成自己的仓库信息；生成器默认值也可通过 `--builder-repo` 等参数覆盖。
+
+### 12.2 自定义构建（说明由 build.yml 处理，不随配置文件自动生效）
+
+- 新增第三方 feeds：在 `Add custom feeds / plugins` 步骤追加 `src-git <name> <repo>;<branch>`；注意**单包仓库**（根目录即包 Makefile）不能作为 feeds，应浅克隆到 `package/custom/<pkg>` 作为本地包。第 3 阶段不再拉 feeds，所有插件都必须由第 2 阶段 `shared-plugins` 编译进 ipk 归档，否则 ImageBuilder 会因缺包失败。
+- 替换某个内置包：参考 `rtp2httpd` 的做法，在 `feeds update -a` 后原地覆盖包目录，避免同名包重复定义。
+- 调整 ccache：仅第 2 阶段 `shared-plugins` 使用 ccache，`CCACHE_MAXSIZE` 默认 2 GB；第 3 阶段只做 ImageBuilder 镜像组装，不使用 ccache。若超出 GitHub Actions 10 GB 缓存总额，可继续调小该值。
+- 新增会在三组间重名的共享附件时，记得在 `Collect artifacts` 给它加 `carrolchen-${CONFIG_ID}-` 前缀，否则 `publish` 会以「并发产物出现重名文件」失败；`profiles.json` / `sha256sums` 属于 `publish` 统一处理的范围，不要自行拷贝；`kmods` / `plugins` 归档只在第 2 阶段生成一次，不要再放进分组 `Collect artifacts`。
+
+### 12.3 门户站点二次开发
+
+- 样式与文案拆分为 `scripts/portal_assets/{template,css,body,js}.py`，改完推送即触发 Pages 重建（`pages.yml` 的 `push.paths` 已包含 `scripts/portal_assets/**`）。
+- 新增 / 改名附件类型时，改 `scripts/build_pages_site.py` 顶部的 `ASSET_RE`、`classify_shared()`、`SHARED_KINDS` 以及 `scripts/portal_assets/js.py` 中的 `SHARED_INFO` / `ASSET_GROUPS`，不要散落在 HTML 里写死。
+
+---
+
+## 13. 故障排查与已知约束
+
+| 现象 | 原因与处理 |
+| --- | --- |
+| 第 3 阶段完全没有启动 | 第 2 阶段 `shared-plugins` 失败或被跳过；`build` 的 `needs: [prepare, shared-plugins]` 要求第 2 阶段成功。先查看第 2 阶段哪一步失败（feeds、`make defconfig` 校验、`make package/compile`、ipk 数量或归档大小校验） |
+| 第 2 阶段 `prepare` / `target/compile` / `package/compile` 编译失败 | 与全量 `make` 相同，可能是第三方 feeds / 上游包依赖问题；先看失败日志（`prepare` 失败查工具链，`target/compile` 失败查内核，`package/compile` 失败查具体插件 / kmod）。`CONFIG_ALL_KMODS=y` 已在 `my_shared.config` 及工作流中强制写入，若某个隐藏 kmod 缺 `.ko`，日志会指出具体包名；第 2 阶段失败时第 3 阶段不会启动，不会产出半成品 |
+| 第 3 阶段报「分组配置不应包含 CONFIG_ALL_KMODS=y」 | 分组固件配置被误写入 `CONFIG_ALL_KMODS=y`；`all_kmods` 只允许出现在 `configs/my_shared.config` 与第 2 阶段，请从分组配置删除该行 |
+| 第 3 阶段 `Apply .config` 报关键包未进入 `.config` | 包名拼写与当前 ZWRT / feeds 不一致，或该包所在 feeds 未成功拉取；`wifi-fttr` 额外校验 `luci-app-zmesh` / `luci-app-zte-fttr`，`wifi-only` 额外校验 `luci-app-zmesh`；若已从配置剔除请同步修改矩阵 `extra_critical_pkgs`，并同步 `my_shared.config` |
+| `firewall` 与 `firewall4` 同时被选中 | `include/package-dumpinfo.mk` 的 `Default-Variant` 补丁未生效，或 `uci-firewall` 默认提供者异常；补丁目标字符串变化时需同步更新 `Patch package metadata` 步骤 |
+| `publish` 被跳过、没有新 Release | 需要第 2 阶段与第 3 阶段 3 组全部成功才会运行 `publish`；先到 Actions 里分别查看 `shared-plugins` 与三个 `build-*` job 的日志。`fail-fast: false` 保证某一组失败时另外两组仍会继续跑完 |
+| `publish` 报「并发产物出现重名文件」 | 三组生成了未按类前缀区分的同名共享文件；在 `Collect artifacts` 为它加上 `carrolchen-${CONFIG_ID}-` 前缀，或加入 `publish` 的合并白名单。第 2 阶段的 `carrolchen-kmods/plugins-packages.tar.zst` 不属于分组产物，不应重名 |
+| 第 2 阶段 kmod / 插件归档小于 1 MB 或 ipk 数量为 0 | 说明 `package/compile` 未真正产出对应目录。检查 `/zwrt/bin/targets/zte/zx279133/packages` 与 `zwrt/bin/packages/aarch64_cortex-a53`；确认 `make package/compile` 是否被构建系统当作目标执行，必要时看回退的 `make -j1 V=s package/compile` 日志 |
+| 三组并发组装耗时 / 磁盘压力大 | 第 2 阶段本身是一次全量插件 + 全量 kmods + ImageBuilder 工装的完整编译，是主要耗时；第 3 阶段 3 组并发只做 ImageBuilder 镜像组装（不再编译软件包或内核）。若第 2 阶段偏慢，优先检查 ccache/dl 缓存命中与下载速度；若第 3 阶段偏慢，优先检查解包/平铺 ipk 与单机型 `make image` 日志 |
+| 匿名调用 GitHub API 报 403 / 429 | 匿名 API 限流（60 次/小时）；本地运行生成器时设置环境变量 `GITHUB_TOKEN`，或使用 `--releases-json` / `--upstream-commit-json` 离线模拟 |
+| 门户中旧 Release 附件还是 `zwrt-` 前缀或 `carrolchen-wifi-*` | 属预期：2026-12-26 之前旧 Release 未追溯改名；V3.0 旧 Release 使用 `carrolchen-wifi-*` / `carrolchen-nowifi-*`；V4.0 起使用 `carrolchen-wifi-fttr-*` / `carrolchen-wifi-only-*` / `carrolchen-nowifi-*`；V5.0 起每机型 rootfs 为 `carrolchen-<group>-<slug>-rootfs.cpio.gz`，组级元数据为 `carrolchen-<group>-{config,version,feeds}.buildinfo`，manifest 为 `carrolchen-zte-zx27913x-<slug>.manifest`，共用插件包为 `carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`，门户分类器兼容新旧命名 |
+| `sync.yml` 一直跳过不编译 | 正常行为：最近 Release 的 Tag 已包含上游最新短 SHA 时不会重复编译；上游有新提交后会在下个 4 小时窗口自动触发，并严格按第 2 阶段插件 → 第 3 阶段三组并发组装 → 第 4 阶段合并发布执行 |
+| Gitee 等镜像 / 离线环境下载卡住 | 可在下载链接前拼接代理前缀（如 `https://githubadd01.19950628.xyz/`）再试，仅建议个人网络环境使用 |
+
+---
+
+## 14. 安全须知
+
+1. **TTL 只接 GND / TX / RX**（3.3V 电平），**严禁接 VCC 电源脚**。
+2. 动手前务必**先完整备份原厂分区**（尤其每台机器唯一的校准分区，如 `wlan` / `parameter tags` / `usercfg`），**严禁擦写原厂校准分区**。
+3. 初次从原厂系统迁移，应先通过 `initramfs.itb` 内存启动（不写闪存，断电即复原）验证，再执行 `sysupgrade`；首次写入建议加 `-n` 不保留原厂配置。
+4. 刷机前请逐个确认机型对应的上游文档（分区布局、U-Boot 环境变量、是否需要 Syzygy U-Boot / zxboot-ubi 等差异巨大）。
+5. 本仓库固件按 `my_wifi_fttr.config`（有 WiFi + 下联光口组）、`my_wifi_only.config`（只有 WiFi 无下联光口组）、`my_nowifi.config`（无 WiFi + 无下联光口组）分别组装，可能包含第三方 feeds / 主题 / 插件，来源均在 `build.yml` 中明示；请自行评估供应链与合规风险。
+
+---
+
+## 15. 致谢与声明
+
+- **上游固件**：[fxfall/ZWRT](https://github.com/fxfall/ZWRT)（`next` 分支）与 [fxfall/zwrt-uboot](https://github.com/fxfall/zwrt-uboot)，以及其刷机文档作者与所有贡献者。
+- **页面风格参考**：[Nattsu39/ZWRT-builder](https://github.com/Nattsu39/ZWRT-builder)、[Nattsu39/ZWRT-uboot-builder](https://github.com/Nattsu39/ZWRT-uboot-builder)。
+- **第三方 feeds / 主题**：`anothaDev/luci-theme-vantage`、`huladabang/luci-theme-maofan`、`kenzok8/openwrt-packages`、`kenzok8/small-package`、`AndroidDeals/luci-theme-smartisan`、`cheneylaw/luci-theme-lusion`、`stackia/rtp2httpd`。
+- **姊妹项目**：[CarrolChen/AutoCompileUboot_ZTE](https://github.com/CarrolChen/AutoCompileUboot_ZTE)（ZWRT U-Boot 云编译与引导中心）。
+- **声明**：本仓库为个人自用配置与自动化脚本的公开留档，便于同平台设备玩家参考复用；未附正式开源许可证，转载请注明来源。固件与刷机操作存在变砖、失去质保、合规等风险，使用即视为自行承担全部后果。
