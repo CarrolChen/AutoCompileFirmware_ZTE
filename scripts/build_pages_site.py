@@ -19,8 +19,9 @@
 
 命名适配器（Release tag / 资产文件名）全部集中在文件顶部常量与 parse_release() 里。
 后续若要调整 Release 命名格式，只改这几条正则即可，页面与数据层不受影响：
-  * tag 形如   zwrt-<YYYYMMDD>-<上游短SHA>      —— TAG_RE
-  * 固件资产   zwrt-<target>-<slug>-<kind>      —— ASSET_RE
+  * tag 形如   zwrt-<YYYYMMDD>-<上游短SHA>                —— TAG_RE（保持不变）
+  * 固件资产   carrolchen-<target>-<slug>-<kind>          —— ASSET_RE
+               （2026-12-26 起新构建用 carrolchen- 前缀；历史 Release 的 zwrt- 前缀同样兼容）
   * Release 正文  「- Source: `fxfall/ZWRT@next` (`<sha>`)」 —— SOURCE_RE / CONFIG_RE
 
 本地离线模拟（不访问 GitHub，用真实抓下来的 API JSON）：
@@ -54,11 +55,13 @@ DEFAULT_UPSTREAM_BRANCH = "next"
 DEFAULT_SIBLING_REPO = "CarrolChen/AutoCompileUboot_ZTE"
 DEFAULT_SITE_URL = "https://carrolchen.github.io/AutoCompileFirmware_ZTE/"
 
-# Release tag：zwrt-20261225-f12059a
+# Release tag：zwrt-20261225-f12059a（保持不变）
 TAG_RE = re.compile(r"^zwrt-(?P<date>\d{8})-(?P<sha>[0-9a-fA-F]{7,40})$")
-# 固件资产：zwrt-zte-zx279133-star_sg350h-squashfs-sysupgrade.bin / -initramfs.itb
+# 固件资产（新前缀 carrolchen-；历史 Release 的 zwrt- 前缀仍兼容）：
+#   carrolchen-zte-zx279133-star_sg350h-squashfs-sysupgrade.bin / -initramfs.itb
+#   zwrt-zte-zx279133-star_sg350h-squashfs-sysupgrade.bin / -initramfs.itb（旧）
 ASSET_RE = re.compile(
-    r"^zwrt-(?P<target>zte-zx\d+)-(?P<slug>.+?)-(?P<kind>squashfs-sysupgrade\.bin|initramfs\.itb)$"
+    r"^(?:zwrt|carrolchen)-(?P<target>zte-zx\d+)-(?P<slug>.+?)-(?P<kind>squashfs-sysupgrade\.bin|initramfs\.itb)$"
 )
 KIND_MAP = {"squashfs-sysupgrade.bin": "sysupgrade", "initramfs.itb": "initramfs"}
 # Release 正文：- Source: `fxfall/ZWRT@next` (`f12059a`)
