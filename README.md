@@ -328,7 +328,6 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 | 创维 Skyworth SK-D849N CU | `skyworth_sk-d849n-cu` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sk-d849n-cu.md) |
 | 中兴 ZXHN F7015MV3 | `zte_f7015mv3` | zx279133 | 🔵 测试中 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
 | 中兴 ZXHN F7015UV3b | `zte_f7015uv3b` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-f7015uv3b.md) |
-| 中兴 ZXHN F7615TV3 | `zte_f7615tv3` | zx279133 | 🔵 测试中 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
 | 中兴 ZXHN F7615UV3b | `zte_f7615uv3b` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-f7615uv3b.md) |
 | 中国移动 FXM6000（繁星 FTTR） | `cmcc_fxm6000` | zx279133 | 🧪 仅内存版 | [调试与刷机说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-fxm6000.md) |
 | 锐捷 Ruijie T60G | `ruijie_t60g` | zx279131 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
