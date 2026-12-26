@@ -6,7 +6,7 @@
 [![Downloads Portal](https://img.shields.io/badge/portal-carrolchen.github.io%2FAutoCompileFirmware__ZTE-2ea44f)](https://carrolchen.github.io/AutoCompileFirmware_ZTE/)
 [![Release](https://img.shields.io/github/v/release/CarrolChen/AutoCompileFirmware_ZTE?label=latest%20release)](https://github.com/CarrolChen/AutoCompileFirmware_ZTE/releases)
 
-基于 [fxfall/ZWRT](https://github.com/fxfall/ZWRT)（`next` 分支）的 **GitHub Actions 云编译仓库**：按硬件能力将 7 款自持中兴 / 星网锐捷 ZX27913x 光猫与路由器拆成 **3 组配置**，严格按「同步检测 → 共用插件与 ImageBuilder 工装编译（`all_kmods=true`）→ 3 组矩阵并发复用预编译 ipk 逐机型组装固件（不重复编包）→ 合并发布」执行，并提供数据内嵌的 **GitHub Pages 固件下载门户**（当前 Beta V5.0）。
+基于 [fxfall/ZWRT](https://github.com/fxfall/ZWRT)（`next` 分支）的 **GitHub Actions 云编译仓库**：按硬件能力将 7 款自持中兴 / 星网锐捷 ZX27913x 光猫与路由器拆成 **3 组配置**，严格按「同步检测 → 共用插件与 ImageBuilder 工装编译（`all_kmods=true`，显式屏蔽 ath9k 系列）→ 3 组矩阵并发复用预编译 ipk 逐机型组装固件（不重复编包）→ 合并发布」执行，并提供数据内嵌的 **GitHub Pages 固件下载门户**（当前 Beta V5.1）。
 
 > 本项目是**个人自用配置与自动化脚本**，供同样持有 ZX279131 / ZX279132 / ZX279133 平台设备的同学参考。刷机有风险，相关风险与后果请自行评估。
 
@@ -36,16 +36,16 @@
 
 | 能力 | 说明 |
 | --- | --- |
-| 严格三阶段构建 | `sync.yml` 检测上游有推送后只调用一次 `build.yml`：**第 2 阶段** `shared-plugins` 固定 `CONFIG_ALL_KMODS=y` 一次编译全部共用插件、全量 kmods 与 ImageBuilder 工装；**第 3 阶段** `needs: [prepare, shared-plugins]` 等待成功后，用 `strategy.matrix` 让 3 组配置**同时并发**组装；**第 4 阶段** `publish` 合并发布 |
+| 严格三阶段构建 | `sync.yml` 检测上游有推送后只调用一次 `build.yml`：**第 2 阶段** `shared-plugins` 固定 `CONFIG_ALL_KMODS=y`（`configs/my_shared.config` 显式屏蔽不兼容的 ath9k 系列）一次编译全部共用插件、全量 kmods 与 ImageBuilder 工装；**第 3 阶段** `needs: [prepare, shared-plugins]` 等待成功后，用 `strategy.matrix` 让 3 组配置**同时并发**组装；**第 4 阶段** `publish` 合并发布 |
 | 三组硬件能力配置 | `my_wifi_fttr.config`（有 WiFi + 下联光口，4 款）、`my_wifi_only.config`（只有 WiFi 无下联光口，1 款）、`my_nowifi.config`（无 WiFi + 无下联光口，2 款）；`my_shared.config`（7 款 profile 全集，供第 2 阶段编译共用插件、内核与 ImageBuilder 工装） |
 | 每组按机型出固件 | 第 3 阶段不是只出 3 个固件，而是 3 个分组 job 各自按组内机型逐个执行 ImageBuilder `make image PROFILE=<机型>`，对应生成 `squashfs-sysupgrade.bin` 与 `initramfs.itb`；7 款实机共 7 套固件合并到同一个 Release |
-| 共用插件与内核只编一次 | 第 2 阶段以 `configs/my_shared.config`（全 7 款 profile + 291 条 `CONFIG_PACKAGE_*=y`（含 2 个编译选项，实际包 289 个）+ `CONFIG_ALL_KMODS=y` + `CONFIG_IB=y`）执行 `prepare → target/compile → package/compile → target/install`，产出 `carrolchen-imagebuilder.tar.zst`（镜像工装）、`carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`；第 3 阶段只解包工装并装入这些预编译 ipk，**不克隆 ZWRT、不跑 feeds、不执行 `make world`、不重复编包** |
+| 共用插件与内核只编一次 | 第 2 阶段以 `configs/my_shared.config`（全 7 款 profile + 291 条 `CONFIG_PACKAGE_*=y`（含 2 个编译选项，实际包 289 个）+ `CONFIG_ALL_KMODS=y` + 显式屏蔽 `kmod-ath9k` / `kmod-ath9k-common` / `kmod-ath9k-htc` + `CONFIG_IB=y`）执行 `prepare → target/compile → package/compile → target/install`，产出 `carrolchen-imagebuilder.tar.zst`（镜像工装）、`carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`；第 3 阶段只解包工装并装入这些预编译 ipk，**不克隆 ZWRT、不跑 feeds、不执行 `make world`、不重复编包** |
 | ImageBuilder 镜像工装 | 第 2 阶段打开 `CONFIG_IB=y`（关闭 `IB_STANDALONE`）与分离 XZ initramfs，`target/install` 产出含预编译内核/DTB/host 工具的 ImageBuilder；第 3 阶段用 `scripts/build_initramfs_itb.sh` 直接复用预编译内核 + 每机型 rootfs 组装 `initramfs.itb`，不重编内核 |
 | 上游持续跟随 | `sync.yml` 每 4 小时比对 `fxfall/ZWRT@next` 最新提交与最近 Release 内的短 SHA，有更新才触发一次 `build.yml`；`prepare` job 锁定同一上游 SHA / Tag，四个阶段共用同一提交 |
 | 构建加速 | 把耗时最大的编译集中到第 2 阶段一次完成：ccache 写入 `zwrt-cache-v5-shared-*`、`zwrt/dl` 缓存共享；第 3 阶段 3 组并发只做镜像组装（解包 IB、opkg 安装预编译 ipk、squashfs、FIT） |
 | 固件可定制 | 追加第三方 feeds、本地单包主题仓库、菜单冲突修补、关键包强校验；第 2 阶段统一编译全部插件，分组差异只体现在第 3 阶段传入 ImageBuilder 的 `PACKAGES` 列表 |
 | 可追溯发布 | 同一上游提交只对应一个 Release，Tag 内嵌上游短 SHA；7 款机型各自 `profiles.json` 分组合并后再统一合并，`sha256sums` 在合并后统一重算 |
-| 可视化门户 | 纯标准库 Python 生成静态站，内嵌数据，展示构建状态、35 款机型对照表、7 款实机下载按钮、共用插件包与全量 kmods 归档、刷机指南、Release 历史与全量附件浏览器 |
+| 可视化门户 | 纯标准库 Python 生成静态站，内嵌数据，展示构建状态、35 款机型对照表、7 款实机下载按钮、共用插件包与全量 kmods 归档（已屏蔽 ath9k 系列）、刷机指南、Release 历史与全量附件浏览器 |
 
 ---
 
@@ -88,7 +88,7 @@ flowchart TD
 AutoCompileFirmware_ZTE/
 ├── .github/
 │   └── workflows/
-│       ├── build.yml          # Build ZWRT Firmware：prepare → shared-plugins → 3 组并发 ImageBuilder 组装 → publish（Beta V5.0）
+│       ├── build.yml          # Build ZWRT Firmware：prepare → shared-plugins → 3 组并发 ImageBuilder 组装 → publish（Beta V5.1）
 │       ├── sync.yml           # Sync ZWRT Source：每 4h 检查上游，有更新才调用一次 build.yml（Beta V1.7）
 │       └── pages.yml          # Deploy Pages Portal：生成并部署下载门户
 ├── configs/
@@ -146,7 +146,7 @@ AutoCompileFirmware_ZTE/
 | --- | --- | --- | --- |
 | `enable_ccache` | boolean | `true` | 仅第 2 阶段 `shared-plugins` 使用：启用 ccache + `dl` 缓存加速；第 3 阶段只做 ImageBuilder 镜像组装，不编译 |
 
-> 说明：V3.0 的 `config_file` 输入已移除（由第 3 阶段 3 组配置矩阵固定调度）；`all_kmods` 输入也已移除——第 2 阶段 `shared-plugins` **固定开启** `CONFIG_ALL_KMODS=y`，无需手工勾选，也不能在分组配置里单独关闭。
+> 说明：V3.0 的 `config_file` 输入已移除（由第 3 阶段 3 组配置矩阵固定调度）；`all_kmods` 输入也已移除——第 2 阶段 `shared-plugins` **固定开启** `CONFIG_ALL_KMODS=y`，无需手工勾选，也不能在分组配置里单独关闭；`configs/my_shared.config` 中显式屏蔽的 `ath9k` 系列（`kmod-ath9k` / `kmod-ath9k-common` / `kmod-ath9k-htc`）除外。
 
 3. 工作流会严格按顺序自动执行：`prepare` → `shared-plugins`（第 2 阶段：编译共用插件与全量 kmods + ImageBuilder 工装）→ `build` 矩阵 3 组**同时并发**组装固件（不重复编包）→ `publish` 合并发布。
 4. 任意阶段失败都会阻止 `publish` 发布半成品；`build` 三组设置 `fail-fast: false`，某一组失败时另外两组仍会跑完以便查看完整日志。
@@ -160,7 +160,7 @@ AutoCompileFirmware_ZTE/
 
 ## 6. 工作流说明
 
-### 6.1 `build.yml` — Build ZWRT Firmware（Beta V5.0）
+### 6.1 `build.yml` — Build ZWRT Firmware（Beta V5.1）
 
 - **触发方式**：仅 `workflow_dispatch`（手动）与 `workflow_call`（被 `sync.yml` 调用）。普通 `push` 不会触发编译。
 - **并发控制**：工作流级 `concurrency.group = zwrt-firmware-build`，`cancel-in-progress: false`，同一时刻只跑一套编译，后来的触发排队等待，避免多组矩阵撞车。
@@ -170,7 +170,7 @@ AutoCompileFirmware_ZTE/
 | Job | 阶段 | 作用 |
 | --- | --- | --- |
 | `prepare` | 第 1 阶段 | `git ls-remote` 读取 `fxfall/ZWRT@next` 最新完整 SHA，生成 7 位短 SHA 与 `tag=zwrt-<北京时间 YYYYMMDD>-<短SHA>`，作为工作流 `outputs` 供后续所有 job 共用 |
-| `shared-plugins` | 第 2 阶段 | 使用 `configs/my_shared.config`，固定 `CONFIG_ALL_KMODS=y` + `CONFIG_IB=y`，执行 `make prepare → make target/compile → make package/compile → make target/install`；产出 `carrolchen-imagebuilder.tar.zst`（镜像工装）、`carrolchen-kmods-packages.tar.zst`、`carrolchen-plugins-packages.tar.zst` 并上传 `shared-plugins` artifact |
+| `shared-plugins` | 第 2 阶段 | 使用 `configs/my_shared.config`，固定 `CONFIG_ALL_KMODS=y`（显式屏蔽 ath9k 系列）+ `CONFIG_IB=y`，执行 `make prepare → make target/compile → make package/compile → make target/install`；产出 `carrolchen-imagebuilder.tar.zst`（镜像工装）、`carrolchen-kmods-packages.tar.zst`、`carrolchen-plugins-packages.tar.zst` 并上传 `shared-plugins` artifact |
 | `build`（矩阵） | 第 3 阶段 | `fail-fast: false`；`needs: [prepare, shared-plugins]`；三个矩阵任务分别解包同一份 ImageBuilder 工装、装入同一批第 2 阶段 ipk，再按各自分组配置逐个机型 `make image` 组装并上传 `build-wifi-fttr` / `build-wifi-only` / `build-nowifi` artifact；**不克隆 ZWRT、不跑 feeds、不编译任何包或内核、不启用 ALL_KMODS** |
 | `publish` | 第 4 阶段 | 下载 `shared-plugins` 与 3 组 `build-*` artifacts；只取 2 个插件包、跳过 ImageBuilder 工装；合并 3 份 `profiles.json` 为一份；统一重算 `sha256sums`；校验 7 款机型的 `sysupgrade.bin` 与 `initramfs.itb` 齐全后发布同一个 Release |
 
@@ -184,7 +184,7 @@ AutoCompileFirmware_ZTE/
 | Add custom feeds / plugins | 追加 feeds：`vantage`、`maofan`、`kenzok8`、`small`；单包主题仓库 `luci-theme-smartisan`、`luci-theme-lusion` 浅克隆到 `package/custom/` |
 | Update & install feeds | `feeds update -a`；用 [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd) 最新 release 原地覆盖内置 `rtp2httpd` / `luci-app-rtp2httpd`；删除 `small` 源中重名的 `openwrt-natmap` / `luci-app-natmap` |
 | Patch LuCI menu conflict | 将 Vantage 仪表盘从 `admin/dashboard` 迁移到 `admin/status/vantage`，保留 Maofan 为首页，两者共存 |
-| Apply shared .config | 复制 `configs/my_shared.config`，按参数追加 `CONFIG_DEVEL=y` / `CONFIG_CCACHE=y`，**固定追加 `CONFIG_ALL_KMODS=y`**；`make defconfig` 后校验 `CONFIG_ALL_KMODS=y`、`CONFIG_IB=y`、关闭 `IB_STANDALONE`、`CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y`、firewall/firewall4 不冲突、10 个关键包为 `=y` |
+| Apply shared .config | 复制 `configs/my_shared.config`，按参数追加 `CONFIG_DEVEL=y` / `CONFIG_CCACHE=y`，**固定追加 `CONFIG_ALL_KMODS=y`**；`make defconfig` 后校验 `CONFIG_ALL_KMODS=y`、`CONFIG_IB=y`、关闭 `IB_STANDALONE`、`CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y`、firewall/firewall4 不冲突、10 个关键包为 `=y`、`kmod-ath9k` / `kmod-ath9k-common` / `kmod-ath9k-htc` 未被 `ALL_KMODS` 重新选中 |
 | Download sources | `make download -j$(nproc)`，清理 `dl/` 顶层小于 1 KB 的异常文件 |
 | Build shared packages + ImageBuilder kit | 依次执行 `make prepare` → `make target/compile` → `make package/compile` → `make target/install`（均并行执行，失败各自回退 `make -j1 V=s`）；`target/install` 在 `CONFIG_IB=y` 下同时产出 ImageBuilder 工装 tar.zst |
 | Collect shared artifacts | 校验 ImageBuilder tar.zst 存在且非空；打包 `carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`；校验 3 个归档均 ≥ 1 MB |
@@ -214,7 +214,7 @@ AutoCompileFirmware_ZTE/
   5. 校验 7 款机型的 `*-squashfs-sysupgrade.bin` 与 `*-initramfs.itb`、2 个插件包均存在，且 ImageBuilder 工装未混入 Release 后，用 `softprops/action-gh-release@v2` 发布到 `prepare` 锁定的 Tag。
 
 - **关键构建校验（任一不满足立即失败）**：
-  - 第 2 阶段：`CONFIG_ALL_KMODS=y`、`CONFIG_IB=y`、`CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y` 必须生效；`CONFIG_IB_STANDALONE` 不得开启；`firewall` / `firewall4` 不可同时开；10 个关键包必须为 `=y`；ImageBuilder tar.zst 与两个 ipk 归档均须存在且 ≥ 1 MB。
+  - 第 2 阶段：`CONFIG_ALL_KMODS=y`、`CONFIG_IB=y`、`CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y` 必须生效；`CONFIG_IB_STANDALONE` 不得开启；`firewall` / `firewall4` 不可同时开；10 个关键包必须为 `=y`；`kmod-ath9k` / `kmod-ath9k-common` / `kmod-ath9k-htc` 不得被 `CONFIG_ALL_KMODS` 选中；ImageBuilder tar.zst 与两个 ipk 归档均须存在且 ≥ 1 MB。
   - 第 3 阶段：分组配置不得包含 `CONFIG_ALL_KMODS=y`；工装 `.config` 必须为分离 initramfs；`packages/` 中必须装入了 ipk 且含 `libc_*.ipk` / `kernel_*.ipk`；每款机型必须产出 `*-squashfs-sysupgrade.bin` 与 `*-initramfs.itb`。
 
 ### 6.2 `sync.yml` — Sync ZWRT Source（Beta V1.7）
@@ -288,12 +288,12 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 
 ## 8. 固件配置（3 份分组配置 + 1 份共用插件配置）
 
-- **当前版本**：Beta V5.0（2026-12-26），采用「1 份共用插件 + ImageBuilder 工装配置 + 3 份分组固件配置」；第 3 阶段不再重复编包，只做 ImageBuilder 镜像组装。
+- **当前版本**：Beta V5.1（2026-12-27），采用「1 份共用插件 + ImageBuilder 工装配置 + 3 份分组固件配置」；第 3 阶段不再重复编包，只做 ImageBuilder 镜像组装。V5.1 在全量 kmod 下显式屏蔽与当前内核 7.3.10 不兼容的 Atheros ath9k 系列。
 - **目标平台**：均为 `CONFIG_TARGET_zte=y`、`CONFIG_TARGET_zte_zx279133=y`，开启 `CONFIG_TARGET_MULTI_PROFILE=y` 与 `CONFIG_TARGET_PER_DEVICE_ROOTFS=y`。
 
 | 配置文件 | 用途 / 分组 | 编译机型（实机 profile） | 数量 | 包选择策略 |
 | --- | --- | --- | --- | --- |
-| `configs/my_shared.config` | **第 2 阶段共用插件与 ImageBuilder 工装专用**（不发布该配置的固件镜像） | 7 款实机 profile 全部纳入（用于目标内核 / 依赖解析） | 7 | 291 条 `CONFIG_PACKAGE_*=y`（含仅第 2 阶段需要的 `dnsmasq_full_ipset`、`luci-app-unblockmusic_INCLUDE_UnblockNeteaseMusic_Go` 2 个编译选项，实际包 289 个）+ **`CONFIG_ALL_KMODS=y`** + **`CONFIG_IB=y`** + 分离 XZ initramfs；执行 `prepare → target/compile → package/compile → target/install` 产出工装与插件 ipk |
+| `configs/my_shared.config` | **第 2 阶段共用插件与 ImageBuilder 工装专用**（不发布该配置的固件镜像） | 7 款实机 profile 全部纳入（用于目标内核 / 依赖解析） | 7 | 291 条 `CONFIG_PACKAGE_*=y`（含仅第 2 阶段需要的 `dnsmasq_full_ipset`、`luci-app-unblockmusic_INCLUDE_UnblockNeteaseMusic_Go` 2 个编译选项，实际包 289 个）+ **`CONFIG_ALL_KMODS=y`** + 显式屏蔽 `kmod-ath9k` / `kmod-ath9k-common` / `kmod-ath9k-htc` + **`CONFIG_IB=y`** + 分离 XZ initramfs；执行 `prepare → target/compile → package/compile → target/install` 产出工装与插件 ipk |
 | `configs/my_wifi_fttr.config` | 有 WiFi + 有下联光口组（FTTR） | `zte_g7615`（G7615 V1）、`zte_g7615av5`、`zte_g7615v2`、`zte_g7715v5` | 4 | 保留全部基础插件 + WiFi / FTTR 插件（`luci-app-dawn`、`luci-app-dcwapd`、`luci-app-autorepeater`、`luci-app-wifihistory`、`luci-app-wifischedule`、`wifischedule`、`luci-app-ledtrig-rssi`、`rssileds`、`wifi-scripts`、`luci-app-vantage-aps`、`luci-app-zmesh`、`luci-app-zte-fttr`、`zte-fttrd` 及对应中文语言包）；共 289 条 `CONFIG_PACKAGE_*=y`，**不设置 ALL_KMODS** |
 | `configs/my_wifi_only.config` | 只有 WiFi 无下联光口组 | `zte_f7615tv3`（F7615TV3） | 1 | 保留 WiFi 相关插件（含 `luci-app-zmesh` 等），剔除下联光口专用的 `luci-app-zte-fttr`、`zte-fttrd`；共 287 条 `CONFIG_PACKAGE_*=y`，**不设置 ALL_KMODS** |
 | `configs/my_nowifi.config` | 无 WiFi + 无下联光口组 | `star_sg350h`、`zte_f7005mv3` | 2 | 共用路由、PON 管理、IPTV、USB、VPN、监控等基础插件；剔除 17 条（13 个 WiFi / FTTR 相关包 + 4 个中文语言包，明细见下）；共 272 条 `CONFIG_PACKAGE_*=y`，**不设置 ALL_KMODS** |
@@ -310,6 +310,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
   - `CONFIG_DEVEL=y` 与 `CONFIG_CCACHE=y` 必须成对出现；工作流在 `enable_ccache=true` 时还会自动追加；
   - 全量 kmod 能力依赖（四份配置均保留）：`CONFIG_DRIVER_11AC_SUPPORT=y`、`CONFIG_DRIVER_11AX_SUPPORT=y`、`CONFIG_DRIVER_11BE_SUPPORT=y`、`CONFIG_USE_RFKILL=y`、`CONFIG_KERNEL_XDP_SOCKETS=y`；
   - **只有 `my_shared.config`** 包含 `CONFIG_ALL_KMODS=y`，且工作流第 2 阶段还会再次强制追加；任何分组配置出现 `CONFIG_ALL_KMODS=y` 都会在第 3 阶段被直接拦截；
+  - **V5.1 全量 kmod 例外**：`my_shared.config` 显式写入 `# CONFIG_PACKAGE_kmod-ath9k is not set`、`# CONFIG_PACKAGE_kmod-ath9k-common is not set`、`# CONFIG_PACKAGE_kmod-ath9k-htc is not set`，避免 `CONFIG_ALL_KMODS=y` 默认选中 Atheros ath9k 驱动（其 `gpio.c` 与内核 7.3.10 的 `gpio_chip` 回调返回类型不兼容）；工作流 `make defconfig` 后会断言这三个包未出现在 `.config` 中；
   - 主题与仪表盘依赖的第三方源只在 `build.yml` 第 2 阶段准备（第 3 阶段只做 ImageBuilder 镜像组装，不克隆/不跑 feeds），因此单独把配置文件拿到原生 OpenWrt 编译会缺少对应包。
 - **调整分组 / 增删插件**：修改对应分组配置的 `CONFIG_TARGET_DEVICE_...` 与包选择；改动后确保同一机型只出现在一份分组配置中，并把新增插件同步到 `configs/my_shared.config`（保证第 2 阶段也会编译它），同时检查 `build.yml` 中矩阵的 `extra_critical_pkgs` 是否仍匹配（例如从 `wifi-fttr` 组移除 FTTR 插件后，应同步去掉 `luci-app-zte-fttr` 的强制校验）。
 
@@ -520,8 +521,9 @@ python -m http.server 8080 --directory site
 
 | 现象 | 原因与处理 |
 | --- | --- |
+| 第 2 阶段 `mac80211` 报 `ath9k/gpio.c:95: error: assignment ... [-Wincompatible-pointer-types]` | 原因：`CONFIG_ALL_KMODS=y` 拉入 Atheros ath9k 驱动，其 `gc->set` 回调返回类型（void）与当前内核 7.3.10 的 `gpio_chip` 定义（int）不兼容；ZTE 实机无线平台为 MT7915/MT7916，不使用该驱动。处理：确认 `configs/my_shared.config` 中 `kmod-ath9k` / `kmod-ath9k-common` / `kmod-ath9k-htc` 均为 `# ... is not set`，且工作流 `Apply shared .config` 的 V5.1 屏蔽断言没有被绕过 |
 | 第 3 阶段完全没有启动 | 第 2 阶段 `shared-plugins` 失败或被跳过；`build` 的 `needs: [prepare, shared-plugins]` 要求第 2 阶段成功。先查看第 2 阶段哪一步失败（feeds、`make defconfig` 校验、`make package/compile`、ipk 数量或归档大小校验） |
-| 第 2 阶段 `prepare` / `target/compile` / `package/compile` 编译失败 | 与全量 `make` 相同，可能是第三方 feeds / 上游包依赖问题；先看失败日志（`prepare` 失败查工具链，`target/compile` 失败查内核，`package/compile` 失败查具体插件 / kmod）。`CONFIG_ALL_KMODS=y` 已在 `my_shared.config` 及工作流中强制写入，若某个隐藏 kmod 缺 `.ko`，日志会指出具体包名；第 2 阶段失败时第 3 阶段不会启动，不会产出半成品 |
+| 第 2 阶段 `prepare` / `target/compile` / `package/compile` 编译失败 | 与全量 `make` 相同，可能是第三方 feeds / 上游包依赖问题；先看失败日志（`prepare` 失败查工具链，`target/compile` 失败查内核，`package/compile` 失败查具体插件 / kmod）。`CONFIG_ALL_KMODS=y` 已在 `my_shared.config` 及工作流中强制写入，若某个隐藏 kmod 缺 `.ko`，日志会指出具体包名；V5.1 起已在 `my_shared.config` 显式屏蔽与内核 7.3.10 不兼容的 `kmod-ath9k` / `kmod-ath9k-common` / `kmod-ath9k-htc`，若仍出现 `ath9k/gpio.c` 编译错误，先检查这三个包是否被 `CONFIG_ALL_KMODS` 重新选中；第 2 阶段失败时第 3 阶段不会启动，不会产出半成品 |
 | 第 3 阶段报「分组配置不应包含 CONFIG_ALL_KMODS=y」 | 分组固件配置被误写入 `CONFIG_ALL_KMODS=y`；`all_kmods` 只允许出现在 `configs/my_shared.config` 与第 2 阶段，请从分组配置删除该行 |
 | 第 3 阶段 `Apply .config` 报关键包未进入 `.config` | 包名拼写与当前 ZWRT / feeds 不一致，或该包所在 feeds 未成功拉取；`wifi-fttr` 额外校验 `luci-app-zmesh` / `luci-app-zte-fttr`，`wifi-only` 额外校验 `luci-app-zmesh`；若已从配置剔除请同步修改矩阵 `extra_critical_pkgs`，并同步 `my_shared.config` |
 | `firewall` 与 `firewall4` 同时被选中 | `include/package-dumpinfo.mk` 的 `Default-Variant` 补丁未生效，或 `uci-firewall` 默认提供者异常；补丁目标字符串变化时需同步更新 `Patch package metadata` 步骤 |
