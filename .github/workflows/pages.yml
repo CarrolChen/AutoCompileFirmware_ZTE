@@ -4,6 +4,7 @@ name: Deploy Pages Portal
 #   * 每次 "Build ZWRT Firmware" 工作流成功结束后自动重建（新 Release 发布后页面立即更新）
 #   * 修改门户数据 / 脚本 / 本工作流时自动重建
 #   * 也可以在 Actions 页面手动触发（workflow_dispatch）
+# 前置条件：仓库 Settings → Pages → Build and deployment → Source 需为 GitHub Actions（首次需人工开启）
 on:
   workflow_run:
     workflows: ["Build ZWRT Firmware"]
