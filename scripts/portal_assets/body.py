@@ -106,12 +106,12 @@ sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgra
         <tbody>
           <tr><td><code>carrolchen-zte-zx27913x-&lt;slug&gt;-squashfs-sysupgrade.bin</code></td><td>写闪存的正式升级包（squashfs rootfs + 内核），首次刷入与日常升级都用它。</td></tr>
           <tr><td><code>carrolchen-zte-zx27913x-&lt;slug&gt;-initramfs.itb</code></td><td>内存引导包：TTL / TFTP 加载进内存运行，不写闪存，断电即恢复。</td></tr>
-          <tr><td><code>carrolchen-zte-zx279133-rootfs.cpio.gz</code></td><td>通用 rootfs 归档（各机型共用），供研究或手工打包使用。</td></tr>
-          <tr><td><code>carrolchen-zte-zx279133.manifest</code></td><td>该目标平台本次构建安装的全部软件包与版本清单。</td></tr>
-          <tr><td><code>profiles.json</code></td><td>目标平台的 profile / 镜像元数据。</td></tr>
-          <tr><td><code>config.buildinfo</code> / <code>feeds.buildinfo</code> / <code>version.buildinfo</code></td><td>本次构建的 .config 摘要、feeds 版本与版本标识。</td></tr>
-          <tr><td><code>sha256sums</code></td><td>全部固件与附件的 SHA256 校验清单（该文件没有扩展名）。</td></tr>
-          <tr><td><code>carrolchen-kmods-packages.tar.zst</code></td><td>全量内核模块归档（默认随每次构建产出，<code>all_kmods=true</code>）；解压后为 <code>packages/</code> 目录，内含本次构建的全部 kmod <code>.ipk</code>。</td></tr>
+          <tr><td><code>carrolchen-&lt;wifi|nowifi&gt;-zte-zx279133-rootfs.cpio.gz</code></td><td>按配置类产出的 rootfs 归档（有 WiFi + 下联光口组 / 无 WiFi + 无下联光口组各一份），供研究或手工打包使用。</td></tr>
+          <tr><td><code>carrolchen-&lt;wifi|nowifi&gt;-zte-zx279133.manifest</code></td><td>对应配置类本次构建安装的全部软件包与版本清单。</td></tr>
+          <tr><td><code>profiles.json</code></td><td>目标平台的 profile / 镜像元数据（两组配置的机型合并为一份）。</td></tr>
+          <tr><td><code>carrolchen-&lt;wifi|nowifi&gt;-config.buildinfo</code> / <code>carrolchen-&lt;wifi|nowifi&gt;-feeds.buildinfo</code> / <code>carrolchen-&lt;wifi|nowifi&gt;-version.buildinfo</code></td><td>两组配置各自的 .config 摘要、feeds 版本与版本标识。</td></tr>
+          <tr><td><code>sha256sums</code></td><td>全部固件与附件的 SHA256 校验清单（该文件没有扩展名，发布前统一重算）。</td></tr>
+          <tr><td><code>carrolchen-&lt;wifi|nowifi&gt;-kmods-packages.tar.zst</code></td><td>对应配置类的全量内核模块归档（默认随每次构建产出，<code>all_kmods=true</code>）；解压后为 <code>packages/</code> 目录，内含本次构建的全部 kmod <code>.ipk</code>。</td></tr>
         </tbody>
       </table>
     </div>
@@ -124,7 +124,7 @@ sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgra
       <li>该命名格式后续可能会调整；本页与 <code>scripts/build_pages_site.py</code> 顶部把解析规则集中在 <code>TAG_RE</code> / <code>ASSET_RE</code> / <code>SOURCE_RE</code> 三个正则里，改命名只需改这里。</li>
     </ul>
     <h4>为什么只有 7 款机型能下载？</h4>
-    <p>本仓库按 <code>configs/my.config</code> 编译，只勾选了维护者名下实机对应的 7 个 profile，因此其余机型在表中只展示上游适配状态与文档、没有下载按钮。需要别的机型：fork 本仓库 → 在自己的 <code>configs/my.config</code> 里加上 <code>CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_&lt;slug&gt;=y</code> → 在 Actions 页手动触发 <code>Build ZWRT Firmware</code>（<code>workflow_dispatch</code>）。</p>
+    <p>本仓库按硬件能力拆分为两份配置并行编译：<code>configs/my_wifi.config</code>（有 WiFi + 下联光口组 5 款：G7615 V1 / G7615AV5 / G7615V2 / G7715V5 / F7615TV3）与 <code>configs/my_nowifi.config</code>（无 WiFi + 无下联光口组 2 款：SG350H / F7005MV3），只勾选了维护者名下实机对应的 7 个 profile，因此其余机型在表中只展示上游适配状态与文档、没有下载按钮。需要别的机型：fork 本仓库 → 按机型能力在对应的 <code>configs/my_wifi.config</code> 或 <code>configs/my_nowifi.config</code> 里加上 <code>CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_&lt;slug&gt;=y</code> → 在 Actions 页手动触发 <code>Build ZWRT Firmware</code>（<code>workflow_dispatch</code>），两组配置会以矩阵并发编译并合并发布。</p>
   </div>
 </div>
 
