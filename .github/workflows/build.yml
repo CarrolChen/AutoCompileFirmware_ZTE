@@ -1,7 +1,7 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V2.2
-# 更新日期：2026-12-24
+# 版本：Beta V2.3
+# 更新日期：2026-12-26
 # 机型：六机型共用（Multi-Profile）
 # 作者：CarrolChen
 # V1.4 新增：追加 kenzok8（openwrt-packages + small-package）插件源
@@ -18,6 +18,8 @@
 # V2.2 修复：smartisan 与 lusion 均为单包仓库（根目录即包 Makefile，无子包目录），不能作为 feeds 源；
 #           否则 feeds index 生成失败（index missing），包被忽略导致 luci-theme-lusion 未进入 .config；
 #           改为浅克隆到 package/custom/ 作为本地包，并将 luci-theme-smartisan 加入关键包校验
+# V2.3 新增：发布附件文件名前缀改为 carrolchen-（Collect artifacts 步骤把 OpenWrt 原生 zwrt- 文件名改名，
+#           并同步改写 sha256sums / profiles.json 中的文件名；固件内部版本标识仍为 ZWRT，Release tag 命名不变）
 # ============================================================
 name: Build ZWRT Firmware
 
@@ -258,6 +260,22 @@ jobs:
               echo "::error::kmod 压缩包小于 1MB，打包可能失败"
               exit 1
             fi
+          fi
+
+          # 发布附件文件名前缀：zwrt- → carrolchen-（只改发布附件文件名，不改固件内部版本标识）
+          shopt -s nullglob
+          for f in release/zwrt-*; do
+            b="$(basename "$f")"
+            mv -v "$f" "release/carrolchen-${b#zwrt-}"
+          done
+          shopt -u nullglob
+
+          # 校验清单与 profiles.json 里记录的文件名同步改写
+          if [ -f release/sha256sums ]; then
+            sed -i 's/\([ *]\)zwrt-/\1carrolchen-/g' release/sha256sums
+          fi
+          if [ -f release/profiles.json ]; then
+            sed -i 's/"zwrt-zte-/"carrolchen-zte-/g' release/profiles.json
           fi
           ls -lh release/
 
