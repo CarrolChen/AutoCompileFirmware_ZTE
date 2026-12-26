@@ -1,0 +1,154 @@
+"""页面 HTML 骨架（由 JS 注入 INITIAL_DATA 后渲染）。"""
+
+BODY_HTML = r"""
+<header>
+  <div>
+    <h1>📦 <span id="heroTitle">ZWRT 固件云编译中心</span>
+      <span class="badge b-info">fxfall/ZWRT@next</span>
+      <span class="badge b-ok">GitHub Actions 云编译</span>
+    </h1>
+    <p class="muted" id="heroSub" style="margin:.45rem 0 0">CarrolChen 的自用固件下载门户 · 基于 fxfall/ZWRT 云编译 · 发布到 GitHub Releases</p>
+  </div>
+  <div class="toolbar" style="margin:0">
+    <a class="btn btn-sm" id="lnkRepo" target="_blank" rel="noopener">GitHub 仓库</a>
+    <a class="btn btn-sm" id="lnkReleases" target="_blank" rel="noopener">全部 Releases</a>
+    <a class="btn btn-sm" id="lnkActions" target="_blank" rel="noopener">Actions 构建记录</a>
+    <a class="btn btn-sm" id="lnkSibling" target="_blank" rel="noopener">姊妹站 · U-Boot 引导中心</a>
+    <button type="button" class="btn btn-sm" id="themeToggle" title="切换浅色 / 深色主题">🌙 深色</button>
+  </div>
+</header>
+
+<noscript>
+  <div class="notice">本站点是数据内嵌的单页应用，需要启用 JavaScript 才能渲染机型表与下载按钮。你也可以直接打开 <a href="releases.json">releases.json</a> 或前往 GitHub Releases 下载。</div>
+</noscript>
+<div id="loadError" class="notice hidden"></div>
+
+<div class="notice" id="topNotice"></div>
+
+<h2>构建状态 <span class="muted small" id="generatedAt"></span></h2>
+<div class="cards" id="statusCards"></div>
+
+<h2>固件下载 <span class="muted small" id="deviceSummary"></span></h2>
+<div class="toolbar">
+  <div class="toolbar" id="deviceFilters" style="margin:0"></div>
+</div>
+<div class="toolbar">
+  <input type="search" id="deviceSearch" placeholder="搜索机型 / slug / 芯片 / Wi-Fi（例：g7615、mt7916、zx279132、skyworth）" autocomplete="off">
+  <span class="muted small" id="deviceCount"></span>
+</div>
+<div class="table-wrap">
+  <table id="deviceTable">
+    <thead>
+      <tr>
+        <th>机型 / Profile</th>
+        <th>芯片与状态</th>
+        <th>固件下载（最新产物）</th>
+        <th>上游文档 / 来源</th>
+      </tr>
+    </thead>
+    <tbody id="deviceTbody"></tbody>
+  </table>
+</div>
+<p class="muted small hidden" id="deviceEmpty">没有匹配的机型，换个关键词或筛选条件试试。</p>
+
+<h2>校验与构建元数据 <span class="muted small" id="sharedSummary"></span></h2>
+<div class="cards" id="sharedCards"></div>
+
+<h2>刷机与使用指南</h2>
+<div class="tabs" id="guideTabs">
+  <button type="button" class="btn btn-sm active" data-tab="guide-first">首次刷入 · TTL / TFTP</button>
+  <button type="button" class="btn btn-sm" data-tab="guide-upgrade">日常升级 · LuCI / SSH</button>
+  <button type="button" class="btn btn-sm" data-tab="guide-files">文件说明与 Release 命名</button>
+</div>
+
+<div class="tab-panel active" id="guide-first">
+  <div class="guide-box">
+    <div class="callout"><strong>安全红线：</strong>TTL 只接 GND / TX / RX（3.3V 电平），<strong>严禁接 VCC 电源脚</strong>；动手前务必先备份原厂全部分区，<strong>严禁擦写原厂校准分区</strong>（wlan / parameter tags / usercfg 等，每台机器唯一）。</div>
+    <ol>
+      <li>先读上游 <a id="lnkFlashingDoc" target="_blank" rel="noopener">docs/flashing/README.md（刷机安全须知与分区方案）</a>，再按你的机型打开对应的上游刷机教程（下方按「我的实机」列出）。</li>
+      <li>在本页下载对应机型的 <code>initramfs.itb</code>（内存引导包）。通过 3.3V USB-TTL 串口 + TFTP 把它引导进内存运行——此时闪存未被改动，断电即恢复原厂系统。</li>
+      <li>进入临时系统后<strong>第一时间做只读备份</strong>（各 mtd 分区 / 原厂参数），按机型归档保存。</li>
+      <li>在确认备份无误后，下载对应机型的 <code>sysupgrade.bin</code>（正式升级包），用 WinSCP（SCP 协议，<code>192.168.1.1</code>，用户 <code>root</code>）传到设备 <code>/tmp</code>，再在 SSH 终端执行：</li>
+    </ol>
+<pre><code>sysupgrade -n /tmp/zwrt-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgrade.bin</code></pre>
+    <p class="muted small"><code>-n</code> 表示不保留原厂配置（首次从原厂迁移必须加）。设备会自动写入闪存并重启，等待 2~3 分钟即可。注意各机型的 SoC 前缀不同：G7615（V1，ZX279132 四核）的产物是 <code>zwrt-zte-zx279132-zte_g7615-…</code>，其余 5 款是 <code>zwrt-zte-zx279133-…</code>，以本页下载按钮给出的文件名为准。</p>
+    <h4>我的实机 · 上游刷机教程</h4>
+    <div class="chips" id="ownedDocs"></div>
+  </div>
+</div>
+
+<div class="tab-panel" id="guide-upgrade">
+  <div class="guide-box">
+    <h4>1. 刷前校验（可选但推荐）</h4>
+    <p>在下载目录执行（<code>sha256sums</code> 文件没有扩展名，Windows 可用 <code>certutil -hashfile &lt;文件&gt; SHA256</code> 对照清单里的对应行）：</p>
+<pre><code>sha256sum -c sha256sums --ignore-missing</code></pre>
+    <h4>2. LuCI 网页升级（推荐）</h4>
+    <p>登录 LuCI → <b>系统 → 备份 / 升级 → 刷写新固件</b> → 选择 <code>…-squashfs-sysupgrade.bin</code>。同系版本之间升级可保留配置；跨大版本或遇到异常时请取消「保留配置」。</p>
+    <h4>3. SSH 命令行升级</h4>
+<pre><code># 同系版本升级（保留配置）
+sysupgrade /tmp/zwrt-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgrade.bin
+
+# 不保留配置（跨版本 / 配置异常时）
+sysupgrade -n /tmp/zwrt-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgrade.bin</code></pre>
+    <h4>4. initramfs.itb 是什么？</h4>
+    <p><code>initramfs.itb</code> 只运行在内存中，断电即恢复原状，不会写闪存。可用于：首次刷入前的临时系统、测试新固件、或闪存系统起不来时救砖。</p>
+  </div>
+</div>
+
+<div class="tab-panel" id="guide-files">
+  <div class="guide-box">
+    <h4>Release 附件说明</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>附件</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>zwrt-zte-zx27913x-&lt;slug&gt;-squashfs-sysupgrade.bin</code></td><td>写闪存的正式升级包（squashfs rootfs + 内核），首次刷入与日常升级都用它。</td></tr>
+          <tr><td><code>zwrt-zte-zx27913x-&lt;slug&gt;-initramfs.itb</code></td><td>内存引导包：TTL / TFTP 加载进内存运行，不写闪存，断电即恢复。</td></tr>
+          <tr><td><code>zwrt-zte-zx279133-rootfs.cpio.gz</code></td><td>通用 rootfs 归档（各机型共用），供研究或手工打包使用。</td></tr>
+          <tr><td><code>zwrt-zte-zx279133.manifest</code></td><td>该目标平台本次构建安装的全部软件包与版本清单。</td></tr>
+          <tr><td><code>profiles.json</code></td><td>目标平台的 profile / 镜像元数据。</td></tr>
+          <tr><td><code>config.buildinfo</code> / <code>feeds.buildinfo</code> / <code>version.buildinfo</code></td><td>本次构建的 .config 摘要、feeds 版本与版本标识。</td></tr>
+          <tr><td><code>sha256sums</code></td><td>全部固件与附件的 SHA256 校验清单（该文件没有扩展名）。</td></tr>
+          <tr><td><code>zwrt-kmods-packages.tar.zst</code></td><td>全量内核模块归档（仅手动触发工作流时勾选 <code>all_kmods=true</code> 才会出现）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4>Release / Tag 命名规则</h4>
+    <p>当前命名：<code>zwrt-&lt;YYYYMMDD&gt;-&lt;上游短 SHA&gt;</code>，例如 <code>zwrt-20261225-f12059a</code>：</p>
+    <ul>
+      <li><code>YYYYMMDD</code>：克隆 <code>fxfall/ZWRT@next</code> 时的<strong>北京时间日期</strong>（不是 Release 的发布时间）。</li>
+      <li>短 SHA：当次编译所用的 <code>fxfall/ZWRT@next</code> 提交（如 <code>f12059a</code>），与 Release 正文 <code>- Source: fxfall/ZWRT@next (f12059a)</code> 一致。</li>
+      <li>该命名格式后续可能会调整；本页与 <code>scripts/build_pages_site.py</code> 顶部把解析规则集中在 <code>TAG_RE</code> / <code>ASSET_RE</code> / <code>SOURCE_RE</code> 三个正则里，改命名只需改这里。</li>
+    </ul>
+    <h4>为什么只有 6 款机型能下载？</h4>
+    <p>本仓库按 <code>configs/my.config</code> 编译，只勾选了维护者名下实机对应的 6 个 profile，因此其余机型在表中只展示上游适配状态与文档、没有下载按钮。需要别的机型：fork 本仓库 → 在自己的 <code>configs/my.config</code> 里加上 <code>CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_&lt;slug&gt;=y</code> → 在 Actions 页手动触发 <code>Build ZWRT Firmware</code>（<code>workflow_dispatch</code>）。</p>
+  </div>
+</div>
+
+<h2>Release 历史 <span class="muted small" id="relSummary"></span></h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Release / Tag</th>
+        <th>上游提交</th>
+        <th>Tag 日期</th>
+        <th>附件</th>
+        <th>已构建机型</th>
+        <th>发布时间（北京时间）</th>
+        <th>校验清单</th>
+      </tr>
+    </thead>
+    <tbody id="relTbody"></tbody>
+  </table>
+</div>
+
+<h2>最新 Release 全量文件浏览器 <span class="muted small" id="assetSummary"></span></h2>
+<div class="toolbar">
+  <input type="search" id="assetSearch" placeholder="筛选文件名（例：g7615、initramfs、buildinfo、sha256）" autocomplete="off">
+  <span class="muted small" id="assetCount"></span>
+</div>
+<div id="assetGroups"></div>
+
+<footer id="siteFooter"></footer>
+"""
