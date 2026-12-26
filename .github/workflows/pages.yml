@@ -1,0 +1,73 @@
+name: Deploy Pages Portal
+
+# 固件下载门户（GitHub Pages）构建与部署：
+#   * 每次 "Build ZWRT Firmware" 工作流成功结束后自动重建（新 Release 发布后页面立即更新）
+#   * 修改门户数据 / 脚本 / 本工作流时自动重建
+#   * 也可以在 Actions 页面手动触发（workflow_dispatch）
+on:
+  workflow_run:
+    workflows: ["Build ZWRT Firmware"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - "configs/devices.json"
+      - "scripts/build_pages_site.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          # 首次运行时自动把仓库 Pages 的 Source 设为 GitHub Actions
+          enablement: true
+
+      - name: Build portal site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/build_pages_site.py \
+            --site-dir site \
+            --devices configs/devices.json \
+            --builder-repo "${GITHUB_REPOSITORY}" \
+            --upstream-repo fxfall/ZWRT \
+            --upstream-branch next \
+            --sibling-repo CarrolChen/AutoCompileUboot_ZTE
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
