@@ -1,16 +1,20 @@
 # ============================================================
 # ZWRT 固件云编译（sync工作流）
-# 版本：Beta V1.4
+# 版本：Beta V1.5
 # 更新日期：2026-12-26
-# 机型：多机型 7 款（透传 configs/my.config）
+# 机型：7 款，按硬件能力分为两份配置，由 build.yml 矩阵并发编译
 # 作者：CarrolChen
 # V1.4 变更：调用 build.yml 时 all_kmods 默认 true，上游同步触发的构建也产出全量 kmods 归档
+# V1.5 变更：
+#   1) 不再透传单一 config_file；build.yml 内部固定使用 configs/my_wifi.config 与 configs/my_nowifi.config 双配置；
+#   2) 每次上游更新只触发一次 build.yml，由 build.yml 的 matrix 并发启动两组编译任务（同时开始，而非串行等待），
+#      两组完成后由 publish job 合并为同一个 Release；Tag 仍为 zwrt-YYYYMMDD-短SHA。
 # ============================================================
 name: Sync ZWRT Source
 
 # 每 4 小时检查一次上游 fxfall/ZWRT 的 next 分支。
-# 有更新才调用 build.yml 编译并发布；没更新就空跑几秒退出，不占用编译额度。
-# 判断依据是最新 Release 的 tag（形如 zwrt-20261216-2130-a1b2c3d）里带的 SHA。
+# 有更新才调用 build.yml 并发编译两组固件并发布；没更新就空跑几秒退出，不占用编译额度。
+# 判断依据是最新 Release 的 tag（形如 zwrt-20261216-a1b2c3d）里带的短 SHA。
 
 on:
   schedule:
@@ -68,16 +72,15 @@ jobs:
             echo "Release 已包含上游最新提交，跳过"
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            echo "上游有更新，触发编译"
+            echo "上游有更新，触发编译（build.yml 将并发启动 wifi / nowifi 两组矩阵任务）"
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
   build:
-    name: 编译并发布
+    name: 并发编译两组固件并发布
     needs: check
     if: needs.check.outputs.changed == 'true'
     uses: ./.github/workflows/build.yml
     with:
-      config_file: "configs/my.config"
       enable_ccache: true
       all_kmods: true
