@@ -1,6 +1,6 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V5.2
+# 版本：Beta V5.3
 # 更新日期：2026-12-27
 # 机型：7 款实机按硬件能力分为 3 组，由同一工作流按严格三阶段执行：
 #   第 1 阶段 prepare      ：sync.yml 检测到上游有推送后调用本工作流；prepare 锁定上游 next
@@ -49,8 +49,8 @@
 #      生成 squashfs-sysupgrade.bin；再用 scripts/build_initramfs_itb.sh 复用预编译内核与 rootfs 生成 initramfs.itb；
 #   3) 第 3 阶段不重新编译任何软件包或内核，3 组并发、每组内按机型出各自固件（共 7 款，不是 3 个固件）；
 #   4) 第 4 阶段 publish 校验 7 款机型的 sysupgrade + initramfs，并与第 2 阶段插件包合并发布同一个 Release。
-# V5.2 变更（2026-12-27）：make defconfig 会按 CONFIG_ALL_KMODS=y 重新选中全部 kmod，改为在 defconfig 之后用
-#   scripts/config --disable 强制关闭 Atheros ath9k 系列（kmod-ath9k / kmod-ath9k-common / kmod-ath9k-htc）并断言校验。
+# V5.3 变更（2026-12-27）：make defconfig 会按 CONFIG_ALL_KMODS=y 重新选中全部 kmod，改为在 defconfig 之后直接改写
+#   .config（sed 强制将 kmod-ath9k / kmod-ath9k-common / kmod-ath9k-htc 写为 not set）并断言校验。
 # ============================================================
 name: Build ZWRT Firmware
 
@@ -257,10 +257,12 @@ jobs:
           echo "CONFIG_ALL_KMODS=y" >> zwrt/.config
           cd zwrt
           make defconfig
-          # V5.2：make defconfig 会按 CONFIG_ALL_KMODS=y 的默认值重新选中全部 kmod，
-          # 仅写在 my_shared.config 里的 not set 会被覆盖；必须在 defconfig 之后强制关闭并校验。
+          # V5.3：make defconfig 会按 CONFIG_ALL_KMODS=y 的默认值重新选中全部 kmod，
+          # 仅写在 my_shared.config 里的 not set 会被覆盖；这里在 defconfig 后直接改写 .config 强制关闭
+          # Atheros ath9k 系列（OpenWrt 的 scripts/config 是目录，scripts/config/conf 不支持 --disable）。
           for pkg in kmod-ath9k kmod-ath9k-common kmod-ath9k-htc; do
-            ./scripts/config --disable "PACKAGE_${pkg}"
+            sed -i -e "/^CONFIG_PACKAGE_${pkg}=/d" -e "/^# CONFIG_PACKAGE_${pkg} is not set$/d" .config
+            printf '# CONFIG_PACKAGE_%s is not set\n' "${pkg}" >> .config
           done
           if ! grep -q '^CONFIG_ALL_KMODS=y$' .config; then
             echo "::error::第 2 阶段 make defconfig 后 CONFIG_ALL_KMODS 未生效"
@@ -289,10 +291,10 @@ jobs:
               exit 1
             fi
           done
-          # V5.2：确认已屏蔽的 Atheros ath9k 系列已被 scripts/config 关闭
+          # V5.3：确认已屏蔽的 Atheros ath9k 系列已在 .config 中被写为 not set
           for pkg in kmod-ath9k kmod-ath9k-common kmod-ath9k-htc; do
             if grep -qE "^CONFIG_PACKAGE_${pkg}=(y|m)$" .config; then
-              echo "::error::第 2 阶段已屏蔽的 ${pkg} 仍处于选中状态（scripts/config --disable 未生效），请检查 build.yml"
+              echo "::error::第 2 阶段已屏蔽的 ${pkg} 仍处于选中状态（defconfig 后直接改写 .config 未生效），请检查 build.yml"
               exit 1
             fi
           done
