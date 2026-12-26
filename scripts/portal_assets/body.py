@@ -106,13 +106,13 @@ sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgra
         <tbody>
           <tr><td><code>carrolchen-zte-zx27913x-&lt;slug&gt;-squashfs-sysupgrade.bin</code></td><td>写闪存的正式升级包（squashfs rootfs + 内核），首次刷入与日常升级都用它。</td></tr>
           <tr><td><code>carrolchen-zte-zx27913x-&lt;slug&gt;-initramfs.itb</code></td><td>内存引导包：TTL / TFTP 加载进内存运行，不写闪存，断电即恢复。</td></tr>
-          <tr><td><code>carrolchen-&lt;wifi-fttr|wifi-only|nowifi&gt;-zte-zx279133-rootfs.cpio.gz</code></td><td>按三组配置分别产出的 rootfs 归档（有 WiFi + 下联光口组 / 只有 WiFi 无下联光口组 / 无 WiFi + 无下联光口组各一份），供研究或手工打包使用。</td></tr>
-          <tr><td><code>carrolchen-&lt;wifi-fttr|wifi-only|nowifi&gt;-zte-zx279133.manifest</code></td><td>对应配置组本次构建安装的全部软件包与版本清单。</td></tr>
-          <tr><td><code>profiles.json</code></td><td>目标平台的 profile / 镜像元数据（三组配置的 7 款机型合并为一份）。</td></tr>
+          <tr><td><code>carrolchen-&lt;wifi-fttr|wifi-only|nowifi&gt;-&lt;slug&gt;-rootfs.cpio.gz</code></td><td>第 3 阶段按组内机型用 ImageBuilder 组装的 rootfs 归档（每款机型各一份），供研究或手工打包使用。</td></tr>
+          <tr><td><code>carrolchen-zte-zx27913x-&lt;slug&gt;.manifest</code></td><td>对应机型本次构建安装的全部软件包与版本清单。</td></tr>
+          <tr><td><code>profiles.json</code></td><td>目标平台的 profile / 镜像元数据（3 组配置的 7 款机型合并为一份）。</td></tr>
           <tr><td><code>carrolchen-&lt;wifi-fttr|wifi-only|nowifi&gt;-config.buildinfo</code> / <code>…-feeds.buildinfo</code> / <code>…-version.buildinfo</code></td><td>三组配置各自的 .config 摘要、feeds 版本与版本标识。</td></tr>
           <tr><td><code>sha256sums</code></td><td>全部固件、共用插件包与附件的 SHA256 校验清单（该文件没有扩展名，发布前统一重算）。</td></tr>
-          <tr><td><code>carrolchen-kmods-packages.tar.zst</code></td><td>第 2 阶段 <code>shared-plugins</code> 以 <code>all_kmods=true</code> 一次编译出的全量内核模块归档（三组固件共用一份）；解压后为 <code>packages/</code> 目录，内含全部 kmod <code>.ipk</code>。</td></tr>
-          <tr><td><code>carrolchen-plugins-packages.tar.zst</code></td><td>第 2 阶段一次编译出的全部通用插件 ipk 归档（base / packages / luci / routing / telephony 等，三组共用一份）；解压后为 <code>aarch64_cortex-a53/</code> 目录。</td></tr>
+          <tr><td><code>carrolchen-kmods-packages.tar.zst</code></td><td>第 2 阶段 <code>shared-plugins</code> 以 <code>all_kmods=true</code> 一次编译出的全量内核模块归档（三组固件共用一份）；解压后为 <code>packages/</code> 目录，内含全部 kmod <code>.ipk</code>，第 3 阶段组装时直接复用、不重新编译。</td></tr>
+          <tr><td><code>carrolchen-plugins-packages.tar.zst</code></td><td>第 2 阶段一次编译出的全部通用插件 ipk 归档（base / packages / luci / routing / telephony 等，三组共用一份）；解压后为 <code>aarch64_cortex-a53/</code> 目录，第 3 阶段组装时直接复用、不重新编译。</td></tr>
         </tbody>
       </table>
     </div>
@@ -125,7 +125,7 @@ sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgra
       <li>该命名格式后续可能会调整；本页与 <code>scripts/build_pages_site.py</code> 顶部把解析规则集中在 <code>TAG_RE</code> / <code>ASSET_RE</code> / <code>SOURCE_RE</code> 三个正则里，改命名只需改这里。</li>
     </ul>
     <h4>为什么只有 7 款机型能下载？</h4>
-    <p>本仓库按硬件能力拆分为三份配置，并由 <code>build.yml</code> 按严格三阶段执行：<strong>第 2 阶段</strong>先用 <code>configs/my_shared.config</code> 以 <code>all_kmods=true</code> 编译全部共用插件与全量 kmods（只编译一次，产物为 <code>carrolchen-kmods-packages.tar.zst</code> 与 <code>carrolchen-plugins-packages.tar.zst</code>）；<strong>第 3 阶段</strong>等共用插件编译完成后，三组配置<strong>同时并发</strong>编译各自机型固件：<code>configs/my_wifi_fttr.config</code>（有 WiFi + 下联光口组 4 款：G7615 V1 / G7615AV5 / G7615V2 / G7715V5）、<code>configs/my_wifi_only.config</code>（只有 WiFi 无下联光口组 1 款：F7615TV3）、<code>configs/my_nowifi.config</code>（无 WiFi + 无下联光口组 2 款：SG350H / F7005MV3）；<strong>第 4 阶段</strong>合并发布同一个 Release。只勾选了维护者名下实机对应的 7 个 profile，因此其余机型在表中只展示上游适配状态与文档、没有下载按钮。需要别的机型：fork 本仓库 → 按机型能力在对应的分组配置里加上 <code>CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_&lt;slug&gt;=y</code> → 在 Actions 页手动触发 <code>Build ZWRT Firmware</code>（<code>workflow_dispatch</code>）。</p>
+    <p>本仓库按硬件能力拆分为三份配置，并由 <code>build.yml</code> 按严格三阶段执行：<strong>第 2 阶段</strong>先用 <code>configs/my_shared.config</code> 以 <code>all_kmods=true</code> + ImageBuilder 一次编译全部共用插件、全量 kmods 与镜像工装（只编译一次，插件产物为 <code>carrolchen-kmods-packages.tar.zst</code> 与 <code>carrolchen-plugins-packages.tar.zst</code>）；<strong>第 3 阶段</strong>等第 2 阶段完成后，三组配置<strong>同时并发</strong>，解包 ImageBuilder 工装并把第 2 阶段已编好的 ipk 放入其中，按组内机型逐个组装各自固件（不再重复编包）：<code>configs/my_wifi_fttr.config</code>（有 WiFi + 下联光口组 4 款：G7615 V1 / G7615AV5 / G7615V2 / G7715V5）、<code>configs/my_wifi_only.config</code>（只有 WiFi 无下联光口组 1 款：F7615TV3）、<code>configs/my_nowifi.config</code>（无 WiFi + 无下联光口组 2 款：SG350H / F7005MV3）；<strong>第 4 阶段</strong>合并发布同一个 Release。只勾选了维护者名下实机对应的 7 个 profile，因此其余机型在表中只展示上游适配状态与文档、没有下载按钮。需要别的机型：fork 本仓库 → 按机型能力在对应的分组配置里加上 <code>CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_&lt;slug&gt;=y</code> → 在 Actions 页手动触发 <code>Build ZWRT Firmware</code>（<code>workflow_dispatch</code>）。</p>
   </div>
 </div>
 
