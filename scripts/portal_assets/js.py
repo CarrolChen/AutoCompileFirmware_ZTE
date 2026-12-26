@@ -90,7 +90,8 @@ JS = r"""
     profiles: { label: 'profiles.json', hint: '目标平台 profile / 镜像元数据。' },
     buildinfo: { label: '构建信息（.buildinfo）', hint: '本次实际生效的 CONFIG_* 配置摘要、feeds 或版本标识。' },
     rootfs: { label: 'rootfs 归档（rootfs.cpio.gz）', hint: '各机型共用的根文件系统归档，供研究或手工打包使用。' },
-    kmods: { label: '全量内核模块归档（kmods）', hint: '仅当触发 workflow 时勾选 all_kmods=true 才会产出。' },
+    kmods: { label: '全量内核模块归档（kmods）', hint: '第 2 阶段 shared-plugins 以 all_kmods=true 一次编译产出，三组固件共用一份。' },
+    plugins: { label: '共用插件包归档（plugins）', hint: '第 2 阶段 shared-plugins 一次编译出的全部通用插件 ipk，三组固件共用一份。' },
     other: { label: '其他附件', hint: 'Release 附件。' }
   };
   var ASSET_GROUPS = [
@@ -98,7 +99,8 @@ JS = r"""
     { id: 'initramfs', title: '内存引导包 · initramfs.itb（TTL / TFTP 内存启动，不写闪存）' },
     { id: 'rootfs', title: 'rootfs 归档' },
     { id: 'meta', title: '构建元数据与校验' },
-    { id: 'kmods', title: '内核模块归档（all_kmods 构建时才有）' },
+    { id: 'plugins', title: '共用插件包归档（第 2 阶段 all_kmods 构建产出，三组共用）' },
+    { id: 'kmods', title: '全量内核模块归档（第 2 阶段产出，三组共用）' },
     { id: 'other', title: '其他附件' }
   ];
 
@@ -120,7 +122,7 @@ JS = r"""
     var upc = st.upstream_status_counts || {};
     var unowned = Math.max(0, (st.total_devices || 0) - (st.owned_devices || 0));
     $('#topNotice').innerHTML =
-      '<strong>个人自用构建说明：</strong>本仓库固件由维护者 ' + esc(m.maintainer) + ' 按 <a href="' + esc(m.config_file_url) + '" target="_blank" rel="noopener"><code>' + esc(m.config_file) + '</code></a> 云编译，只为<strong>名下的 ' + (st.owned_devices || 0) + ' 款实机</strong>产出固件；表中其余 ' + unowned + ' 款 ZWRT 支持机型标注为「未持有 · 未实机验证」，仅展示上游 ' + esc(m.upstream_repo) + ' 的适配状态与刷机文档，本仓库暂无它们的构建产物。' +
+      '<strong>个人自用构建说明：</strong>本仓库固件由维护者 ' + esc(m.maintainer) + ' 按硬件能力拆分为 3 组配置（<a href="' + esc(m.config_file_url) + '" target="_blank" rel="noopener"><code>configs/</code></a> 目录下的 <code>my_wifi_fttr / my_wifi_only / my_nowifi</code>）云编译，只为<strong>名下的 ' + (st.owned_devices || 0) + ' 款实机</strong>产出固件；表中其余 ' + unowned + ' 款 ZWRT 支持机型标注为「未持有 · 未实机验证」，仅展示上游 ' + esc(m.upstream_repo) + ' 的适配状态与刷机文档，本仓库暂无它们的构建产物。' +
       '机型清单与「上游适配状态」取自上游 README（🟢 已验证 ' + (upc.verified || 0) + ' · 🟡 部分可用 ' + (upc.partial || 0) + ' · 🔵 测试中 ' + (upc.testing || 0) + ' · 🧪 仅内存版 ' + (upc.ram_only || 0) + '）——“上游已验证”是上游社区的结论，不代表维护者持有真机；只有带 <span class="badge b-ok">★ 我的实机</span> 徽章的才是维护者手里的机器。' +
       '刷机有风险：动手前请先读 <a href="' + esc(m.upstream_flashing_doc) + '" target="_blank" rel="noopener">上游刷机安全须知</a>，TTL 严禁接 VCC，严禁擦写原厂校准分区。';
   }
