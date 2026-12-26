@@ -1,9 +1,10 @@
 # ============================================================
 # ZWRT 固件云编译（sync工作流）
-# 版本：Beta V1.3
-# 更新日期：2026-12-19
-# 机型：star_sg350h
+# 版本：Beta V1.4
+# 更新日期：2026-12-26
+# 机型：多机型 7 款（透传 configs/my.config）
 # 作者：CarrolChen
+# V1.4 变更：调用 build.yml 时 all_kmods 默认 true，上游同步触发的构建也产出全量 kmods 归档
 # ============================================================
 name: Sync ZWRT Source
 
@@ -79,4 +80,4 @@ jobs:
     with:
       config_file: "configs/my.config"
       enable_ccache: true
-      all_kmods: false
+      all_kmods: true

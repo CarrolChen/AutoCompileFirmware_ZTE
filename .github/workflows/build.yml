@@ -1,8 +1,8 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V2.3
+# 版本：Beta V2.4
 # 更新日期：2026-12-26
-# 机型：六机型共用（Multi-Profile）
+# 机型：七机型共用（Multi-Profile）
 # 作者：CarrolChen
 # V1.4 新增：追加 kenzok8（openwrt-packages + small-package）插件源
 # V1.5 修复：dl 清理仅处理顶层文件，避免误删 dl/go-mod-cache 中小于 1KB 的 Go 源码；
@@ -20,6 +20,7 @@
 #           改为浅克隆到 package/custom/ 作为本地包，并将 luci-theme-smartisan 加入关键包校验
 # V2.3 新增：发布附件文件名前缀改为 carrolchen-（Collect artifacts 步骤把 OpenWrt 原生 zwrt- 文件名改名，
 #           并同步改写 sha256sums / profiles.json 中的文件名；固件内部版本标识仍为 ZWRT，Release tag 命名不变）
+# V2.4 变更：all_kmods 默认改为 true（全量 kmod 归档随每次发布产出）；Collect artifacts 为 kmods 归档追加 sha256 校验行。
 # ============================================================
 name: Build ZWRT Firmware
 
@@ -35,9 +36,9 @@ on:
         type: boolean
         default: true
       all_kmods:
-        description: "打包全部 kmod 模块（默认关闭；全量扫描会选中内核不支持的隐藏模块，易编译失败）"
+        description: "打包全部 kmod 模块为 carrolchen-kmods-packages.tar.zst（默认开启；全量构建耗时更长）"
         type: boolean
-        default: false
+        default: true
   # 定时同步已拆到 sync.yml，本工作流不再挂 schedule
   workflow_call:
     inputs:
@@ -49,7 +50,7 @@ on:
         default: true
       all_kmods:
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
@@ -249,7 +250,7 @@ jobs:
           find zwrt/bin/targets/zte/zx279133 -maxdepth 1 -type f -exec cp -v {} release/ \;
           if [ "${ALL_KMODS}" = "true" ]; then
             if [ ! -d zwrt/bin/targets/zte/zx279133/packages ]; then
-              echo "::error::已勾选全量 kmod，但产物目录里没有 packages/"
+              echo "::error::已开启全量 kmod，但产物目录里没有 packages/"
               exit 1
             fi
             tar -C zwrt/bin/targets/zte/zx279133 -cf - packages \
@@ -268,6 +269,12 @@ jobs:
             b="$(basename "$f")"
             mv -v "$f" "release/carrolchen-${b#zwrt-}"
           done
+
+          # 全量 kmods 归档是 Collect 阶段新生成的，OpenWrt 原生 sha256sums 不包含它，这里补一条校验记录
+          if [ -f release/carrolchen-kmods-packages.tar.zst ] && [ -f release/sha256sums ]; then
+            (cd release && sha256sum carrolchen-kmods-packages.tar.zst >> sha256sums)
+            echo "Appended kmods archive checksum to release/sha256sums"
+          fi
           shopt -u nullglob
 
           # 校验清单与 profiles.json 里记录的文件名同步改写
