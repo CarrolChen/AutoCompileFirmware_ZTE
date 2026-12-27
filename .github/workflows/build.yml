@@ -290,7 +290,7 @@ jobs:
                   elif line == "endmenu":
                       if inside:
                           inside.pop()
-                  elif any(inside) and line.startswith("config PACKAGE_kmod-"):
+                  elif any(inside) and (line.startswith("config PACKAGE_kmod-") or line.startswith("menuconfig PACKAGE_kmod-")):
                       pkg = line.split("PACKAGE_", 1)[1].strip()
                       if pkg not in keep:
                           masked.add(pkg)
