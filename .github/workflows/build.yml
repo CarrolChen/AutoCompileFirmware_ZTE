@@ -1,6 +1,6 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V5.5
+# 版本：Beta V5.6
 # 更新日期：2026-12-27
 # 机型：7 款实机按硬件能力分为 3 组，由同一工作流按严格三阶段执行：
 #   第 1 阶段 prepare      ：sync.yml 检测到上游有推送后调用本工作流；prepare 锁定上游 next
@@ -49,6 +49,9 @@
 #      生成 squashfs-sysupgrade.bin；再用 scripts/build_initramfs_itb.sh 复用预编译内核与 rootfs 生成 initramfs.itb；
 #   3) 第 3 阶段不重新编译任何软件包或内核，3 组并发、每组内按机型出各自固件（共 7 款，不是 3 个固件）；
 #   4) 第 4 阶段 publish 校验 7 款机型的 sysupgrade + initramfs，并与第 2 阶段插件包合并发布同一个 Release。
+# V5.6 变更（2026-12-27）：第 2 阶段 make defconfig 后自动枚举 tmp/.config-package.in 的 Wireless Drivers 子菜单，
+#   屏蔽除 MT7915/MT7916 所需驱动外的全部其它 Wi-Fi 驱动 kmod；白名单为 cfg80211/mac80211、mt76-core/mt76-connac、
+#   mt7915e/mt7915-firmware/mt7916-firmware；另为实机 G7715V5（QCN9224）profile 保留 kmod-ath / kmod-qcom-qmi-helpers / kmod-ath12k。
 # V5.5 变更（2026-12-27）：在 V5.4 基础上将 Broadcom b43（kmod-b43）加入 defconfig 后强制屏蔽列表
 #   （b43/bus.c 调用的 bcma_block_read/write、ssb_block_read/write 在当前内核 7.3.10 中已不存在，编译报 implicit declaration），并继续断言校验。
 # V5.4 变更（2026-12-27）：在 V5.3 基础上将 Atheros carl9170（kmod-carl9170）加入 defconfig 后强制屏蔽列表
@@ -261,11 +264,52 @@ jobs:
           echo "CONFIG_ALL_KMODS=y" >> zwrt/.config
           cd zwrt
           make defconfig
-          # V5.5：make defconfig 会按 CONFIG_ALL_KMODS=y 的默认值重新选中全部 kmod，
-          # 仅写在 my_shared.config 里的 not set 会被覆盖；这里在 defconfig 后直接改写 .config 强制关闭
-          # Atheros ath9k 系列、carl9170 与 Broadcom b43（OpenWrt 的 scripts/config 是目录，scripts/config/conf 不支持 --disable）。
+          # V5.6：make defconfig 会按 CONFIG_ALL_KMODS=y 的默认值重新选中全部 kmod，仅写配置里的 not set 会被覆盖。
+          # 无线驱动策略：保留 MT7915/MT7916 所需白名单（及实机 G7715V5 必需的 ath12k 链路），其余 Wi-Fi 驱动全部屏蔽。
+          # 白名单说明：
+          #   - 核心栈 kmod-cfg80211 / kmod-mac80211
+          #   - MT7915/MT7916：kmod-mt76-core / kmod-mt76-connac / kmod-mt7915e / kmod-mt7915-firmware / kmod-mt7916-firmware
+          #   - G7715V5（QCN9224）例外：kmod-ath / kmod-qcom-qmi-helpers / kmod-ath12k（否则第 3 阶段 wifi_fttr 组装会因缺包失败）
+          KEEP_WIFI_KMODS="kmod-cfg80211 kmod-mac80211 kmod-mt76-core kmod-mt76-connac kmod-mt7915e kmod-mt7915-firmware kmod-mt7916-firmware kmod-ath kmod-qcom-qmi-helpers kmod-ath12k"
+          if [ ! -f tmp/.config-package.in ]; then
+            echo "::error::缺少 tmp/.config-package.in，无法枚举 Wireless Drivers 子菜单"
+            exit 1
+          fi
+          MASKED_WIFI_KMODS=$(KEEP_WIFI_KMODS="${KEEP_WIFI_KMODS}" python3 - <<'PY'
+          import os
+          import sys
+
+          keep = set(os.environ["KEEP_WIFI_KMODS"].split())
+          masked = set()
+          inside = []
+          with open("tmp/.config-package.in", encoding="utf-8") as f:
+              for raw in f:
+                  line = raw.strip()
+                  if line.startswith("menu "):
+                      inside.append(any(inside) or line == 'menu "Wireless Drivers"')
+                  elif line == "endmenu":
+                      if inside:
+                          inside.pop()
+                  elif any(inside) and line.startswith("config PACKAGE_kmod-"):
+                      pkg = line.split("PACKAGE_", 1)[1].strip()
+                      if pkg not in keep:
+                          masked.add(pkg)
+
+          probe_missing = sorted(p for p in ("kmod-ath9k", "kmod-b43", "kmod-iwlwifi") if p not in masked)
+          if probe_missing:
+              sys.stderr.write("Wireless Drivers 子菜单解析异常，未发现预期屏蔽包: " + " ".join(probe_missing) + "\n")
+              raise SystemExit(1)
+          if len(masked) < 50:
+              sys.stderr.write(f"Wireless Drivers 子菜单解析数量异常: {len(masked)}\n")
+              raise SystemExit(1)
+          print(" ".join(sorted(masked)))
+          PY
+          )
           MASKED_KMODS="kmod-ath9k kmod-ath9k-common kmod-ath9k-htc kmod-carl9170 kmod-b43"
-          for pkg in ${MASKED_KMODS}; do
+          ALL_MASKED_KMODS=$(printf '%s\n' ${MASKED_KMODS} ${MASKED_WIFI_KMODS} | sort -u | tr '\n' ' ')
+          echo "将在 defconfig 后屏蔽 $(printf '%s\n' ${ALL_MASKED_KMODS} | wc -w) 个无线驱动 kmod（含历史已知问题包）："
+          printf '%s\n' ${MASKED_WIFI_KMODS} | tr ' ' '\n' | sort
+          for pkg in ${ALL_MASKED_KMODS}; do
             sed -i -e "/^CONFIG_PACKAGE_${pkg}=/d" -e "/^# CONFIG_PACKAGE_${pkg} is not set$/d" .config
             printf '# CONFIG_PACKAGE_%s is not set\n' "${pkg}" >> .config
           done
@@ -296,8 +340,15 @@ jobs:
               exit 1
             fi
           done
-          # V5.5：确认 MASKED_KMODS 中的全部屏蔽包已在 .config 中被写为 not set
-          for pkg in ${MASKED_KMODS}; do
+          # V5.6：确认白名单中的无线核心栈、MT7915/MT7916 驱动及 G7715V5 例外链路仍然被选中
+          for pkg in ${KEEP_WIFI_KMODS}; do
+            if ! grep -qE "^CONFIG_PACKAGE_${pkg}=(y|m)$" .config; then
+              echo "::error::白名单无线驱动 ${pkg} 在 defconfig 后未被选中，请检查 .config 或 Wireless Drivers 屏蔽逻辑是否误伤"
+              exit 1
+            fi
+          done
+          # V5.6：确认全部被屏蔽的无线驱动 kmod（动态枚举 + 历史问题包）已写为 not set
+          for pkg in ${ALL_MASKED_KMODS}; do
             if grep -qE "^CONFIG_PACKAGE_${pkg}=(y|m)$" .config; then
               echo "::error::第 2 阶段已屏蔽的 ${pkg} 仍处于选中状态（defconfig 后直接改写 .config 未生效），请检查 build.yml"
               exit 1
