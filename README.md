@@ -6,7 +6,7 @@
 [![Downloads Portal](https://img.shields.io/badge/portal-carrolchen.github.io%2FAutoCompileFirmware__ZTE-2ea44f)](https://carrolchen.github.io/AutoCompileFirmware_ZTE/)
 [![Release](https://img.shields.io/github/v/release/CarrolChen/AutoCompileFirmware_ZTE?label=latest%20release)](https://github.com/CarrolChen/AutoCompileFirmware_ZTE/releases)
 
-基于 [fxfall/ZWRT](https://github.com/fxfall/ZWRT)（`next` 分支）的 **GitHub Actions 云编译仓库**：按硬件能力将 7 款自持中兴 / 星网锐捷 ZX27913x 光猫与路由器拆成 **3 组配置**，严格按「同步检测 → 共用插件与 ImageBuilder 工装编译（`all_kmods=true`，`make defconfig` 后强制屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动）→ 3 组矩阵并发复用预编译 ipk 逐机型组装固件（不重复编包）→ 合并发布」执行，并提供数据内嵌的 **GitHub Pages 固件下载门户**（当前 Beta V5.6）。
+基于 [fxfall/ZWRT](https://github.com/fxfall/ZWRT)（`next` 分支）的 **GitHub Actions 云编译仓库**：按硬件能力将 7 款自持中兴 / 星网锐捷 ZX27913x 光猫与路由器拆成 **3 组配置**，严格按「同步检测 → 共用插件与 ImageBuilder 工装编译（`all_kmods=true`，`make defconfig` 后强制屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动）→ 3 组矩阵并发复用预编译 ipk 逐机型组装固件（不重复编包）→ 合并发布」执行，并提供数据内嵌的 **GitHub Pages 固件下载门户**（当前 Beta V5.7）。
 
 > 本项目是**个人自用配置与自动化脚本**，供同样持有 ZX279131 / ZX279132 / ZX279133 平台设备的同学参考。刷机有风险，相关风险与后果请自行评估。
 
@@ -88,7 +88,7 @@ flowchart TD
 AutoCompileFirmware_ZTE/
 ├── .github/
 │   └── workflows/
-│       ├── build.yml          # Build ZWRT Firmware：prepare → shared-plugins → 3 组并发 ImageBuilder 组装 → publish（Beta V5.6）
+│       ├── build.yml          # Build ZWRT Firmware：prepare → shared-plugins → 3 组并发 ImageBuilder 组装 → publish（Beta V5.7）
 │       ├── sync.yml           # Sync ZWRT Source：每 4h 检查上游，有更新才调用一次 build.yml（Beta V1.7）
 │       └── pages.yml          # Deploy Pages Portal：生成并部署下载门户
 ├── configs/
@@ -160,7 +160,7 @@ AutoCompileFirmware_ZTE/
 
 ## 6. 工作流说明
 
-### 6.1 `build.yml` — Build ZWRT Firmware（Beta V5.6）
+### 6.1 `build.yml` — Build ZWRT Firmware（Beta V5.7）
 
 - **触发方式**：仅 `workflow_dispatch`（手动）与 `workflow_call`（被 `sync.yml` 调用）。普通 `push` 不会触发编译。
 - **并发控制**：工作流级 `concurrency.group = zwrt-firmware-build`，`cancel-in-progress: false`，同一时刻只跑一套编译，后来的触发排队等待，避免多组矩阵撞车。
@@ -288,7 +288,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 
 ## 8. 固件配置（3 份分组配置 + 1 份共用插件配置）
 
-- **当前版本**：Beta V5.6（2026-12-27），采用「1 份共用插件 + ImageBuilder 工装配置 + 3 份分组固件配置」；第 3 阶段不再重复编包，只做 ImageBuilder 镜像组装。V5.6 在 `make defconfig` 后解析 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单，动态屏蔽白名单外的全部其它 Wi-Fi 驱动 kmod（含历史不兼容的 ath9k、carl9170、b43 等），仅保留无线核心栈、MT7915/MT7916 驱动及 G7715V5（QCN9224）必需的 ath12k 链路（仅写配置文件会被 `CONFIG_ALL_KMODS=y` 的 defconfig 默认值覆盖；OpenWrt 的 `scripts/config` 是目录，改用 `sed` 改写 `.config`）。
+- **当前版本**：Beta V5.7（2026-12-27），采用「1 份共用插件 + ImageBuilder 工装配置 + 3 份分组固件配置」；第 3 阶段不再重复编包，只做 ImageBuilder 镜像组装。V5.7 复核历史 5 次进入第 2 阶段编译日志，失败均源自 ath9k / carl9170 / b43，与 G7715V5 依赖的 `kmod-ath`、`kmod-qcom-qmi-helpers`、`kmod-ath12k` 无关，三个驱动及其传递依赖继续全部保留、不剔除。V5.6 在 `make defconfig` 后解析 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单，动态屏蔽白名单外的全部其它 Wi-Fi 驱动 kmod（含历史不兼容的 ath9k、carl9170、b43 等），仅保留无线核心栈、MT7915/MT7916 驱动及 G7715V5（QCN9224）必需的 ath12k 链路（仅写配置文件会被 `CONFIG_ALL_KMODS=y` 的 defconfig 默认值覆盖；OpenWrt 的 `scripts/config` 是目录，改用 `sed` 改写 `.config`）。
 - **目标平台**：均为 `CONFIG_TARGET_zte=y`、`CONFIG_TARGET_zte_zx279133=y`，开启 `CONFIG_TARGET_MULTI_PROFILE=y` 与 `CONFIG_TARGET_PER_DEVICE_ROOTFS=y`。
 
 | 配置文件 | 用途 / 分组 | 编译机型（实机 profile） | 数量 | 包选择策略 |
@@ -310,6 +310,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
   - `CONFIG_DEVEL=y` 与 `CONFIG_CCACHE=y` 必须成对出现；工作流在 `enable_ccache=true` 时还会自动追加；
   - 全量 kmod 能力依赖（四份配置均保留）：`CONFIG_DRIVER_11AC_SUPPORT=y`、`CONFIG_DRIVER_11AX_SUPPORT=y`、`CONFIG_DRIVER_11BE_SUPPORT=y`、`CONFIG_USE_RFKILL=y`、`CONFIG_KERNEL_XDP_SOCKETS=y`；
   - **只有 `my_shared.config`** 包含 `CONFIG_ALL_KMODS=y`，且工作流第 2 阶段还会再次强制追加；任何分组配置出现 `CONFIG_ALL_KMODS=y` 都会在第 3 阶段被直接拦截；
+  - **V5.7 G7715V5 依赖链确认保留**：复核 `51962843166`、`52000649861`、`52024927854`、`52057720445`、`52077767083` 五次实际编译日志，失败原因分别为 `ath9k/gpio.c`、`carl9170/debug.c`、`b43/bus.c`，均与 G7715V5 依赖无关；最近一次 `52077767083` 在 `b43` 失败前已完成 `ath12k.o` 与 `ath.o` 链接。`kmod-ath`、`kmod-qcom-qmi-helpers`、`kmod-ath12k` 继续全部保留在白名单中，不剔除；`kmod-ath12k` 的传递依赖 `kmod-qrtr-mhi`、`kmod-qrtr`、`kmod-mhi-bus`、`kmod-mhi-pci-generic` 位于 `Network Support` / `Other modules` 子菜单，不在 `Wireless Drivers` 动态屏蔽范围内。
   - **V5.6 全量 kmod 无线驱动统一屏蔽**：`my_shared.config` 中保留历史已知问题包的显式 not set（ath9k 系列、carl9170、b43），但 `make defconfig` 会按 `CONFIG_ALL_KMODS=y` 默认值重新选中全部 kmod；实际由 `build.yml` 在 `make defconfig` 后解析 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单，枚举全部无线驱动 kmod，将白名单外全部包用 `sed` 写成 `# ... is not set`，并校验黑名单未选中、白名单仍选中。白名单：`kmod-cfg80211`、`kmod-mac80211`、`kmod-mt76-core`、`kmod-mt76-connac`、`kmod-mt7915e`、`kmod-mt7915-firmware`、`kmod-mt7916-firmware`；另因实机 G7715V5（QCN9224）profile 显式依赖，额外保留 `kmod-ath`、`kmod-qcom-qmi-helpers`、`kmod-ath12k`。其中 ath9k 的 `gpio.c`、carl9170 的 `debug.c`、b43 的 `bus.c` 已确认与内核 7.3.10 不兼容；屏蔽其它无关 Wi-Fi 驱动可避免同类失败；
   - 主题与仪表盘依赖的第三方源只在 `build.yml` 第 2 阶段准备（第 3 阶段只做 ImageBuilder 镜像组装，不克隆/不跑 feeds），因此单独把配置文件拿到原生 OpenWrt 编译会缺少对应包。
 - **调整分组 / 增删插件**：修改对应分组配置的 `CONFIG_TARGET_DEVICE_...` 与包选择；改动后确保同一机型只出现在一份分组配置中，并把新增插件同步到 `configs/my_shared.config`（保证第 2 阶段也会编译它），同时检查 `build.yml` 中矩阵的 `extra_critical_pkgs` 是否仍匹配（例如从 `wifi-fttr` 组移除 FTTR 插件后，应同步去掉 `luci-app-zte-fttr` 的强制校验）。
