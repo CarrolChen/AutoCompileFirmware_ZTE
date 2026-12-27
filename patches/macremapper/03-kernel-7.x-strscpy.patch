@@ -1,0 +1,31 @@
+--- a/kernelmod/mrm_rcdb.c
++++ b/kernelmod/mrm_rcdb.c
+@@ -175,7 +175,7 @@ mrm_rcdb_insert_filter( const char * const name) {
+   /* initialize it */
+   memset(rv, 0, sizeof(*rv));
+   INIT_LIST_HEAD(&rv->list);
+-  strncpy(rv->conf.name, name, sizeof(rv->conf.name));
++  strscpy(rv->conf.name, name, sizeof(rv->conf.name));
+ 
+   /* add it to the list */
+   list_add_rcu(&rv->list, &_filter_list);
+--- a/kernelmod/mrm_runconf.c
++++ b/kernelmod/mrm_runconf.c
+@@ -15,7 +15,8 @@
+ #include <linux/ip.h>
+ #include <linux/ipv6.h>
+ #include <linux/udp.h>
+ #include <linux/tcp.h>
++#include <linux/string.h>
+ 
+ 
+ 
+@@ -276,7 +277,7 @@ mrm_get_remap_entry( struct mrm_remap_entry * const e) {
+   r = mrm_rcdb_lookup_remap_entry_by_macaddr(e->match_macaddr);
+   if (r == NULL) return -EINVAL; /* remap entry not found */
+ 
+-  strncpy(e->filter_name, r->filter->conf.name, sizeof(e->filter_name));
++  strscpy_pad(e->filter_name, r->filter->conf.name, sizeof(e->filter_name));
+ 
+   for (i = 0; i < r-> replace_count; ++i) {
+     memcpy(e->replace[i].macaddr, r->replace[i].macaddr, sizeof(r->replace[i].macaddr));
