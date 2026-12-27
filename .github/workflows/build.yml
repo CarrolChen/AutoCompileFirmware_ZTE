@@ -1,7 +1,7 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V5.7
-# 更新日期：2026-12-27
+# 版本：Beta V5.8
+# 更新日期：2026-12-28
 # 机型：7 款实机按硬件能力分为 3 组，由同一工作流按严格三阶段执行：
 #   第 1 阶段 prepare      ：sync.yml 检测到上游有推送后调用本工作流；prepare 锁定上游 next
 #                            的完整 SHA、短 SHA 与 Release tag，后续阶段共用同一提交；
@@ -49,6 +49,10 @@
 #      生成 squashfs-sysupgrade.bin；再用 scripts/build_initramfs_itb.sh 复用预编译内核与 rootfs 生成 initramfs.itb；
 #   3) 第 3 阶段不重新编译任何软件包或内核，3 组并发、每组内按机型出各自固件（共 7 款，不是 3 个固件）；
 #   4) 第 4 阶段 publish 校验 7 款机型的 sysupgrade + initramfs，并与第 2 阶段插件包合并发布同一个 Release。
+# V5.8 修复（2026-12-28）：全量 kmod 拉入的 macremapper（macremapper-1.1.0）在 Linux 7.3.10 下
+#   mrm_rcdb.c 报 strncpy 隐式声明失败；在 Update & install feeds 后注入
+#   patches/macremapper/03-kernel-7.x-strscpy.patch，将 mrm_rcdb.c 的 strncpy 改为 strscpy，
+#   mrm_runconf.c 显式引入 <linux/string.h> 并把 strncpy 改为 strscpy_pad；全量 kmod 与无线白名单策略不变。
 # V5.7 确认（2026-12-27）：复核历史 5 次进入第 2 阶段的编译日志，失败均为 ath9k / carl9170 / b43，与实机 G7715V5
 #   依赖的 kmod-ath / kmod-qcom-qmi-helpers / kmod-ath12k 无关；三者继续保留在 Wireless Drivers 白名单中，不剔除。
 #   其传递依赖 kmod-qrtr-mhi / kmod-qrtr / kmod-mhi-bus / kmod-mhi-pci-generic 位于其它子菜单，不受动态屏蔽影响。
@@ -226,6 +230,23 @@ jobs:
           ./scripts/feeds install -a
           # kenzok8 small 源的 openwrt-natmap 实际声明 Package/natmap，与官方 packages 源重名，会导致 natmap 的 Kconfig 递归依赖被丢弃
           rm -rf package/feeds/small/openwrt-natmap package/feeds/small/luci-app-natmap
+
+      - name: Patch macremapper for Linux 7.3 (strncpy -> strscpy)
+        working-directory: zwrt
+        run: |
+          set -euo pipefail
+          PATCH_SRC="../patches/macremapper/03-kernel-7.x-strscpy.patch"
+          PATCH_DIR="feeds/packages/kernel/macremapper/patches"
+          if [ ! -f "${PATCH_SRC}" ]; then
+            echo "::error::缺少 macremapper 兼容补丁 ${PATCH_SRC}"
+            exit 1
+          fi
+          if [ ! -d "${PATCH_DIR}" ]; then
+            echo "::error::未找到 macremapper 包目录 ${PATCH_DIR}"
+            exit 1
+          fi
+          install -m 0644 "${PATCH_SRC}" "${PATCH_DIR}/03-kernel-7.x-strscpy.patch"
+          echo "已注入 macremapper Linux 7.3 兼容补丁（strncpy -> strscpy/strscpy_pad）"
 
       - name: Patch LuCI menu conflict (Vantage dashboard vs Maofan home)
         working-directory: zwrt
