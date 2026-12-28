@@ -6,9 +6,9 @@
 [![Downloads Portal](https://img.shields.io/badge/portal-carrolchen.github.io%2FAutoCompileFirmware__ZTE-2ea44f)](https://carrolchen.github.io/AutoCompileFirmware_ZTE/)
 [![Release](https://img.shields.io/github/v/release/CarrolChen/AutoCompileFirmware_ZTE?label=latest%20release)](https://github.com/CarrolChen/AutoCompileFirmware_ZTE/releases)
 
-基于 [fxfall/ZWRT](https://github.com/fxfall/ZWRT)（`next` 分支）的 **GitHub Actions 云编译仓库**：按硬件能力将 7 款自持中兴 / 星网锐捷 ZX27913x 光猫与路由器拆成 **3 组配置**，严格按「同步检测 → 共用插件与 ImageBuilder 工装编译（`all_kmods=true`，`make defconfig` 后强制屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动）→ 3 组矩阵并发复用预编译 ipk 逐机型组装固件（不重复编包）→ 合并发布」执行，并提供数据内嵌的 **GitHub Pages 固件下载门户**（当前 Beta V5.9）。
+基于 [fxfall/ZWRT](https://github.com/fxfall/ZWRT)（`next` 分支）的 **GitHub Actions 云编译仓库**：按硬件能力将 7 款自持中兴 / 星网锐捷 ZX279132 / ZX279133 光猫与路由器拆成 **3 组配置**，严格按「同步检测 → 共用插件与 ImageBuilder 封装编译（`all_kmods=true`，`make defconfig` 后强制屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动）→ 3 组矩阵并发复用预编译 ipk 逐机型组装固件（不重复编包）→ 合并发布」执行，并提供数据内嵌的 **GitHub Pages 固件下载门户**（当前 Beta V5.9）。
 
-> 本项目是**个人自用配置与自动化脚本**，供同样持有 ZX279131 / ZX279132 / ZX279133 平台设备的同学参考。刷机有风险，相关风险与后果请自行评估。
+> 本项目是**个人自用配置与自动化脚本**，供同样持有 ZX279132 / ZX279133 平台设备的同学参考。刷机有风险，相关风险与后果请自行评估。
 
 ---
 
@@ -23,7 +23,7 @@
 - [7. 命名规范（Release / Tag / 附件）](#7-命名规范release--tag--附件)
 - [8. 固件配置（3 份分组配置 + 1 份共用插件配置）](#8-固件配置3-份分组配置--1-份共用插件配置)
 - [9. 机型注册表（configs/devices.json）](#9-机型注册表configsdevicesjson)
-- [10. 支持的 35 款机型与适配状态](#10-支持的-35-款机型与适配状态)
+- [10. 支持的 34 款机型与适配状态](#10-支持的-34-款机型与适配状态)
 - [11. 下载门户（GitHub Pages）](#11-下载门户github-pages)
 - [12. 二次开发与 Fork 指南](#12-二次开发与-fork-指南)
 - [13. 故障排查与已知约束](#13-故障排查与已知约束)
@@ -36,16 +36,16 @@
 
 | 能力 | 说明 |
 | --- | --- |
-| 严格三阶段构建 | `sync.yml` 检测上游有推送后只调用一次 `build.yml`：**第 2 阶段** `shared-plugins` 固定 `CONFIG_ALL_KMODS=y`（`make defconfig` 后直接改写 `.config` 强制屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动）一次编译全部共用插件、全量 kmods 与 ImageBuilder 工装；**第 3 阶段** `needs: [prepare, shared-plugins]` 等待成功后，用 `strategy.matrix` 让 3 组配置**同时并发**组装；**第 4 阶段** `publish` 合并发布 |
-| 三组硬件能力配置 | `my_wifi_fttr.config`（有 WiFi + 下联光口，4 款）、`my_wifi_only.config`（只有 WiFi 无下联光口，1 款）、`my_nowifi.config`（无 WiFi + 无下联光口，2 款）；`my_shared.config`（7 款 profile 全集，供第 2 阶段编译共用插件、内核与 ImageBuilder 工装） |
+| 严格三阶段构建 | `sync.yml` 检测上游有推送后只调用一次 `build.yml`：**第 2 阶段** `shared-plugins` 固定 `CONFIG_ALL_KMODS=y`（`make defconfig` 后直接改写 `.config` 强制屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动）一次编译全部共用插件、全量 kmods 与 ImageBuilder 封装；**第 3 阶段** `needs: [prepare, shared-plugins]` 等待成功后，用 `strategy.matrix` 让 3 组配置**同时并发**组装；**第 4 阶段** `publish` 合并发布 |
+| 三组硬件能力配置 | `my_wifi_fttr.config`（有 WiFi + 下联光口，4 款）、`my_wifi_only.config`（只有 WiFi 无下联光口，1 款）、`my_nowifi.config`（无 WiFi + 无下联光口，2 款）；`my_shared.config`（7 款 profile 全集，供第 2 阶段编译共用插件、内核与 ImageBuilder 封装） |
 | 每组按机型出固件 | 第 3 阶段不是只出 3 个固件，而是 3 个分组 job 各自按组内机型逐个执行 ImageBuilder `make image PROFILE=<机型>`，对应生成 `squashfs-sysupgrade.bin` 与 `initramfs.itb`；7 款实机共 7 套固件合并到同一个 Release |
-| 共用插件与内核只编一次 | 第 2 阶段以 `configs/my_shared.config`（全 7 款 profile + 291 条 `CONFIG_PACKAGE_*=y`（含 2 个编译选项，实际包 289 个）+ `CONFIG_ALL_KMODS=y` + `make defconfig` 后按 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单动态屏蔽非白名单 Wi-Fi 驱动 kmod（白名单见 6.1）+ `CONFIG_IB=y`）执行 `prepare → target/compile → package/compile → target/install`，产出 `carrolchen-imagebuilder.tar.zst`（镜像工装）、`carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`；第 3 阶段只解包工装并装入这些预编译 ipk，**不克隆 ZWRT、不跑 feeds、不执行 `make world`、不重复编包** |
-| ImageBuilder 镜像工装 | 第 2 阶段打开 `CONFIG_IB=y`（关闭 `IB_STANDALONE`）与分离 XZ initramfs，`target/install` 产出含预编译内核/DTB/host 工具的 ImageBuilder；第 3 阶段用 `scripts/build_initramfs_itb.sh` 直接复用预编译内核 + 每机型 rootfs 组装 `initramfs.itb`，不重编内核 |
+| 共用插件与内核只编一次 | 第 2 阶段以 `configs/my_shared.config`（全 7 款 profile + 291 条 `CONFIG_PACKAGE_*=y`（含 2 个编译选项，实际包 289 个）+ `CONFIG_ALL_KMODS=y` + `make defconfig` 后按 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单动态屏蔽非白名单 Wi-Fi 驱动 kmod（白名单见 6.1）+ `CONFIG_IB=y`）执行 `prepare → target/compile → package/compile → target/install`，产出 `carrolchen-imagebuilder.tar.zst`（镜像封装）、`carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`；第 3 阶段只解包封装并装入这些预编译 ipk，**不克隆 ZWRT、不跑 feeds、不执行 `make world`、不重复编包** |
+| ImageBuilder 镜像封装 | 第 2 阶段打开 `CONFIG_IB=y`（关闭 `IB_STANDALONE`）与分离 XZ initramfs，`target/install` 产出含预编译内核/DTB/host 工具的 ImageBuilder；第 3 阶段用 `scripts/build_initramfs_itb.sh` 直接复用预编译内核 + 每机型 rootfs 组装 `initramfs.itb`，不重编内核 |
 | 上游持续跟随 | `sync.yml` 每 4 小时比对 `fxfall/ZWRT@next` 最新提交与最近 Release 内的短 SHA，有更新才触发一次 `build.yml`；`prepare` job 锁定同一上游 SHA / Tag，四个阶段共用同一提交 |
 | 构建加速 | 把耗时最大的编译集中到第 2 阶段一次完成：ccache 写入 `zwrt-cache-v5-shared-*`、`zwrt/dl` 缓存共享；第 3 阶段 3 组并发只做镜像组装（解包 IB、opkg 安装预编译 ipk、squashfs、FIT） |
 | 固件可定制 | 追加第三方 feeds、本地单包主题仓库、菜单冲突修补、关键包强校验；第 2 阶段统一编译全部插件，分组差异只体现在第 3 阶段传入 ImageBuilder 的 `PACKAGES` 列表 |
 | 可追溯发布 | 同一上游提交只对应一个 Release，Tag 内嵌上游短 SHA；7 款机型各自 `profiles.json` 分组合并后再统一合并，`sha256sums` 在合并后统一重算 |
-| 可视化门户 | 纯标准库 Python 生成静态站，内嵌数据，展示构建状态、35 款机型对照表、7 款实机下载按钮、共用插件包与全量 kmods 归档（已屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动）、刷机指南、Release 历史与全量附件浏览器 |
+| 可视化门户 | 纯标准库 Python 生成静态站，内嵌数据，展示构建状态、34 款机型对照表、7 款实机下载按钮、共用插件包与全量 kmods 归档（已屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动）、刷机指南、Release 历史与全量附件浏览器 |
 
 ---
 
@@ -55,17 +55,17 @@
 flowchart TD
     UP["fxfall/ZWRT@next"] -->|"sync.yml 每 4h 比对<br/>仅上游有新推送时触发一次"| P0["build.yml · 第1阶段 prepare<br/>锁定上游完整 SHA / 短SHA / Tag"]
     P0 --> P2["build.yml · 第2阶段 shared-plugins<br/>configs/my_shared.config<br/>CONFIG_ALL_KMODS=y + CONFIG_IB=y（固定）<br/>make prepare → target/compile → package/compile → target/install"]
-    P2 -->|"upload-artifact<br/>shared-plugins"| A2["carrolchen-imagebuilder.tar.zst（镜像工装）<br/>carrolchen-kmods-packages.tar.zst<br/>carrolchen-plugins-packages.tar.zst"]
+    P2 -->|"upload-artifact<br/>shared-plugins"| A2["carrolchen-imagebuilder.tar.zst（镜像封装）<br/>carrolchen-kmods-packages.tar.zst<br/>carrolchen-plugins-packages.tar.zst"]
     P2 -->|"needs: [prepare, shared-plugins]<br/>第3阶段 3 组同时启动（matrix 并发）<br/>解包 IB + 装入第2阶段 ipk + 逐机型 make image（不编包）"| B1["并发 job · wifi-fttr<br/>configs/my_wifi_fttr.config（4 款）"]
     P2 -->|"needs: [prepare, shared-plugins]"| B2["并发 job · wifi-only<br/>configs/my_wifi_only.config（1 款）"]
     P2 -->|"needs: [prepare, shared-plugins]"| B3["并发 job · nowifi<br/>configs/my_nowifi.config（2 款）"]
     B1 -->|"upload-artifact build-wifi-fttr"| PUB["build.yml · 第4阶段 publish<br/>合并 3 组 profiles.json / 重算 sha256sums"]
     B2 -->|"upload-artifact build-wifi-only"| PUB
     B3 -->|"upload-artifact build-nowifi"| PUB
-    A2 -->|"2 个插件包进入 Release，IB 工装不发布"| PUB
+    A2 -->|"2 个插件包进入 Release，IB 封装不发布"| PUB
     PUB -->|"发布附件（carrolchen- 前缀）"| REL["GitHub Releases<br/>Tag: zwrt-YYYYMMDD-短SHA"]
     REL -->|"workflow_run 成功后触发"| P["pages.yml<br/>Deploy Pages Portal"]
-    DEV["configs/devices.json<br/>35 款机型注册表"] --> P
+    DEV["configs/devices.json<br/>34 款机型注册表"] --> P
     P -->|"python scripts/build_pages_site.py"| SITE["site/index.html<br/>site/releases.json"]
     SITE -->|"actions/deploy-pages"| GH["GitHub Pages<br/>carrolchen.github.io/AutoCompileFirmware_ZTE"]
     REL -.->|"Releases API 实时读取"| P
@@ -75,11 +75,11 @@ flowchart TD
 **严格顺序说明（与任务流程一一对应）**：
 
 1. **第 1 步 · 检测上游推送**：`sync.yml` 每 4 小时读取 `fxfall/ZWRT@next` 的最新 SHA，与最新 Release 的 Tag 后缀比对；只有上游有新推送才调用一次 `build.yml`。
-2. **第 2 步 · 编译共用插件 + 全量 kmods + 镜像工装**：`shared-plugins` job 使用 `configs/my_shared.config`，固定 `CONFIG_ALL_KMODS=y`，依次执行 `make prepare`、`make target/compile`、`make package/compile`、`make target/install`；在 `CONFIG_IB=y` 下产出 ImageBuilder 镜像工装（含预编译内核 / DTB / host 工具），同时把全部 kmod ipk 与通用插件 ipk 打成归档并上传 `shared-plugins` artifact。**只有该 job 成功，第 3 阶段才会启动。**
-3. **第 3 步 · 3 组并发、每组逐机型组装固件（不再编包）**：`build` job 设置 `needs: [prepare, shared-plugins]` 与 `strategy.matrix`（3 项，`fail-fast: false`）；每组 runner 解包 ImageBuilder 工装，把第 2 阶段的全部 `.ipk` 平铺放入 `imagebuilder/packages/`，然后按组内机型循环执行 `make image PROFILE=<机型> PACKAGES="<该组配置选中的包>"` 生成 `squashfs-sysupgrade.bin`，再调用 `scripts/build_initramfs_itb.sh` 用预编译内核 + 本次 rootfs 组装 `initramfs.itb`。第 3 阶段不克隆上游、不跑 feeds、不编译任何软件包或内核。
+2. **第 2 步 · 编译共用插件 + 全量 kmods + 镜像封装**：`shared-plugins` job 使用 `configs/my_shared.config`，固定 `CONFIG_ALL_KMODS=y`，依次执行 `make prepare`、`make target/compile`、`make package/compile`、`make target/install`；在 `CONFIG_IB=y` 下产出 ImageBuilder 镜像封装（含预编译内核 / DTB / host 工具），同时把全部 kmod ipk 与通用插件 ipk 打成归档并上传 `shared-plugins` artifact。**只有该 job 成功，第 3 阶段才会启动。**
+3. **第 3 步 · 3 组并发、每组逐机型组装固件（不再编包）**：`build` job 设置 `needs: [prepare, shared-plugins]` 与 `strategy.matrix`（3 项，`fail-fast: false`）；每组 runner 解包 ImageBuilder 封装，把第 2 阶段的全部 `.ipk` 平铺放入 `imagebuilder/packages/`，然后按组内机型循环执行 `make image PROFILE=<机型> PACKAGES="<该组配置选中的包>"` 生成 `squashfs-sysupgrade.bin`，再调用 `scripts/build_initramfs_itb.sh` 用预编译内核 + 本次 rootfs 组装 `initramfs.itb`。第 3 阶段不克隆上游、不跑 feeds、不编译任何软件包或内核。
 4. **第 4 步 · 合并发布**：`publish` job 设置 `needs: [prepare, shared-plugins, build]`，合并 3 组共 7 款机型固件 + 第 2 阶段两个插件包，合并 `profiles.json`，统一重算 `sha256sums`，发布同一个 Release。
 
-> **关于 GitHub Actions 隔离的说明**：每个 job 运行在独立 runner 上，因此第 2 阶段用 ImageBuilder 工装 + 全部预编译 ipk 把构建结果固化到 `shared-plugins` artifact；第 3 阶段解包工装即可完成镜像组装，不依赖 runner 间共享编译目录，也不需要重新编译工具链、插件或内核。3 个分组 job 真正并发、互不污染；`publish` 只发布完整成功的 3 组产物。
+> **关于 GitHub Actions 隔离的说明**：每个 job 运行在独立 runner 上，因此第 2 阶段用 ImageBuilder 封装 + 全部预编译 ipk 把构建结果固化到 `shared-plugins` artifact；第 3 阶段解包封装即可完成镜像组装，不依赖 runner 间共享编译目录，也不需要重新编译工具链、插件或内核。3 个分组 job 真正并发、互不污染；`publish` 只发布完整成功的 3 组产物。
 ---
 
 ## 3. 仓库结构
@@ -96,7 +96,7 @@ AutoCompileFirmware_ZTE/
 │   ├── my_wifi_fttr.config    # 有 WiFi + 有下联光口组（4 款，289 条 CONFIG_PACKAGE_*=y）
 │   ├── my_wifi_only.config    # 只有 WiFi 无下联光口组（1 款 F7615TV3，287 条选择，剔除 2 个 FTTR 包）
 │   ├── my_nowifi.config       # 无 WiFi + 无下联光口组（2 款，272 条选择，剔除 17 条 WiFi/FTTR 相关包）
-│   └── devices.json           # 机型注册表：35 款机型元数据 + 7 款实机标记
+│   └── devices.json           # 机型注册表：34 款机型元数据 + 7 款实机标记
 ├── patches/
 │   ├── fibocom-qmi-wwan/
 │   │   └── 012-kernel-7.x-hrtimer-setup.patch  # 内核 6.15+ 兼容补丁：hrtimer_init -> hrtimer_setup
@@ -157,7 +157,7 @@ AutoCompileFirmware_ZTE/
 
 > 说明：V3.0 的 `config_file` 输入已移除（由第 3 阶段 3 组配置矩阵固定调度）；`all_kmods` 输入也已移除——第 2 阶段 `shared-plugins` **固定开启** `CONFIG_ALL_KMODS=y`，无需手工勾选，也不能在分组配置里单独关闭；工作流在 `make defconfig` 后按 `Wireless Drivers` 子菜单动态屏蔽非白名单 Wi-Fi 驱动 kmod，白名单仅保留无线核心栈、MT7915/MT7916 驱动链路及 G7715V5 必需的 ath12k 链路（详见 6.1）。
 
-3. 工作流会严格按顺序自动执行：`prepare` → `shared-plugins`（第 2 阶段：编译共用插件与全量 kmods + ImageBuilder 工装）→ `build` 矩阵 3 组**同时并发**组装固件（不重复编包）→ `publish` 合并发布。
+3. 工作流会严格按顺序自动执行：`prepare` → `shared-plugins`（第 2 阶段：编译共用插件与全量 kmods + ImageBuilder 封装）→ `build` 矩阵 3 组**同时并发**组装固件（不重复编包）→ `publish` 合并发布。
 4. 任意阶段失败都会阻止 `publish` 发布半成品；`build` 三组设置 `fail-fast: false`，某一组失败时另外两组仍会跑完以便查看完整日志。
 5. 发布成功后自动触发 `pages.yml` 重建下载门户。
 
@@ -174,14 +174,14 @@ AutoCompileFirmware_ZTE/
 - **触发方式**：仅 `workflow_dispatch`（手动）与 `workflow_call`（被 `sync.yml` 调用）。普通 `push` 不会触发编译。
 - **并发控制**：工作流级 `concurrency.group = zwrt-firmware-build`，`cancel-in-progress: false`，同一时刻只跑一套编译，后来的触发排队等待，避免多组矩阵撞车。
 - **权限**：`contents: write`。
-- **Job 依赖图**：`prepare` → `shared-plugins` → `build`（matrix 3 项，并发）→ `publish`；`build` 的 `needs: [prepare, shared-plugins]` 是硬约束，保证 3 组共 7 款固件一定在第 2 阶段插件、内核与 ImageBuilder 工装全部完成后才开始组装。
+- **Job 依赖图**：`prepare` → `shared-plugins` → `build`（matrix 3 项，并发）→ `publish`；`build` 的 `needs: [prepare, shared-plugins]` 是硬约束，保证 3 组共 7 款固件一定在第 2 阶段插件、内核与 ImageBuilder 封装全部完成后才开始组装。
 
 | Job | 阶段 | 作用 |
 | --- | --- | --- |
 | `prepare` | 第 1 阶段 | `git ls-remote` 读取 `fxfall/ZWRT@next` 最新完整 SHA，生成 7 位短 SHA 与 `tag=zwrt-<北京时间 YYYYMMDD>-<短SHA>`，作为工作流 `outputs` 供后续所有 job 共用 |
-| `shared-plugins` | 第 2 阶段 | 使用 `configs/my_shared.config`，固定 `CONFIG_ALL_KMODS=y`（`make defconfig` 后改写 `.config` 强制屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动）+ `CONFIG_IB=y`，执行 `make prepare → make target/compile → make package/compile → make target/install`；产出 `carrolchen-imagebuilder.tar.zst`（镜像工装）、`carrolchen-kmods-packages.tar.zst`、`carrolchen-plugins-packages.tar.zst` 并上传 `shared-plugins` artifact |
-| `build`（矩阵） | 第 3 阶段 | `fail-fast: false`；`needs: [prepare, shared-plugins]`；三个矩阵任务分别解包同一份 ImageBuilder 工装、装入同一批第 2 阶段 ipk，再按各自分组配置逐个机型 `make image` 组装并上传 `build-wifi-fttr` / `build-wifi-only` / `build-nowifi` artifact；**不克隆 ZWRT、不跑 feeds、不编译任何包或内核、不启用 ALL_KMODS** |
-| `publish` | 第 4 阶段 | 下载 `shared-plugins` 与 3 组 `build-*` artifacts；只取 2 个插件包、跳过 ImageBuilder 工装；合并 3 份 `profiles.json` 为一份；统一重算 `sha256sums`；校验 7 款机型的 `sysupgrade.bin` 与 `initramfs.itb` 齐全后发布同一个 Release |
+| `shared-plugins` | 第 2 阶段 | 使用 `configs/my_shared.config`，固定 `CONFIG_ALL_KMODS=y`（`make defconfig` 后改写 `.config` 强制屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动）+ `CONFIG_IB=y`，执行 `make prepare → make target/compile → make package/compile → make target/install`；产出 `carrolchen-imagebuilder.tar.zst`（镜像封装）、`carrolchen-kmods-packages.tar.zst`、`carrolchen-plugins-packages.tar.zst` 并上传 `shared-plugins` artifact |
+| `build`（矩阵） | 第 3 阶段 | `fail-fast: false`；`needs: [prepare, shared-plugins]`；三个矩阵任务分别解包同一份 ImageBuilder 封装、装入同一批第 2 阶段 ipk，再按各自分组配置逐个机型 `make image` 组装并上传 `build-wifi-fttr` / `build-wifi-only` / `build-nowifi` artifact；**不克隆 ZWRT、不跑 feeds、不编译任何包或内核、不启用 ALL_KMODS** |
+| `publish` | 第 4 阶段 | 下载 `shared-plugins` 与 3 组 `build-*` artifacts；只取 2 个插件包、跳过 ImageBuilder 封装；合并 3 份 `profiles.json` 为一份；统一重算 `sha256sums`；校验 7 款机型的 `sysupgrade.bin` 与 `initramfs.itb` 齐全后发布同一个 Release |
 
 - **第 2 阶段 `shared-plugins` 关键步骤**：
 
@@ -197,7 +197,7 @@ AutoCompileFirmware_ZTE/
 | Patch LuCI menu conflict | 将 Vantage 仪表盘从 `admin/dashboard` 迁移到 `admin/status/vantage`，保留 Maofan 为首页，两者共存 |
 | Apply shared .config | 复制 `configs/my_shared.config`，按参数追加 `CONFIG_DEVEL=y` / `CONFIG_CCACHE=y`，**固定追加 `CONFIG_ALL_KMODS=y`**；`make defconfig` 后解析 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单，枚举全部无线驱动 kmod 并用 `sed` 把白名单之外的所有包写为 `# ... is not set`（含此前已知不兼容的 ath9k / carl9170 / b43）；白名单：`kmod-cfg80211`、`kmod-mac80211`、`kmod-mt76-core`、`kmod-mt76-connac`、`kmod-mt7915e`、`kmod-mt7915-firmware`、`kmod-mt7916-firmware`、`kmod-ath`、`kmod-qcom-qmi-helpers`、`kmod-ath12k`。再校验 `CONFIG_ALL_KMODS=y`、`CONFIG_IB=y`、关闭 `IB_STANDALONE`、`CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y`、firewall/firewall4 不冲突、10 个关键包为 `=y`、白名单全部保持选中、黑名单全部不再处于选中状态 |
 | Download sources | `make download -j$(nproc)`，清理 `dl/` 顶层小于 1 KB 的异常文件 |
-| Build shared packages + ImageBuilder kit | 依次执行 `make prepare` → `make target/compile` → `make package/compile` → `make target/install`（均并行执行，失败各自回退 `make -j1 V=s`）；`target/install` 在 `CONFIG_IB=y` 下同时产出 ImageBuilder 工装 tar.zst |
+| Build shared packages + ImageBuilder kit | 依次执行 `make prepare` → `make target/compile` → `make package/compile` → `make target/install`（均并行执行，失败各自回退 `make -j1 V=s`）；`target/install` 在 `CONFIG_IB=y` 下同时产出 ImageBuilder 封装 tar.zst |
 | Collect shared artifacts | 校验 ImageBuilder tar.zst 存在且非空；打包 `carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`；校验 3 个归档均 ≥ 1 MB |
 | Upload shared artifacts | 上传 `shared-plugins` artifact（保留 3 天） |
 
@@ -211,22 +211,22 @@ AutoCompileFirmware_ZTE/
 
 - **第 3 阶段 `build` job 主要步骤**：
   - **Checkout config repo**：只需要本仓库的循环脚本、`configs/*.config` 与 `scripts/build_initramfs_itb.sh`，**不克隆 ZWRT、不准备 feeds、不执行任何编译**；
-  - **Download shared artifact**：下载第 2 阶段的 ImageBuilder 工装 + kmods/plugins 两个 ipk 归档；
-  - **Unpack ImageBuilder kit + load prebuilt ipk**：解包工装到 `imagebuilder/`；把 kmods/plugins 归档中的全部 `.ipk` 平铺复制到 `imagebuilder/packages/`；校验 `libc_*.ipk` 与 `kernel_*.ipk` 存在；把 `imagebuilder/repositories.conf` 改写为仅本地 `src imagebuilder file:packages`，禁止访问在线 feed；
+  - **Download shared artifact**：下载第 2 阶段的 ImageBuilder 封装 + kmods/plugins 两个 ipk 归档；
+  - **Unpack ImageBuilder kit + load prebuilt ipk**：解包封装到 `imagebuilder/`；把 kmods/plugins 归档中的全部 `.ipk` 平铺复制到 `imagebuilder/packages/`；校验 `libc_*.ipk` 与 `kernel_*.ipk` 存在；把 `imagebuilder/repositories.conf` 改写为仅本地 `src imagebuilder file:packages`，禁止访问在线 feed；
   - **Assemble per-device firmware**：断言分组配置不含 `CONFIG_ALL_KMODS=y`；从分组配置提取 `CONFIG_PACKAGE_*=y` 作为 `PACKAGES`，按组内机型逐个执行 `make image PROFILE=<机型> PACKAGES=<该组包列表> BIN_DIR=<该机型输出目录>`；随后调用 `scripts/build_initramfs_itb.sh` 用预编译内核 + 本次 rootfs 生成 `initramfs.itb`；
   - **Collect artifacts**：把 `zwrt-*` 改名为 `carrolchen-*`（固件内部版本标识仍为 ZWRT）；`rootfs.cpio.gz` 等无机型名附件加 `carrolchen-<group>-<slug>-` 前缀，避免组内/组间冲突；合并该组各机型 `profiles.json`（改写文件名并合并 profiles/default_packages）；复制组级 `config/version/feeds.buildinfo`；删除 `sha256sums` 留待 `publish` 统一重算；
   - **Upload build artifacts**：上传 `build-<id>` artifact（保留 3 天）。
 
 - **第 4 阶段 `publish` 合并规则**：
-  1. 下载 `shared-plugins`（只取 `carrolchen-kmods-packages.tar.zst`、`carrolchen-plugins-packages.tar.zst`，跳过 ImageBuilder 工装与中间 buildinfo）与 3 组 `build-*` artifacts；
-  2. 先拷贝第 2 阶段插件包到 `release/`；再逐个拷贝 3 组固件产物（跳过 `profiles.json` / `sha256sums` / ImageBuilder 工装），若出现未预期重名文件立即失败；
+  1. 下载 `shared-plugins`（只取 `carrolchen-kmods-packages.tar.zst`、`carrolchen-plugins-packages.tar.zst`，跳过 ImageBuilder 封装与中间 buildinfo）与 3 组 `build-*` artifacts；
+  2. 先拷贝第 2 阶段插件包到 `release/`；再逐个拷贝 3 组固件产物（跳过 `profiles.json` / `sha256sums` / ImageBuilder 封装），若出现未预期重名文件立即失败；
   3. 合并三份 `profiles.json` 的 `profiles` 映射，合并 `default_packages`、取较大的 `source_date_epoch`，输出一份包含 7 款机型的 `profiles.json`；
   4. 在 `release/` 内用 `sha256sum` 对除 `sha256sums` 外的所有文件统一重算校验清单（覆盖 3 组共 7 款机型固件、类前缀共享附件与两个插件包）；
-  5. 校验 7 款机型的 `*-squashfs-sysupgrade.bin` 与 `*-initramfs.itb`、2 个插件包均存在，且 ImageBuilder 工装未混入 Release 后，用 `softprops/action-gh-release@v2` 发布到 `prepare` 锁定的 Tag。
+  5. 校验 7 款机型的 `*-squashfs-sysupgrade.bin` 与 `*-initramfs.itb`、2 个插件包均存在，且 ImageBuilder 封装未混入 Release 后，用 `softprops/action-gh-release@v2` 发布到 `prepare` 锁定的 Tag。
 
 - **关键构建校验（任一不满足立即失败）**：
 - 第 2 阶段：`CONFIG_ALL_KMODS=y`、`CONFIG_IB=y`、`CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y` 必须生效；`CONFIG_IB_STANDALONE` 不得开启；`firewall` / `firewall4` 不可同时开；10 个关键包必须为 `=y`；`Wireless Drivers` 子菜单下除白名单（`kmod-cfg80211` / `kmod-mac80211` / `kmod-mt76-core` / `kmod-mt76-connac` / `kmod-mt7915e` / `kmod-mt7915-firmware` / `kmod-mt7916-firmware` / `kmod-ath` / `kmod-qcom-qmi-helpers` / `kmod-ath12k`）外的全部无线驱动 kmod 必须在 `make defconfig` 后直接改写 `.config` 强制写为 `not set`；白名单包必须保持选中，黑名单包不得再处于选中状态；ImageBuilder tar.zst 与两个 ipk 归档均须存在且 ≥ 1 MB。
-  - 第 3 阶段：分组配置不得包含 `CONFIG_ALL_KMODS=y`；工装 `.config` 必须为分离 initramfs；`packages/` 中必须装入了 ipk 且含 `libc_*.ipk` / `kernel_*.ipk`；每款机型必须产出 `*-squashfs-sysupgrade.bin` 与 `*-initramfs.itb`。
+  - 第 3 阶段：分组配置不得包含 `CONFIG_ALL_KMODS=y`；封装 `.config` 必须为分离 initramfs；`packages/` 中必须装入了 ipk 且含 `libc_*.ipk` / `kernel_*.ipk`；每款机型必须产出 `*-squashfs-sysupgrade.bin` 与 `*-initramfs.itb`。
 
 ### 6.2 `sync.yml` — Sync ZWRT Source（Beta V1.7）
 
@@ -235,7 +235,7 @@ AutoCompileFirmware_ZTE/
   1. `git ls-remote https://github.com/fxfall/ZWRT.git refs/heads/next` 读取上游最新 SHA；
   2. 读取本仓库 `releases/latest` 的 `tag_name`；
   3. 若尚无 Release，或最新 Tag 不以 `-<上游短SHA>` 结尾，则 `changed=true`，调用一次 `build.yml`（只传 `enable_ccache: true`）；否则跳过；
-  4. `build.yml` 内部严格按 `prepare → shared-plugins（编译插件+全量 kmods+ImageBuilder 工装）→ 3 组并发组装（不重复编包）→ publish` 执行。`sync.yml` 不直接调用矩阵，也不传 `config_file` / `all_kmods`。
+  4. `build.yml` 内部严格按 `prepare → shared-plugins（编译插件+全量 kmods+ImageBuilder 封装）→ 3 组并发组装（不重复编包）→ publish` 执行。`sync.yml` 不直接调用矩阵，也不传 `config_file` / `all_kmods`。
 - **权限**：`contents: write`、`actions: read`。
 
 ### 6.3 `pages.yml` — Deploy Pages Portal
@@ -272,7 +272,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
   - Config: `configs/my_wifi_fttr.config`（有 WiFi + 下联光口组：`zte_g7615` / `zte_g7615av5` / `zte_g7615v2` / `zte_g7715v5`）
   - Config: `configs/my_wifi_only.config`（只有 WiFi 无下联光口组：`zte_f7615tv3`）
   - Config: `configs/my_nowifi.config`（无 WiFi + 无下联光口组：`star_sg350h` / `zte_f7005mv3`）
-  - Build: 第 2 阶段 `shared-plugins`（all_kmods=true）一次编译全部共用插件 + 全量 kmods + ImageBuilder 镜像工装 → 第 3 阶段 3 组配置矩阵并发，复用第 2 阶段 ipk 逐机型组装 7 款固件（不重复编包）→ 第 4 阶段 `publish` 合并为同一个 Release
+  - Build: 第 2 阶段 `shared-plugins`（all_kmods=true）一次编译全部共用插件 + 全量 kmods + ImageBuilder 镜像封装 → 第 3 阶段 3 组配置矩阵并发，复用第 2 阶段 ipk 逐机型组装 7 款固件（不重复编包）→ 第 4 阶段 `publish` 合并为同一个 Release
   ```
 - 解析正则（`scripts/build_pages_site.py` 顶部）：`TAG_RE = ^zwrt-(?P<date>\d{8})-(?P<sha>[0-9a-fA-F]{7,40})$`。
 
@@ -299,12 +299,12 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 
 ## 8. 固件配置（3 份分组配置 + 1 份共用插件配置）
 
-- **当前版本**：Beta V5.9（2026-12-28），采用「1 份共用插件 + ImageBuilder 工装配置 + 3 份分组固件配置」；第 3 阶段不再重复编包，只做 ImageBuilder 镜像组装。V5.9 处理 `run 52228070570` 第 2 阶段修复 macremapper 后继续暴露的三处非 Wi-Fi 包问题：`fibocom-qmi-wwan` 1.0.5 的 `qmi_wwan_f.c:1211` 使用内核 6.15 起已移除的 `hrtimer_init`，通过 `patches/fibocom-qmi-wwan/012-kernel-7.x-hrtimer-setup.patch` 改为 `hrtimer_setup`；`libpfring` 8.6.1 并行编译失败，用 `patches/libpfring/Makefile` 覆盖为上游 master 的 9.4.0 包定义；`speedtest-web` 源码下载失败，用 `patches/speedtest-web/Makefile` 固定同一提交的 codeload tar + SHA256 源。全量 kmod 与无线白名单策略保持不变。V5.8 修复全量 kmod 拉入的 `macremapper-1.1.0` 在 Linux 7.3.10 下 `strncpy` 隐式声明失败：通过 `patches/macremapper/03-kernel-7.x-strscpy.patch` 将 `mrm_rcdb.c` 的 `strncpy` 改为 `strscpy`，并在 `mrm_runconf.c` 显式引入 `<linux/string.h>`、将 `strncpy` 改为 `strscpy_pad`，全量 kmod 与无线白名单策略保持不变。V5.7 复核历史 5 次进入第 2 阶段编译日志，失败均源自 ath9k / carl9170 / b43，与 G7715V5 依赖的 `kmod-ath`、`kmod-qcom-qmi-helpers`、`kmod-ath12k` 无关，三个驱动及其传递依赖继续全部保留、不剔除。V5.6 在 `make defconfig` 后解析 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单，动态屏蔽白名单外的全部其它 Wi-Fi 驱动 kmod（含历史不兼容的 ath9k、carl9170、b43 等），仅保留无线核心栈、MT7915/MT7916 驱动及 G7715V5（QCN9224）必需的 ath12k 链路（仅写配置文件会被 `CONFIG_ALL_KMODS=y` 的 defconfig 默认值覆盖；OpenWrt 的 `scripts/config` 是目录，改用 `sed` 改写 `.config`）。
+- **当前版本**：Beta V5.9（2026-12-28），采用「1 份共用插件 + ImageBuilder 封装配置 + 3 份分组固件配置」；第 3 阶段不再重复编包，只做 ImageBuilder 镜像组装。V5.9 处理 `run 52228070570` 第 2 阶段修复 macremapper 后继续暴露的三处非 Wi-Fi 包问题：`fibocom-qmi-wwan` 1.0.5 的 `qmi_wwan_f.c:1211` 使用内核 6.15 起已移除的 `hrtimer_init`，通过 `patches/fibocom-qmi-wwan/012-kernel-7.x-hrtimer-setup.patch` 改为 `hrtimer_setup`；`libpfring` 8.6.1 并行编译失败，用 `patches/libpfring/Makefile` 覆盖为上游 master 的 9.4.0 包定义；`speedtest-web` 源码下载失败，用 `patches/speedtest-web/Makefile` 固定同一提交的 codeload tar + SHA256 源。全量 kmod 与无线白名单策略保持不变。V5.8 修复全量 kmod 拉入的 `macremapper-1.1.0` 在 Linux 7.3.10 下 `strncpy` 隐式声明失败：通过 `patches/macremapper/03-kernel-7.x-strscpy.patch` 将 `mrm_rcdb.c` 的 `strncpy` 改为 `strscpy`，并在 `mrm_runconf.c` 显式引入 `<linux/string.h>`、将 `strncpy` 改为 `strscpy_pad`，全量 kmod 与无线白名单策略保持不变。V5.7 复核历史 5 次进入第 2 阶段编译日志，失败均源自 ath9k / carl9170 / b43，与 G7715V5 依赖的 `kmod-ath`、`kmod-qcom-qmi-helpers`、`kmod-ath12k` 无关，三个驱动及其传递依赖继续全部保留、不剔除。V5.6 在 `make defconfig` 后解析 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单，动态屏蔽白名单外的全部其它 Wi-Fi 驱动 kmod（含历史不兼容的 ath9k、carl9170、b43 等），仅保留无线核心栈、MT7915/MT7916 驱动及 G7715V5（QCN9224）必需的 ath12k 链路（仅写配置文件会被 `CONFIG_ALL_KMODS=y` 的 defconfig 默认值覆盖；OpenWrt 的 `scripts/config` 是目录，改用 `sed` 改写 `.config`）。
 - **目标平台**：均为 `CONFIG_TARGET_zte=y`、`CONFIG_TARGET_zte_zx279133=y`，开启 `CONFIG_TARGET_MULTI_PROFILE=y` 与 `CONFIG_TARGET_PER_DEVICE_ROOTFS=y`。
 
 | 配置文件 | 用途 / 分组 | 编译机型（实机 profile） | 数量 | 包选择策略 |
 | --- | --- | --- | --- | --- |
-| `configs/my_shared.config` | **第 2 阶段共用插件与 ImageBuilder 工装专用**（不发布该配置的固件镜像） | 7 款实机 profile 全部纳入（用于目标内核 / 依赖解析） | 7 | 291 条 `CONFIG_PACKAGE_*=y`（含仅第 2 阶段需要的 `dnsmasq_full_ipset`、`luci-app-unblockmusic_INCLUDE_UnblockNeteaseMusic_Go` 2 个编译选项，实际包 289 个）+ **`CONFIG_ALL_KMODS=y`** + `make defconfig` 后按 `Wireless Drivers` 子菜单动态屏蔽非白名单 Wi-Fi 驱动 kmod（白名单见 6.1）+ **`CONFIG_IB=y`** + 分离 XZ initramfs；执行 `prepare → target/compile → package/compile → target/install` 产出工装与插件 ipk |
+| `configs/my_shared.config` | **第 2 阶段共用插件与 ImageBuilder 封装专用**（不发布该配置的固件镜像） | 7 款实机 profile 全部纳入（用于目标内核 / 依赖解析） | 7 | 291 条 `CONFIG_PACKAGE_*=y`（含仅第 2 阶段需要的 `dnsmasq_full_ipset`、`luci-app-unblockmusic_INCLUDE_UnblockNeteaseMusic_Go` 2 个编译选项，实际包 289 个）+ **`CONFIG_ALL_KMODS=y`** + `make defconfig` 后按 `Wireless Drivers` 子菜单动态屏蔽非白名单 Wi-Fi 驱动 kmod（白名单见 6.1）+ **`CONFIG_IB=y`** + 分离 XZ initramfs；执行 `prepare → target/compile → package/compile → target/install` 产出封装与插件 ipk |
 | `configs/my_wifi_fttr.config` | 有 WiFi + 有下联光口组（FTTR） | `zte_g7615`（G7615 V1）、`zte_g7615av5`、`zte_g7615v2`、`zte_g7715v5` | 4 | 保留全部基础插件 + WiFi / FTTR 插件（`luci-app-dawn`、`luci-app-dcwapd`、`luci-app-autorepeater`、`luci-app-wifihistory`、`luci-app-wifischedule`、`wifischedule`、`luci-app-ledtrig-rssi`、`rssileds`、`wifi-scripts`、`luci-app-vantage-aps`、`luci-app-zmesh`、`luci-app-zte-fttr`、`zte-fttrd` 及对应中文语言包）；共 289 条 `CONFIG_PACKAGE_*=y`，**不设置 ALL_KMODS** |
 | `configs/my_wifi_only.config` | 只有 WiFi 无下联光口组 | `zte_f7615tv3`（F7615TV3） | 1 | 保留 WiFi 相关插件（含 `luci-app-zmesh` 等），剔除下联光口专用的 `luci-app-zte-fttr`、`zte-fttrd`；共 287 条 `CONFIG_PACKAGE_*=y`，**不设置 ALL_KMODS** |
 | `configs/my_nowifi.config` | 无 WiFi + 无下联光口组 | `star_sg350h`、`zte_f7005mv3` | 2 | 共用路由、PON 管理、IPTV、USB、VPN、监控等基础插件；剔除 17 条（13 个 WiFi / FTTR 相关包 + 4 个中文语言包，明细见下）；共 272 条 `CONFIG_PACKAGE_*=y`，**不设置 ALL_KMODS** |
@@ -353,7 +353,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 
 ## 9. 机型注册表（configs/devices.json）
 
-门户数据源之一，`schema: 1`，共 **35 款** ZWRT 支持机型，数据整理自上游 [fxfall/ZWRT README](https://github.com/fxfall/ZWRT/blob/next/README.md)「支持机型与适配状态」及维护者个人实机档案。
+门户数据源之一，`schema: 1`，共 **34 款** ZWRT 支持机型，数据整理自上游 [fxfall/ZWRT README](https://github.com/fxfall/ZWRT/blob/next/README.md)「支持机型与适配状态」及维护者个人实机档案。
 
 ```jsonc
 {
@@ -367,10 +367,10 @@ zwrt-<YYYYMMDD>-<上游短SHA>
       "slug": "star_sg350h",              // OpenWrt profile 名（与固件附件中的 <slug> 对应）
       "name": "星网锐捷 STAR SG350H",     // 展示名
       "alias": "兼容 SG351 / SG350 v1.1", // 别名 / 兼容型号说明
-      "soc": "zx279133",                  // SoC（zx279128 / zx279131 / zx279132 / zx279133）
+      "soc": "zx279133",                  // SoC（zx279128 / zx279132 / zx279133）
       "cores": "双核",
       "hw": "512M / 256M NAND",           // 内存 / 闪存类型
-      "category": "pon-nowifi",           // pon-nowifi / pon-wifi / pon-zx279131 / router
+      "category": "pon-nowifi",           // pon-nowifi / pon-wifi / router
       "wifi_label": "",                   // Wi-Fi 芯片与制式（无则留空）
       "upstream_status": "verified",      // verified / partial / testing / ram_only
       "upstream_status_label": "已验证",
@@ -398,7 +398,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 
 ---
 
-## 10. 支持的 35 款机型与适配状态
+## 10. 支持的 34 款机型与适配状态
 
 > 说明：★ = 维护者持有实机（本仓库已编译，门户提供下载按钮）；其余机型仅收录上游适配状态与文档链接。文档路径相对 [fxfall/ZWRT@next](https://github.com/fxfall/ZWRT/tree/next)。
 
@@ -442,12 +442,11 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 | 中兴 ZXHN F7015UV3b | `zte_f7015uv3b` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-f7015uv3b.md) |
 | 中兴 ZXHN F7615UV3b | `zte_f7615uv3b` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-f7615uv3b.md) |
 | 中国移动 FXM6000（繁星 FTTR） | `cmcc_fxm6000` | zx279133 | 🧪 仅内存版 | [调试与刷机说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-fxm6000.md) |
-| 锐捷 Ruijie T60G | `ruijie_t60g` | zx279131 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
 | 星网锐捷 STAR SG659HZ | `star_sg659hz` | zx279133 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
 | 中兴 ZXEN G100S/G100P-17N3 | `zte_g100s-17n3` | zx279133 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
 | 中兴 ZXHN G7611V2 | `zte_g7611v2` | zx279133 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
 
-**统计**：共 35 款（zx279133 × 29、zx279132 × 4、zx279131 × 1、zx279128 × 1）；上游状态：已验证 15、部分可用 6、测试中 9、仅内存版 5；其中维护者实机 7 款（有 WiFi + 下联光口 4 款、只有 WiFi 无下联光口 1 款、无 WiFi + 无下联光口 2 款）、未持有 28 款。
+**统计**：共 34 款（zx279133 × 29、zx279132 × 4、zx279128 × 1）；上游状态：已验证 15、部分可用 6、测试中 9、仅内存版 4；其中维护者实机 7 款（有 WiFi + 下联光口 4 款、只有 WiFi 无下联光口 1 款、无 WiFi + 无下联光口 2 款）、未持有 27 款。
 
 ---
 
@@ -457,7 +456,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 - **技术形态**：纯 Python 标准库生成器 + 单文件静态 HTML（数据内嵌于 `window.INITIAL_DATA`，同时输出 `releases.json` 供前端刷新 / 二次消费），零前端构建链、零第三方依赖。
 - **页面模块**：
   1. **构建状态卡**：最新 Release 的上游提交、实时比对的 `fxfall/ZWRT@next` 最新提交、本仓库最新 Release 摘要；
-  2. **固件下载表**：35 款机型全表，支持标签筛选（全部 / ★ 我的实机 / 上游已验证 / 按 SoC）与关键词搜索；7 款实机带 `sysupgrade.bin` / `initramfs.itb` 下载按钮；
+  2. **固件下载表**：34 款机型全表，支持标签筛选（全部 / ★ 我的实机 / 上游已验证 / 按 SoC）与关键词搜索；7 款实机带 `sysupgrade.bin` / `initramfs.itb` 下载按钮；
   3. **共享附件（校验 / 元数据 / 共用插件与内核模块）**：`sha256sums`、合并后的 `profiles.json`、按组的 `*.buildinfo`、按机型的 `rootfs.cpio.gz` / `.manifest`、第 2 阶段共用 `carrolchen-kmods-packages.tar.zst`（`kmods` 卡片）与 `carrolchen-plugins-packages.tar.zst`（`plugins` 卡片），附「复制链接」；
   4. **刷机与使用指南**：首次刷入（TTL / TFTP）、日常升级（LuCI / SSH）、文件说明与 Release 命名三个标签页；
   5. **Release 历史**：Tag、上游提交、Tag 日期、附件数、已构建机型、北京时间发布时间、`sha256sums` 链接；
@@ -513,7 +512,7 @@ python -m http.server 8080 --directory site
 1. 按机型硬件能力修改对应的分组配置：`configs/my_wifi_fttr.config`（有 WiFi + 下联光口）、`configs/my_wifi_only.config`（只有 WiFi 无下联光口）、`configs/my_nowifi.config`（无 WiFi + 无下联光口）中的 `CONFIG_TARGET_DEVICE_...`；同一机型只能出现在一份分组配置中。
 2. 如果你新增 / 替换了插件，请同步更新 `configs/my_shared.config`，确保第 2 阶段 `shared-plugins` 也会编译它；否则第 3 阶段分组固件会无法使用共享插件集的完整性校验假设。
 3. 若你去掉了某些主题 / 插件，请同步调整 `build.yml` 中第 2 阶段 `shared-plugins` 的关键包列表，以及第 3 阶段矩阵的 `extra_critical_pkgs`（`wifi-fttr` 额外校验 `luci-app-zmesh luci-app-zte-fttr`；`wifi-only` 额外校验 `luci-app-zmesh`；`nowifi` 为空），避免校验误报。
-4. 在 Actions 手动运行 `Build ZWRT Firmware` 验证：先确认第 2 阶段 `shared-plugins` 成功产出 ImageBuilder 工装与两个 ipk 归档 tar.zst，再确认第 3 阶段三个矩阵 job 均成功，最后由 `publish` 自动合并发布。
+4. 在 Actions 手动运行 `Build ZWRT Firmware` 验证：先确认第 2 阶段 `shared-plugins` 成功产出 ImageBuilder 封装与两个 ipk 归档 tar.zst，再确认第 3 阶段三个矩阵 job 均成功，最后由 `publish` 自动合并发布。
 5. 更新 `configs/devices.json`：修改对应机型的 `owned` 字段与 `owned_note`，必要时补充 / 调整机型条目（字段说明见 [第 9 节](#9-机型注册表configsdevicesjson)）；推送后 `pages.yml` 会自动重建门户。
 6. 如果不需要门户或想换站点地址，可删除 `.github/workflows/pages.yml`，并把 `scripts/portal_assets/body.py` 中写死的按钮文案 / 指南内容改成自己的仓库信息；生成器默认值也可通过 `--builder-repo` 等参数覆盖。
 
@@ -550,7 +549,7 @@ python -m http.server 8080 --directory site
 | `publish` 被跳过、没有新 Release | 需要第 2 阶段与第 3 阶段 3 组全部成功才会运行 `publish`；先到 Actions 里分别查看 `shared-plugins` 与三个 `build-*` job 的日志。`fail-fast: false` 保证某一组失败时另外两组仍会继续跑完 |
 | `publish` 报「并发产物出现重名文件」 | 三组生成了未按类前缀区分的同名共享文件；在 `Collect artifacts` 为它加上 `carrolchen-${CONFIG_ID}-` 前缀，或加入 `publish` 的合并白名单。第 2 阶段的 `carrolchen-kmods/plugins-packages.tar.zst` 不属于分组产物，不应重名 |
 | 第 2 阶段 kmod / 插件归档小于 1 MB 或 ipk 数量为 0 | 说明 `package/compile` 未真正产出对应目录。检查 `/zwrt/bin/targets/zte/zx279133/packages` 与 `zwrt/bin/packages/aarch64_cortex-a53`；确认 `make package/compile` 是否被构建系统当作目标执行，必要时看回退的 `make -j1 V=s package/compile` 日志 |
-| 三组并发组装耗时 / 磁盘压力大 | 第 2 阶段本身是一次全量插件 + 全量 kmods + ImageBuilder 工装的完整编译，是主要耗时；第 3 阶段 3 组并发只做 ImageBuilder 镜像组装（不再编译软件包或内核）。若第 2 阶段偏慢，优先检查 ccache/dl 缓存命中与下载速度；若第 3 阶段偏慢，优先检查解包/平铺 ipk 与单机型 `make image` 日志 |
+| 三组并发组装耗时 / 磁盘压力大 | 第 2 阶段本身是一次全量插件 + 全量 kmods + ImageBuilder 封装的完整编译，是主要耗时；第 3 阶段 3 组并发只做 ImageBuilder 镜像组装（不再编译软件包或内核）。若第 2 阶段偏慢，优先检查 ccache/dl 缓存命中与下载速度；若第 3 阶段偏慢，优先检查解包/平铺 ipk 与单机型 `make image` 日志 |
 | 匿名调用 GitHub API 报 403 / 429 | 匿名 API 限流（60 次/小时）；本地运行生成器时设置环境变量 `GITHUB_TOKEN`，或使用 `--releases-json` / `--upstream-commit-json` 离线模拟 |
 | 门户中旧 Release 附件还是 `zwrt-` 前缀或 `carrolchen-wifi-*` | 属预期：2026-12-26 之前旧 Release 未追溯改名；V3.0 旧 Release 使用 `carrolchen-wifi-*` / `carrolchen-nowifi-*`；V4.0 起使用 `carrolchen-wifi-fttr-*` / `carrolchen-wifi-only-*` / `carrolchen-nowifi-*`；V5.0 起每机型 rootfs 为 `carrolchen-<group>-<slug>-rootfs.cpio.gz`，组级元数据为 `carrolchen-<group>-{config,version,feeds}.buildinfo`，manifest 为 `carrolchen-zte-zx27913x-<slug>.manifest`，共用插件包为 `carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`，门户分类器兼容新旧命名 |
 | `sync.yml` 一直跳过不编译 | 正常行为：最近 Release 的 Tag 已包含上游最新短 SHA 时不会重复编译；上游有新提交后会在下个 4 小时窗口自动触发，并严格按第 2 阶段插件 → 第 3 阶段三组并发组装 → 第 4 阶段合并发布执行 |
