@@ -67,14 +67,13 @@ JS = r"""
   }
 
   /* ---------------- 常量表 ---------------- */
-  var SOC_CLS = { zx279133: 'b-info', zx279132: 'b-purple', zx279131: 'b-tag', zx279128: 'b-tag' };
+  var SOC_CLS = { zx279133: 'b-info', zx279132: 'b-purple', zx279128: 'b-tag' };
   var UP_CLS = { verified: 'b-ok', partial: 'b-warn', testing: 'b-info', ram_only: 'b-purple' };
   var UP_ICON = { verified: '🟢', partial: '🟡', testing: '🔵', ram_only: '🧪' };
   var CAT_LABEL = {
     'router': '路由器 · 无光纤口',
     'pon-nowifi': '光猫 · 无 Wi-Fi',
-    'pon-wifi': 'Wi-Fi 光猫 / FTTR',
-    'pon-zx279131': '光猫 · ZX279131'
+    'pon-wifi': 'Wi-Fi 光猫 / FTTR'
   };
   var FILTERS = [
     { id: 'all', label: '全部', fn: function () { return true; } },
