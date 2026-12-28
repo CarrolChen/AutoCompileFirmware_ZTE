@@ -1,0 +1,16 @@
+--- a/src/mod/common/stats.c
++++ b/src/mod/common/stats.c
+@@ -82,8 +82,11 @@
+ 
+ 	for (i = 0; i < JSTAT_COUNT; i++) {
+ 		int cpu;
+-		for_each_possible_cpu(cpu)
+-			result[i] += snmp_get_cpu_field(stats->mib, cpu, i);
++		for_each_possible_cpu(cpu) {
++			struct jool_mib *mib = per_cpu_ptr(stats->mib, cpu);
++
++			result[i] += mib->mibs[i];
++		}
+ 	}
+ 
+ 	return result;
