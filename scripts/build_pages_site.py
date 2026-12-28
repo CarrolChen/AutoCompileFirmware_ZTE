@@ -6,7 +6,7 @@
     python scripts/build_pages_site.py --site-dir ./site
 
 数据来源：
-  * configs/devices.json  —— 机型注册表（35 款，来自 fxfall/ZWRT README「支持机型与适配状态」）
+  * configs/devices.json  —— 机型注册表（34 款，来自 fxfall/ZWRT README「支持机型与适配状态」）
   * GitHub Releases API   —— CarrolChen/AutoCompileFirmware_ZTE 的发布记录与附件
   * GitHub Commits API    —— fxfall/ZWRT@<branch> 最新提交（用于「上游是否有新提交」实时比对）
 
