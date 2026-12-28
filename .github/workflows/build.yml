@@ -1,7 +1,7 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V5.9
-# 更新日期：2026-12-28
+# 版本：Beta V5.10
+# 更新日期：2026-12-29
 # 机型：7 款实机按硬件能力分为 3 组，由同一工作流按严格四阶段执行：
 #   第 1 阶段 prepare      ：sync.yml 检测到上游有推送后调用本工作流；prepare 锁定上游 next
 #                            的完整 SHA、短 SHA 与 Release tag，后续阶段共用同一提交；
@@ -49,6 +49,11 @@
 #      生成 squashfs-sysupgrade.bin；再用 scripts/build_initramfs_itb.sh 复用预编译内核与 rootfs 生成 initramfs.itb；
 #   3) 第 3 阶段不重新编译任何软件包或内核，3 组并发、每组内按机型出各自固件（共 7 款，不是 3 个固件）；
 #   4) 第 4 阶段 publish 校验 7 款机型的 sysupgrade + initramfs，并与第 2 阶段插件包合并发布同一个 Release。
+# V5.10 修复（2026-12-29）：run 52293266732 第 2 阶段在全量 kmod 编译 jool-4.1.15 时，
+#   jool_common.ko 链接报 modpost: symbol 'snmp_fold_field' undefined!；Linux 7.3 已移除
+#   snmp_fold_field / snmp_fold_field64 导出。新增 patches/jool/110-kernel-7.3-percpu-stats.patch，
+#   将 src/mod/common/stats.c 的 jstat_query 改为直接遍历 per_cpu_ptr(stats->mib, cpu)->mibs[i]，
+#   不再依赖被移除的 SNMP 导出符号；jool 属非 Wi-Fi 包，CONFIG_ALL_KMODS=y 与无线白名单不变。
 # V5.9 修复（2026-12-28）：run 52228070570 第 2 阶段在修复 macremapper 后继续推进，依次暴露三处非无线依赖问题：
 #   1) fibocom-qmi-wwan 1.0.5 的 qmi_wwan_f.c:1211 使用内核 6.15 起已移除的 hrtimer_init；
 #      注入 patches/fibocom-qmi-wwan/012-kernel-7.x-hrtimer-setup.patch，改用 hrtimer_setup(..., 回调, ...)；
@@ -256,7 +261,7 @@ jobs:
           install -m 0644 "${PATCH_SRC}" "${PATCH_DIR}/03-kernel-7.x-strscpy.patch"
           echo "已注入 macremapper Linux 7.3 兼容补丁（strncpy -> strscpy/strscpy_pad）"
 
-      - name: Apply Linux 7.3 package compatibility overlays (fibocom / libpfring / speedtest-web)
+      - name: Apply Linux 7.3 package compatibility overlays (fibocom / jool / libpfring / speedtest-web)
         working-directory: zwrt
         run: |
           set -euo pipefail
@@ -273,20 +278,35 @@ jobs:
           fi
           install -m 0644 "${FB_PATCH_SRC}" "${FB_PATCH_DIR}/012-kernel-7.x-hrtimer-setup.patch"
 
-          # 2) libpfring：用上游 master 的 9.4.0 包定义替换旧版 8.6.1（codeload tar + SHA256）
+          # 2) jool 4.1.15：Linux 7.3 已移除 snmp_fold_field 导出，jool_common.ko modpost 报未定义符号；
+          #    注入补丁改为直接读取 per_cpu_ptr(stats->mib, cpu) 的 jool_mib 统计项
+          JOOL_PATCH_SRC="../patches/jool/110-kernel-7.3-percpu-stats.patch"
+          JOOL_PATCH_DIR="feeds/packages/net/jool/patches"
+          if [ ! -f "${JOOL_PATCH_SRC}" ]; then
+            echo "::error::缺少 jool 兼容补丁 ${JOOL_PATCH_SRC}"
+            exit 1
+          fi
+          if [ ! -d "feeds/packages/net/jool" ]; then
+            echo "::error::未找到 jool 包目录 feeds/packages/net/jool"
+            exit 1
+          fi
+          mkdir -p "${JOOL_PATCH_DIR}"
+          install -m 0644 "${JOOL_PATCH_SRC}" "${JOOL_PATCH_DIR}/110-kernel-7.3-percpu-stats.patch"
+
+          # 3) libpfring：用上游 master 的 9.4.0 包定义替换旧版 8.6.1（codeload tar + SHA256）
           if [ ! -d "feeds/packages/libs/libpfring" ] || [ ! -f "../patches/libpfring/Makefile" ]; then
             echo "::error::缺少 libpfring 包目录或仓库内 patches/libpfring/Makefile"
             exit 1
           fi
           install -m 0644 "../patches/libpfring/Makefile" "feeds/packages/libs/libpfring/Makefile"
 
-          # 3) speedtest-web：同一固定提交改用 codeload tar + SHA256，避开原 git 源的下载失败
+          # 4) speedtest-web：同一固定提交改用 codeload tar + SHA256，避开原 git 源的下载失败
           if [ ! -d "feeds/small/speedtest-web" ] || [ ! -f "../patches/speedtest-web/Makefile" ]; then
             echo "::error::缺少 speedtest-web 包目录或仓库内 patches/speedtest-web/Makefile"
             exit 1
           fi
           install -m 0644 "../patches/speedtest-web/Makefile" "feeds/small/speedtest-web/Makefile"
-          echo "已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan 补丁、libpfring 9.4.0、speedtest-web 固定提交 tar 源"
+          echo "已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool 补丁、libpfring 9.4.0、speedtest-web 固定提交 tar 源"
 
       - name: Patch LuCI menu conflict (Vantage dashboard vs Maofan home)
         working-directory: zwrt
