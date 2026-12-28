@@ -616,24 +616,6 @@
       "doc_path": "docs/flashing/README.md",
       "owned": false,
       "owned_note": ""
-    },
-    {
-      "slug": "ruijie_t60g",
-      "name": "锐捷 Ruijie T60G",
-      "alias": "",
-      "soc": "zx279131",
-      "cores": "",
-      "hw": "512M / 256M 并行 NAND",
-      "category": "pon-zx279131",
-      "wifi_label": "",
-      "upstream_status": "ram_only",
-      "upstream_status_label": "仅内存版",
-      "upstream_note": "支持串口 + TFTP 64-bit FIT 内存启动，闪存已按全只读模式挂载原厂分区",
-      "upstream_artifacts": "仅 initramfs.itb",
-      "doc_title": "TFTP 内存启动说明",
-      "doc_path": "docs/flashing/README.md",
-      "owned": false,
-      "owned_note": ""
     }
   ]
 }
