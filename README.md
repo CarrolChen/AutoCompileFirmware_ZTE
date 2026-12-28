@@ -36,7 +36,7 @@
 
 | 能力 / 阶段 | 说明 |
 | --- | --- |
-| 第一阶段：上游检测与触发 | `sync.yml` 检测上游 `fxfall/ZWRT@next` 有推送后只调用一次 `build.yml`（无推送则跳过、不占用编译资源）；`prepare` job 锁定同一上游完整 SHA / 短 SHA / Tag，供后续阶段共用 |
+| 第一阶段：上游检测与触发 | `sync.yml` 定时检测上游 `fxfall/ZWRT@next` 有推送后只调用一次 `build.yml`（无推送则跳过、不占用编译资源）；`workflow_dispatch` 的 `force_build` 默认 `true`，修复推送后触发可跳过 Release tag 比对强制重建；`prepare` job 锁定同一上游完整 SHA / 短 SHA / Tag，供后续阶段共用 |
 | 第二阶段：共用插件与封装编译 | `shared-plugins` 固定 `CONFIG_ALL_KMODS=y`（`make defconfig` 后直接改写 `.config` 强制屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动），一次编译全部共用插件、全量 kmods 与 ImageBuilder 封装 |
 | 第三阶段：三组并发组装 | `needs: [prepare, shared-plugins]` 等待成功后，用 `strategy.matrix` 让 3 组配置**同时并发**逐机型组装固件；只解包 ImageBuilder 封装并使用第 2 阶段预编译的 ipk，不再重复编译软件包或内核 |
 | 第四阶段：合并发布 | `publish` 合并 3 组产物与第 2 阶段两个插件包，统一重算 `sha256sums` 并发布到同一个 Release |
@@ -44,7 +44,7 @@
 | 每组按机型出固件 | 第 3 阶段不是只出 3 个固件，而是 3 个分组 job 各自按组内机型逐个执行 ImageBuilder `make image PROFILE=<机型>`，对应生成 `squashfs-sysupgrade.bin` 与 `initramfs.itb`；7 款实机共 7 套固件合并到同一个 Release |
 | 共用插件与内核只编一次 | 第 2 阶段以 `configs/my_shared.config`（全 7 款 profile + 291 条 `CONFIG_PACKAGE_*=y`（含 2 个编译选项，实际包 289 个）+ `CONFIG_ALL_KMODS=y` + `make defconfig` 后按 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单动态屏蔽非白名单 Wi-Fi 驱动 kmod（白名单见 6.1）+ `CONFIG_IB=y`）执行 `prepare → target/compile → package/compile → target/install`，产出 `carrolchen-imagebuilder.tar.zst`（镜像封装）、`carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`；第 3 阶段只解包封装并装入这些预编译 ipk，**不克隆 ZWRT、不跑 feeds、不执行 `make world`、不重复编包** |
 | ImageBuilder 镜像封装 | 第 2 阶段打开 `CONFIG_IB=y`（关闭 `IB_STANDALONE`）与分离 XZ initramfs，`target/install` 产出含预编译内核/DTB/host 工具的 ImageBuilder；第 3 阶段用 `scripts/build_initramfs_itb.sh` 直接复用预编译内核 + 每机型 rootfs 组装 `initramfs.itb`，不重编内核 |
-| 上游持续跟随 | `sync.yml` 每 4 小时比对 `fxfall/ZWRT@next` 最新提交与最近 Release 内的短 SHA，有更新才触发一次 `build.yml`；`prepare` job 锁定同一上游 SHA / Tag，四个阶段共用同一提交 |
+| 上游持续跟随 | `sync.yml` 每 4 小时比对 `fxfall/ZWRT@next` 最新提交与最近 Release 内的短 SHA，有更新才触发一次 `build.yml`；手动/修复触发的 `workflow_dispatch` 默认 `force_build=true`，可忽略该比对直接重建；`prepare` job 锁定同一上游 SHA / Tag，四个阶段共用同一提交 |
 | 构建加速 | 把耗时最大的编译集中到第 2 阶段一次完成：ccache 写入 `zwrt-cache-v5-shared-*`、`zwrt/dl` 缓存共享；第 3 阶段 3 组并发只做镜像组装（解包 IB、opkg 安装预编译 ipk、squashfs、FIT） |
 | 固件可定制 | 追加第三方 feeds、本地单包主题仓库、菜单冲突修补、关键包强校验；第 2 阶段统一编译全部插件，分组差异只体现在第 3 阶段传入 ImageBuilder 的 `PACKAGES` 列表 |
 | 可追溯发布 | 同一上游提交只对应一个 Release，Tag 内嵌上游短 SHA；7 款机型各自 `profiles.json` 分组合并后再统一合并，`sha256sums` 在合并后统一重算 |
@@ -56,7 +56,7 @@
 
 ```mermaid
 flowchart TD
-    UP["fxfall/ZWRT@next"] -->|"sync.yml 每 4h 比对<br/>仅上游有新推送时触发一次"| P0["build.yml · 第1阶段 prepare<br/>锁定上游完整 SHA / 短SHA / Tag"]
+    UP["fxfall/ZWRT@next"] -->|"sync.yml 定时每 4h 比对<br/>上游有推送时触发一次；手动/修复触发可 force_build 强制重建"| P0["build.yml · 第1阶段 prepare<br/>锁定上游完整 SHA / 短SHA / Tag"]
     P0 --> P2["build.yml · 第2阶段 shared-plugins<br/>configs/my_shared.config<br/>CONFIG_ALL_KMODS=y + CONFIG_IB=y（固定）<br/>make prepare → target/compile → package/compile → target/install"]
     P2 -->|"upload-artifact<br/>shared-plugins"| A2["carrolchen-imagebuilder.tar.zst（镜像封装）<br/>carrolchen-kmods-packages.tar.zst<br/>carrolchen-plugins-packages.tar.zst"]
     P2 -->|"needs: [prepare, shared-plugins]<br/>第3阶段 3 组同时启动（matrix 并发）<br/>解包 IB + 装入第2阶段 ipk + 逐机型 make image（不编包）"| B1["并发 job · wifi-fttr<br/>configs/my_wifi_fttr.config（4 款）"]
@@ -77,7 +77,7 @@ flowchart TD
 
 **严格顺序说明（与任务流程一一对应）**：
 
-1. **第 1 步 · 检测上游推送**：`sync.yml` 每 4 小时读取 `fxfall/ZWRT@next` 的最新 SHA，与最新 Release 的 Tag 后缀比对；只有上游有新推送才调用一次 `build.yml`。
+1. **第 1 步 · 检测上游推送**：`sync.yml` 每 4 小时读取 `fxfall/ZWRT@next` 的最新 SHA，与最新 Release 的 Tag 后缀比对；只有上游有新推送才调用一次 `build.yml`。手动/修复触发 `workflow_dispatch` 时 `force_build` 默认为 `true`，会跳过该比对直接调用 `build.yml` 重新编译。
 2. **第 2 步 · 编译共用插件 + 全量 kmods + 镜像封装**：`shared-plugins` job 使用 `configs/my_shared.config`，固定 `CONFIG_ALL_KMODS=y`，依次执行 `make prepare`、`make target/compile`、`make package/compile`、`make target/install`；在 `CONFIG_IB=y` 下产出 ImageBuilder 镜像封装（含预编译内核 / DTB / host 工具），同时把全部 kmod ipk 与通用插件 ipk 打成归档并上传 `shared-plugins` artifact。**只有该 job 成功，第 3 阶段才会启动。**
 3. **第 3 步 · 3 组并发、每组逐机型组装固件（不再编包）**：`build` job 设置 `needs: [prepare, shared-plugins]` 与 `strategy.matrix`（3 项，`fail-fast: false`）；每组 runner 解包 ImageBuilder 封装，把第 2 阶段的全部 `.ipk` 平铺放入 `imagebuilder/packages/`，然后按组内机型循环执行 `make image PROFILE=<机型> PACKAGES="<该组配置选中的包>"` 生成 `squashfs-sysupgrade.bin`，再调用 `scripts/build_initramfs_itb.sh` 用预编译内核 + 本次 rootfs 组装 `initramfs.itb`。第 3 阶段不克隆上游、不跑 feeds、不编译任何软件包或内核。
 4. **第 4 步 · 合并发布**：`publish` job 设置 `needs: [prepare, shared-plugins, build]`，合并 3 组共 7 款机型固件 + 第 2 阶段两个插件包，合并 `profiles.json`，统一重算 `sha256sums`，发布同一个 Release。
@@ -92,7 +92,7 @@ AutoCompileFirmware_ZTE/
 ├── .github/
 │   └── workflows/
 │       ├── build.yml          # Build ZWRT Firmware：prepare → shared-plugins → 3 组并发 ImageBuilder 组装 → publish（Beta V5.10）
-│       ├── sync.yml           # Sync ZWRT Source：每 4h 检查上游，有更新才调用一次 build.yml（Beta V1.7）
+│       ├── sync.yml           # Sync ZWRT Source：每 4h 检查上游，有更新才调用一次 build.yml；workflow_dispatch 默认 force_build=true 强制重建（Beta V1.8）
 │       └── pages.yml          # Deploy Pages Portal：生成并部署下载门户
 ├── configs/
 │   ├── my_shared.config       # 第 2 阶段专用：7 款 profile + 291 条 CONFIG_PACKAGE_*=y（含 2 个编译选项，实际包 289 个）+ CONFIG_ALL_KMODS=y + CONFIG_IB=y
@@ -168,7 +168,7 @@ AutoCompileFirmware_ZTE/
 
 ### 5.3 定时同步上游
 
-`sync.yml` 已按 `cron: "0 */4 * * *"`（UTC，即北京时间 00/04/08/12/16/20 点）自动运行，无需人工干预；也可以在 Actions 页手动触发一次检查。检测到上游 `next` 分支有新提交时，只调用一次 `build.yml`，由 `build.yml` 严格执行上述四阶段流程。
+`sync.yml` 已按 `cron: "0 */4 * * *"`（UTC，即北京时间 00/04/08/12/16/20 点）自动运行，无需人工干预；也可以在 Actions 页手动触发。`workflow_dispatch` 的 `force_build` 默认为 `true`，会跳过 Release tag 比对直接调用一次 `build.yml`（修复推送后使用）；定时触发仍仅在上游 `next` 分支有新提交时调用一次 `build.yml`，由 `build.yml` 严格执行上述四阶段流程。
 
 ---
 
@@ -233,14 +233,14 @@ AutoCompileFirmware_ZTE/
 - 第 2 阶段：`CONFIG_ALL_KMODS=y`、`CONFIG_IB=y`、`CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y` 必须生效；`CONFIG_IB_STANDALONE` 不得开启；`firewall` / `firewall4` 不可同时开；10 个关键包必须为 `=y`；`Wireless Drivers` 子菜单下除白名单（`kmod-cfg80211` / `kmod-mac80211` / `kmod-mt76-core` / `kmod-mt76-connac` / `kmod-mt7915e` / `kmod-mt7915-firmware` / `kmod-mt7916-firmware` / `kmod-ath` / `kmod-qcom-qmi-helpers` / `kmod-ath12k`）外的全部无线驱动 kmod 必须在 `make defconfig` 后直接改写 `.config` 强制写为 `not set`；白名单包必须保持选中，黑名单包不得再处于选中状态；ImageBuilder tar.zst 与两个 ipk 归档均须存在且 ≥ 1 MB。
   - 第 3 阶段：分组配置不得包含 `CONFIG_ALL_KMODS=y`；封装 `.config` 必须为分离 initramfs；`packages/` 中必须装入了 ipk 且含 `libc_*.ipk` / `kernel_*.ipk`；每款机型必须产出 `*-squashfs-sysupgrade.bin` 与 `*-initramfs.itb`。
 
-### 6.2 `sync.yml` — Sync ZWRT Source（Beta V1.7）
+### 6.2 `sync.yml` — Sync ZWRT Source（Beta V1.8）
 
-- **触发方式**：`schedule`（`0 */4 * * *`）+ `workflow_dispatch`。
+- **触发方式**：`schedule`（`0 */4 * * *`）+ `workflow_dispatch`（输入 `force_build`，boolean，默认 `true`）。
 - **判定逻辑**：
   1. `git ls-remote https://github.com/fxfall/ZWRT.git refs/heads/next` 读取上游最新 SHA；
-  2. 读取本仓库 `releases/latest` 的 `tag_name`；
-  3. 若尚无 Release，或最新 Tag 不以 `-<上游短SHA>` 结尾，则 `changed=true`，调用一次 `build.yml`（只传 `enable_ccache: true`）；否则跳过；
-  4. `build.yml` 内部严格按 `prepare → shared-plugins（编译插件+全量 kmods+ImageBuilder 封装）→ 3 组并发组装（不重复编包）→ publish` 执行。`sync.yml` 不直接调用矩阵，也不传 `config_file` / `all_kmods`。
+  2. 若 `force_build=true`（手动/修复推送后触发，默认即 true），跳过后续 Release tag 比对，直接令 `changed=true` 调用一次 `build.yml`；
+  3. 定时触发或 `force_build=false` 时，读取本仓库 `releases/latest` 的 `tag_name`：若无 Release，或最新 Tag 不以 `-<上游短SHA>` 结尾，则 `changed=true`，否则跳过；
+  4. 需要构建时调用一次 `build.yml`（只传 `enable_ccache: true`）；`build.yml` 内部严格按 `prepare → shared-plugins（编译插件+全量 kmods+ImageBuilder 封装）→ 3 组并发组装（不重复编包）→ publish` 执行。`sync.yml` 不直接调用矩阵，也不传 `config_file` / `all_kmods`。
 - **权限**：`contents: write`、`actions: read`。
 
 ### 6.3 `pages.yml` — Deploy Pages Portal
@@ -559,7 +559,7 @@ python -m http.server 8080 --directory site
 | 三组并发组装耗时 / 磁盘压力大 | 第 2 阶段本身是一次全量插件 + 全量 kmods + ImageBuilder 封装的完整编译，是主要耗时；第 3 阶段 3 组并发只做 ImageBuilder 镜像组装（不再编译软件包或内核）。若第 2 阶段偏慢，优先检查 ccache/dl 缓存命中与下载速度；若第 3 阶段偏慢，优先检查解包/平铺 ipk 与单机型 `make image` 日志 |
 | 匿名调用 GitHub API 报 403 / 429 | 匿名 API 限流（60 次/小时）；本地运行生成器时设置环境变量 `GITHUB_TOKEN`，或使用 `--releases-json` / `--upstream-commit-json` 离线模拟 |
 | 门户中旧 Release 附件还是 `zwrt-` 前缀或 `carrolchen-wifi-*` | 属预期：2026-12-26 之前旧 Release 未追溯改名；V3.0 旧 Release 使用 `carrolchen-wifi-*` / `carrolchen-nowifi-*`；V4.0 起使用 `carrolchen-wifi-fttr-*` / `carrolchen-wifi-only-*` / `carrolchen-nowifi-*`；V5.0 起每机型 rootfs 为 `carrolchen-<group>-<slug>-rootfs.cpio.gz`，组级元数据为 `carrolchen-<group>-{config,version,feeds}.buildinfo`，manifest 为 `carrolchen-zte-zx27913x-<slug>.manifest`，共用插件包为 `carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`，门户分类器兼容新旧命名 |
-| `sync.yml` 一直跳过不编译 | 正常行为：最近 Release 的 Tag 已包含上游最新短 SHA 时不会重复编译；上游有新提交后会在下个 4 小时窗口自动触发，并严格按第 2 阶段插件 → 第 3 阶段三组并发组装 → 第 4 阶段合并发布执行 |
+| `sync.yml` 一直跳过不编译 | 正常行为：定时触发时，最近 Release 的 Tag 已包含上游最新短 SHA 时不会重复编译；上游有新提交后会在下个 4 小时窗口自动触发。修复推送后若需用同一上游提交重新编译，请手动/自动触发 `workflow_dispatch`（`force_build` 默认 `true`，跳过 Release tag 比对）或稍后确认输入为 `true`；随后按第 2 阶段插件 → 第 3 阶段三组并发组装 → 第 4 阶段合并发布执行 |
 | Gitee 等镜像 / 离线环境下载卡住 | 可在下载链接前拼接代理前缀（如 `https://githubadd01.19950628.xyz/`）再试，仅建议个人网络环境使用 |
 
 ---
