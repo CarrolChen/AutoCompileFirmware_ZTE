@@ -2,7 +2,7 @@
 # ZWRT 固件云编译（build 工作流）
 # 版本：Beta V5.9
 # 更新日期：2026-12-28
-# 机型：7 款实机按硬件能力分为 3 组，由同一工作流按严格三阶段执行：
+# 机型：7 款实机按硬件能力分为 3 组，由同一工作流按严格四阶段执行：
 #   第 1 阶段 prepare      ：sync.yml 检测到上游有推送后调用本工作流；prepare 锁定上游 next
 #                            的完整 SHA、短 SHA 与 Release tag，后续阶段共用同一提交；
 #   第 2 阶段 shared-plugins：使用 configs/my_shared.config，固定 CONFIG_ALL_KMODS=y，
