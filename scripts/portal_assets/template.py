@@ -14,7 +14,7 @@ INDEX_TEMPLATE = r"""<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ZWRT 固件云编译中心 · 固件下载门户</title>
-  <meta name="description" content="CarrolChen 的 ZWRT 固件云编译下载门户：基于 fxfall/ZWRT@next 的 GitHub Actions 云编译产物，含 ZX279133 / ZX279132 / ZX279131 等 35 款机型状态、我的实机固件下载、校验清单与刷机指南。">
+  <meta name="description" content="CarrolChen 的 ZWRT 固件云编译下载门户：基于 fxfall/ZWRT@next 的 GitHub Actions 云编译产物，含 ZX279133 / ZX279132 等 34 款机型状态、我的实机固件下载、校验清单与刷机指南。">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
   <style>__CSS__</style>
 </head>
