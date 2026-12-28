@@ -1,9 +1,13 @@
 # ============================================================
 # ZWRT 固件云编译（sync 工作流）
-# 版本：Beta V1.7
-# 更新日期：2026-12-26
+# 版本：Beta V1.8
+# 更新日期：2026-12-29
 # 机型：7 款，按硬件能力分为 3 组（wifi-fttr / wifi-only / nowifi），由 build.yml 按严格四阶段执行
 # 作者：CarrolChen
+# V1.8 变更（2026-12-29）：新增 workflow_dispatch 输入 force_build（boolean，默认 true）：
+#           手动/自动触发 sync.yml 时默认跳过“最新 Release 是否包含上游短 SHA”的比对，
+#           直接调用 build.yml 重新编译；schedule 定时触发不传该输入，仍按原逻辑仅在上游有新推送时构建。
+#           用于修复推送后由 Agent/维护者自动触发 sync.yml 重新编译，不依赖上游再推送。
 # V1.7 变更：匹配 build.yml Beta V5.0：上游有推送 -> 触发一次 build.yml -> 第 2 阶段编译共用插件 + 全量 kmods +
 #           ImageBuilder 封装 -> 第 3 阶段 3 组并发复用预编译 ipk 逐机型组装固件（不重复编包）-> 第 4 阶段统一发布。
 # V1.4 变更：调用 build.yml 时 all_kmods 默认 true，上游同步触发的构建也产出全量 kmods 归档
@@ -27,6 +31,11 @@ on:
     # 0 */4 * * * => 北京时间 00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00
     - cron: "0 */4 * * *"
   workflow_dispatch:
+    inputs:
+      force_build:
+        description: "忽略上游提交比对，强制调用 build.yml 重新编译（修复推送后自动触发使用）"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -34,7 +43,7 @@ permissions:
 
 jobs:
   check:
-    name: 第1步 · 检查上游是否有新推送
+    name: 第1步 · 检查上游是否有新推送（force_build=true 时强制重建）
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -64,8 +73,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           UP_SHORT: ${{ steps.up.outputs.short }}
+          FORCE_BUILD: ${{ inputs.force_build }}
         run: |
           set -euo pipefail
+          if [ "${FORCE_BUILD:-false}" = "true" ]; then
+            echo "手动/修复触发 force_build=true：跳过 Release tag 比对，直接调用 build.yml"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           TAG=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.tag_name' 2>/dev/null || true)
           echo "最新 Release：${TAG:-（暂无）}"
           if [ -z "${TAG}" ]; then
