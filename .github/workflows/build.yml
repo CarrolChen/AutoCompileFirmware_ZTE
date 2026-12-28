@@ -6,8 +6,8 @@
 #   第 1 阶段 prepare      ：sync.yml 检测到上游有推送后调用本工作流；prepare 锁定上游 next
 #                            的完整 SHA、短 SHA 与 Release tag，后续阶段共用同一提交；
 #   第 2 阶段 shared-plugins：使用 configs/my_shared.config，固定 CONFIG_ALL_KMODS=y，
-#                            一次性编译全部共用插件、全量 kmods 与内核/镜像工装：
-#                              - carrolchen-imagebuilder.tar.zst（ImageBuilder 镜像工装，内含预编译内核/DTB/host 工具）
+#                            一次性编译全部共用插件、全量 kmods 与内核/镜像封装：
+#                              - carrolchen-imagebuilder.tar.zst（ImageBuilder 镜像封装，内含预编译内核/DTB/host 工具）
 #                              - carrolchen-kmods-packages.tar.zst（全量 kmod ipk）
 #                              - carrolchen-plugins-packages.tar.zst（全部通用插件 ipk）
 #   第 3 阶段 build        ：在 shared-plugins 成功之后，按 3 份分组配置同时启动 3 个矩阵 job
@@ -15,8 +15,8 @@
 #                              - wifi-fttr：有 WiFi + 下联光口组（4 款）→ configs/my_wifi_fttr.config
 #                              - wifi-only：只有 WiFi 无下联光口组（1 款）→ configs/my_wifi_only.config
 #                              - nowifi   ：无 WiFi + 无下联光口组（2 款）→ configs/my_nowifi.config
-#                            第 3 阶段不再克隆 ZWRT、不再编译任何包：解包第 2 阶段 ImageBuilder 工装，
-#                            把第 2 阶段已编好的 ipk 放进工装 packages/，按分组配置逐个机型执行
+#                            第 3 阶段不再克隆 ZWRT、不再编译任何包：解包第 2 阶段 ImageBuilder 封装，
+#                            把第 2 阶段已编好的 ipk 放进封装 packages/，按分组配置逐个机型执行
 #                            make image 组装 squashfs-sysupgrade.bin，并用预编译内核 + 该机型 rootfs
 #                            直接组装 initramfs.itb（工具脚本 scripts/build_initramfs_itb.sh）。
 #   第 4 阶段 publish      ：3 组共 7 款机型固件 + 第 2 阶段插件包合并发布到同一个 Release。
@@ -42,9 +42,9 @@
 # V4.0 变更：第 2 阶段先编共用插件+全量 kmods；第 3 阶段按 3 组配置并发编译；第 4 阶段统一发布。
 # V5.0 变更（时间优先，第 3 阶段不重复编包）：
 #   1) 第 2 阶段在 configs/my_shared.config 中开启 CONFIG_IB=y（关闭 IB_STANDALONE）、分离 XZ initramfs，
-#      执行 make target/install 产出 ImageBuilder 镜像工装 carrolchen-imagebuilder.tar.zst（内含预编译内核/DTB/host 工具）；
+#      执行 make target/install 产出 ImageBuilder 镜像封装 carrolchen-imagebuilder.tar.zst（内含预编译内核/DTB/host 工具）；
 #      同时仍打包 carrolchen-kmods-packages.tar.zst 与 carrolchen-plugins-packages.tar.zst；
-#   2) 第 3 阶段不再克隆 ZWRT / feeds / make world：3 个分组矩阵 job 解包 IB 工装，把第 2 阶段 ipk 放入
+#   2) 第 3 阶段不再克隆 ZWRT / feeds / make world：3 个分组矩阵 job 解包 IB 封装，把第 2 阶段 ipk 放入
 #      imagebuilder/packages/，按组内机型逐个执行 make image PROFILE=<机型> PACKAGES=<该组配置选择的包>
 #      生成 squashfs-sysupgrade.bin；再用 scripts/build_initramfs_itb.sh 复用预编译内核与 rootfs 生成 initramfs.itb；
 #   3) 第 3 阶段不重新编译任何软件包或内核，3 组并发、每组内按机型出各自固件（共 7 款，不是 3 个固件）；
@@ -133,10 +133,10 @@ jobs:
           echo "发布标签：zwrt-${DATE}-${SHORT}"
 
   # ---------------------------------------------------------------------------
-  # 第 2 阶段：编译共用插件、全量 kmods 与 ImageBuilder 镜像工装（只编译一次）
+  # 第 2 阶段：编译共用插件、全量 kmods 与 ImageBuilder 镜像封装（只编译一次）
   # ---------------------------------------------------------------------------
   shared-plugins:
-    name: 第2阶段 · 编译共用插件 + 全量 kmods + ImageBuilder 工装（all_kmods=true）
+    name: 第2阶段 · 编译共用插件 + 全量 kmods + ImageBuilder 封装（all_kmods=true）
     needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 360
@@ -382,7 +382,7 @@ jobs:
             exit 1
           fi
           if ! grep -q '^CONFIG_IB=y$' .config; then
-            echo "::error::第 2 阶段 make defconfig 后 CONFIG_IB 未生效（无法产出 ImageBuilder 工装）"
+            echo "::error::第 2 阶段 make defconfig 后 CONFIG_IB 未生效（无法产出 ImageBuilder 封装）"
             exit 1
           fi
           if grep -q '^CONFIG_IB_STANDALONE=y$' .config; then
@@ -436,9 +436,9 @@ jobs:
           fi
           # prepare -> target/compile -> package/compile -> target/install：
           #   - 前 3 步编译工具链、内核、全部插件与全部 kmod ipk；
-          #   - target/install 在 CONFIG_IB=y 下额外产出 ImageBuilder 工装（tar.zst），
-          #     并把预编译内核/DTB 安装到工装所需位置；
-          #   - 第 3 阶段只下载该工装与 ipk 归档做镜像组装，不再编译任何包。
+          #   - target/install 在 CONFIG_IB=y 下额外产出 ImageBuilder 封装（tar.zst），
+          #     并把预编译内核/DTB 安装到封装所需位置；
+          #   - 第 3 阶段只下载该封装与 ipk 归档做镜像组装，不再编译任何包。
           make -j$(nproc) prepare || make -j1 V=s prepare
           make -j$(nproc) target/compile || make -j1 V=s target/compile
           make -j$(nproc) package/compile || make -j1 V=s package/compile
@@ -465,20 +465,20 @@ jobs:
           fi
           IB_TAR="$(find zwrt/bin/targets/zte/zx279133 -maxdepth 1 -type f -name '*imagebuilder*.tar.zst' | head -n1 || true)"
           if [ -z "${IB_TAR}" ] || [ ! -s "${IB_TAR}" ]; then
-            echo "::error::第 2 阶段未产出 ImageBuilder 工装 tar.zst（请检查 CONFIG_IB=y 与 target/install 日志）"
+            echo "::error::第 2 阶段未产出 ImageBuilder 封装 tar.zst（请检查 CONFIG_IB=y 与 target/install 日志）"
             exit 1
           fi
 
           KMOD_COUNT=$(find "${KMOD_DIR}" -type f -name '*.ipk' | wc -l)
           PLUGIN_COUNT=$(find "${PLUGIN_ROOT}/${PLUGIN_ARCH}" -type f -name '*.ipk' | wc -l)
           echo "第 2 阶段产出：kmod ipk=${KMOD_COUNT} 个，插件 ipk=${PLUGIN_COUNT} 个"
-          echo "ImageBuilder 工装：${IB_TAR}（$(stat -c%s "${IB_TAR}") 字节）"
+          echo "ImageBuilder 封装：${IB_TAR}（$(stat -c%s "${IB_TAR}") 字节）"
           if [ "${KMOD_COUNT}" -lt 1 ] || [ "${PLUGIN_COUNT}" -lt 1 ]; then
             echo "::error::第 2 阶段插件包数量为 0，打包中止"
             exit 1
           fi
 
-          # ImageBuilder 镜像工装（第 3 阶段直接解包复用，不重复编包）
+          # ImageBuilder 镜像封装（第 3 阶段直接解包复用，不重复编包）
           cp -v "${IB_TAR}" release/carrolchen-imagebuilder.tar.zst
           # 全量内核模块归档（保留原文件名约定，门户按 kmods 分类展示）
           tar -C zwrt/bin/targets/zte/zx279133 -cf - packages \
@@ -513,7 +513,7 @@ jobs:
           retention-days: 3
 
   # ---------------------------------------------------------------------------
-  # 第 3 阶段：3 组矩阵并发，用第 2 阶段 ImageBuilder 工装 + ipk 逐机型组装固件（不编包）
+  # 第 3 阶段：3 组矩阵并发，用第 2 阶段 ImageBuilder 封装 + ipk 逐机型组装固件（不编包）
   # ---------------------------------------------------------------------------
   build:
     name: 第3阶段 · 并发组装 · ${{ matrix.label }}
@@ -570,7 +570,7 @@ jobs:
           test -f imagebuilder/rules.mk
           test -f imagebuilder/scripts/mkits.sh
           if ! grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y$' imagebuilder/.config; then
-            echo "::error::ImageBuilder 工装 .config 未开启分离 initramfs，无法组装 initramfs.itb"
+            echo "::error::ImageBuilder 封装 .config 未开启分离 initramfs，无法组装 initramfs.itb"
             exit 1
           fi
           grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS=y$' imagebuilder/.config
@@ -745,7 +745,7 @@ jobs:
           mkdir -p release
           shopt -s nullglob
 
-          # 只发布第 2 阶段的插件包（ImageBuilder 工装与中间 buildinfo 不随 Release 发布）
+          # 只发布第 2 阶段的插件包（ImageBuilder 封装与中间 buildinfo 不随 Release 发布）
           for b in carrolchen-kmods-packages.tar.zst carrolchen-plugins-packages.tar.zst; do
             f="artifacts/shared/${b}"
             if [ ! -f "${f}" ]; then
@@ -818,7 +818,7 @@ jobs:
           ls release/carrolchen-kmods-packages.tar.zst >/dev/null
           ls release/carrolchen-plugins-packages.tar.zst >/dev/null
           if ls release/carrolchen-imagebuilder.tar.zst >/dev/null 2>&1; then
-            echo "::error::ImageBuilder 工装不应作为 Release 附件发布"
+            echo "::error::ImageBuilder 封装不应作为 Release 附件发布"
             exit 1
           fi
 
@@ -835,5 +835,5 @@ jobs:
             - Config: `configs/my_wifi_fttr.config`（有 WiFi + 下联光口组：`zte_g7615` / `zte_g7615av5` / `zte_g7615v2` / `zte_g7715v5`）
             - Config: `configs/my_wifi_only.config`（只有 WiFi 无下联光口组：`zte_f7615tv3`）
             - Config: `configs/my_nowifi.config`（无 WiFi + 无下联光口组：`star_sg350h` / `zte_f7005mv3`）
-            - Build: 第 2 阶段 `shared-plugins`（all_kmods=true）一次编译全部共用插件 + 全量 kmods + ImageBuilder 镜像工装 → 第 3 阶段 3 组配置矩阵并发，复用第 2 阶段 ipk 逐机型组装 7 款固件（不重复编包）→ 第 4 阶段 `publish` 合并为同一个 Release
+            - Build: 第 2 阶段 `shared-plugins`（all_kmods=true）一次编译全部共用插件 + 全量 kmods + ImageBuilder 镜像封装 → 第 3 阶段 3 组配置矩阵并发，复用第 2 阶段 ipk 逐机型组装 7 款固件（不重复编包）→ 第 4 阶段 `publish` 合并为同一个 Release
           files: release/*
