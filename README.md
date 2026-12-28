@@ -15,7 +15,7 @@
 ## 目录
 
 - [1. 项目定位与能力](#1-项目定位与能力)
-- [2. 整体架构与三阶段流程](#2-整体架构与三阶段流程)
+- [2. 整体架构与四阶段流程](#2-整体架构与四阶段流程)
 - [3. 仓库结构](#3-仓库结构)
 - [4. 快捷入口](#4-快捷入口)
 - [5. 快速开始](#5-快速开始)
@@ -34,9 +34,12 @@
 
 ## 1. 项目定位与能力
 
-| 能力 | 说明 |
+| 能力 / 阶段 | 说明 |
 | --- | --- |
-| 严格三阶段构建 | `sync.yml` 检测上游有推送后只调用一次 `build.yml`：**第 2 阶段** `shared-plugins` 固定 `CONFIG_ALL_KMODS=y`（`make defconfig` 后直接改写 `.config` 强制屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动）一次编译全部共用插件、全量 kmods 与 ImageBuilder 封装；**第 3 阶段** `needs: [prepare, shared-plugins]` 等待成功后，用 `strategy.matrix` 让 3 组配置**同时并发**组装；**第 4 阶段** `publish` 合并发布 |
+| 第一阶段：上游检测与触发 | `sync.yml` 检测上游 `fxfall/ZWRT@next` 有推送后只调用一次 `build.yml`（无推送则跳过、不占用编译资源）；`prepare` job 锁定同一上游完整 SHA / 短 SHA / Tag，供后续阶段共用 |
+| 第二阶段：共用插件与封装编译 | `shared-plugins` 固定 `CONFIG_ALL_KMODS=y`（`make defconfig` 后直接改写 `.config` 强制屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动），一次编译全部共用插件、全量 kmods 与 ImageBuilder 封装 |
+| 第三阶段：三组并发组装 | `needs: [prepare, shared-plugins]` 等待成功后，用 `strategy.matrix` 让 3 组配置**同时并发**逐机型组装固件；只解包 ImageBuilder 封装并使用第 2 阶段预编译的 ipk，不再重复编译软件包或内核 |
+| 第四阶段：合并发布 | `publish` 合并 3 组产物与第 2 阶段两个插件包，统一重算 `sha256sums` 并发布到同一个 Release |
 | 三组硬件能力配置 | `my_wifi_fttr.config`（有 WiFi + 下联光口，4 款）、`my_wifi_only.config`（只有 WiFi 无下联光口，1 款）、`my_nowifi.config`（无 WiFi + 无下联光口，2 款）；`my_shared.config`（7 款 profile 全集，供第 2 阶段编译共用插件、内核与 ImageBuilder 封装） |
 | 每组按机型出固件 | 第 3 阶段不是只出 3 个固件，而是 3 个分组 job 各自按组内机型逐个执行 ImageBuilder `make image PROFILE=<机型>`，对应生成 `squashfs-sysupgrade.bin` 与 `initramfs.itb`；7 款实机共 7 套固件合并到同一个 Release |
 | 共用插件与内核只编一次 | 第 2 阶段以 `configs/my_shared.config`（全 7 款 profile + 291 条 `CONFIG_PACKAGE_*=y`（含 2 个编译选项，实际包 289 个）+ `CONFIG_ALL_KMODS=y` + `make defconfig` 后按 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单动态屏蔽非白名单 Wi-Fi 驱动 kmod（白名单见 6.1）+ `CONFIG_IB=y`）执行 `prepare → target/compile → package/compile → target/install`，产出 `carrolchen-imagebuilder.tar.zst`（镜像封装）、`carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`；第 3 阶段只解包封装并装入这些预编译 ipk，**不克隆 ZWRT、不跑 feeds、不执行 `make world`、不重复编包** |
@@ -49,7 +52,7 @@
 
 ---
 
-## 2. 整体架构与三阶段流程
+## 2. 整体架构与四阶段流程
 
 ```mermaid
 flowchart TD
@@ -163,7 +166,7 @@ AutoCompileFirmware_ZTE/
 
 ### 5.3 定时同步上游
 
-`sync.yml` 已按 `cron: "0 */4 * * *"`（UTC，即北京时间 00/04/08/12/16/20 点）自动运行，无需人工干预；也可以在 Actions 页手动触发一次检查。检测到上游 `next` 分支有新提交时，只调用一次 `build.yml`，由 `build.yml` 严格执行上述三阶段流程。
+`sync.yml` 已按 `cron: "0 */4 * * *"`（UTC，即北京时间 00/04/08/12/16/20 点）自动运行，无需人工干预；也可以在 Actions 页手动触发一次检查。检测到上游 `next` 分支有新提交时，只调用一次 `build.yml`，由 `build.yml` 严格执行上述四阶段流程。
 
 ---
 
