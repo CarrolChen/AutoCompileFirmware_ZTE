@@ -2,14 +2,14 @@
 # ZWRT 固件云编译（sync 工作流）
 # 版本：Beta V1.7
 # 更新日期：2026-12-26
-# 机型：7 款，按硬件能力分为 3 组（wifi-fttr / wifi-only / nowifi），由 build.yml 按严格三阶段执行
+# 机型：7 款，按硬件能力分为 3 组（wifi-fttr / wifi-only / nowifi），由 build.yml 按严格四阶段执行
 # 作者：CarrolChen
 # V1.7 变更：匹配 build.yml Beta V5.0：上游有推送 -> 触发一次 build.yml -> 第 2 阶段编译共用插件 + 全量 kmods +
 #           ImageBuilder 封装 -> 第 3 阶段 3 组并发复用预编译 ipk 逐机型组装固件（不重复编包）-> 第 4 阶段统一发布。
 # V1.4 变更：调用 build.yml 时 all_kmods 默认 true，上游同步触发的构建也产出全量 kmods 归档
 # V1.5 变更：不再透传单一 config_file；每次上游更新只触发一次 build.yml，由 build.yml 矩阵并发编译
 # V1.6 变更：
-#   1) 匹配 build.yml Beta V4.0 的三阶段流程：上游有推送 -> 触发一次 build.yml -> 第 2 阶段
+#   1) 匹配 build.yml Beta V4.0 的四阶段流程：上游有推送 -> 触发一次 build.yml -> 第 2 阶段
 #      shared-plugins（固定 all_kmods=true，先编译全部共用插件与全量 kmods）-> 第 3 阶段按
 #      configs/my_wifi_fttr.config、configs/my_wifi_only.config、configs/my_nowifi.config
 #      三份配置同时并发编译 -> 第 4 阶段 publish 合并发布同一个 Release；
@@ -19,7 +19,7 @@
 name: Sync ZWRT Source
 
 # 每 4 小时检查一次上游 fxfall/ZWRT 的 next 分支。
-# 有更新才调用 build.yml 执行三阶段编译并发布；没更新就空跑几秒退出，不占用编译额度。
+# 有更新才调用 build.yml 执行四阶段编译并发布；没更新就空跑几秒退出，不占用编译额度。
 
 on:
   schedule:
@@ -82,7 +82,7 @@ jobs:
           fi
 
   build:
-    name: 调用三阶段构建并发布（公共插件+封装 → 三组并发组装 → 合并发布）
+    name: 调用四阶段构建并发布（公共插件+封装 → 三组并发组装 → 合并发布）
     needs: check
     if: needs.check.outputs.changed == 'true'
     uses: ./.github/workflows/build.yml
