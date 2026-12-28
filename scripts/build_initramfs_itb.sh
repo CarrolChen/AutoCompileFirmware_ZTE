@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# 从第 2 阶段 ImageBuilder 工装快速组装单机型 initramfs.itb
+# 从第 2 阶段 ImageBuilder 封装快速组装单机型 initramfs.itb
 #
 # 背景：
 #   第 2 阶段已把内核（分离 initramfs 模式：内核不内嵌 ramdisk）、DTB、mkimage/mkits.sh
