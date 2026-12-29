@@ -1,6 +1,6 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V5.11
+# 版本：Beta V5.12
 # 更新日期：2026-12-29
 # 机型：7 款实机按硬件能力分为 3 组，由同一工作流按严格四阶段执行：
 #   第 1 阶段 prepare      ：sync.yml 检测到上游有推送后调用本工作流；prepare 锁定上游 next
@@ -49,6 +49,11 @@
 #      生成 squashfs-sysupgrade.bin；再用 scripts/build_initramfs_itb.sh 复用预编译内核与 rootfs 生成 initramfs.itb；
 #   3) 第 3 阶段不重新编译任何软件包或内核，3 组并发、每组内按机型出各自固件（共 7 款，不是 3 个固件）；
 #   4) 第 4 阶段 publish 校验 7 款机型的 sysupgrade + initramfs，并与第 2 阶段插件包合并发布同一个 Release。
+# V5.12 修复（2026-12-29）：run 52435685131 中 Jool 已编译通过，但 libpfring 9.4.0 应用旧版
+#   0001-fix-cross-compiling.patch 时 Hunk #1/#2 FAILED；根因是 V5.9 只覆盖了 Makefile，
+#   仍残留旧 8.6.1 的 patches 目录。本版改为整体替换 libpfring 的 Makefile 与 patches：
+#   删除旧补丁，安装上游 master 配套的 001-fix-cross-compiling.patch 与 100-fix-compilation-warning.patch；
+#   全量 kmod、无线白名单与四阶段流程不变。
 # V5.11 修复（2026-12-29）：run 52337716365 第 2 阶段 Jool 补丁 Hunk #1 FAILED；
 #   immortalwrt/packages 冻结的 jool 包定义固定 PKG_SOURCE_VERSION=b2ef294，其 stats.c 的 jstat_query()
 #   直接调用 snmp_fold_field(stats->mib, i)；V5.10 补丁误按 01ffe8a 的 snmp_get_cpu_field() 循环生成。
@@ -298,12 +303,22 @@ jobs:
           mkdir -p "${JOOL_PATCH_DIR}"
           install -m 0644 "${JOOL_PATCH_SRC}" "${JOOL_PATCH_DIR}/110-kernel-7.3-percpu-stats.patch"
 
-          # 3) libpfring：用上游 master 的 9.4.0 包定义替换旧版 8.6.1（codeload tar + SHA256）
-          if [ ! -d "feeds/packages/libs/libpfring" ] || [ ! -f "../patches/libpfring/Makefile" ]; then
-            echo "::error::缺少 libpfring 包目录或仓库内 patches/libpfring/Makefile"
+          # 3) libpfring：用上游 master 的 9.4.0 包定义及配套补丁整体替换旧版 8.6.1（codeload tar + SHA256）
+          #    V5.12：旧版 0001-fix-cross-compiling.patch 不适用于 9.4.0，必须清理旧 patches 目录后安装配套补丁
+          LIBPFRING_DIR="feeds/packages/libs/libpfring"
+          LIBPFRING_PATCH_DIR="${LIBPFRING_DIR}/patches"
+          if [ ! -d "${LIBPFRING_DIR}" ] \
+             || [ ! -f "../patches/libpfring/Makefile" ] \
+             || [ ! -f "../patches/libpfring/patches/001-fix-cross-compiling.patch" ] \
+             || [ ! -f "../patches/libpfring/patches/100-fix-compilation-warning.patch" ]; then
+            echo "::error::缺少 libpfring 包目录或仓库内 Makefile / 9.4.0 配套补丁"
             exit 1
           fi
-          install -m 0644 "../patches/libpfring/Makefile" "feeds/packages/libs/libpfring/Makefile"
+          install -m 0644 "../patches/libpfring/Makefile" "${LIBPFRING_DIR}/Makefile"
+          rm -rf "${LIBPFRING_PATCH_DIR}"
+          mkdir -p "${LIBPFRING_PATCH_DIR}"
+          install -m 0644 "../patches/libpfring/patches/001-fix-cross-compiling.patch" "${LIBPFRING_PATCH_DIR}/001-fix-cross-compiling.patch"
+          install -m 0644 "../patches/libpfring/patches/100-fix-compilation-warning.patch" "${LIBPFRING_PATCH_DIR}/100-fix-compilation-warning.patch"
 
           # 4) speedtest-web：同一固定提交改用 codeload tar + SHA256，避开原 git 源的下载失败
           if [ ! -d "feeds/small/speedtest-web" ] || [ ! -f "../patches/speedtest-web/Makefile" ]; then
@@ -311,7 +326,7 @@ jobs:
             exit 1
           fi
           install -m 0644 "../patches/speedtest-web/Makefile" "feeds/small/speedtest-web/Makefile"
-          echo "已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool 补丁、libpfring 9.4.0、speedtest-web 固定提交 tar 源"
+          echo "已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 固定提交 tar 源"
 
       - name: Patch LuCI menu conflict (Vantage dashboard vs Maofan home)
         working-directory: zwrt
