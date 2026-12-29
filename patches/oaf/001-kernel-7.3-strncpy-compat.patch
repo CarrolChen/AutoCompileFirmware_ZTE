@@ -1,0 +1,1062 @@
+diff -ruN a/src/fwx_client_fs.c b/src/fwx_client_fs.c
+--- a/src/fwx_client_fs.c	2026-12-30 03:12:52.707996801 +0800
++++ b/src/fwx_client_fs.c	2026-12-30 04:03:13.485108499 +0800
+@@ -28,6 +28,7 @@
+ #include "k_json.h"
+ #include "fwx_log.h"
+ #include "fwx_client.h"
++#include "oaf_compat.h"
+ extern char *ipv6_to_str(const struct in6_addr *addr, char *str);
+ 
+ extern struct list_head af_client_list_table[MAX_AF_CLIENT_HASH_SIZE];
+@@ -211,7 +212,7 @@
+ 		visiting_app = node->visiting.visiting_app;
+ 	}
+ 	if ( af_get_timestamp_sec()  - node->visiting.url_time < 120 ){
+-		strncpy(visiting_url, node->visiting.visiting_url, sizeof(visiting_url));
++		oaf_compat_strncpy(visiting_url, node->visiting.visiting_url, sizeof(visiting_url));
+ 	}
+ 	else{
+ 		strcpy(visiting_url, "none");
+diff -ruN a/src/fwx_main.c b/src/fwx_main.c
+--- a/src/fwx_main.c	2026-12-30 03:12:52.709996810 +0800
++++ b/src/fwx_main.c	2026-12-30 04:03:13.484108494 +0800
+@@ -41,6 +41,7 @@
+ #include "fwx_config.h"
+ #include "fwx_mac_filter.h"
+ #include "fwx_app_filter.h"
++#include "oaf_compat.h"
+ 
+ 
+ MODULE_LICENSE("GPL");
+@@ -292,10 +293,10 @@
+ 
+ 	if (flow->https.match == AF_TRUE && flow->https.url_pos && flow->https.url_len > 0) {
+ 		copy_len = flow->https.url_len >= (host_buf_len - 1) ? (host_buf_len - 1) : flow->https.url_len;
+-		strncpy(host_buf, flow->https.url_pos, copy_len);
++		oaf_compat_strncpy(host_buf, flow->https.url_pos, copy_len);
+ 	} else if (flow->http.match == AF_TRUE && flow->http.host_pos && flow->http.host_len > 0) {
+ 		copy_len = flow->http.host_len >= (host_buf_len - 1) ? (host_buf_len - 1) : flow->http.host_len;
+-		strncpy(host_buf, flow->http.host_pos, copy_len);
++		oaf_compat_strncpy(host_buf, flow->http.host_pos, copy_len);
+ 	} else {
+ 		return -1;
+ 	}
+@@ -324,7 +325,7 @@
+ 
+ 	copy_len = strlen(flow->dns.domain[index]);
+ 	copy_len = copy_len >= (host_buf_len - 1) ? (host_buf_len - 1) : copy_len;
+-	strncpy(host_buf, flow->dns.domain[index], copy_len);
++	oaf_compat_strncpy(host_buf, flow->dns.domain[index], copy_len);
+ 	host_buf[copy_len] = '\0';
+ 	if (host_len) {
+ 		*host_len = copy_len;
+@@ -748,7 +749,7 @@
+ 	else
+ 	{
+ 		node->app_id = appid;
+-		strncpy(node->app_name, name, sizeof(node->app_name) - 1);
++		oaf_compat_strncpy(node->app_name, name, sizeof(node->app_name) - 1);
+ 		node->proto = proto;
+ 		node->dport_info = dport_info;
+ 		node->sport = src_port;
+@@ -769,7 +770,7 @@
+ 			if (*p == '|')
+ 			{
+ 				memset(pos, 0x0, sizeof(pos));
+-				strncpy(pos, begin, p - begin);
++				oaf_compat_strncpy(pos, begin, p - begin);
+ 				k_sscanf(pos, "%d:%x", &index, &value);
+ 				begin = p + 1;
+ 				node->pos_info[node->pos_num].pos = index;
+@@ -781,7 +782,7 @@
+ 		}
+ 
+ 		if (begin != dict)
+-			strncpy(pos, begin, p - begin);
++			oaf_compat_strncpy(pos, begin, p - begin);
+ 		else
+ 			strcpy(pos, dict);
+ 
+@@ -874,7 +875,7 @@
+ 		if (*p != '|')
+ 			continue;
+ 		memset(one_port_buf, 0x0, sizeof(one_port_buf));
+-		strncpy(one_port_buf, begin, p - begin);
++		oaf_compat_strncpy(one_port_buf, begin, p - begin);
+ 		if (0 == parse_range_value(one_port_buf, &info->range_list[info->num]))
+ 		{
+ 			info->num++;
+@@ -883,7 +884,7 @@
+ 		begin = p + 1;
+ 	}
+ 	memset(one_port_buf, 0x0, sizeof(one_port_buf));
+-	strncpy(one_port_buf, begin, p - begin);
++	oaf_compat_strncpy(one_port_buf, begin, p - begin);
+ 	if (0 == parse_range_value(one_port_buf, &info->range_list[info->num]))
+ 	{
+ 		info->num++;
+@@ -967,30 +968,30 @@
+ 		{
+ 
+ 		case AF_PROTO_PARAM_INDEX:
+-			strncpy(proto_str, begin, p - begin);
++			oaf_compat_strncpy(proto_str, begin, p - begin);
+ 			break;
+ 		case AF_SRC_PORT_PARAM_INDEX:
+-			strncpy(src_port_str, begin, p - begin);
++			oaf_compat_strncpy(src_port_str, begin, p - begin);
+ 			break;
+ 		case AF_DST_PORT_PARAM_INDEX:
+-			strncpy(dst_port_str, begin, p - begin);
++			oaf_compat_strncpy(dst_port_str, begin, p - begin);
+ 			break;
+ 
+ 		case AF_HOST_URL_PARAM_INDEX:
+-			strncpy(host_url, begin, p - begin);
++			oaf_compat_strncpy(host_url, begin, p - begin);
+ 			break;
+ 
+ 		case AF_REQUEST_URL_PARAM_INDEX:
+-			strncpy(request_url, begin, p - begin);
++			oaf_compat_strncpy(request_url, begin, p - begin);
+ 			break;
+ 		case AF_DICT_PARAM_INDEX:
+-			strncpy(dict, begin, p - begin);
++			oaf_compat_strncpy(dict, begin, p - begin);
+ 			break;
+ 		case AF_STR_PARAM_INDEX:
+-			strncpy(search_str, begin, p - begin);
++			oaf_compat_strncpy(search_str, begin, p - begin);
+ 			break;
+ 		case AF_IGNORE_PARAM_INDEX:
+-			strncpy(tmp_buf, begin, p - begin);
++			oaf_compat_strncpy(tmp_buf, begin, p - begin);
+ 			ignore = k_atoi(tmp_buf);
+ 			break;
+ 		}
+@@ -1001,11 +1002,11 @@
+ 
+ 
+ 	if (param_num == AF_DICT_PARAM_INDEX){
+-		strncpy(dict, begin, p - begin);
++		oaf_compat_strncpy(dict, begin, p - begin);
+ 	}
+ 
+ 	if (param_num == AF_IGNORE_PARAM_INDEX){
+-		strncpy(tmp_buf, begin, p - begin);
++		oaf_compat_strncpy(tmp_buf, begin, p - begin);
+ 		ignore = k_atoi(tmp_buf);
+ 	}
+ 
+@@ -1083,7 +1084,7 @@
+ 		return -1;
+ 
+ 	*app_id = (int)id;
+-	strncpy(app_name, name_text, app_name_len - 1);
++	oaf_compat_strncpy(app_name, name_text, app_name_len - 1);
+ 	app_name[app_name_len - 1] = '\0';
+ 	return 0;
+ }
+@@ -1125,7 +1126,7 @@
+ 	}
+ 
+ 	if (pos && len)
+-		strncpy(feature_buf, pos, len);
++		oaf_compat_strncpy(feature_buf, pos, len);
+ 	p = feature_buf;
+ 	begin = feature_buf;
+ 
+@@ -1233,7 +1234,7 @@
+ 		printk("warn, feature data len = %d\n", len);
+ 		return;
+ 	}
+-	strncpy(feature, data, len);
++	oaf_compat_strncpy(feature, data, len);
+ 	AF_INFO("add feature %s\n", feature);
+ 	af_init_feature(feature);
+ }
+@@ -1640,9 +1641,9 @@
+ 	{
+ 		memset(reg_url_buf, 0x0, sizeof(reg_url_buf));
+ 		if (flow->http.url_len >= MAX_URL_MATCH_LEN)
+-			strncpy(reg_url_buf, flow->http.url_pos, MAX_URL_MATCH_LEN - 1);
++			oaf_compat_strncpy(reg_url_buf, flow->http.url_pos, MAX_URL_MATCH_LEN - 1);
+ 		else
+-			strncpy(reg_url_buf, flow->http.url_pos, flow->http.url_len);
++			oaf_compat_strncpy(reg_url_buf, flow->http.url_pos, flow->http.url_len);
+ 		if (strlen(reg_url_buf) > 0 && strlen(node->request_url) && regexp_match(node->request_url, reg_url_buf))
+ 		{
+ 			AF_DEBUG("match request:%s   reg:%s appid=%d\n",
+@@ -1751,7 +1752,7 @@
+ 
+ 		flow->app_id = node->app_id;
+ 		flow->feature_ignore = node->ignore;
+-		strncpy(flow->app_name, node->app_name, sizeof(flow->app_name) - 1);
++		oaf_compat_strncpy(flow->app_name, node->app_name, sizeof(flow->app_name) - 1);
+ 		feature_list_read_unlock();
+ 		return AF_TRUE;
+ 	}
+@@ -1761,7 +1762,7 @@
+ 		AF_LMT_INFO("match dns regex feature, appid=%d, feature = %s\n", node->app_id, node->feature);
+ 		flow->app_id = node->app_id;
+ 		flow->feature_ignore = node->ignore;
+-		strncpy(flow->app_name, node->app_name, sizeof(flow->app_name) - 1);
++		oaf_compat_strncpy(flow->app_name, node->app_name, sizeof(flow->app_name) - 1);
+ 		feature_list_read_unlock();
+ 		return AF_TRUE;
+ 	}
+@@ -1771,7 +1772,7 @@
+ 		AF_LMT_DEBUG("match feature, appid=%d, feature = %s\n", node->app_id, node->feature);
+ 		flow->app_id = node->app_id;
+ 		flow->feature_ignore = node->ignore;
+-		strncpy(flow->app_name, node->app_name, sizeof(flow->app_name) - 1);
++		oaf_compat_strncpy(flow->app_name, node->app_name, sizeof(flow->app_name) - 1);
+ 		feature_list_read_unlock();
+ 		return AF_TRUE;
+ 	}
+@@ -3165,7 +3166,7 @@
+ 		new_node = kzalloc(sizeof(active_host_node_t), GFP_ATOMIC);
+ 		if (new_node) {
+ 			INIT_LIST_HEAD(&new_node->list);
+-			strncpy(new_node->host, host_buf, 63);
++			oaf_compat_strncpy(new_node->host, host_buf, 63);
+ 			new_node->host[63] = '\0';
+ 			memcpy(new_node->mac, client->mac, MAC_ADDR_LEN);
+ 			new_node->src_ip = flow->src;
+diff -ruN a/src/fwx_utils.c b/src/fwx_utils.c
+--- a/src/fwx_utils.c	2026-12-30 03:12:52.709996810 +0800
++++ b/src/fwx_utils.c	2026-12-30 04:03:13.485108499 +0800
+@@ -1,401 +1,402 @@
+-
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/* 
+- * Copyright(c) 2026 destan19(TT) <www.fanchmwrt.com>  
+-*/
+-#include <linux/init.h>
+-#include <linux/module.h>
+-#include <linux/types.h>
+-#include <linux/kernel.h>
+-#include <linux/ctype.h>
+-#include <linux/string.h>
+-#include <linux/version.h>
+-#include "fwx_utils.h"
+-#define MAX_DUMP_STR_LEN 256
+-
+-u_int32_t af_get_timestamp_sec(void)
+-{
+-#if LINUX_VERSION_CODE >= KERNEL_VERSION(4,17,0)
+-	struct timespec64 ts;
+-	ktime_get_real_ts64(&ts);
+-	return (u_int32_t)ts.tv_sec;
+-#else
+-	struct timespec ts;
+-	ts = current_kernel_time();
+-	return ts.tv_sec;
+-#endif
+-
+-}
+-
+-
+-int mac_str_to_bin(const char *mac_str, u8 *mac_bin) {  
+-    if (!mac_str || !mac_bin)  
+-        return 0;  
+-
+-    const char *p = mac_str;  
+-    int i = 0;  
+-  
+-    while (*p && i < 6) {  
+-        unsigned int byte;  
+-        char hex[3] = {0};
+-
+-        if (sscanf(p, "%2hhx", &byte) != 1)  
+-            return false;  
+-  
+-        mac_bin[i++] = (u8)byte;  
+-        while (*p && *p != ':')  
+-            p++;  
+-  
+-        if (*p == ':')  
+-            p++; 
+-    }  
+-
+-    return i == 6;  
+-}  
+-
+-int k_atoi(const char *str) {
+-    int result = 0;
+-    while (*str == ' ' || *str == '\t') {
+-        str++;
+-    }
+-    while (*str >= '0' && *str <= '9') {
+-        result = result * 10 + (*str - '0');
+-        str++;
+-    }
+-
+-    return result;
+-}
+-
+-char *k_trim(char *s)
+-{
+-	char *start, *last, *bk;
+-	int len;
+-
+-	start = s;
+-	while (isspace(*start))
+-		start++;
+-
+-	bk = last = s + strlen(s) - 1;
+-	while (last > start && isspace(*last))
+-		last--;
+-
+-	if ((s != start) || (bk != last))
+-	{
+-		len = last - start + 1;
+-		strncpy(s, start, len);
+-		s[len] = '\0';
+-	}
+-	return s;
+-}
+-
+-int check_local_network_ip(unsigned int ip)
+-{
+-	if ((ip & 0xffff0000) == 0xc0a80000)
+-		return 1;
+-	else if ((ip & 0xfff00000) == 0xac100000)
+-		return 1;
+-	else if ((ip & 0xff000000) == 0x0a000000)
+-		return 1;
+-	else
+-		return 0;
+-}
+-
+-void dump_str(char *name, unsigned char *p, int len)
+-{
+-	char buf[MAX_DUMP_STR_LEN] = {0};
+-	if (len > MAX_DUMP_STR_LEN) {
+-		len = MAX_DUMP_STR_LEN - 1;
+-	}
+-	printk("%s: ",name);
+-	strncpy(buf, p, len);
+-	printk("[%s]\n", buf);
+-}
+-int isprint_char(unsigned char c)
+-{
+-    if (c >= 0x20 && c <= 0x7e)
+-        return 1;
+-    else
+-        return 0;
+-}
+-
+-void print_hex_ascii(const unsigned char *data, size_t size) {
+-    size_t i, j;
+-
+-    for (i = 0; i < size; i += 16) {
+-        printk(KERN_CONT"%08lx  ", (unsigned long)i);
+-        for (j = 0; j < 16; ++j) {
+-            if (i + j < size) {
+-                printk(KERN_CONT"%02x ", data[i + j]);
+-            } else {
+-                printk(KERN_CONT"   "); 
+-            }   
+-        }   
+-
+-        printk(KERN_CONT" ");
+-
+-        for (j = 0; j < 16; ++j) {
+-            if (i + j < size) {
+-                unsigned char c = data[i + j]; 
+-                printk(KERN_CONT"%c", isprint_char(c) ? c : '.'); 
+-            }   
+-        }   
+-
+-        printk(KERN_CONT"\n");
+-    }   
+-    printk(KERN_CONT"---------------------------------------\n");
+-}
+-
+-
+-void dump_hex(char *name, unsigned char *p, int len)
+-{
+-	int i;
+-	if (len > MAX_DUMP_STR_LEN) {
+-		len = MAX_DUMP_STR_LEN - 1;
+-	}
+-	printk("%s: ",name);
+-	for (i = 0; i < len; i++) {
+-		if (i % 16 == 0)
+-			printk(KERN_CONT "\n");
+-		printk(KERN_CONT "%02X ",*(p + i));
+-	}
+-	printk(KERN_CONT "\n");
+-}
+-
+-#ifndef va_arg
+-typedef signed int acpi_native_int;
+-#ifndef _VALIST
+-#define _VALIST
+-typedef char *va_list;
+-#endif	
+-
+-#define  _AUPBND                (sizeof (acpi_native_int) - 1)
+-#define  _ADNBND                (sizeof (acpi_native_int) - 1)
+-
+-
+-#define _bnd(X, bnd)            (((sizeof (X)) + (bnd)) & (~(bnd)))
+-#define va_arg(ap, T)           (*(T *)(((ap) += (_bnd (T, _AUPBND))) - (_bnd (T,_ADNBND))))
+-#define va_end(ap)              (void) 0
+-#define va_start(ap, A)         (void) ((ap) = (((char *) &(A)) + (_bnd (A,_AUPBND))))
+-
+-#endif			
+-
+-#ifndef TOLOWER
+-#define TOLOWER(x) ((x) | 0x20)
+-#endif
+-
+-
+-static long long k_simple_strtoll(const char *cp, char **endp, unsigned int base)
+-{
+-	if (*cp == '-')
+-		return -simple_strtoull(cp + 1, endp, base);
+-
+-	return simple_strtoull(cp, endp, base);
+-}
+-
+-static int skip_atoi(const char **s)
+-{
+-	int i=0;
+-	while (isdigit(**s))
+-		i = i*10 + *((*s)++) - '0';
+-	return i;
+-}
+-
+-char *skip_spaces(const char *str)
+-{
+-	while (isspace(*str) && ((unsigned char )*str != 0xa0))
+-		++str;
+-	return (char *)str;
+-}
+-static int k_vsscanf(const char *buf, const char *fmt, va_list args)
+-{
+-	const char *str = buf;
+-	char *next;
+-	char digit;
+-	int num = 0;
+-	u8 qualifier;
+-	u8 base;
+-	s16 field_width;
+-	bool is_sign;
+-	while (*fmt && *str) {
+-		if (isspace(*fmt)) {
+-			fmt = skip_spaces(++fmt);
+-			str = skip_spaces(str);
+-		}
+-
+-		if (*fmt != '%' && *fmt) {
+-			if (*fmt++ != *str++)
+-				break;
+-			continue;
+-		}
+-		if (!*fmt)
+-			break;
+-		++fmt;
+-
+-		if (*fmt == '*') {
+-			while (!isspace(*fmt) && *fmt != '%' && *fmt)
+-				fmt++;
+-			while (!isspace(*str) && *str)
+-				str++;
+-			continue;
+-		}
+-		field_width = -1;
+-		if (isdigit(*fmt))
+-			field_width = skip_atoi(&fmt);
+-		qualifier = -1;
+-		if (*fmt == 'h' || TOLOWER(*fmt) == 'l' ||
+-		    TOLOWER(*fmt) == 'z') {
+-			qualifier = *fmt++;
+-			if (unlikely(qualifier == *fmt)) {
+-				if (qualifier == 'h') {
+-					qualifier = 'H';
+-					fmt++;
+-				} else if (qualifier == 'l') {
+-					qualifier = 'L';
+-					fmt++;
+-				}
+-			}
+-		}
+-		if (!*fmt || !*str)
+-			break;
+-		base = 10;
+-		is_sign = 0;
+-		switch (*fmt++) {
+-		case 'c':
+-		{
+-			char *s = (char *)va_arg(args, char*);
+-			if (field_width == -1)
+-				field_width = 1;
+-			do {
+-				*s++ = *str++;
+-			} while (--field_width > 0 && *str);
+-			num++;
+-		}
+-		continue;
+-		case 's':
+-		{
+-			char *s = (char *)va_arg(args, char *);
+-			if (field_width == -1)
+-				field_width = SHRT_MAX;
+-			str = skip_spaces(str);
+-
+-			while (*str && (!isspace(*str)  || ((unsigned char )*str == 0xA0) )&& field_width--)
+-				*s++ = *str++;
+-			*s = '\0';
+-			num++;
+-		}
+-		continue;
+-		case 'n':
+-		{
+-			int *i = (int *)va_arg(args, int*);
+-			*i = str - buf;
+-		}
+-		continue;
+-		case 'o':
+-			base = 8;
+-			break;
+-		case 'x':
+-		case 'X':
+-			base = 16;
+-			break;
+-		case 'i':
+-			base = 0;
+-		case 'd':
+-			is_sign = 1;
+-		case 'u':
+-			break;
+-		case '%':
+-			if (*str++ != '%')
+-				return num;
+-			continue;
+-		default:
+-			return num;
+-		}
+-		str = skip_spaces(str);
+-		digit = *str;
+-		if (is_sign && digit == '-')
+-			digit = *(str + 1);
+-		if (!digit
+-		    || (base == 16 && !isxdigit(digit))
+-		    || (base == 10 && !isdigit(digit))
+-		    || (base == 8 && (!isdigit(digit) || digit > '7'))
+-		    || (base == 0 && !isdigit(digit)))
+-			break;
+-
+-		switch (qualifier) {
+-		case 'H':	
+-			if (is_sign) {
+-				signed char *s = (signed char *)va_arg(args, signed char *);
+-				*s = (signed char)simple_strtol(str, &next, base);
+-			} else {
+-				unsigned char *s = (unsigned char *)va_arg(args, unsigned char *);
+-				*s = (unsigned char)simple_strtoul(str, &next, base);
+-			}
+-			break;
+-		case 'h':
+-			if (is_sign) {
+-				short *s = (short *)va_arg(args, short *);
+-				*s = (short)simple_strtol(str, &next, base);
+-			} else {
+-				unsigned short *s = (unsigned short *)va_arg(args, unsigned short *);
+-				*s = (unsigned short)simple_strtoul(str, &next, base);
+-			}
+-			break;
+-		case 'l':
+-			if (is_sign) {
+-				long *l = (long *)va_arg(args, long *);
+-				*l = simple_strtol(str, &next, base);
+-			} else {
+-				unsigned long *l = (unsigned long *)va_arg(args, unsigned long *);
+-				*l = simple_strtoul(str, &next, base);
+-			}
+-			break;
+-		case 'L':
+-			if (is_sign) {
+-				long long *l = (long long *)va_arg(args, long long *);
+-				*l = k_simple_strtoll(str, &next, base);
+-			} else {
+-				unsigned long long *l = (unsigned long long *)va_arg(args, unsigned long long *);
+-				*l = simple_strtoull(str, &next, base);
+-			}
+-			break;
+-		case 'Z':
+-		case 'z':
+-		{
+-			size_t *s = (size_t *)va_arg(args, size_t *);
+-			*s = (size_t)simple_strtoul(str, &next, base);
+-		}
+-		break;
+-		default:
+-			if (is_sign) {
+-				int *i = (int *)va_arg(args, int *);
+-				*i = (int)simple_strtol(str, &next, base);
+-			} else {
+-				unsigned int *i = (unsigned int *)va_arg(args, unsigned int*);
+-				*i = (unsigned int)simple_strtoul(str, &next, base);
+-			}
+-			break;
+-		}
+-		num++;
+-		if (!next)
+-			break;
+-		str = next;
+-	}
+-	if (*fmt == '%' && *(fmt + 1) == 'n') {
+-		int *p = (int *)va_arg(args, int *);
+-		*p = str - buf;
+-	}
+-	return num;
+-}
+-
+-
+-int k_sscanf(const char *buf, const char *fmt, ...)
+-{
+-	va_list args;
+-	int i;
+-	va_start(args, fmt);
+-	i = k_vsscanf(buf, fmt, args);
+-	va_end(args);
+-	return i;
+-}
+-
+-
++
++// SPDX-License-Identifier: GPL-2.0-or-later
++/* 
++ * Copyright(c) 2026 destan19(TT) <www.fanchmwrt.com>  
++*/
++#include <linux/init.h>
++#include <linux/module.h>
++#include <linux/types.h>
++#include <linux/kernel.h>
++#include <linux/ctype.h>
++#include <linux/string.h>
++#include <linux/version.h>
++#include "fwx_utils.h"
++#include "oaf_compat.h"
++#define MAX_DUMP_STR_LEN 256
++
++u_int32_t af_get_timestamp_sec(void)
++{
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(4,17,0)
++	struct timespec64 ts;
++	ktime_get_real_ts64(&ts);
++	return (u_int32_t)ts.tv_sec;
++#else
++	struct timespec ts;
++	ts = current_kernel_time();
++	return ts.tv_sec;
++#endif
++
++}
++
++
++int mac_str_to_bin(const char *mac_str, u8 *mac_bin) {  
++    if (!mac_str || !mac_bin)  
++        return 0;  
++
++    const char *p = mac_str;  
++    int i = 0;  
++  
++    while (*p && i < 6) {  
++        unsigned int byte;  
++        char hex[3] = {0};
++
++        if (sscanf(p, "%2hhx", &byte) != 1)  
++            return false;  
++  
++        mac_bin[i++] = (u8)byte;  
++        while (*p && *p != ':')  
++            p++;  
++  
++        if (*p == ':')  
++            p++; 
++    }  
++
++    return i == 6;  
++}  
++
++int k_atoi(const char *str) {
++    int result = 0;
++    while (*str == ' ' || *str == '\t') {
++        str++;
++    }
++    while (*str >= '0' && *str <= '9') {
++        result = result * 10 + (*str - '0');
++        str++;
++    }
++
++    return result;
++}
++
++char *k_trim(char *s)
++{
++	char *start, *last, *bk;
++	int len;
++
++	start = s;
++	while (isspace(*start))
++		start++;
++
++	bk = last = s + strlen(s) - 1;
++	while (last > start && isspace(*last))
++		last--;
++
++	if ((s != start) || (bk != last))
++	{
++		len = last - start + 1;
++		oaf_compat_strncpy(s, start, len);
++		s[len] = '\0';
++	}
++	return s;
++}
++
++int check_local_network_ip(unsigned int ip)
++{
++	if ((ip & 0xffff0000) == 0xc0a80000)
++		return 1;
++	else if ((ip & 0xfff00000) == 0xac100000)
++		return 1;
++	else if ((ip & 0xff000000) == 0x0a000000)
++		return 1;
++	else
++		return 0;
++}
++
++void dump_str(char *name, unsigned char *p, int len)
++{
++	char buf[MAX_DUMP_STR_LEN] = {0};
++	if (len > MAX_DUMP_STR_LEN) {
++		len = MAX_DUMP_STR_LEN - 1;
++	}
++	printk("%s: ",name);
++	oaf_compat_strncpy(buf, p, len);
++	printk("[%s]\n", buf);
++}
++int isprint_char(unsigned char c)
++{
++    if (c >= 0x20 && c <= 0x7e)
++        return 1;
++    else
++        return 0;
++}
++
++void print_hex_ascii(const unsigned char *data, size_t size) {
++    size_t i, j;
++
++    for (i = 0; i < size; i += 16) {
++        printk(KERN_CONT"%08lx  ", (unsigned long)i);
++        for (j = 0; j < 16; ++j) {
++            if (i + j < size) {
++                printk(KERN_CONT"%02x ", data[i + j]);
++            } else {
++                printk(KERN_CONT"   "); 
++            }   
++        }   
++
++        printk(KERN_CONT" ");
++
++        for (j = 0; j < 16; ++j) {
++            if (i + j < size) {
++                unsigned char c = data[i + j]; 
++                printk(KERN_CONT"%c", isprint_char(c) ? c : '.'); 
++            }   
++        }   
++
++        printk(KERN_CONT"\n");
++    }   
++    printk(KERN_CONT"---------------------------------------\n");
++}
++
++
++void dump_hex(char *name, unsigned char *p, int len)
++{
++	int i;
++	if (len > MAX_DUMP_STR_LEN) {
++		len = MAX_DUMP_STR_LEN - 1;
++	}
++	printk("%s: ",name);
++	for (i = 0; i < len; i++) {
++		if (i % 16 == 0)
++			printk(KERN_CONT "\n");
++		printk(KERN_CONT "%02X ",*(p + i));
++	}
++	printk(KERN_CONT "\n");
++}
++
++#ifndef va_arg
++typedef signed int acpi_native_int;
++#ifndef _VALIST
++#define _VALIST
++typedef char *va_list;
++#endif	
++
++#define  _AUPBND                (sizeof (acpi_native_int) - 1)
++#define  _ADNBND                (sizeof (acpi_native_int) - 1)
++
++
++#define _bnd(X, bnd)            (((sizeof (X)) + (bnd)) & (~(bnd)))
++#define va_arg(ap, T)           (*(T *)(((ap) += (_bnd (T, _AUPBND))) - (_bnd (T,_ADNBND))))
++#define va_end(ap)              (void) 0
++#define va_start(ap, A)         (void) ((ap) = (((char *) &(A)) + (_bnd (A,_AUPBND))))
++
++#endif			
++
++#ifndef TOLOWER
++#define TOLOWER(x) ((x) | 0x20)
++#endif
++
++
++static long long k_simple_strtoll(const char *cp, char **endp, unsigned int base)
++{
++	if (*cp == '-')
++		return -simple_strtoull(cp + 1, endp, base);
++
++	return simple_strtoull(cp, endp, base);
++}
++
++static int skip_atoi(const char **s)
++{
++	int i=0;
++	while (isdigit(**s))
++		i = i*10 + *((*s)++) - '0';
++	return i;
++}
++
++char *skip_spaces(const char *str)
++{
++	while (isspace(*str) && ((unsigned char )*str != 0xa0))
++		++str;
++	return (char *)str;
++}
++static int k_vsscanf(const char *buf, const char *fmt, va_list args)
++{
++	const char *str = buf;
++	char *next;
++	char digit;
++	int num = 0;
++	u8 qualifier;
++	u8 base;
++	s16 field_width;
++	bool is_sign;
++	while (*fmt && *str) {
++		if (isspace(*fmt)) {
++			fmt = skip_spaces(++fmt);
++			str = skip_spaces(str);
++		}
++
++		if (*fmt != '%' && *fmt) {
++			if (*fmt++ != *str++)
++				break;
++			continue;
++		}
++		if (!*fmt)
++			break;
++		++fmt;
++
++		if (*fmt == '*') {
++			while (!isspace(*fmt) && *fmt != '%' && *fmt)
++				fmt++;
++			while (!isspace(*str) && *str)
++				str++;
++			continue;
++		}
++		field_width = -1;
++		if (isdigit(*fmt))
++			field_width = skip_atoi(&fmt);
++		qualifier = -1;
++		if (*fmt == 'h' || TOLOWER(*fmt) == 'l' ||
++		    TOLOWER(*fmt) == 'z') {
++			qualifier = *fmt++;
++			if (unlikely(qualifier == *fmt)) {
++				if (qualifier == 'h') {
++					qualifier = 'H';
++					fmt++;
++				} else if (qualifier == 'l') {
++					qualifier = 'L';
++					fmt++;
++				}
++			}
++		}
++		if (!*fmt || !*str)
++			break;
++		base = 10;
++		is_sign = 0;
++		switch (*fmt++) {
++		case 'c':
++		{
++			char *s = (char *)va_arg(args, char*);
++			if (field_width == -1)
++				field_width = 1;
++			do {
++				*s++ = *str++;
++			} while (--field_width > 0 && *str);
++			num++;
++		}
++		continue;
++		case 's':
++		{
++			char *s = (char *)va_arg(args, char *);
++			if (field_width == -1)
++				field_width = SHRT_MAX;
++			str = skip_spaces(str);
++
++			while (*str && (!isspace(*str)  || ((unsigned char )*str == 0xA0) )&& field_width--)
++				*s++ = *str++;
++			*s = '\0';
++			num++;
++		}
++		continue;
++		case 'n':
++		{
++			int *i = (int *)va_arg(args, int*);
++			*i = str - buf;
++		}
++		continue;
++		case 'o':
++			base = 8;
++			break;
++		case 'x':
++		case 'X':
++			base = 16;
++			break;
++		case 'i':
++			base = 0;
++		case 'd':
++			is_sign = 1;
++		case 'u':
++			break;
++		case '%':
++			if (*str++ != '%')
++				return num;
++			continue;
++		default:
++			return num;
++		}
++		str = skip_spaces(str);
++		digit = *str;
++		if (is_sign && digit == '-')
++			digit = *(str + 1);
++		if (!digit
++		    || (base == 16 && !isxdigit(digit))
++		    || (base == 10 && !isdigit(digit))
++		    || (base == 8 && (!isdigit(digit) || digit > '7'))
++		    || (base == 0 && !isdigit(digit)))
++			break;
++
++		switch (qualifier) {
++		case 'H':	
++			if (is_sign) {
++				signed char *s = (signed char *)va_arg(args, signed char *);
++				*s = (signed char)simple_strtol(str, &next, base);
++			} else {
++				unsigned char *s = (unsigned char *)va_arg(args, unsigned char *);
++				*s = (unsigned char)simple_strtoul(str, &next, base);
++			}
++			break;
++		case 'h':
++			if (is_sign) {
++				short *s = (short *)va_arg(args, short *);
++				*s = (short)simple_strtol(str, &next, base);
++			} else {
++				unsigned short *s = (unsigned short *)va_arg(args, unsigned short *);
++				*s = (unsigned short)simple_strtoul(str, &next, base);
++			}
++			break;
++		case 'l':
++			if (is_sign) {
++				long *l = (long *)va_arg(args, long *);
++				*l = simple_strtol(str, &next, base);
++			} else {
++				unsigned long *l = (unsigned long *)va_arg(args, unsigned long *);
++				*l = simple_strtoul(str, &next, base);
++			}
++			break;
++		case 'L':
++			if (is_sign) {
++				long long *l = (long long *)va_arg(args, long long *);
++				*l = k_simple_strtoll(str, &next, base);
++			} else {
++				unsigned long long *l = (unsigned long long *)va_arg(args, unsigned long long *);
++				*l = simple_strtoull(str, &next, base);
++			}
++			break;
++		case 'Z':
++		case 'z':
++		{
++			size_t *s = (size_t *)va_arg(args, size_t *);
++			*s = (size_t)simple_strtoul(str, &next, base);
++		}
++		break;
++		default:
++			if (is_sign) {
++				int *i = (int *)va_arg(args, int *);
++				*i = (int)simple_strtol(str, &next, base);
++			} else {
++				unsigned int *i = (unsigned int *)va_arg(args, unsigned int*);
++				*i = (unsigned int)simple_strtoul(str, &next, base);
++			}
++			break;
++		}
++		num++;
++		if (!next)
++			break;
++		str = next;
++	}
++	if (*fmt == '%' && *(fmt + 1) == 'n') {
++		int *p = (int *)va_arg(args, int *);
++		*p = str - buf;
++	}
++	return num;
++}
++
++
++int k_sscanf(const char *buf, const char *fmt, ...)
++{
++	va_list args;
++	int i;
++	va_start(args, fmt);
++	i = k_vsscanf(buf, fmt, args);
++	va_end(args);
++	return i;
++}
++
++
+diff -ruN a/src/oaf_compat.h b/src/oaf_compat.h
+--- a/src/oaf_compat.h	1970-01-01 07:30:00.000000000 +0730
++++ b/src/oaf_compat.h	2026-12-30 04:03:13.481108481 +0800
+@@ -0,0 +1,25 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _OAF_COMPAT_H
++#define _OAF_COMPAT_H
++
++#include <linux/types.h>
++
++/*
++ * Linux 7.3 removed the kernel strncpy() helper/declaration. oaf relies on
++ * strncpy()'s exact zero-padding semantics when slicing feature strings that
++ * are not individually NUL-terminated, so keep a small local equivalent
++ * instead of switching to strscpy()/strscpy_pad() with different truncation
++ * behaviour.
++ */
++static inline char *oaf_compat_strncpy(char *dest, const char *src, size_t count)
++{
++	size_t i;
++
++	for (i = 0; i < count && src[i] != '\0'; i++)
++		dest[i] = src[i];
++	for (; i < count; i++)
++		dest[i] = '\0';
++	return dest;
++}
++
++#endif /* _OAF_COMPAT_H */
