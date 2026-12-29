@@ -1,7 +1,7 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V5.12
-# 更新日期：2026-12-29
+# 版本：Beta V5.13
+# 更新日期：2026-12-30
 # 机型：7 款实机按硬件能力分为 3 组，由同一工作流按严格四阶段执行：
 #   第 1 阶段 prepare      ：sync.yml 检测到上游有推送后调用本工作流；prepare 锁定上游 next
 #                            的完整 SHA、短 SHA 与 Release tag，后续阶段共用同一提交；
@@ -49,6 +49,12 @@
 #      生成 squashfs-sysupgrade.bin；再用 scripts/build_initramfs_itb.sh 复用预编译内核与 rootfs 生成 initramfs.itb；
 #   3) 第 3 阶段不重新编译任何软件包或内核，3 组并发、每组内按机型出各自固件（共 7 款，不是 3 个固件）；
 #   4) 第 4 阶段 publish 校验 7 款机型的 sysupgrade + initramfs，并与第 2 阶段插件包合并发布同一个 Release。
+# V5.13 修复（2026-12-30）：run 52519390061 第 2 阶段由全量 kmod 拉入的 netatop 3.1 在
+#   module/netatop.c:997 报 implicit declaration of function 'strncpy'；Linux 7.3 已移除内核
+#   strncpy。在 Apply Linux 7.3 package compatibility overlays 中注入
+#   patches/netatop/001-kernel-7.3-strscpy.patch：显式包含 <linux/string.h>，将
+#   strncpy(tip->command, current->comm, COMLEN) 改为 strscpy_pad(...)，保留 NUL 结尾与零填充；
+#   netatop 属非 Wi-Fi 包，CONFIG_ALL_KMODS=y、无线白名单与四阶段流程不变。
 # V5.12 修复（2026-12-29）：run 52435685131 中 Jool 已编译通过，但 libpfring 9.4.0 应用旧版
 #   0001-fix-cross-compiling.patch 时 Hunk #1/#2 FAILED；根因是 V5.9 只覆盖了 Makefile，
 #   仍残留旧 8.6.1 的 patches 目录。本版改为整体替换 libpfring 的 Makefile 与 patches：
@@ -271,7 +277,7 @@ jobs:
           install -m 0644 "${PATCH_SRC}" "${PATCH_DIR}/03-kernel-7.x-strscpy.patch"
           echo "已注入 macremapper Linux 7.3 兼容补丁（strncpy -> strscpy/strscpy_pad）"
 
-      - name: Apply Linux 7.3 package compatibility overlays (fibocom / jool / libpfring / speedtest-web)
+      - name: Apply Linux 7.3 package compatibility overlays (fibocom / jool / libpfring / speedtest-web / netatop)
         working-directory: zwrt
         run: |
           set -euo pipefail
@@ -326,7 +332,19 @@ jobs:
             exit 1
           fi
           install -m 0644 "../patches/speedtest-web/Makefile" "feeds/small/speedtest-web/Makefile"
-          echo "已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 固定提交 tar 源"
+
+          # 5) netatop 3.1：Linux 7.3 已移除内核 strncpy，module/netatop.c:997 隐式声明失败；
+          #    V5.13 注入兼容补丁，补齐 <linux/string.h> 并将 strncpy 改为 strscpy_pad（结构体已 memset 清零）
+          NETATOP_DIR="feeds/packages/admin/netatop"
+          NETATOP_PATCH_SRC="../patches/netatop/001-kernel-7.3-strscpy.patch"
+          if [ ! -d "${NETATOP_DIR}" ] || [ ! -f "${NETATOP_PATCH_SRC}" ]; then
+            echo "::error::缺少 netatop 包目录或仓库内兼容补丁 ${NETATOP_PATCH_SRC}"
+            exit 1
+          fi
+          mkdir -p "${NETATOP_DIR}/patches"
+          install -m 0644 "${NETATOP_PATCH_SRC}" "${NETATOP_DIR}/patches/001-kernel-7.3-strscpy.patch"
+
+          echo "已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool / netatop 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 固定提交 tar 源"
 
       - name: Patch LuCI menu conflict (Vantage dashboard vs Maofan home)
         working-directory: zwrt
