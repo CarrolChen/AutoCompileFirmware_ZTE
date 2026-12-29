@@ -1,0 +1,19 @@
+--- a/module/netatop.c
++++ b/module/netatop.c
+@@ -83,6 +83,7 @@
+ */
+ #include <linux/init.h>
+ #include <linux/kernel.h>
++#include <linux/string.h>
+ #include <linux/module.h>
+ #include <linux/netfilter.h>
+ #include <linux/netfilter_ipv4.h>
+@@ -994,7 +995,7 @@
+ 		tip->btime++;
+ #endif
+ 
+-	strncpy(tip->command, current->comm, COMLEN);
++	strscpy_pad(tip->command, current->comm, COMLEN);
+ 
+ 	return tip;
+ }
