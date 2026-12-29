@@ -1,6 +1,6 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V5.10
+# 版本：Beta V5.11
 # 更新日期：2026-12-29
 # 机型：7 款实机按硬件能力分为 3 组，由同一工作流按严格四阶段执行：
 #   第 1 阶段 prepare      ：sync.yml 检测到上游有推送后调用本工作流；prepare 锁定上游 next
@@ -49,6 +49,11 @@
 #      生成 squashfs-sysupgrade.bin；再用 scripts/build_initramfs_itb.sh 复用预编译内核与 rootfs 生成 initramfs.itb；
 #   3) 第 3 阶段不重新编译任何软件包或内核，3 组并发、每组内按机型出各自固件（共 7 款，不是 3 个固件）；
 #   4) 第 4 阶段 publish 校验 7 款机型的 sysupgrade + initramfs，并与第 2 阶段插件包合并发布同一个 Release。
+# V5.11 修复（2026-12-29）：run 52337716365 第 2 阶段 Jool 补丁 Hunk #1 FAILED；
+#   immortalwrt/packages 冻结的 jool 包定义固定 PKG_SOURCE_VERSION=b2ef294，其 stats.c 的 jstat_query()
+#   直接调用 snmp_fold_field(stats->mib, i)；V5.10 补丁误按 01ffe8a 的 snmp_get_cpu_field() 循环生成。
+#   本版按 b2ef294 重新生成 patches/jool/110-kernel-7.3-percpu-stats.patch，改为遍历
+#   per_cpu_ptr(stats->mib, cpu)->mibs[i] 累加；全量 kmod、无线白名单与四阶段流程不变。
 # V5.10 修复（2026-12-29）：run 52293266732 第 2 阶段在全量 kmod 编译 jool-4.1.15 时，
 #   jool_common.ko 链接报 modpost: symbol 'snmp_fold_field' undefined!；Linux 7.3 已移除
 #   snmp_fold_field / snmp_fold_field64 导出。新增 patches/jool/110-kernel-7.3-percpu-stats.patch，
@@ -279,7 +284,7 @@ jobs:
           install -m 0644 "${FB_PATCH_SRC}" "${FB_PATCH_DIR}/012-kernel-7.x-hrtimer-setup.patch"
 
           # 2) jool 4.1.15：Linux 7.3 已移除 snmp_fold_field 导出，jool_common.ko modpost 报未定义符号；
-          #    注入补丁改为直接读取 per_cpu_ptr(stats->mib, cpu) 的 jool_mib 统计项
+          #    V5.11 按冻结提交 b2ef294 重写补丁，将 snmp_fold_field 调用改为遍历 per_cpu_ptr 统计项累加
           JOOL_PATCH_SRC="../patches/jool/110-kernel-7.3-percpu-stats.patch"
           JOOL_PATCH_DIR="feeds/packages/net/jool/patches"
           if [ ! -f "${JOOL_PATCH_SRC}" ]; then
