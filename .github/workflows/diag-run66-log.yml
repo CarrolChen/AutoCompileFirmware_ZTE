@@ -1,0 +1,35 @@
+name: diag-run66-log
+
+on:
+  push:
+    branches:
+      - diag/run66-log
+    paths:
+      - .github/workflows/diag-run66-log.yml
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: diag/run66-log
+
+      - name: Fetch failed job log
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh run view -R CarrolChen/AutoCompileFirmware_ZTE 52647350779 --job 162923941044 --log > /tmp/job.log 2>/tmp/gh.err || true
+          wc -c /tmp/job.log /tmp/gh.err
+          tail -n 800 /tmp/job.log > diag/run66_tail.txt
+          grep -n -i -E "failed to build|error:|Error [0-9]|Patch failed|can't find file|No file to patch|undefined reference|fatal error|No rule to make|download.*fail|404|not found|denied" /tmp/job.log | tail -n 1500 > diag/run66_targeted.txt || true
+          cat /tmp/gh.err >> diag/run66_targeted.txt
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add diag/run66_tail.txt diag/run66_targeted.txt
+          git commit -m "diag: Run 66 failed job logs" || true
+          git push origin HEAD:diag/run66-log
