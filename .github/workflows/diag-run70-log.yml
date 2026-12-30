@@ -1,0 +1,33 @@
+name: diag-run70-log
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/diag-run70-log.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: diag/run70-log
+      - name: Fetch and compact logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p diag
+          gh run view 52736956222 -R CarrolChen/AutoCompileFirmware_ZTE --json jobs > /tmp/jobs.json 2>/tmp/jobs_err.txt || true
+          gh run view 52736956222 -R CarrolChen/AutoCompileFirmware_ZTE --log-failed > /tmp/failed.log 2>/tmp/gh_err.txt || true
+          echo "log_bytes=$(wc -c < /tmp/failed.log)" > diag/run70_status.txt
+          echo "jobs_bytes=$(wc -c < /tmp/jobs.json)" >> diag/run70_status.txt
+          echo "gh_err:" >> diag/run70_status.txt
+          head -c 2000 /tmp/gh_err.txt >> diag/run70_status.txt || true
+          python3 .github/scripts/diag_extract.py
+          git config user.name diag-bot
+          git config user.email diag-bot@users.noreply.github.com
+          git add diag/run70_status.txt diag/run70_jobs.txt diag/run70_err.txt diag/run70_tail.txt
+          git commit -m 'diag: Run 70 compact logs' || true
+          git push origin HEAD:diag/run70-log || true
