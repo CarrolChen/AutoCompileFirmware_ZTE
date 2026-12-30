@@ -1,0 +1,34 @@
+name: apply-v519-fix
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/apply-v519-fix.yml'
+permissions:
+  contents: write
+  actions: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply files and push to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          curl -fL 'https://aka.doubaocdn.com/s/VcvFGWsFjL' -o README.md
+          curl -fL 'https://aka.doubaocdn.com/s/E3AdUV4j6d' -o configs/my_shared.config
+          curl -fL 'https://aka.doubaocdn.com/s/RpEjQuWQ4Q' -o patches/open-app-filter/overlay.mk
+          curl -fL 'https://aka.doubaocdn.com/s/w9SOTLjJ4e' -o patches/speedtestcli/Makefile
+          mkdir -p patches/ovpn-dco
+          curl -fL 'https://aka.doubaocdn.com/s/dV5BuvMRHt' -o patches/ovpn-dco/002-module-version-fallback.patch
+          git config user.name 'CarrolChen'
+          git config user.email '54614118+CarrolChen@users.noreply.github.com'
+          git add README.md configs/my_shared.config patches/open-app-filter/overlay.mk patches/speedtestcli/Makefile patches/ovpn-dco/002-module-version-fallback.patch
+          git commit -m 'fix(ovpn-dco): V5.19 回退 OVPN_MODULE_VERSION 宏，修复 Run 70'
+          git push origin HEAD:main
+          gh workflow run sync.yml -R CarrolChen/AutoCompileFirmware_ZTE --ref main -f force_build=true
