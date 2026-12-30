@@ -20,12 +20,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          curl -fL 'https://aka.doubaocdn.com/s/VcvFGWsFjL' -o README.md
-          curl -fL 'https://aka.doubaocdn.com/s/E3AdUV4j6d' -o configs/my_shared.config
-          curl -fL 'https://aka.doubaocdn.com/s/RpEjQuWQ4Q' -o patches/open-app-filter/overlay.mk
-          curl -fL 'https://aka.doubaocdn.com/s/w9SOTLjJ4e' -o patches/speedtestcli/Makefile
+          curl -fL --retry 5 --retry-all-errors 'https://aka.doubaocdn.com/s/0Nl9p9rFbT' -o README.md
+          curl -fL --retry 5 --retry-all-errors 'https://aka.doubaocdn.com/s/p6EdOsnSUP' -o configs/my_shared.config
+          curl -fL --retry 5 --retry-all-errors 'https://aka.doubaocdn.com/s/DziV3x9U8e' -o patches/open-app-filter/overlay.mk
+          curl -fL --retry 5 --retry-all-errors 'https://aka.doubaocdn.com/s/5W4wxs9n0p' -o patches/speedtestcli/Makefile
           mkdir -p patches/ovpn-dco
-          curl -fL 'https://aka.doubaocdn.com/s/dV5BuvMRHt' -o patches/ovpn-dco/002-module-version-fallback.patch
+          curl -fL --retry 5 --retry-all-errors 'https://aka.doubaocdn.com/s/pAINZ4VsQq' -o patches/ovpn-dco/002-module-version-fallback.patch
           git config user.name 'CarrolChen'
           git config user.email '54614118+CarrolChen@users.noreply.github.com'
           git add README.md configs/my_shared.config patches/open-app-filter/overlay.mk patches/speedtestcli/Makefile patches/ovpn-dco/002-module-version-fallback.patch
