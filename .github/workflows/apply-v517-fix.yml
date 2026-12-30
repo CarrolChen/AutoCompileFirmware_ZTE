@@ -1,0 +1,39 @@
+name: apply-v517-fix
+
+on:
+  push:
+    branches:
+      - ops/v517-fix
+    paths:
+      - .github/workflows/apply-v517-fix.yml
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Apply V5.17 files and push main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          mkdir -p patches/open-app-filter
+          curl -fsSL 'https://aka.doubaocdn.com/s/lAHETTI7iy' -o README.md
+          curl -fsSL 'https://aka.doubaocdn.com/s/rWPRMCrEkp' -o configs/my_shared.config
+          curl -fsSL 'https://aka.doubaocdn.com/s/nfCgJCSRxr' -o patches/open-app-filter/001-kernel-7.3-strncpy-compat.patch
+          curl -fsSL 'https://aka.doubaocdn.com/s/fraBUPWzGL' -o patches/open-app-filter/overlay.mk
+          curl -fsSL 'https://aka.doubaocdn.com/s/GYo8Wlv0LJ' -o patches/speedtestcli/Makefile
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md configs/my_shared.config patches/open-app-filter/001-kernel-7.3-strncpy-compat.patch patches/open-app-filter/overlay.mk patches/speedtestcli/Makefile
+          git commit -m "fix(open-app-filter): V5.17 内核模块 28 处 strncpy 兼容，修复 Run 67"
+          git push origin HEAD:main
+          gh workflow run sync.yml -R CarrolChen/AutoCompileFirmware_ZTE --ref main -f force_build=true
