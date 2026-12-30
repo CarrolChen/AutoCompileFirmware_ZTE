@@ -1,0 +1,39 @@
+name: diag-run67-log
+
+on:
+  push:
+    branches:
+      - diag/run67-log
+    paths:
+      - .github/workflows/diag-run67-log.yml
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: diag/run67-log
+
+      - name: Fetch failed job log
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          gh run view -R CarrolChen/AutoCompileFirmware_ZTE 52673015787 --job 163008678421 --log > /tmp/job.log 2>/tmp/gh.err
+          echo "gh_status=$?" > /tmp/status.txt
+          wc -c /tmp/job.log /tmp/gh.err >> /tmp/status.txt
+          tail -n 120 /tmp/job.log | cut -c1-600 > /tmp/tail.txt
+          grep -n -i -E "failed to build|error:|Error [0-9]|Patch failed|can't find file|No file to patch|undefined reference|fatal error|No rule to make|download.*fail|404|not found|denied" /tmp/job.log | tail -n 100 | cut -c1-600 > /tmp/err.txt
+          ln=$(grep -n "failed to build" /tmp/job.log | tail -1 | cut -d: -f1)
+          if [ -n "$ln" ]; then sed -n "$((ln-120)),$((ln+30))p" /tmp/job.log | cut -c1-600 > /tmp/context.txt; else tail -n 300 /tmp/job.log | cut -c1-600 > /tmp/context.txt; fi
+          for f in tail err context status; do base64 -w0 /tmp/$f.txt > /tmp/$f.b64; done
+          gh api --method PUT repos/CarrolChen/AutoCompileFirmware_ZTE/contents/diag/run67_tail.txt -f message="diag: Run 67 tail" -f content="$(cat /tmp/tail.b64)" -f branch="diag/run67-log" > /tmp/api1.out 2>&1
+          gh api --method PUT repos/CarrolChen/AutoCompileFirmware_ZTE/contents/diag/run67_err.txt -f message="diag: Run 67 err" -f content="$(cat /tmp/err.b64)" -f branch="diag/run67-log" > /tmp/api2.out 2>&1
+          gh api --method PUT repos/CarrolChen/AutoCompileFirmware_ZTE/contents/diag/run67_context.txt -f message="diag: Run 67 context" -f content="$(cat /tmp/context.b64)" -f branch="diag/run67-log" > /tmp/api3.out 2>&1
+          gh api --method PUT repos/CarrolChen/AutoCompileFirmware_ZTE/contents/diag/run67_status.txt -f message="diag: Run 67 status" -f content="$(cat /tmp/status.b64)" -f branch="diag/run67-log" > /tmp/api4.out 2>&1
+          wc -c /tmp/tail.txt /tmp/err.txt /tmp/context.txt
