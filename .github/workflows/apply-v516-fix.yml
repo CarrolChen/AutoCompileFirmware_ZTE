@@ -1,0 +1,36 @@
+name: apply-v516-fix
+
+on:
+  push:
+    branches:
+      - ops/v516-fix
+    paths:
+      - .github/workflows/apply-v516-fix.yml
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Apply V5.16 files and push main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          curl -fsSL 'https://aka.doubaocdn.com/s/YercHaDcTN' -o README.md
+          curl -fsSL 'https://aka.doubaocdn.com/s/Guuozgjrsl' -o configs/my_shared.config
+          curl -fsSL 'https://aka.doubaocdn.com/s/RF5MTVjfnU' -o patches/oaf/001-kernel-7.3-strncpy-compat.patch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md configs/my_shared.config patches/oaf/001-kernel-7.3-strncpy-compat.patch
+          git commit -m "fix(oaf): V5.16 为 fwx_client.c 补齐 netfilter_ipv4.h，修复 Run 66 NF_IP_PRI 未声明"
+          git push origin HEAD:main
+          gh workflow run sync.yml -R CarrolChen/AutoCompileFirmware_ZTE --ref main -f force_build=true
