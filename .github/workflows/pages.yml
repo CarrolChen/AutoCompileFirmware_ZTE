@@ -56,7 +56,7 @@ jobs:
             --devices configs/devices.json \
             --builder-repo "${GITHUB_REPOSITORY}" \
             --upstream-repo fxfall/ZWRT \
-            --upstream-branch next \
+            --upstream-branch master \
             --sibling-repo CarrolChen/AutoCompileUboot_ZTE
 
       - name: Upload Pages artifact
