@@ -11,43 +11,20 @@ jobs:
   cleanup:
     runs-on: ubuntu-latest
     steps:
-      - name: Cancel and delete all previous workflow runs, artifacts and caches
+      - name: Delete old run records except fresh Sync run 75
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           SELF_RUN_ID: ${{ github.run_id }}
         run: |
           set -u
-          echo "Current cleanup run: ${SELF_RUN_ID}"
-          # 1) Cancel in-progress / queued runs except self
-          gh api --paginate "repos/${REPO}/actions/runs?per_page=100" --jq '.workflow_runs[] | [.id, .status] | @tsv' 2>/dev/null | while IFS=$'\t' read -r id status; do
-            if [ "$id" != "$SELF_RUN_ID" ] && { [ "$status" = "in_progress" ] || [ "$status" = "queued" ] || [ "$status" = "waiting" ] || [ "$status" = "pending" ] || [ "$status" = "requested" ]; }; then
-              echo "cancel ${id} (${status})"
-              gh api -X POST "repos/${REPO}/actions/runs/${id}/cancel" >/dev/null || true
-            fi
-          done
-          sleep 5
-          # 2) Delete all workflow runs except self
+          KEEP="52822916168"
+          echo "Keep fresh Sync run ${KEEP}; self ${SELF_RUN_ID}"
           gh api --paginate "repos/${REPO}/actions/runs?per_page=100" --jq '.workflow_runs[].id' 2>/dev/null | while read -r id; do
-            if [ "$id" != "$SELF_RUN_ID" ]; then
+            if [ "$id" != "$SELF_RUN_ID" ] && [ "$id" != "$KEEP" ]; then
               echo "delete run ${id}"
               gh api -X DELETE "repos/${REPO}/actions/runs/${id}" >/dev/null || true
             fi
           done
-          # 3) Delete all artifacts
-          gh api --paginate "repos/${REPO}/actions/artifacts?per_page=100" --jq '.artifacts[].id' 2>/dev/null | while read -r id; do
-            echo "delete artifact ${id}"
-            gh api -X DELETE "repos/${REPO}/actions/artifacts/${id}" >/dev/null || true
-          done
-          # 4) Delete all caches
-          gh api --paginate "repos/${REPO}/actions/caches?per_page=100" --jq '.actions_caches[].id' 2>/dev/null | while read -r id; do
-            echo "delete cache ${id}"
-            gh api -X DELETE "repos/${REPO}/actions/caches/${id}" >/dev/null || true
-          done
-          # 5) Trigger a brand-new Sync run on version-reset main
-          gh workflow run sync.yml -R "${REPO}" --ref main -f force_build=true
-          sleep 3
-          echo "Remaining runs after cleanup (sync should appear):"
+          echo "Remaining:"
           gh api "repos/${REPO}/actions/runs?per_page=20" --jq '.workflow_runs[] | [.id, .name, .run_number, .status, .conclusion] | @tsv' || true
-          # 6) Best-effort delete self last
-          gh api -X DELETE "repos/${REPO}/actions/runs/${SELF_RUN_ID}" >/dev/null || true
