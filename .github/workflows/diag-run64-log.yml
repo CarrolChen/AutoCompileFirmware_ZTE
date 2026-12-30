@@ -34,14 +34,14 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           python3 - <<'PY'
-import base64, json
-raw = open('/tmp/extract.txt','rb').read()
-print('raw bytes', len(raw))
-body = {
-  'message': 'diag: run64 extract',
-  'content': base64.b64encode(raw).decode(),
-  'branch': 'diag/run64-log',
-}
-open('/tmp/body.json','w').write(json.dumps(body))
-PY
+          import base64, json
+          raw = open('/tmp/extract.txt','rb').read()
+          print('raw bytes', len(raw))
+          body = {
+            'message': 'diag: run64 extract',
+            'content': base64.b64encode(raw).decode(),
+            'branch': 'diag/run64-log',
+          }
+          open('/tmp/body.json','w').write(json.dumps(body))
+          PY
           gh api -X PUT "repos/${REPO}/contents/diag/run64_job_extract.txt" --input /tmp/body.json
