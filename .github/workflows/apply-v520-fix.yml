@@ -5,13 +5,38 @@ on:
     paths:
       - '.github/workflows/apply-v520-fix.yml'
 permissions:
-  actions: write
+  contents: write
 jobs:
-  trigger:
+  push:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Sync ZWRT Source on updated main
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and apply V0.00 reset files
         run: |
-          gh workflow run sync.yml -R CarrolChen/AutoCompileFirmware_ZTE --ref main -f force_build=true
+          set -euo pipefail
+          mkdir -p /tmp/v000
+          curl -fsSL --connect-timeout 10 --max-time 180 --retry 3 --retry-all-errors 'https://aka.doubaocdn.com/s/Pcf4jNHVrV' -o /tmp/v000/README.md
+          curl -fsSL --connect-timeout 10 --max-time 90 --retry 3 --retry-all-errors 'https://aka.doubaocdn.com/s/w5mfgXdqew' -o /tmp/v000/my_shared.config
+          curl -fsSL --connect-timeout 10 --max-time 90 --retry 3 --retry-all-errors 'https://aka.doubaocdn.com/s/P084Z2LHCM' -o /tmp/v000/my_wifi_fttr.config
+          curl -fsSL --connect-timeout 10 --max-time 90 --retry 3 --retry-all-errors 'https://aka.doubaocdn.com/s/blePSTcSQP' -o /tmp/v000/my_wifi_only.config
+          curl -fsSL --connect-timeout 10 --max-time 90 --retry 3 --retry-all-errors 'https://aka.doubaocdn.com/s/0no08yVdud' -o /tmp/v000/my_nowifi.config
+          curl -fsSL --connect-timeout 10 --max-time 90 --retry 3 --retry-all-errors 'https://aka.doubaocdn.com/s/NAvWAx16YK' -o /tmp/v000/overlay.mk
+          curl -fsSL --connect-timeout 10 --max-time 90 --retry 3 --retry-all-errors 'https://aka.doubaocdn.com/s/iVUFIVtjVv' -o /tmp/v000/speedtest-web.Makefile
+          curl -fsSL --connect-timeout 10 --max-time 90 --retry 3 --retry-all-errors 'https://aka.doubaocdn.com/s/8MdGB1TR5h' -o /tmp/v000/speedtestcli.Makefile
+          cp /tmp/v000/README.md README.md
+          cp /tmp/v000/my_shared.config configs/my_shared.config
+          cp /tmp/v000/my_wifi_fttr.config configs/my_wifi_fttr.config
+          cp /tmp/v000/my_wifi_only.config configs/my_wifi_only.config
+          cp /tmp/v000/my_nowifi.config configs/my_nowifi.config
+          cp /tmp/v000/overlay.mk patches/open-app-filter/overlay.mk
+          cp /tmp/v000/speedtest-web.Makefile patches/speedtest-web/Makefile
+          cp /tmp/v000/speedtestcli.Makefile patches/speedtestcli/Makefile
+          git config user.name 'CarrolChen'
+          git config user.email '54614118+CarrolChen@users.noreply.github.com'
+          git add README.md configs patches
+          git commit -m 'chore(v0.00): reset version to V0.00 and firmware version V0.0.0.1'
+          git push origin HEAD:main
