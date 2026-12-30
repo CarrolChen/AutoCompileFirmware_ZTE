@@ -21,11 +21,12 @@ jobs:
           gh run view -R "$REPO" 52608455741 --job 162792299151 --log > /tmp/job.log || true
           {
             wc -l -c /tmp/job.log
-            echo '=== TAIL 400 ==='
-            tail -n 400 /tmp/job.log
+            echo '=== TAIL 250 ==='
+            tail -n 250 /tmp/job.log | cut -c1-1200
             echo '=== GREP ==='
-            grep -n -i -E 'ERROR:|failed to build|error:|No such|No space|undefined reference|implicit declaration|fatal error|cannot find|404 Not Found|timed out' /tmp/job.log | tail -n 500 || true
+            grep -n -i -E 'ERROR:|failed to build|error:|No such|No space|undefined reference|implicit declaration|fatal error|cannot find|404 Not Found|timed out' /tmp/job.log | tail -n 250 | cut -c1-1200 || true
           } > /tmp/extract.txt
           wc -l -c /tmp/extract.txt
-          B64=$(base64 -w0 /tmp/extract.txt)
-          gh api -X PUT "repos/${REPO}/contents/diag/run64_job_extract.txt" -f message="diag: run64 failed job extract" -f content="$B64" -f branch="diag/run64-log"
+          B64=$(base64 -w0 /tmp/extract.txt | tr -d '\n')
+          echo "b64_len=${#B64}"
+          gh api -X PUT "repos/${REPO}/contents/diag/run64_job_extract.txt" -f message="diag: run64 failed job extract small" -f content="$B64" -f branch="diag/run64-log"
