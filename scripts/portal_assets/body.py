@@ -4,7 +4,7 @@ BODY_HTML = r"""
 <header>
   <div>
     <h1>📦 <span id="heroTitle">ZWRT 固件云编译中心</span>
-      <span class="badge b-info">fxfall/ZWRT@next</span>
+      <span class="badge b-info">fxfall/ZWRT@master</span>
       <span class="badge b-ok">GitHub Actions 云编译</span>
     </h1>
     <p class="muted" id="heroSub" style="margin:.45rem 0 0">CarrolChen 的自用固件下载门户 · 基于 fxfall/ZWRT 云编译 · 发布到 GitHub Releases</p>
@@ -120,8 +120,8 @@ sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgra
     <h4>Release / Tag 命名规则</h4>
     <p>当前命名：<code>zwrt-&lt;YYYYMMDD&gt;-&lt;上游短 SHA&gt;</code>，例如 <code>zwrt-20261225-f12059a</code>：</p>
     <ul>
-      <li><code>YYYYMMDD</code>：克隆 <code>fxfall/ZWRT@next</code> 时的<strong>北京时间日期</strong>（不是 Release 的发布时间）。</li>
-      <li>短 SHA：当次编译所用的 <code>fxfall/ZWRT@next</code> 提交（如 <code>f12059a</code>），与 Release 正文 <code>- Source: fxfall/ZWRT@next (f12059a)</code> 一致。</li>
+      <li><code>YYYYMMDD</code>：克隆 <code>fxfall/ZWRT@master</code> 时的<strong>北京时间日期</strong>（不是 Release 的发布时间）。</li>
+      <li>短 SHA：当次编译所用的 <code>fxfall/ZWRT@master</code> 提交（如 <code>f12059a</code>），与 Release 正文 <code>- Source: fxfall/ZWRT@master (f12059a)</code> 一致。</li>
       <li>该命名格式后续可能会调整；本页与 <code>scripts/build_pages_site.py</code> 顶部把解析规则集中在 <code>TAG_RE</code> / <code>ASSET_RE</code> / <code>SOURCE_RE</code> 三个正则里，改命名只需改这里。</li>
     </ul>
     <h4>为什么只有 7 款机型能下载？</h4>

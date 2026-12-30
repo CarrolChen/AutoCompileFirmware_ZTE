@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "maintainer": "CarrolChen",
-  "source": "https://github.com/fxfall/ZWRT (next 分支 README「支持机型与适配状态」)",
+  "source": "https://github.com/fxfall/ZWRT (master 分支 README「支持机型与适配状态」)",
   "owned_title": "我的实机 · 已持有",
   "unowned_title": "未持有 · 未实机验证",
   "devices": [

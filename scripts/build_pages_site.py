@@ -22,7 +22,7 @@
   * tag 形如   zwrt-<YYYYMMDD>-<上游短SHA>                —— TAG_RE（保持不变）
   * 固件资产   carrolchen-<target>-<slug>-<kind>          —— ASSET_RE
                （2026-12-26 起新构建用 carrolchen- 前缀；历史 Release 的 zwrt- 前缀同样兼容）
-  * Release 正文  「- Source: `fxfall/ZWRT@next` (`<sha>`)」 —— SOURCE_RE / CONFIG_RE
+  * Release 正文  「- Source: `fxfall/ZWRT@master` (`<sha>`)」 —— SOURCE_RE / CONFIG_RE
 
 本地离线模拟（不访问 GitHub，用真实抓下来的 API JSON）：
     python scripts/build_pages_site.py \
@@ -51,7 +51,7 @@ from typing import Any
 # --------------------------------------------------------------------------
 DEFAULT_BUILDER_REPO = "CarrolChen/AutoCompileFirmware_ZTE"
 DEFAULT_UPSTREAM_REPO = "fxfall/ZWRT"
-DEFAULT_UPSTREAM_BRANCH = "next"
+DEFAULT_UPSTREAM_BRANCH = "master"
 DEFAULT_SIBLING_REPO = "CarrolChen/AutoCompileUboot_ZTE"
 DEFAULT_SITE_URL = "https://carrolchen.github.io/AutoCompileFirmware_ZTE/"
 
@@ -64,7 +64,7 @@ ASSET_RE = re.compile(
     r"^(?:zwrt|carrolchen)-(?P<target>zte-zx\d+)-(?P<slug>.+?)-(?P<kind>squashfs-sysupgrade\.bin|initramfs\.itb)$"
 )
 KIND_MAP = {"squashfs-sysupgrade.bin": "sysupgrade", "initramfs.itb": "initramfs"}
-# Release 正文：- Source: `fxfall/ZWRT@next` (`f12059a`)
+# Release 正文：- Source: `fxfall/ZWRT@master` (`f12059a`)
 SOURCE_RE = re.compile(r"fxfall/ZWRT@(?P<branch>[A-Za-z0-9._\-/]+)`?\s*\(`?(?P<sha>[0-9a-fA-F]{7,40})")
 CONFIG_RE = re.compile(r"Config:\s*`?(?P<cfg>[^\s`]+)")
 

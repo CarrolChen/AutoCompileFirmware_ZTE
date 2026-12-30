@@ -1,0 +1,51 @@
+--- a/qmi_wwan_q.c
++++ b/qmi_wwan_q.c
+@@ -891,6 +891,7 @@
+ #endif
+ 
+ #if defined(QUECTEL_UL_DATA_AGG)
++#if (LINUX_VERSION_CODE < KERNEL_VERSION( 6,17,0 ))
+ static void usbnet_bh(unsigned long data) {
+ 	sQmiWwanQmap *pQmapDev = (sQmiWwanQmap *)data;
+ 	struct tasklet_struct *t = &pQmapDev->usbnet_bh;
+@@ -909,6 +910,7 @@
+ 		qmap_wake_queue((sQmiWwanQmap *)data);
+ 	}
+ }
++#endif
+ 
+ static void rmnet_usb_tx_wake_queue(unsigned long data) {
+ 	qmap_wake_queue((sQmiWwanQmap *)data);
+@@ -1368,8 +1370,12 @@
+ #endif
+ 	priv->agg_skb = NULL;
+ 	priv->agg_count = 0;
++#if LINUX_VERSION_CODE < KERNEL_VERSION(6,18,0)
+ 	hrtimer_init(&priv->agg_hrtimer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 	priv->agg_hrtimer.function = rmnet_usb_tx_agg_timer_cb;
++#else
++	hrtimer_setup(&priv->agg_hrtimer, rmnet_usb_tx_agg_timer_cb, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
++#endif
+ 	INIT_WORK(&priv->agg_wq, rmnet_usb_tx_agg_work);
+ 	ktime_get_ts64(&priv->agg_time);
+ 	spin_lock_init(&priv->agg_lock);
+@@ -1472,7 +1478,7 @@
+ } BRMAC_SETTING;
+ #endif
+ 
+-int qma_setting_store(struct device *dev, QMAP_SETTING *qmap_settings, size_t size) {
++static int qma_setting_store(struct device *dev, QMAP_SETTING *qmap_settings, size_t size) {
+ 	struct net_device *netdev = to_net_dev(dev);
+ 	struct usbnet * usbnetdev = netdev_priv( netdev );
+ 	struct qmi_wwan_state *info = (void *)&usbnetdev->data;
+@@ -2266,8 +2272,10 @@
+ 				}
+ 
+ 				if (pQmapDev->use_rmnet_usb && !one_card_mode) {
++#if (LINUX_VERSION_CODE < KERNEL_VERSION( 6,17,0 ))
+ 					pQmapDev->usbnet_bh = dev->bh;
+ 					tasklet_init(&dev->bh, usbnet_bh, (unsigned long)pQmapDev);
++#endif
+ 				}
+ 			}
+ 		}

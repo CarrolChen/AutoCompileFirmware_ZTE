@@ -1,12 +1,12 @@
 # ZWRT 固件云编译（AutoCompileFirmware_ZTE）
 
-[![Upstream](https://img.shields.io/badge/upstream-fxfall%2FZWRT%40next-blue)](https://github.com/fxfall/ZWRT/tree/next)
+[![Upstream](https://img.shields.io/badge/upstream-fxfall%2FZWRT%40master-blue)](https://github.com/fxfall/ZWRT/tree/master)
 [![Build](https://img.shields.io/github/actions/workflow/status/CarrolChen/AutoCompileFirmware_ZTE/build.yml?branch=main&label=Build%20ZWRT%20Firmware)](https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions/workflows/build.yml)
 [![Pages](https://img.shields.io/github/actions/workflow/status/CarrolChen/AutoCompileFirmware_ZTE/pages.yml?branch=main&label=Deploy%20Pages%20Portal)](https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions/workflows/pages.yml)
 [![Downloads Portal](https://img.shields.io/badge/portal-carrolchen.github.io%2FAutoCompileFirmware__ZTE-2ea44f)](https://carrolchen.github.io/AutoCompileFirmware_ZTE/)
 [![Release](https://img.shields.io/github/v/release/CarrolChen/AutoCompileFirmware_ZTE?label=latest%20release)](https://github.com/CarrolChen/AutoCompileFirmware_ZTE/releases)
 
-基于 [fxfall/ZWRT](https://github.com/fxfall/ZWRT)（`next` 分支）的 **GitHub Actions 云编译仓库**：按硬件能力将 7 款自持中兴 / 星网锐捷 ZX279132 / ZX279133 光猫与路由器拆成 **3 组配置**，严格按「同步检测 → 共用插件与 ImageBuilder 封装编译（`all_kmods=true`，`make defconfig` 后强制屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动）→ 3 组矩阵并发复用预编译 ipk 逐机型组装固件（不重复编包）→ 合并发布」执行，并提供数据内嵌的 **GitHub Pages 固件下载门户**（当前 Beta V5.19）。
+基于 [fxfall/ZWRT](https://github.com/fxfall/ZWRT)（`master` 分支）的 **GitHub Actions 云编译仓库**：按硬件能力将 7 款自持中兴 / 星网锐捷 ZX279132 / ZX279133 光猫与路由器拆成 **3 组配置**，严格按「同步检测 → 共用插件与 ImageBuilder 封装编译（`all_kmods=true`，`make defconfig` 后强制屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动）→ 3 组矩阵并发复用预编译 ipk 逐机型组装固件（不重复编包）→ 合并发布」执行，并提供数据内嵌的 **GitHub Pages 固件下载门户**（当前 Beta V5.20）。
 
 > 本项目是**个人自用配置与自动化脚本**，供同样持有 ZX279132 / ZX279133 平台设备的同学参考。刷机有风险，相关风险与后果请自行评估。
 
@@ -36,7 +36,7 @@
 
 | 能力 / 阶段 | 说明 |
 | --- | --- |
-| 第一阶段：上游检测与触发 | `sync.yml` 定时检测上游 `fxfall/ZWRT@next` 有推送后只调用一次 `build.yml`（无推送则跳过、不占用编译资源）；`workflow_dispatch` 的 `force_build` 默认 `true`，修复推送后触发可跳过 Release tag 比对强制重建；`prepare` job 锁定同一上游完整 SHA / 短 SHA / Tag，供后续阶段共用 |
+| 第一阶段：上游检测与触发 | `sync.yml` 定时检测上游 `fxfall/ZWRT@master` 有推送后只调用一次 `build.yml`（无推送则跳过、不占用编译资源）；`workflow_dispatch` 的 `force_build` 默认 `true`，修复推送后触发可跳过 Release tag 比对强制重建；`prepare` job 锁定同一上游完整 SHA / 短 SHA / Tag，供后续阶段共用 |
 | 第二阶段：共用插件与封装编译 | `shared-plugins` 固定 `CONFIG_ALL_KMODS=y`（`make defconfig` 后直接改写 `.config` 强制屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动），一次编译全部共用插件、全量 kmods 与 ImageBuilder 封装 |
 | 第三阶段：三组并发组装 | `needs: [prepare, shared-plugins]` 等待成功后，用 `strategy.matrix` 让 3 组配置**同时并发**逐机型组装固件；只解包 ImageBuilder 封装并使用第 2 阶段预编译的 ipk，不再重复编译软件包或内核 |
 | 第四阶段：合并发布 | `publish` 合并 3 组产物与第 2 阶段两个插件包，统一重算 `sha256sums` 并发布到同一个 Release |
@@ -44,7 +44,7 @@
 | 每组按机型出固件 | 第 3 阶段不是只出 3 个固件，而是 3 个分组 job 各自按组内机型逐个执行 ImageBuilder `make image PROFILE=<机型>`，对应生成 `squashfs-sysupgrade.bin` 与 `initramfs.itb`；7 款实机共 7 套固件合并到同一个 Release |
 | 共用插件与内核只编一次 | 第 2 阶段以 `configs/my_shared.config`（全 7 款 profile + 291 条 `CONFIG_PACKAGE_*=y`（含 2 个编译选项，实际包 289 个）+ `CONFIG_ALL_KMODS=y` + `make defconfig` 后按 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单动态屏蔽非白名单 Wi-Fi 驱动 kmod（白名单见 6.1）+ `CONFIG_IB=y`）执行 `prepare → target/compile → package/compile → target/install`，产出 `carrolchen-imagebuilder.tar.zst`（镜像封装）、`carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`；第 3 阶段只解包封装并装入这些预编译 ipk，**不克隆 ZWRT、不跑 feeds、不执行 `make world`、不重复编包** |
 | ImageBuilder 镜像封装 | 第 2 阶段打开 `CONFIG_IB=y`（关闭 `IB_STANDALONE`）与分离 XZ initramfs，`target/install` 产出含预编译内核/DTB/host 工具的 ImageBuilder；第 3 阶段用 `scripts/build_initramfs_itb.sh` 直接复用预编译内核 + 每机型 rootfs 组装 `initramfs.itb`，不重编内核 |
-| 上游持续跟随 | `sync.yml` 每 4 小时比对 `fxfall/ZWRT@next` 最新提交与最近 Release 内的短 SHA，有更新才触发一次 `build.yml`；手动/修复触发的 `workflow_dispatch` 默认 `force_build=true`，可忽略该比对直接重建；`prepare` job 锁定同一上游 SHA / Tag，四个阶段共用同一提交 |
+| 上游持续跟随 | `sync.yml` 每 4 小时比对 `fxfall/ZWRT@master` 最新提交与最近 Release 内的短 SHA，有更新才触发一次 `build.yml`；手动/修复触发的 `workflow_dispatch` 默认 `force_build=true`，可忽略该比对直接重建；`prepare` job 锁定同一上游 SHA / Tag，四个阶段共用同一提交 |
 | 构建加速 | 把耗时最大的编译集中到第 2 阶段一次完成：ccache 写入 `zwrt-cache-v5-shared-*`、`zwrt/dl` 缓存共享；第 3 阶段 3 组并发只做镜像组装（解包 IB、opkg 安装预编译 ipk、squashfs、FIT） |
 | 固件可定制 | 追加第三方 feeds、本地单包主题仓库、菜单冲突修补、关键包强校验；第 2 阶段统一编译全部插件，分组差异只体现在第 3 阶段传入 ImageBuilder 的 `PACKAGES` 列表 |
 | 可追溯发布 | 同一上游提交只对应一个 Release，Tag 内嵌上游短 SHA；7 款机型各自 `profiles.json` 分组合并后再统一合并，`sha256sums` 在合并后统一重算 |
@@ -56,7 +56,7 @@
 
 ```mermaid
 flowchart TD
-    UP["fxfall/ZWRT@next"] -->|"sync.yml 定时每 4h 比对<br/>上游有推送时触发一次；手动/修复触发可 force_build 强制重建"| P0["build.yml · 第1阶段 prepare<br/>锁定上游完整 SHA / 短SHA / Tag"]
+    UP["fxfall/ZWRT@master"] -->|"sync.yml 定时每 4h 比对<br/>上游有推送时触发一次；手动/修复触发可 force_build 强制重建"| P0["build.yml · 第1阶段 prepare<br/>锁定上游完整 SHA / 短SHA / Tag"]
     P0 --> P2["build.yml · 第2阶段 shared-plugins<br/>configs/my_shared.config<br/>CONFIG_ALL_KMODS=y + CONFIG_IB=y（固定）<br/>make prepare → target/compile → package/compile → target/install"]
     P2 -->|"upload-artifact<br/>shared-plugins"| A2["carrolchen-imagebuilder.tar.zst（镜像封装）<br/>carrolchen-kmods-packages.tar.zst<br/>carrolchen-plugins-packages.tar.zst"]
     P2 -->|"needs: [prepare, shared-plugins]<br/>第3阶段 3 组同时启动（matrix 并发）<br/>解包 IB + 装入第2阶段 ipk + 逐机型 make image（不编包）"| B1["并发 job · wifi-fttr<br/>configs/my_wifi_fttr.config（4 款）"]
@@ -77,7 +77,7 @@ flowchart TD
 
 **严格顺序说明（与任务流程一一对应）**：
 
-1. **第 1 步 · 检测上游推送**：`sync.yml` 每 4 小时读取 `fxfall/ZWRT@next` 的最新 SHA，与最新 Release 的 Tag 后缀比对；只有上游有新推送才调用一次 `build.yml`。手动/修复触发 `workflow_dispatch` 时 `force_build` 默认为 `true`，会跳过该比对直接调用 `build.yml` 重新编译。
+1. **第 1 步 · 检测上游推送**：`sync.yml` 每 4 小时读取 `fxfall/ZWRT@master` 的最新 SHA，与最新 Release 的 Tag 后缀比对；只有上游有新推送才调用一次 `build.yml`。手动/修复触发 `workflow_dispatch` 时 `force_build` 默认为 `true`，会跳过该比对直接调用 `build.yml` 重新编译。
 2. **第 2 步 · 编译共用插件 + 全量 kmods + 镜像封装**：`shared-plugins` job 使用 `configs/my_shared.config`，固定 `CONFIG_ALL_KMODS=y`，依次执行 `make prepare`、`make target/compile`、`make package/compile`、`make target/install`；在 `CONFIG_IB=y` 下产出 ImageBuilder 镜像封装（含预编译内核 / DTB / host 工具），同时把全部 kmod ipk 与通用插件 ipk 打成归档并上传 `shared-plugins` artifact。**只有该 job 成功，第 3 阶段才会启动。**
 3. **第 3 步 · 3 组并发、每组逐机型组装固件（不再编包）**：`build` job 设置 `needs: [prepare, shared-plugins]` 与 `strategy.matrix`（3 项，`fail-fast: false`）；每组 runner 解包 ImageBuilder 封装，把第 2 阶段的全部 `.ipk` 平铺放入 `imagebuilder/packages/`，然后按组内机型循环执行 `make image PROFILE=<机型> PACKAGES="<该组配置选中的包>"` 生成 `squashfs-sysupgrade.bin`，再调用 `scripts/build_initramfs_itb.sh` 用预编译内核 + 本次 rootfs 组装 `initramfs.itb`。第 3 阶段不克隆上游、不跑 feeds、不编译任何软件包或内核。
 4. **第 4 步 · 合并发布**：`publish` job 设置 `needs: [prepare, shared-plugins, build]`，合并 3 组共 7 款机型固件 + 第 2 阶段两个插件包，合并 `profiles.json`，统一重算 `sha256sums`，发布同一个 Release。
@@ -91,7 +91,7 @@ flowchart TD
 AutoCompileFirmware_ZTE/
 ├── .github/
 │   └── workflows/
-│       ├── build.yml          # Build ZWRT Firmware：prepare → shared-plugins → 3 组并发 ImageBuilder 组装 → publish（Beta V5.19）
+│       ├── build.yml          # Build ZWRT Firmware：prepare → shared-plugins → 3 组并发 ImageBuilder 组装 → publish（Beta V5.20）
 │       ├── sync.yml           # Sync ZWRT Source：每 4h 检查上游，有更新才调用一次 build.yml；workflow_dispatch 默认 force_build=true 强制重建（Beta V1.8）
 │       └── pages.yml          # Deploy Pages Portal：生成并部署下载门户
 ├── configs/
@@ -143,8 +143,8 @@ AutoCompileFirmware_ZTE/
 | 仓库 Releases | <https://github.com/CarrolChen/AutoCompileFirmware_ZTE/releases> |
 | Actions 构建记录 | <https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions> |
 | 姊妹站 · U-Boot 引导中心 | <https://carrolchen.github.io/AutoCompileUboot_ZTE/>（仓库：[AutoCompileUboot_ZTE](https://github.com/CarrolChen/AutoCompileUboot_ZTE)） |
-| 上游固件仓库 | <https://github.com/fxfall/ZWRT>（`next` 分支） |
-| 上游刷机文档 | <https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md> |
+| 上游固件仓库 | <https://github.com/fxfall/ZWRT>（`master` 分支） |
+| 上游刷机文档 | <https://github.com/fxfall/ZWRT/blob/master/docs/flashing/README.md> |
 | 上游 U-Boot 仓库 | <https://github.com/fxfall/zwrt-uboot> |
 
 ---
@@ -176,13 +176,13 @@ AutoCompileFirmware_ZTE/
 
 ### 5.3 定时同步上游
 
-`sync.yml` 已按 `cron: "0 */4 * * *"`（UTC，即北京时间 00/04/08/12/16/20 点）自动运行，无需人工干预；也可以在 Actions 页手动触发。`workflow_dispatch` 的 `force_build` 默认为 `true`，会跳过 Release tag 比对直接调用一次 `build.yml`（修复推送后使用）；定时触发仍仅在上游 `next` 分支有新提交时调用一次 `build.yml`，由 `build.yml` 严格执行上述四阶段流程。
+`sync.yml` 已按 `cron: "0 */4 * * *"`（UTC，即北京时间 00/04/08/12/16/20 点）自动运行，无需人工干预；也可以在 Actions 页手动触发。`workflow_dispatch` 的 `force_build` 默认为 `true`，会跳过 Release tag 比对直接调用一次 `build.yml`（修复推送后使用）；定时触发仍仅在上游 `master` 分支有新提交时调用一次 `build.yml`，由 `build.yml` 严格执行上述四阶段流程。
 
 ---
 
 ## 6. 工作流说明
 
-### 6.1 `build.yml` — Build ZWRT Firmware（Beta V5.19）
+### 6.1 `build.yml` — Build ZWRT Firmware（Beta V5.20）
 
 - **触发方式**：仅 `workflow_dispatch`（手动）与 `workflow_call`（被 `sync.yml` 调用）。普通 `push` 不会触发编译。
 - **并发控制**：工作流级 `concurrency.group = zwrt-firmware-build`，`cancel-in-progress: false`，同一时刻只跑一套编译，后来的触发排队等待，避免多组矩阵撞车。
@@ -191,7 +191,7 @@ AutoCompileFirmware_ZTE/
 
 | Job | 阶段 | 作用 |
 | --- | --- | --- |
-| `prepare` | 第 1 阶段 | `git ls-remote` 读取 `fxfall/ZWRT@next` 最新完整 SHA，生成 7 位短 SHA 与 `tag=zwrt-<北京时间 YYYYMMDD>-<短SHA>`，作为工作流 `outputs` 供后续所有 job 共用 |
+| `prepare` | 第 1 阶段 | `git ls-remote` 读取 `fxfall/ZWRT@master` 最新完整 SHA，生成 7 位短 SHA 与 `tag=zwrt-<北京时间 YYYYMMDD>-<短SHA>`，作为工作流 `outputs` 供后续所有 job 共用 |
 | `shared-plugins` | 第 2 阶段 | 使用 `configs/my_shared.config`，固定 `CONFIG_ALL_KMODS=y`（`make defconfig` 后改写 `.config` 强制屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动）+ `CONFIG_IB=y`，执行 `make prepare → make target/compile → make package/compile → make target/install`；产出 `carrolchen-imagebuilder.tar.zst`（镜像封装）、`carrolchen-kmods-packages.tar.zst`、`carrolchen-plugins-packages.tar.zst` 并上传 `shared-plugins` artifact |
 | `build`（矩阵） | 第 3 阶段 | `fail-fast: false`；`needs: [prepare, shared-plugins]`；三个矩阵任务分别解包同一份 ImageBuilder 封装、装入同一批第 2 阶段 ipk，再按各自分组配置逐个机型 `make image` 组装并上传 `build-wifi-fttr` / `build-wifi-only` / `build-nowifi` artifact；**不克隆 ZWRT、不跑 feeds、不编译任何包或内核、不启用 ALL_KMODS** |
 | `publish` | 第 4 阶段 | 下载 `shared-plugins` 与 3 组 `build-*` artifacts；只取 2 个插件包、跳过 ImageBuilder 封装；合并 3 份 `profiles.json` 为一份；统一重算 `sha256sums`；校验 7 款机型的 `sysupgrade.bin` 与 `initramfs.itb` 齐全后发布同一个 Release |
@@ -201,12 +201,12 @@ AutoCompileFirmware_ZTE/
 | 步骤 | 作用 |
 | --- | --- |
 | Checkout / Free disk space / Install build dependencies | 检出本仓库并准备 OpenWrt 编译环境（含 `ccache`、`zstd`、`squashfs-tools` 等） |
-| Clone fxfall/ZWRT (next @ pinned commit) | 按 `prepare` 锁定的完整 SHA 浅抓取并 detached checkout，校验 HEAD 一致 |
+| Clone fxfall/ZWRT (master @ pinned commit) | 按 `prepare` 锁定的完整 SHA 浅抓取并 detached checkout，校验 HEAD 一致 |
 | Restore ccache & dl cache (shared) | 恢复/保存 `zwrt/.ccache` 与 `zwrt/dl`，key 为 `zwrt-cache-v5-shared-<短SHA>-<run_id>` |
 | Add custom feeds / plugins | 追加 feeds：`vantage`、`maofan`、`kenzok8`、`small`；单包主题仓库 `luci-theme-smartisan`、`luci-theme-lusion` 浅克隆到 `package/custom/` |
 | Update & install feeds | `feeds update -a`；用 [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd) 最新 release 原地覆盖内置 `rtp2httpd` / `luci-app-rtp2httpd`；删除 `small` 源中重名的 `openwrt-natmap` / `luci-app-natmap` |
 | Patch macremapper for Linux 7.3 | 将仓库内 `patches/macremapper/03-kernel-7.x-strscpy.patch` 复制到 `feeds/packages/kernel/macremapper/patches/`，为该包补充内核 7.3.10 兼容补丁：`mrm_rcdb.c` 的 `strncpy` 改为 `strscpy`，`mrm_runconf.c` 显式引入 `<linux/string.h>` 并把 `strncpy` 改为 `strscpy_pad`；随包编译自动应用 |
-| Apply Linux 7.3 package compatibility overlays (fibocom / jool / libpfring / speedtest-web / netatop / oaf / open-app-filter / speedtestcli / ovpn-dco) | 注入 `patches/fibocom-qmi-wwan/012-kernel-7.x-hrtimer-setup.patch`，把 `hrtimer_init` 与回调赋值改为 `hrtimer_setup(..., rmnet_usb_tx_agg_timer_cb, CLOCK_MONOTONIC, HRTIMER_MODE_REL)`；注入 `patches/jool/110-kernel-7.3-percpu-stats.patch`，将 Jool 的 `jstat_query()` 改为直接读取 `per_cpu_ptr(stats->mib, cpu)->mibs[i]`，避开 Linux 7.3 移除的 `snmp_fold_field` 导出符号；用 `patches/libpfring/Makefile` 将 `feeds/packages/libs/libpfring` 覆盖为上游 master 的 9.4.0 包定义（codeload tar + SHA256）；用 `patches/speedtest-web/Makefile` 将 `feeds/small/speedtest-web` 改为同一固定提交的 codeload tar + SHA256 下载；V5.13 起注入 `patches/netatop/001-kernel-7.3-strscpy.patch`，为 `feeds/packages/admin/netatop` 补齐 `<linux/string.h>` 并把 `module/netatop.c` 的 `strncpy` 改为 `strscpy_pad`；V5.14 起向 `feeds/small/oaf/patches/` 注入 `patches/oaf/001-kernel-7.3-strncpy-compat.patch`，新增 `oaf_compat.h` 的 `oaf_compat_strncpy()` 替换 `fwx_main.c` / `fwx_client_fs.c` / `fwx_utils.c` 共 30 处 `strncpy`，保留零填充与切片拷贝语义，V5.16 起同时为 `fwx_client.c` 显式加入 `<linux/netfilter_ipv4.h>` 以提供 Linux 7.3 下缺失的 `NF_IP_PRI_FIRST` / `NF_IP_PRI_LAST`；V5.14 起用 `patches/speedtestcli/Makefile` 将 `feeds/small/speedtestcli` 覆盖为 Ookla 官方 aarch64 CLI 1.2.0 固定 tar + SHA256 并自定义解包；V5.17 起在 `patches/open-app-filter/overlay.mk`（由 `patches/speedtestcli/Makefile` 在 `make defconfig` 包元数据解析阶段 `include`）中把 `patches/open-app-filter/001-kernel-7.3-strncpy-compat.patch` 安装到 `feeds/packages/net/open-app-filter/patches/`，为 OpenAppFilter@569f93bf 内核模块 `app_filter.c` / `af_utils.c` / `af_client_fs.c` 共 28 处 `strncpy` 替换为保留零填充与切片语义的本地 `oaf_compat_strncpy()`，修复 Linux 7.3.10 下 `implicit declaration of function 'strncpy'`（Run 67）；V5.18 起同一 overlay 同时安装 `patches/open-app-filter/002-kernel-7.3-netfilter-priority.patch`，为 `oaf/src/af_client.c` 显式加入 `<linux/netfilter_ipv4.h>` 以提供 `NF_IP_PRI_FIRST` / `NF_IP_PRI_LAST`，修复 Run 69；V5.19 起同一 overlay 同时安装 `patches/ovpn-dco/002-module-version-fallback.patch` 到 `feeds/packages/kernel/ovpn-dco/patches/`，为 ovpn-backports@7.3.0.2026100801 的 `drivers/net/ovpn/main.c` 的 `MODULE_VERSION(OVPN_MODULE_VERSION)` 增加缺省版本宏回退，修复 Run 70；上述九项均非 Wi-Fi 包，不改变 `CONFIG_ALL_KMODS=y` 与无线白名单 |
+| Apply Linux 7.3 package compatibility overlays (fibocom / jool / libpfring / speedtest-web / netatop / oaf / open-app-filter / speedtestcli / ovpn-dco / quectel-qmi-wwan) | 注入 `patches/fibocom-qmi-wwan/012-kernel-7.x-hrtimer-setup.patch`，把 `hrtimer_init` 与回调赋值改为 `hrtimer_setup(..., rmnet_usb_tx_agg_timer_cb, CLOCK_MONOTONIC, HRTIMER_MODE_REL)`；注入 `patches/jool/110-kernel-7.3-percpu-stats.patch`，将 Jool 的 `jstat_query()` 改为直接读取 `per_cpu_ptr(stats->mib, cpu)->mibs[i]`，避开 Linux 7.3 移除的 `snmp_fold_field` 导出符号；用 `patches/libpfring/Makefile` 将 `feeds/packages/libs/libpfring` 覆盖为上游 master 的 9.4.0 包定义（codeload tar + SHA256）；用 `patches/speedtest-web/Makefile` 将 `feeds/small/speedtest-web` 改为同一固定提交的 codeload tar + SHA256 下载；V5.13 起注入 `patches/netatop/001-kernel-7.3-strscpy.patch`，为 `feeds/packages/admin/netatop` 补齐 `<linux/string.h>` 并把 `module/netatop.c` 的 `strncpy` 改为 `strscpy_pad`；V5.14 起向 `feeds/small/oaf/patches/` 注入 `patches/oaf/001-kernel-7.3-strncpy-compat.patch`，新增 `oaf_compat.h` 的 `oaf_compat_strncpy()` 替换 `fwx_main.c` / `fwx_client_fs.c` / `fwx_utils.c` 共 30 处 `strncpy`，保留零填充与切片拷贝语义，V5.16 起同时为 `fwx_client.c` 显式加入 `<linux/netfilter_ipv4.h>` 以提供 Linux 7.3 下缺失的 `NF_IP_PRI_FIRST` / `NF_IP_PRI_LAST`；V5.14 起用 `patches/speedtestcli/Makefile` 将 `feeds/small/speedtestcli` 覆盖为 Ookla 官方 aarch64 CLI 1.2.0 固定 tar + SHA256 并自定义解包；V5.17 起在 `patches/open-app-filter/overlay.mk`（由 `patches/speedtestcli/Makefile` 在 `make defconfig` 包元数据解析阶段 `include`）中把 `patches/open-app-filter/001-kernel-7.3-strncpy-compat.patch` 安装到 `feeds/packages/net/open-app-filter/patches/`，为 OpenAppFilter@569f93bf 内核模块 `app_filter.c` / `af_utils.c` / `af_client_fs.c` 共 28 处 `strncpy` 替换为保留零填充与切片语义的本地 `oaf_compat_strncpy()`，修复 Linux 7.3.10 下 `implicit declaration of function 'strncpy'`（Run 67）；V5.18 起同一 overlay 同时安装 `patches/open-app-filter/002-kernel-7.3-netfilter-priority.patch`，为 `oaf/src/af_client.c` 显式加入 `<linux/netfilter_ipv4.h>` 以提供 `NF_IP_PRI_FIRST` / `NF_IP_PRI_LAST`，修复 Run 69；V5.19 起同一 overlay 同时安装 `patches/ovpn-dco/002-module-version-fallback.patch` 到 `feeds/packages/kernel/ovpn-dco/patches/`，为 ovpn-backports@7.3.0.2026100801 的 `drivers/net/ovpn/main.c` 的 `MODULE_VERSION(OVPN_MODULE_VERSION)` 增加缺省版本宏回退，修复 Run 70；V5.20 起同一 overlay 同时将 `patches/quectel-qmi-wwan/011-fix-build-for-kernel-6.12.patch` 覆盖到 `feeds/packages/kernel/quectel-qmi-wwan/patches/`，在 Linux 6.17+ 屏蔽已移除的 `struct usbnet.bh`/`usbnet_bh` tasklet 劫持，在 Linux 6.18+ 将 `hrtimer_init` 与回调赋值改为 `hrtimer_setup`，修复 Run 71；上述十项均非 Wi-Fi 包，不改变 `CONFIG_ALL_KMODS=y` 与无线白名单 |
 | Patch LuCI menu conflict | 将 Vantage 仪表盘从 `admin/dashboard` 迁移到 `admin/status/vantage`，保留 Maofan 为首页，两者共存 |
 | Apply shared .config | 复制 `configs/my_shared.config`，按参数追加 `CONFIG_DEVEL=y` / `CONFIG_CCACHE=y`，**固定追加 `CONFIG_ALL_KMODS=y`**；`make defconfig` 后解析 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单，枚举全部无线驱动 kmod 并用 `sed` 把白名单之外的所有包写为 `# ... is not set`（含此前已知不兼容的 ath9k / carl9170 / b43）；白名单：`kmod-cfg80211`、`kmod-mac80211`、`kmod-mt76-core`、`kmod-mt76-connac`、`kmod-mt7915e`、`kmod-mt7915-firmware`、`kmod-mt7916-firmware`、`kmod-ath`、`kmod-qcom-qmi-helpers`、`kmod-ath12k`。再校验 `CONFIG_ALL_KMODS=y`、`CONFIG_IB=y`、关闭 `IB_STANDALONE`、`CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y`、firewall/firewall4 不冲突、10 个关键包为 `=y`、白名单全部保持选中、黑名单全部不再处于选中状态 |
 | Download sources | `make download -j$(nproc)`，清理 `dl/` 顶层小于 1 KB 的异常文件 |
@@ -245,7 +245,7 @@ AutoCompileFirmware_ZTE/
 
 - **触发方式**：`schedule`（`0 */4 * * *`）+ `workflow_dispatch`（输入 `force_build`，boolean，默认 `true`）。
 - **判定逻辑**：
-  1. `git ls-remote https://github.com/fxfall/ZWRT.git refs/heads/next` 读取上游最新 SHA；
+  1. `git ls-remote https://github.com/fxfall/ZWRT.git refs/heads/master` 读取上游最新 SHA；
   2. 若 `force_build=true`（手动/修复推送后触发，默认即 true），跳过后续 Release tag 比对，直接令 `changed=true` 调用一次 `build.yml`；
   3. 定时触发或 `force_build=false` 时，读取本仓库 `releases/latest` 的 `tag_name`：若无 Release，或最新 Tag 不以 `-<上游短SHA>` 结尾，则 `changed=true`，否则跳过；
   4. 需要构建时调用一次 `build.yml`（只传 `enable_ccache: true`）；`build.yml` 内部严格按 `prepare → shared-plugins（编译插件+全量 kmods+ImageBuilder 封装）→ 3 组并发组装（不重复编包）→ publish` 执行。`sync.yml` 不直接调用矩阵，也不传 `config_file` / `all_kmods`。
@@ -281,7 +281,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 - Release 名称：`ZWRT <tag>`。
 - Release 正文模板：
   ```markdown
-  - Source: `fxfall/ZWRT@next` (`<完整 SHA>`)
+  - Source: `fxfall/ZWRT@master` (`<完整 SHA>`)
   - Config: `configs/my_wifi_fttr.config`（有 WiFi + 下联光口组：`zte_g7615` / `zte_g7615av5` / `zte_g7615v2` / `zte_g7715v5`）
   - Config: `configs/my_wifi_only.config`（只有 WiFi 无下联光口组：`zte_f7615tv3`）
   - Config: `configs/my_nowifi.config`（无 WiFi + 无下联光口组：`star_sg350h` / `zte_f7005mv3`）
@@ -312,7 +312,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 
 ## 8. 固件配置（3 份分组配置 + 1 份共用插件配置）
 
-- **当前版本**：Beta V5.19（2026-12-30），采用「1 份共用插件 + ImageBuilder 封装配置 + 3 份分组固件配置」；第 3 阶段不再重复编包，只做 ImageBuilder 镜像组装。V5.19 修复 `run 52736956222`（Run 70）第 2 阶段 `ovpn-dco` 编译失败：`feeds/packages/kernel/ovpn-dco` 固定 `ovpn-backports 7.3.0.2026100801`，其 `drivers/net/ovpn/main.c:371` 引用 `MODULE_VERSION(OVPN_MODULE_VERSION)`，但 OpenWrt 包通过 `KERNEL_MAKE + M=` 直接编译 `drivers/net/ovpn`，不经过 ovpn-backports 根 Makefile，缺少 `.version` 生成的 `-DOVPN_MODULE_VERSION` 宏，报 `'OVPN_MODULE_VERSION' undeclared`。V5.19 新增 `patches/ovpn-dco/002-module-version-fallback.patch`，在 `main.c` 中为 `OVPN_MODULE_VERSION` 增加 `#ifndef` 缺省字符串回退，并由 `patches/open-app-filter/overlay.mk` 在包元数据解析阶段同步安装到 `feeds/packages/kernel/ovpn-dco/patches/`；已在 ovpn-net-next main.c 拼接 `MODULE_VERSION` 的等价上下文上验证 `patch -p1` 干净应用，open-app-filter 在 Run 70 已通过，全量 kmod 与无线白名单保持不变。V5.18 修复 `run 52704792930`（Run 69）第 2 阶段 `open-app-filter` 编译失败：V5.17 overlay 已使 `oaf/src` 的 28 处 `strncpy` 兼容补丁正确应用并通过该部分编译，但 `oaf/src/af_client.c:541/547` 报 `NF_IP_PRI_FIRST` / `NF_IP_PRI_LAST` 未声明；根因是该文件仅包含 `<linux/netfilter.h>` 与 IPv6 netfilter 头，Linux 7.3 不再间接带入 IPv4 netfilter 优先级枚举。V5.18 新增 `patches/open-app-filter/002-kernel-7.3-netfilter-priority.patch`，为 `af_client.c` 显式加入 `#include <linux/netfilter_ipv4.h>`（复用内核既有枚举定义，不改语义），并让 `patches/open-app-filter/overlay.mk` 同时安装 001 与 002 两个补丁；已在 OpenAppFilter@569f93bf 冻结源码上验证 `patch -p1` 干净应用，全量 kmod 与无线白名单保持不变。V5.17 修复 `run 52673015787`（Run 67）第 2 阶段 `open-app-filter` 编译失败：`feeds/packages/net/open-app-filter` 的 `oaf/src/app_filter.c:123` 报 `implicit declaration of function 'strncpy'`，Linux 7.3 已移除内核 `strncpy`，且该包 `app_filter.c` / `af_utils.c` / `af_client_fs.c` 共 28 处调用（其中两文件为 CRLF，补丁按原换行生成增量 hunk）。V5.17 新增 `patches/open-app-filter/001-kernel-7.3-strncpy-compat.patch`，在 `oaf/src/oaf_compat.h` 提供 `oaf_compat_strncpy()`，精确保持原 `strncpy` 零填充与非 NUL 结尾切片语义，并替换全部 28 处调用；同时新增 `patches/open-app-filter/overlay.mk` 并由 `patches/speedtestcli/Makefile` 在 `make defconfig` 包元数据解析阶段 `include`，将补丁安装到 `feeds/packages/net/open-app-filter/patches/`；已在 OpenAppFilter@569f93bf 冻结源码上验证 `patch -p1` 干净应用（含新增头文件），全量 kmod 与无线白名单保持不变。V5.16 修复 `run 52647350779`（Run 66）第 2 阶段 `oaf` 编译失败：补丁已能干净应用且 `fwx_client_fs.c` / `fwx_main.c` / `fwx_utils.c` 的 30 处 `strncpy` 全部替换成功，但 `fwx_client.c:820/826` 报 `NF_IP_PRI_FIRST` / `NF_IP_PRI_LAST` 未声明；根因是 Linux 7.3 不再通过现有 include 链间接提供 IPv4 netfilter 优先级枚举，而 `fwx_client.c` 仅包含了 `<linux/netfilter.h>` 与 IPv6 头文件。V5.16 在 `patches/oaf/001-kernel-7.3-strncpy-compat.patch` 中为 `fwx_client.c` 显式加入 `#include <linux/netfilter_ipv4.h>`（复用内核既有 `NF_IP_PRI_FIRST` / `NF_IP_PRI_LAST` 定义，不改语义），补丁已在 feed 当前源码上验证 `patch -p1` 干净应用；全量 kmod 与无线白名单保持不变。V5.15 修复 `run 52608455741`（Run 64）第 2 阶段 `oaf` 补丁应用失败：V5.14 的 `001-kernel-7.3-strncpy-compat.patch` 使用了 `a/src/...` / `b/src/...` 路径，但 OpenWrt 将该包 `src/.` 复制到 `$(PKG_BUILD_DIR)` 根目录，导致补丁找不到 `src/fwx_client_fs.c`、`src/fwx_main.c`、`src/fwx_utils.c` 并中止；同时 `fwx_utils.c` 为 CRLF 换行，整文件 hunk 不匹配。V5.15 将补丁头改为根级 `a/fwx_client_fs.c` / `a/fwx_main.c` / `a/fwx_utils.c` / `a/oaf_compat.h`，并保留 `fwx_utils.c` 原有 CRLF 重新生成该文件增量 hunk，已在 feed 冻结源码上验证 `patch -p1` 全部干净应用（30 处 `strncpy` 全部替换）；Run 64 中 `speedtestcli` 固定源已验证未再报错，全量 kmod 与无线白名单保持不变。V5.14 修复 `run 52563723101`（Run 63）第 2 阶段暴露的两处非 Wi-Fi 包问题：1）串行回退编译停在 `package/feeds/small/oaf`，`fwx_main.c:295` 等 30 处 `strncpy` 在 Linux 7.3.10 报 `implicit declaration of function 'strncpy'`；新增 `patches/oaf/001-kernel-7.3-strncpy-compat.patch`，增加 `oaf_compat.h` 的静态内联 `oaf_compat_strncpy()` 精确保持原 `strncpy` 的零填充与非 NUL 结尾切片拷贝语义，替换 `fwx_main.c` / `fwx_client_fs.c` / `fwx_utils.c` 全部 30 处调用；2）`Download sources` 与并行 `package/compile` 在 `feeds/small/speedtestcli` 失败，原源 `http://fw.koolcenter.com/binary/SpeedTestCli/speedtestcli-binary-1.2.0.tar.gz` 已返回 404；用 `patches/speedtestcli/Makefile` 覆盖为 Ookla 官方 aarch64 CLI 1.2.0 固定 tar + SHA256，并自定义 `Build/Prepare` 解开无顶层目录的官方压缩包；全量 kmod 与无线白名单保持不变。V5.13 修复 `run 52519390061`（Run 62）第 2 阶段全量 kmod 拉入的 `netatop 3.1` 编译失败：`module/netatop.c:997` 报 `implicit declaration of function 'strncpy'`，根因是 Linux 7.3 已移除内核 `strncpy`；新增 `patches/netatop/001-kernel-7.3-strscpy.patch`，显式包含 `<linux/string.h>` 并把 `strncpy(tip->command, current->comm, COMLEN)` 改为 `strscpy_pad(...)`，保留 NUL 结尾与零填充；全量 kmod 与无线白名单保持不变。V5.12 修复 `run 52435685131` 第 2 阶段 `libpfring` 补丁应用失败：Jool 补丁已应用成功且 `jool-4.1.15` 编译通过，随后 `libpfring 9.4.0` 应用旧版 `0001-fix-cross-compiling.patch` 时 Hunk #1/#2 FAILED；根因是 V5.9 仅覆盖 `patches/libpfring/Makefile`，却保留了旧 `8.6.1` 的 `patches/0001-fix-cross-compiling.patch`。V5.12 改为整体替换 `libpfring` 的 `Makefile` 与 `patches/`：构建时删除旧补丁，安装上游 master 9.4.0 配套的 `001-fix-cross-compiling.patch` 与 `100-fix-compilation-warning.patch`；全量 kmod 与无线白名单保持不变。V5.11 修复 `run 52337716365` 第 2 阶段 Jool 兼容补丁无法应用：immortalwrt/packages 冻结的 `jool-4.1.15` 包定义固定 `PKG_SOURCE_VERSION=b2ef294`，其 `src/mod/common/stats.c` 的 `jstat_query()` 直接调用 `snmp_fold_field(stats->mib, i)`；V5.10 补丁误按 `01ffe8a` 的 `snmp_get_cpu_field()` 循环上下文生成，导致 `110-kernel-7.3-percpu-stats.patch` 在 `stats.c:82` 处 Hunk #1 FAILED。V5.11 按冻结提交重新生成补丁，把该行改为遍历 `per_cpu_ptr(stats->mib, cpu)->mibs[i]` 并累加，已在冻结源码上验证可干净应用。V5.10 处理 `run 52293266732` 第 2 阶段全量 kmod 下 `jool-4.1.15` 编译失败：`jool_common.ko` 在 modpost 阶段报 `symbol 'snmp_fold_field' undefined!`，根因是 Linux 7.3 已移除 `snmp_fold_field` / `snmp_fold_field64` 导出；新增 `patches/jool/110-kernel-7.3-percpu-stats.patch`，把 `src/mod/common/stats.c` 的 `jstat_query()` 改为直接遍历 `per_cpu_ptr(stats->mib, cpu)->mibs[i]`，绕过被移除的 SNMP 导出符号；jool 属非 Wi-Fi 包，全量 kmod 与无线白名单保持不变。V5.9 处理 `run 52228070570` 第 2 阶段修复 macremapper 后继续暴露的三处非 Wi-Fi 包问题：`fibocom-qmi-wwan` 1.0.5 的 `qmi_wwan_f.c:1211` 使用内核 6.15 起已移除的 `hrtimer_init`，通过 `patches/fibocom-qmi-wwan/012-kernel-7.x-hrtimer-setup.patch` 改为 `hrtimer_setup`；`libpfring` 8.6.1 并行编译失败，用 `patches/libpfring/Makefile` 覆盖为上游 master 的 9.4.0 包定义；`speedtest-web` 源码下载失败，用 `patches/speedtest-web/Makefile` 固定同一提交的 codeload tar + SHA256 源。全量 kmod 与无线白名单策略保持不变。V5.8 修复全量 kmod 拉入的 `macremapper-1.1.0` 在 Linux 7.3.10 下 `strncpy` 隐式声明失败：通过 `patches/macremapper/03-kernel-7.x-strscpy.patch` 将 `mrm_rcdb.c` 的 `strncpy` 改为 `strscpy`，并在 `mrm_runconf.c` 显式引入 `<linux/string.h>`、将 `strncpy` 改为 `strscpy_pad`，全量 kmod 与无线白名单策略保持不变。V5.7 复核历史 5 次进入第 2 阶段编译日志，失败均源自 ath9k / carl9170 / b43，与 G7715V5 依赖的 `kmod-ath`、`kmod-qcom-qmi-helpers`、`kmod-ath12k` 无关，三个驱动及其传递依赖继续全部保留、不剔除。V5.6 在 `make defconfig` 后解析 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单，动态屏蔽白名单外的全部其它 Wi-Fi 驱动 kmod（含历史不兼容的 ath9k、carl9170、b43 等），仅保留无线核心栈、MT7915/MT7916 驱动及 G7715V5（QCN9224）必需的 ath12k 链路（仅写配置文件会被 `CONFIG_ALL_KMODS=y` 的 defconfig 默认值覆盖；OpenWrt 的 `scripts/config` 是目录，改用 `sed` 改写 `.config`）。
+- **当前版本**：Beta V5.20（2026-12-31），采用「1 份共用插件 + ImageBuilder 封装配置 + 3 份分组固件配置」；第 3 阶段不再重复编包，只做 ImageBuilder 镜像组装。V5.20 修复 Run 71 第 2 阶段 `quectel-qmi-wwan 1.2.9` 在 Linux 7.3.10 下的 `struct usbnet` 无 `bh` 成员与 `hrtimer_init` 隐式声明失败（覆盖 `patches/quectel-qmi-wwan/011-fix-build-for-kernel-6.12.patch`，6.17+ 屏蔽失效的 usbnet bh 劫持，6.18+ 改用 `hrtimer_setup`），并同步将上游分支引用从已删除的 `next` 改为 `master`（修复 Run 72 prepare 读不到上游）；V5.19 修复 `run 52736956222`（Run 70）第 2 阶段 `ovpn-dco` 编译失败：`feeds/packages/kernel/ovpn-dco` 固定 `ovpn-backports 7.3.0.2026100801`，其 `drivers/net/ovpn/main.c:371` 引用 `MODULE_VERSION(OVPN_MODULE_VERSION)`，但 OpenWrt 包通过 `KERNEL_MAKE + M=` 直接编译 `drivers/net/ovpn`，不经过 ovpn-backports 根 Makefile，缺少 `.version` 生成的 `-DOVPN_MODULE_VERSION` 宏，报 `'OVPN_MODULE_VERSION' undeclared`。V5.19 新增 `patches/ovpn-dco/002-module-version-fallback.patch`，在 `main.c` 中为 `OVPN_MODULE_VERSION` 增加 `#ifndef` 缺省字符串回退，并由 `patches/open-app-filter/overlay.mk` 在包元数据解析阶段同步安装到 `feeds/packages/kernel/ovpn-dco/patches/`；已在 ovpn-net-next main.c 拼接 `MODULE_VERSION` 的等价上下文上验证 `patch -p1` 干净应用，open-app-filter 在 Run 70 已通过，全量 kmod 与无线白名单保持不变。V5.18 修复 `run 52704792930`（Run 69）第 2 阶段 `open-app-filter` 编译失败：V5.17 overlay 已使 `oaf/src` 的 28 处 `strncpy` 兼容补丁正确应用并通过该部分编译，但 `oaf/src/af_client.c:541/547` 报 `NF_IP_PRI_FIRST` / `NF_IP_PRI_LAST` 未声明；根因是该文件仅包含 `<linux/netfilter.h>` 与 IPv6 netfilter 头，Linux 7.3 不再间接带入 IPv4 netfilter 优先级枚举。V5.18 新增 `patches/open-app-filter/002-kernel-7.3-netfilter-priority.patch`，为 `af_client.c` 显式加入 `#include <linux/netfilter_ipv4.h>`（复用内核既有枚举定义，不改语义），并让 `patches/open-app-filter/overlay.mk` 同时安装 001 与 002 两个补丁；已在 OpenAppFilter@569f93bf 冻结源码上验证 `patch -p1` 干净应用，全量 kmod 与无线白名单保持不变。V5.17 修复 `run 52673015787`（Run 67）第 2 阶段 `open-app-filter` 编译失败：`feeds/packages/net/open-app-filter` 的 `oaf/src/app_filter.c:123` 报 `implicit declaration of function 'strncpy'`，Linux 7.3 已移除内核 `strncpy`，且该包 `app_filter.c` / `af_utils.c` / `af_client_fs.c` 共 28 处调用（其中两文件为 CRLF，补丁按原换行生成增量 hunk）。V5.17 新增 `patches/open-app-filter/001-kernel-7.3-strncpy-compat.patch`，在 `oaf/src/oaf_compat.h` 提供 `oaf_compat_strncpy()`，精确保持原 `strncpy` 零填充与非 NUL 结尾切片语义，并替换全部 28 处调用；同时新增 `patches/open-app-filter/overlay.mk` 并由 `patches/speedtestcli/Makefile` 在 `make defconfig` 包元数据解析阶段 `include`，将补丁安装到 `feeds/packages/net/open-app-filter/patches/`；已在 OpenAppFilter@569f93bf 冻结源码上验证 `patch -p1` 干净应用（含新增头文件），全量 kmod 与无线白名单保持不变。V5.16 修复 `run 52647350779`（Run 66）第 2 阶段 `oaf` 编译失败：补丁已能干净应用且 `fwx_client_fs.c` / `fwx_main.c` / `fwx_utils.c` 的 30 处 `strncpy` 全部替换成功，但 `fwx_client.c:820/826` 报 `NF_IP_PRI_FIRST` / `NF_IP_PRI_LAST` 未声明；根因是 Linux 7.3 不再通过现有 include 链间接提供 IPv4 netfilter 优先级枚举，而 `fwx_client.c` 仅包含了 `<linux/netfilter.h>` 与 IPv6 头文件。V5.16 在 `patches/oaf/001-kernel-7.3-strncpy-compat.patch` 中为 `fwx_client.c` 显式加入 `#include <linux/netfilter_ipv4.h>`（复用内核既有 `NF_IP_PRI_FIRST` / `NF_IP_PRI_LAST` 定义，不改语义），补丁已在 feed 当前源码上验证 `patch -p1` 干净应用；全量 kmod 与无线白名单保持不变。V5.15 修复 `run 52608455741`（Run 64）第 2 阶段 `oaf` 补丁应用失败：V5.14 的 `001-kernel-7.3-strncpy-compat.patch` 使用了 `a/src/...` / `b/src/...` 路径，但 OpenWrt 将该包 `src/.` 复制到 `$(PKG_BUILD_DIR)` 根目录，导致补丁找不到 `src/fwx_client_fs.c`、`src/fwx_main.c`、`src/fwx_utils.c` 并中止；同时 `fwx_utils.c` 为 CRLF 换行，整文件 hunk 不匹配。V5.15 将补丁头改为根级 `a/fwx_client_fs.c` / `a/fwx_main.c` / `a/fwx_utils.c` / `a/oaf_compat.h`，并保留 `fwx_utils.c` 原有 CRLF 重新生成该文件增量 hunk，已在 feed 冻结源码上验证 `patch -p1` 全部干净应用（30 处 `strncpy` 全部替换）；Run 64 中 `speedtestcli` 固定源已验证未再报错，全量 kmod 与无线白名单保持不变。V5.14 修复 `run 52563723101`（Run 63）第 2 阶段暴露的两处非 Wi-Fi 包问题：1）串行回退编译停在 `package/feeds/small/oaf`，`fwx_main.c:295` 等 30 处 `strncpy` 在 Linux 7.3.10 报 `implicit declaration of function 'strncpy'`；新增 `patches/oaf/001-kernel-7.3-strncpy-compat.patch`，增加 `oaf_compat.h` 的静态内联 `oaf_compat_strncpy()` 精确保持原 `strncpy` 的零填充与非 NUL 结尾切片拷贝语义，替换 `fwx_main.c` / `fwx_client_fs.c` / `fwx_utils.c` 全部 30 处调用；2）`Download sources` 与并行 `package/compile` 在 `feeds/small/speedtestcli` 失败，原源 `http://fw.koolcenter.com/binary/SpeedTestCli/speedtestcli-binary-1.2.0.tar.gz` 已返回 404；用 `patches/speedtestcli/Makefile` 覆盖为 Ookla 官方 aarch64 CLI 1.2.0 固定 tar + SHA256，并自定义 `Build/Prepare` 解开无顶层目录的官方压缩包；全量 kmod 与无线白名单保持不变。V5.13 修复 `run 52519390061`（Run 62）第 2 阶段全量 kmod 拉入的 `netatop 3.1` 编译失败：`module/netatop.c:997` 报 `implicit declaration of function 'strncpy'`，根因是 Linux 7.3 已移除内核 `strncpy`；新增 `patches/netatop/001-kernel-7.3-strscpy.patch`，显式包含 `<linux/string.h>` 并把 `strncpy(tip->command, current->comm, COMLEN)` 改为 `strscpy_pad(...)`，保留 NUL 结尾与零填充；全量 kmod 与无线白名单保持不变。V5.12 修复 `run 52435685131` 第 2 阶段 `libpfring` 补丁应用失败：Jool 补丁已应用成功且 `jool-4.1.15` 编译通过，随后 `libpfring 9.4.0` 应用旧版 `0001-fix-cross-compiling.patch` 时 Hunk #1/#2 FAILED；根因是 V5.9 仅覆盖 `patches/libpfring/Makefile`，却保留了旧 `8.6.1` 的 `patches/0001-fix-cross-compiling.patch`。V5.12 改为整体替换 `libpfring` 的 `Makefile` 与 `patches/`：构建时删除旧补丁，安装上游 master 9.4.0 配套的 `001-fix-cross-compiling.patch` 与 `100-fix-compilation-warning.patch`；全量 kmod 与无线白名单保持不变。V5.11 修复 `run 52337716365` 第 2 阶段 Jool 兼容补丁无法应用：immortalwrt/packages 冻结的 `jool-4.1.15` 包定义固定 `PKG_SOURCE_VERSION=b2ef294`，其 `src/mod/common/stats.c` 的 `jstat_query()` 直接调用 `snmp_fold_field(stats->mib, i)`；V5.10 补丁误按 `01ffe8a` 的 `snmp_get_cpu_field()` 循环上下文生成，导致 `110-kernel-7.3-percpu-stats.patch` 在 `stats.c:82` 处 Hunk #1 FAILED。V5.11 按冻结提交重新生成补丁，把该行改为遍历 `per_cpu_ptr(stats->mib, cpu)->mibs[i]` 并累加，已在冻结源码上验证可干净应用。V5.10 处理 `run 52293266732` 第 2 阶段全量 kmod 下 `jool-4.1.15` 编译失败：`jool_common.ko` 在 modpost 阶段报 `symbol 'snmp_fold_field' undefined!`，根因是 Linux 7.3 已移除 `snmp_fold_field` / `snmp_fold_field64` 导出；新增 `patches/jool/110-kernel-7.3-percpu-stats.patch`，把 `src/mod/common/stats.c` 的 `jstat_query()` 改为直接遍历 `per_cpu_ptr(stats->mib, cpu)->mibs[i]`，绕过被移除的 SNMP 导出符号；jool 属非 Wi-Fi 包，全量 kmod 与无线白名单保持不变。V5.9 处理 `run 52228070570` 第 2 阶段修复 macremapper 后继续暴露的三处非 Wi-Fi 包问题：`fibocom-qmi-wwan` 1.0.5 的 `qmi_wwan_f.c:1211` 使用内核 6.15 起已移除的 `hrtimer_init`，通过 `patches/fibocom-qmi-wwan/012-kernel-7.x-hrtimer-setup.patch` 改为 `hrtimer_setup`；`libpfring` 8.6.1 并行编译失败，用 `patches/libpfring/Makefile` 覆盖为上游 master 的 9.4.0 包定义；`speedtest-web` 源码下载失败，用 `patches/speedtest-web/Makefile` 固定同一提交的 codeload tar + SHA256 源。全量 kmod 与无线白名单策略保持不变。V5.8 修复全量 kmod 拉入的 `macremapper-1.1.0` 在 Linux 7.3.10 下 `strncpy` 隐式声明失败：通过 `patches/macremapper/03-kernel-7.x-strscpy.patch` 将 `mrm_rcdb.c` 的 `strncpy` 改为 `strscpy`，并在 `mrm_runconf.c` 显式引入 `<linux/string.h>`、将 `strncpy` 改为 `strscpy_pad`，全量 kmod 与无线白名单策略保持不变。V5.7 复核历史 5 次进入第 2 阶段编译日志，失败均源自 ath9k / carl9170 / b43，与 G7715V5 依赖的 `kmod-ath`、`kmod-qcom-qmi-helpers`、`kmod-ath12k` 无关，三个驱动及其传递依赖继续全部保留、不剔除。V5.6 在 `make defconfig` 后解析 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单，动态屏蔽白名单外的全部其它 Wi-Fi 驱动 kmod（含历史不兼容的 ath9k、carl9170、b43 等），仅保留无线核心栈、MT7915/MT7916 驱动及 G7715V5（QCN9224）必需的 ath12k 链路（仅写配置文件会被 `CONFIG_ALL_KMODS=y` 的 defconfig 默认值覆盖；OpenWrt 的 `scripts/config` 是目录，改用 `sed` 改写 `.config`）。
 - **目标平台**：均为 `CONFIG_TARGET_zte=y`、`CONFIG_TARGET_zte_zx279133=y`，开启 `CONFIG_TARGET_MULTI_PROFILE=y` 与 `CONFIG_TARGET_PER_DEVICE_ROOTFS=y`。
 
 | 配置文件 | 用途 / 分组 | 编译机型（实机 profile） | 数量 | 包选择策略 |
@@ -334,6 +334,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
   - `CONFIG_DEVEL=y` 与 `CONFIG_CCACHE=y` 必须成对出现；工作流在 `enable_ccache=true` 时还会自动追加；
   - 全量 kmod 能力依赖（四份配置均保留）：`CONFIG_DRIVER_11AC_SUPPORT=y`、`CONFIG_DRIVER_11AX_SUPPORT=y`、`CONFIG_DRIVER_11BE_SUPPORT=y`、`CONFIG_USE_RFKILL=y`、`CONFIG_KERNEL_XDP_SOCKETS=y`；
   - **只有 `my_shared.config`** 包含 `CONFIG_ALL_KMODS=y`，且工作流第 2 阶段还会再次强制追加；任何分组配置出现 `CONFIG_ALL_KMODS=y` 都会在第 3 阶段被直接拦截；
+  - **V5.20 quectel-qmi-wwan Linux 7.3 兼容补丁与上游分支改名**：Run 71（`52778587092`）第 2 阶段 `feeds/packages/kernel/quectel-qmi-wwan` 编译 `quectel-qmi-wwan 1.2.9` 失败，`qmi_wwan_q.c:902/2269/2270` 报 `'struct usbnet' has no member named 'bh'`，`qmi_wwan_q.c:1371` 报 `implicit declaration of function 'hrtimer_init'`；根因是 Linux 7.3 已将 usbnet 的 `bh` tasklet 改为 `bh_work` 工作队列，并移除 `hrtimer_init`。V5.20 新增 `patches/quectel-qmi-wwan/011-fix-build-for-kernel-6.12.patch` 覆盖冻结 feed 的旧 `011` 补丁：Linux 6.17+ 屏蔽已经失效的 `dev->bh`/`usbnet_bh` tasklet 劫持与包装函数，Linux 6.18+ 改用 `hrtimer_setup(&priv->agg_hrtimer, rmnet_usb_tx_agg_timer_cb, CLOCK_MONOTONIC, HRTIMER_MODE_REL)`，并保留 `qma_setting_store` 静态化修复；由 `patches/open-app-filter/overlay.mk` 在包元数据解析阶段将该补丁安装到 `feeds/packages/kernel/quectel-qmi-wwan/patches/`。另外 Run 72（`52784624156`）第 1 阶段读取上游 `fxfall/ZWRT@next` 失败：上游仓库已删除 `next` 分支、默认分支为 `master`；V5.20 同步将 `sync.yml` / `build.yml` 的上游分支引用由 `next` 改为 `master`。补丁已在冻结源码上按 010→011（新）→100 顺序验证干净应用；全量 kmod 与无线白名单保持不变。
   - **V5.19 ovpn-dco MODULE_VERSION 宏回退**：`run 52736956222`（Run 70）第 2 阶段在 `feeds/packages/kernel/ovpn-dco` 编译 `ovpn-backports-7.3.0.2026100801` 失败，`drivers/net/ovpn/main.c:371` 报 `'OVPN_MODULE_VERSION' undeclared here (not in a function)`，最终 `ERROR: package/feeds/packages/kernel/ovpn-dco failed to build.`。根因：ovpn-backports 源码的 `main.c` 末尾由上游补丁追加 `MODULE_VERSION(OVPN_MODULE_VERSION)`，该宏由 ovpn-backports 根 Makefile 读取 `.version` 后通过 `ccflags-y` 注入；OpenWrt 包使用 `$(KERNEL_MAKE) M=$(PKG_BUILD_DIR)/drivers/net/ovpn modules` 直接编译模块，不执行根 Makefile，因此宏未定义。V5.19 新增 `patches/ovpn-dco/002-module-version-fallback.patch`，为 `OVPN_MODULE_VERSION` 增加 `#ifndef` 缺省字符串回退，保留模块版本信息且不改变功能语义；由 `patches/open-app-filter/overlay.mk` 在包元数据解析阶段安装到 `feeds/packages/kernel/ovpn-dco/patches/`（与已有 `0001-do-not-use-EIP-197.patch` 按顺序自动应用）；已在等价 `main.c` 上下文上验证 `patch -p1` 干净应用，open-app-filter 在 Run 70 已通过，全量 kmod 与无线白名单保持不变。
   - **V5.18 open-app-filter 内核模块 netfilter 优先级兼容**：`run 52704792930`（Run 69）第 2 阶段在 `feeds/packages/net/open-app-filter` 的 `oaf/src/af_client.c:541/547` 报 `NF_IP_PRI_FIRST` / `NF_IP_PRI_LAST` 未声明；V5.17 的 strncpy 兼容补丁已正确应用并消除对应错误。根因：`af_client.c` 只包含 `<linux/netfilter.h>` 与 IPv6 netfilter 头，Linux 7.3 不再间接带入 IPv4 netfilter 优先级枚举。V5.18 新增 `patches/open-app-filter/002-kernel-7.3-netfilter-priority.patch`，为 `af_client.c` 显式加入 `#include <linux/netfilter_ipv4.h>`，并由 `patches/open-app-filter/overlay.mk` 同时安装 001 与 002 两个补丁；已在冻结源码上验证 `patch -p1` 干净应用，全量 kmod 与无线白名单保持不变。
   - **V5.17 open-app-filter 内核模块 strncpy 兼容**：`run 52673015787`（Run 67）第 2 阶段在 `feeds/packages/net/open-app-filter` 的 `oaf/src/app_filter.c:123` 报 `implicit declaration of function 'strncpy'`，最终 `ERROR: package/feeds/packages/open-app-filter failed to build.`。根因：immortalwrt/packages 冻结包 `open-app-filter`（源码 `OpenAppFilter@569f93bf`）内核模块仍使用 Linux 7.3 已移除的 `strncpy`，静态扫描确认 `app_filter.c` 25 处、`af_utils.c` 2 处、`af_client_fs.c` 1 处共 28 处；`af_utils.c` 与 `af_client_fs.c` 为 CRLF 换行。V5.17 新增 `patches/open-app-filter/001-kernel-7.3-strncpy-compat.patch`，新增 `oaf/src/oaf_compat.h` 的 `oaf_compat_strncpy()` 并替换全部 28 处调用；并由 `patches/speedtestcli/Makefile` 在 `make defconfig` 包元数据解析阶段 `include patches/open-app-filter/overlay.mk`，把补丁安装到 `feeds/packages/net/open-app-filter/patches/`。已在冻结源码上验证 `patch -p1` 干净应用，原文件换行保持不变，全量 kmod 与无线白名单保持不变。
@@ -375,13 +376,13 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 
 ## 9. 机型注册表（configs/devices.json）
 
-门户数据源之一，`schema: 1`，共 **34 款** ZWRT 支持机型，数据整理自上游 [fxfall/ZWRT README](https://github.com/fxfall/ZWRT/blob/next/README.md)「支持机型与适配状态」及维护者个人实机档案。
+门户数据源之一，`schema: 1`，共 **34 款** ZWRT 支持机型，数据整理自上游 [fxfall/ZWRT README](https://github.com/fxfall/ZWRT/blob/master/README.md)「支持机型与适配状态」及维护者个人实机档案。
 
 ```jsonc
 {
   "schema": 1,
   "maintainer": "CarrolChen",
-  "source": "https://github.com/fxfall/ZWRT (next 分支 README「支持机型与适配状态」)",
+  "source": "https://github.com/fxfall/ZWRT (master 分支 README「支持机型与适配状态」)",
   "owned_title": "我的实机 · 已持有",
   "unowned_title": "未持有 · 未实机验证",
   "devices": [
@@ -422,51 +423,51 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 
 ## 10. 支持的 34 款机型与适配状态
 
-> 说明：★ = 维护者持有实机（本仓库已编译，门户提供下载按钮）；其余机型仅收录上游适配状态与文档链接。文档路径相对 [fxfall/ZWRT@next](https://github.com/fxfall/ZWRT/tree/next)。
+> 说明：★ = 维护者持有实机（本仓库已编译，门户提供下载按钮）；其余机型仅收录上游适配状态与文档链接。文档路径相对 [fxfall/ZWRT@master](https://github.com/fxfall/ZWRT/tree/master)。
 
 ### 10.1 我的实机（7 款，已编译）
 
 | 机型 | Profile (`slug`) | 编译分组 | SoC | 上游适配 | 实机备注 | 上游刷机文档 |
 | --- | --- | --- | --- | --- | --- | --- |
-| ★ 星网锐捷 STAR SG350H | `star_sg350h` | 无 WiFi + 无下联光口 | zx279133 | 🟢 已验证 | 已刷 ZWRT + zwrt-uboot，完成 SSH 只读备份与 WebUI 验收 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sg350h.md) |
-| ★ 中兴 ZXHN F7005MV3 | `zte_f7005mv3` | 无 WiFi + 无下联光口 | zx279133 | 🟢 已验证 | 移动版，未拆封 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-f7005mv3.md) |
-| ★ 中兴 ZXHN F7615TV3 | `zte_f7615tv3` | 只有 WiFi 无下联光口 | zx279133 | 🔵 测试中 | 电信版 1 台（原厂未拆封） | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
-| ★ 中兴 ZXHN G7615 | `zte_g7615` | 有 WiFi + 下联光口 | zx279132 | 🔵 测试中 | 电信 10 台 + 联通 3 台（ZX279132 四核，有 WiFi + 下联光口） | [TTL 与引导教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7615.md) |
-| ★ 中兴 ZXHN G7615AV5 | `zte_g7615av5` | 有 WiFi + 下联光口 | zx279133 | 🟢 已验证 | 移动 FTTR 版 6 台 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7615av5.md) |
-| ★ 中兴 ZXHN G7615V2 | `zte_g7615v2` | 有 WiFi + 下联光口 | zx279133 | 🔵 测试中 | 电信 9 台 + 联通 1 台 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7615v2.md) |
-| ★ 中兴 ZXHN G7715V5 | `zte_g7715v5` | 有 WiFi + 下联光口 | zx279133 | 🟡 部分可用 | 移动 3 台 + 联通 1 台（Wi-Fi 7 QCN9224） | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7715v5.md) |
+| ★ 星网锐捷 STAR SG350H | `star_sg350h` | 无 WiFi + 无下联光口 | zx279133 | 🟢 已验证 | 已刷 ZWRT + zwrt-uboot，完成 SSH 只读备份与 WebUI 验收 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-sg350h.md) |
+| ★ 中兴 ZXHN F7005MV3 | `zte_f7005mv3` | 无 WiFi + 无下联光口 | zx279133 | 🟢 已验证 | 移动版，未拆封 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-f7005mv3.md) |
+| ★ 中兴 ZXHN F7615TV3 | `zte_f7615tv3` | 只有 WiFi 无下联光口 | zx279133 | 🔵 测试中 | 电信版 1 台（原厂未拆封） | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/README.md) |
+| ★ 中兴 ZXHN G7615 | `zte_g7615` | 有 WiFi + 下联光口 | zx279132 | 🔵 测试中 | 电信 10 台 + 联通 3 台（ZX279132 四核，有 WiFi + 下联光口） | [TTL 与引导教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-g7615.md) |
+| ★ 中兴 ZXHN G7615AV5 | `zte_g7615av5` | 有 WiFi + 下联光口 | zx279133 | 🟢 已验证 | 移动 FTTR 版 6 台 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-g7615av5.md) |
+| ★ 中兴 ZXHN G7615V2 | `zte_g7615v2` | 有 WiFi + 下联光口 | zx279133 | 🔵 测试中 | 电信 9 台 + 联通 1 台 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-g7615v2.md) |
+| ★ 中兴 ZXHN G7715V5 | `zte_g7715v5` | 有 WiFi + 下联光口 | zx279133 | 🟡 部分可用 | 移动 3 台 + 联通 1 台（Wi-Fi 7 QCN9224） | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-g7715v5.md) |
 
 ### 10.2 未持有 · 未实机验证（27 款）
 
 | 机型 | Profile (`slug`) | SoC | 上游适配 | 上游刷机文档 |
 | --- | --- | --- | --- | --- |
-| 中移铁通 CMDC HX5-9saLite | `cmdc_hx5-9salite` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-hx5-9salite.md) |
-| 中国移动 CMDC HX5-FM1Pro | `cmdc_hx5-fm1pro` | zx279132 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7615.md) |
-| 创维 Skyworth SK-D840L | `skyworth_sk-d840l` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sk-d840l.md) |
-| 创维 Skyworth SK-D840N | `skyworth_sk-d840n` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sk-d840n.md) |
-| 创维 Skyworth SK-D847N | `skyworth_sk-d847n` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sk-d847n.md) |
-| 星网锐捷 STAR SG651H | `star_sg651h` | zx279133 | 🟢 已验证 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
-| 中兴 ZXHN F7005TV3 | `zte_f7005tv3` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-f7005tv3.md) |
-| 中兴 ZXHN F7615MV3 | `zte_f7615mv3` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-f7615mv3.md) |
-| 中兴 ZXHN F7615MV30 | `zte_f7615mv30` | zx279133 | 🟢 已验证 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
-| 中兴 ZXHN G7615A | `zte_g7615a` | zx279132 | 🟢 已验证 | [Syzygy 刷机说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-g7615.md) |
-| 中兴 ZXSLC SR1010 | `zte_zxslc-sr1010` | zx279133 | 🟢 已验证 | [双分区直刷教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sr1010.md) |
-| 中兴 ZXSLC SR1010 Max | `zte_zxslc-sr1010-max` | zx279133 | 🟢 已验证 | [单槽扩容刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sr1010.md) |
-| 中移铁通 CMDC DCMG150 | `cmdc_dcmg150` | zx279133 | 🟡 部分可用 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-dcmg150.md) |
-| 中兴 ZXHN F7015TV3 | `zte_f7015tv3` | zx279133 | 🟡 部分可用 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
-| 中兴 ZXHN HX5-FM1Pro | `zte_hx5_fm1pro` | zx279132 | 🟡 部分可用 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
-| 中兴 ZXHN Z500（电信定制版） | `zte_zxhn-z500` | zx279128 | 🟡 部分可用 | [TTL/TFTP 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-zxhn-z500.md) |
-| 中兴 问天 BE7200 MAX（ZXSLC SR7420） | `zte_zxslc-sr7420` | zx279133 | 🟡 部分可用 | [命令行首刷教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sr7420.md) |
-| 创维 Skyworth SK-D841N | `skyworth_sk-d841n` | zx279133 | 🔵 测试中 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
-| 创维 Skyworth SK-D849L | `skyworth_sk-d849l` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sk-d849l.md) |
-| 创维 Skyworth SK-D849N CU | `skyworth_sk-d849n-cu` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-sk-d849n-cu.md) |
-| 中兴 ZXHN F7015MV3 | `zte_f7015mv3` | zx279133 | 🔵 测试中 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
-| 中兴 ZXHN F7015UV3b | `zte_f7015uv3b` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-f7015uv3b.md) |
-| 中兴 ZXHN F7615UV3b | `zte_f7615uv3b` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-f7615uv3b.md) |
-| 中国移动 FXM6000（繁星 FTTR） | `cmcc_fxm6000` | zx279133 | 🧪 仅内存版 | [调试与刷机说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/ttl-flash-fxm6000.md) |
-| 星网锐捷 STAR SG659HZ | `star_sg659hz` | zx279133 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
-| 中兴 ZXEN G100S/G100P-17N3 | `zte_g100s-17n3` | zx279133 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
-| 中兴 ZXHN G7611V2 | `zte_g7611v2` | zx279133 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md) |
+| 中移铁通 CMDC HX5-9saLite | `cmdc_hx5-9salite` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-hx5-9salite.md) |
+| 中国移动 CMDC HX5-FM1Pro | `cmdc_hx5-fm1pro` | zx279132 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-g7615.md) |
+| 创维 Skyworth SK-D840L | `skyworth_sk-d840l` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-sk-d840l.md) |
+| 创维 Skyworth SK-D840N | `skyworth_sk-d840n` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-sk-d840n.md) |
+| 创维 Skyworth SK-D847N | `skyworth_sk-d847n` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-sk-d847n.md) |
+| 星网锐捷 STAR SG651H | `star_sg651h` | zx279133 | 🟢 已验证 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/README.md) |
+| 中兴 ZXHN F7005TV3 | `zte_f7005tv3` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-f7005tv3.md) |
+| 中兴 ZXHN F7615MV3 | `zte_f7615mv3` | zx279133 | 🟢 已验证 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-f7615mv3.md) |
+| 中兴 ZXHN F7615MV30 | `zte_f7615mv30` | zx279133 | 🟢 已验证 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/README.md) |
+| 中兴 ZXHN G7615A | `zte_g7615a` | zx279132 | 🟢 已验证 | [Syzygy 刷机说明](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-g7615.md) |
+| 中兴 ZXSLC SR1010 | `zte_zxslc-sr1010` | zx279133 | 🟢 已验证 | [双分区直刷教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-sr1010.md) |
+| 中兴 ZXSLC SR1010 Max | `zte_zxslc-sr1010-max` | zx279133 | 🟢 已验证 | [单槽扩容刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-sr1010.md) |
+| 中移铁通 CMDC DCMG150 | `cmdc_dcmg150` | zx279133 | 🟡 部分可用 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-dcmg150.md) |
+| 中兴 ZXHN F7015TV3 | `zte_f7015tv3` | zx279133 | 🟡 部分可用 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/README.md) |
+| 中兴 ZXHN HX5-FM1Pro | `zte_hx5_fm1pro` | zx279132 | 🟡 部分可用 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/README.md) |
+| 中兴 ZXHN Z500（电信定制版） | `zte_zxhn-z500` | zx279128 | 🟡 部分可用 | [TTL/TFTP 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-zxhn-z500.md) |
+| 中兴 问天 BE7200 MAX（ZXSLC SR7420） | `zte_zxslc-sr7420` | zx279133 | 🟡 部分可用 | [命令行首刷教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-sr7420.md) |
+| 创维 Skyworth SK-D841N | `skyworth_sk-d841n` | zx279133 | 🔵 测试中 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/README.md) |
+| 创维 Skyworth SK-D849L | `skyworth_sk-d849l` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-sk-d849l.md) |
+| 创维 Skyworth SK-D849N CU | `skyworth_sk-d849n-cu` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-sk-d849n-cu.md) |
+| 中兴 ZXHN F7015MV3 | `zte_f7015mv3` | zx279133 | 🔵 测试中 | [刷机方案总览](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/README.md) |
+| 中兴 ZXHN F7015UV3b | `zte_f7015uv3b` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-f7015uv3b.md) |
+| 中兴 ZXHN F7615UV3b | `zte_f7615uv3b` | zx279133 | 🔵 测试中 | [TTL 刷机教程](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-f7615uv3b.md) |
+| 中国移动 FXM6000（繁星 FTTR） | `cmcc_fxm6000` | zx279133 | 🧪 仅内存版 | [调试与刷机说明](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/ttl-flash-fxm6000.md) |
+| 星网锐捷 STAR SG659HZ | `star_sg659hz` | zx279133 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/README.md) |
+| 中兴 ZXEN G100S/G100P-17N3 | `zte_g100s-17n3` | zx279133 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/README.md) |
+| 中兴 ZXHN G7611V2 | `zte_g7611v2` | zx279133 | 🧪 仅内存版 | [TFTP 内存启动说明](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/README.md) |
 
 **统计**：共 34 款（zx279133 × 29、zx279132 × 4、zx279128 × 1）；上游状态：已验证 15、部分可用 6、测试中 9、仅内存版 4；其中维护者实机 7 款（有 WiFi + 下联光口 4 款、只有 WiFi 无下联光口 1 款、无 WiFi + 无下联光口 2 款）、未持有 27 款。
 
@@ -477,7 +478,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 - **线上地址**：<https://carrolchen.github.io/AutoCompileFirmware_ZTE/>
 - **技术形态**：纯 Python 标准库生成器 + 单文件静态 HTML（数据内嵌于 `window.INITIAL_DATA`，同时输出 `releases.json` 供前端刷新 / 二次消费），零前端构建链、零第三方依赖。
 - **页面模块**：
-  1. **构建状态卡**：最新 Release 的上游提交、实时比对的 `fxfall/ZWRT@next` 最新提交、本仓库最新 Release 摘要；
+  1. **构建状态卡**：最新 Release 的上游提交、实时比对的 `fxfall/ZWRT@master` 最新提交、本仓库最新 Release 摘要；
   2. **固件下载表**：34 款机型全表，支持标签筛选（全部 / ★ 我的实机 / 上游已验证 / 按 SoC）与关键词搜索；7 款实机带 `sysupgrade.bin` / `initramfs.itb` 下载按钮；
   3. **共享附件（校验 / 元数据 / 共用插件与内核模块）**：`sha256sums`、合并后的 `profiles.json`、按组的 `*.buildinfo`、按机型的 `rootfs.cpio.gz` / `.manifest`、第 2 阶段共用 `carrolchen-kmods-packages.tar.zst`（`kmods` 卡片）与 `carrolchen-plugins-packages.tar.zst`（`plugins` 卡片），附「复制链接」；
   4. **刷机与使用指南**：首次刷入（TTL / TFTP）、日常升级（LuCI / SSH）、文件说明与 Release 命名三个标签页；
@@ -487,7 +488,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 - **数据来源**：
   - `configs/devices.json`（机型与实机标记）；
   - GitHub Releases API（发布记录与附件，需 Token，工作流用 `GITHUB_TOKEN`）；
-  - GitHub Commits API（`fxfall/ZWRT@next` 最新提交，用于「上游有新提交」提示与页面上的「↻ 刷新检查」）。
+  - GitHub Commits API（`fxfall/ZWRT@master` 最新提交，用于「上游有新提交」提示与页面上的「↻ 刷新检查」）。
 - **本地预览**：
 
 ```bash
@@ -523,7 +524,7 @@ python -m http.server 8080 --directory site
 | `--max-releases` | `20` | Release 历史最多展示条数 |
 | `--generated-at` | 当前时间 | 覆盖生成时间（ISO 8601，测试用） |
 
-- **相关文档**：刷机前必读上游 [docs/flashing/README.md](https://github.com/fxfall/ZWRT/blob/next/docs/flashing/README.md)（分区方案、TTL 接线、备份清单、救砖路径）。
+- **相关文档**：刷机前必读上游 [docs/flashing/README.md](https://github.com/fxfall/ZWRT/blob/master/docs/flashing/README.md)（分区方案、TTL 接线、备份清单、救砖路径）。
 
 ---
 
@@ -599,7 +600,7 @@ python -m http.server 8080 --directory site
 
 ## 15. 致谢与声明
 
-- **上游固件**：[fxfall/ZWRT](https://github.com/fxfall/ZWRT)（`next` 分支）与 [fxfall/zwrt-uboot](https://github.com/fxfall/zwrt-uboot)，以及其刷机文档作者与所有贡献者。
+- **上游固件**：[fxfall/ZWRT](https://github.com/fxfall/ZWRT)（`master` 分支）与 [fxfall/zwrt-uboot](https://github.com/fxfall/zwrt-uboot)，以及其刷机文档作者与所有贡献者。
 - **页面风格参考**：[Nattsu39/ZWRT-builder](https://github.com/Nattsu39/ZWRT-builder)、[Nattsu39/ZWRT-uboot-builder](https://github.com/Nattsu39/ZWRT-uboot-builder)。
 - **第三方 feeds / 主题**：`anothaDev/luci-theme-vantage`、`huladabang/luci-theme-maofan`、`kenzok8/openwrt-packages`、`kenzok8/small-package`、`AndroidDeals/luci-theme-smartisan`、`cheneylaw/luci-theme-lusion`、`stackia/rtp2httpd`。
 - **姊妹项目**：[CarrolChen/AutoCompileUboot_ZTE](https://github.com/CarrolChen/AutoCompileUboot_ZTE)（ZWRT U-Boot 云编译与引导中心）。
