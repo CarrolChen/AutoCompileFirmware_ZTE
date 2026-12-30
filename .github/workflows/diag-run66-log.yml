@@ -23,13 +23,17 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh run view -R CarrolChen/AutoCompileFirmware_ZTE 52647350779 --job 162923941044 --log > /tmp/job.log 2>/tmp/gh.err || true
-          wc -c /tmp/job.log /tmp/gh.err
-          tail -n 800 /tmp/job.log > diag/run66_tail.txt
-          grep -n -i -E "failed to build|error:|Error [0-9]|Patch failed|can't find file|No file to patch|undefined reference|fatal error|No rule to make|download.*fail|404|not found|denied" /tmp/job.log | tail -n 1500 > diag/run66_targeted.txt || true
-          cat /tmp/gh.err >> diag/run66_targeted.txt
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add diag/run66_tail.txt diag/run66_targeted.txt
-          git commit -m "diag: Run 66 failed job logs" || true
-          git push origin HEAD:diag/run66-log
+          set +e
+          gh run view -R CarrolChen/AutoCompileFirmware_ZTE 52647350779 --job 162923941044 --log > /tmp/job.log 2>/tmp/gh.err
+          echo "gh_status=$?" > /tmp/status.txt
+          wc -c /tmp/job.log /tmp/gh.err >> /tmp/status.txt
+          tail -n 800 /tmp/job.log > /tmp/targeted_tail.txt
+          grep -n -i -E "failed to build|error:|Error [0-9]|Patch failed|can't find file|No file to patch|undefined reference|fatal error|No rule to make|download.*fail|404|not found|denied" /tmp/job.log | tail -n 1500 > /tmp/targeted.txt 2>&1
+          cat /tmp/gh.err >> /tmp/targeted.txt
+          base64 -w0 /tmp/targeted.txt > /tmp/targeted.b64
+          base64 -w0 /tmp/targeted_tail.txt > /tmp/tail.b64
+          base64 -w0 /tmp/status.txt > /tmp/status.b64
+          gh api --method PUT repos/CarrolChen/AutoCompileFirmware_ZTE/contents/diag/run66_targeted.txt -f message="diag: Run 66 targeted log" -f content="$(cat /tmp/targeted.b64)" -f branch="diag/run66-log" > /tmp/api1.out 2>&1
+          gh api --method PUT repos/CarrolChen/AutoCompileFirmware_ZTE/contents/diag/run66_tail.txt -f message="diag: Run 66 log tail" -f content="$(cat /tmp/tail.b64)" -f branch="diag/run66-log" > /tmp/api2.out 2>&1
+          gh api --method PUT repos/CarrolChen/AutoCompileFirmware_ZTE/contents/diag/run66_status.txt -f message="diag: Run 66 fetch status" -f content="$(cat /tmp/status.b64)" -f branch="diag/run66-log" > /tmp/api3.out 2>&1
+          cat /tmp/status.txt
