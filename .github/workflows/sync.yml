@@ -1,9 +1,11 @@
 # ============================================================
 # ZWRT 固件云编译（sync 工作流）
-# 版本：Beta V1.8
-# 更新日期：2026-12-29
+# 版本：Beta V1.9
+# 更新日期：2026-12-31
 # 机型：7 款，按硬件能力分为 3 组（wifi-fttr / wifi-only / nowifi），由 build.yml 按严格四阶段执行
 # 作者：CarrolChen
+# V1.9 变更（2026-12-31）：上游 fxfall/ZWRT 已删除 next 分支，默认分支改为 master；
+#           本工作流读取上游分支由 next 切换为 master，修复 Run 72 prepare 读不到上游。
 # V1.8 变更（2026-12-29）：新增 workflow_dispatch 输入 force_build（boolean，默认 true）：
 #           手动/自动触发 sync.yml 时默认跳过“最新 Release 是否包含上游短 SHA”的比对，
 #           直接调用 build.yml 重新编译；schedule 定时触发不传该输入，仍按原逻辑仅在上游有新推送时构建。
@@ -22,7 +24,7 @@
 # ============================================================
 name: Sync ZWRT Source
 
-# 每 4 小时检查一次上游 fxfall/ZWRT 的 next 分支。
+# 每 4 小时检查一次上游 fxfall/ZWRT 的 master 分支。
 # 有更新才调用 build.yml 执行四阶段编译并发布；没更新就空跑几秒退出，不占用编译额度。
 
 on:
@@ -58,9 +60,9 @@ jobs:
         id: up
         run: |
           set -euo pipefail
-          SHA=$(git ls-remote https://github.com/fxfall/ZWRT.git refs/heads/next | cut -f1)
+          SHA=$(git ls-remote https://github.com/fxfall/ZWRT.git refs/heads/master | cut -f1)
           if [ -z "${SHA}" ]; then
-            echo "::error::读不到上游 fxfall/ZWRT@next"
+            echo "::error::读不到上游 fxfall/ZWRT@master"
             exit 1
           fi
           SHORT=${SHA:0:7}
