@@ -1,0 +1,46 @@
+name: diag-run64-log
+on:
+  push:
+    branches:
+      - diag/run64-log
+    paths:
+      - '.github/workflows/diag-run64-log.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Extract failed job log
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh run view -R "$REPO" 52608455741 --job 162792299151 --log > /tmp/job.log || true
+          wc -l -c /tmp/job.log
+          python3 - <<'PY'
+import re
+lines=open('/tmp/job.log',encoding='utf-8',errors='ignore').read().splitlines()
+keep=set()
+pat=re.compile(r'ERROR:|error:|Error |failed to build|FAILED|No space|No such file|undefined reference|implicit declaration|fatal error|make\[|Timeout|timed out|\bError\b',re.I)
+for i,l in enumerate(lines):
+    if pat.search(l):
+        for j in range(max(0,i-4),min(len(lines),i+5)): keep.add(j)
+# also include first 80 and last 400 lines
+for i in range(min(80,len(lines))): keep.add(i)
+for i in range(max(0,len(lines)-400),len(lines)): keep.add(i)
+idx=sorted(keep)
+out=[]
+prev=-2
+for i in idx:
+    if i>prev+1: out.append('...')
+    out.append(f'{i+1}: {lines[i]}')
+    prev=i
+open('/tmp/extract.txt','w',encoding='utf-8').write('\n'.join(out))
+print('extract lines',len(out))
+PY
+          wc -l -c /tmp/extract.txt
+          B64=$(base64 -w0 /tmp/extract.txt)
+          gh api -X PUT "repos/${REPO}/contents/diag/run64_job_extract.txt" -f message="diag: run64 failed job extract" -f content="$B64" -f branch="diag/run64-log"
