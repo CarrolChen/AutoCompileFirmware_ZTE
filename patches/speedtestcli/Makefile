@@ -1,7 +1,7 @@
 #
 # Copyright (C) 2015-2016 OpenWrt.org
 #
-# Local overlay for CarrolChen/AutoCompileFirmware_ZTE (V0.00).
+# Local overlay for CarrolChen/AutoCompileFirmware_ZTE (V0.0.0.1).
 # The original feed used http://fw.koolcenter.com/binary/SpeedTestCli/
 # speedtestcli-binary-1.2.0.tar.gz, which now returns HTTP 404, causing the
 # selected luci-app-systools -> speedtestcli dependency to fail in
@@ -11,7 +11,7 @@
 
 include $(TOPDIR)/rules.mk
 
-# V0.00 (reset): install open-app-filter, ovpn-dco and quectel-qmi-wwan Linux 7.3 compatibility overlays before package builds.
+# V0.0.0.1 (reset): install open-app-filter, ovpn-dco and quectel-qmi-wwan Linux 7.3 compatibility overlays before package builds.
 include $(TOPDIR)/../patches/open-app-filter/overlay.mk
 
 PKG_NAME:=speedtestcli

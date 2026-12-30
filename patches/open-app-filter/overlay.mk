@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0
-# Local overlay for CarrolChen/AutoCompileFirmware_ZTE (V0.00).
+# Local overlay for CarrolChen/AutoCompileFirmware_ZTE (V0.0.0.1).
 # OpenWrt's package metadata scan parses this include when evaluating the
 # overridden speedtestcli Makefile (before make defconfig completes). Install
 # the Linux 7.3 compatibility patches into the frozen open-app-filter,

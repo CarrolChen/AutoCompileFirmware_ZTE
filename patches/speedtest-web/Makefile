@@ -1,7 +1,7 @@
 #
 # Copyright (C) 2021 ZeakyX
 #
-# Local overlay for CarrolChen/AutoCompileFirmware_ZTE (V0.00).
+# Local overlay for CarrolChen/AutoCompileFirmware_ZTE (V0.0.0.1).
 # Upstream feed Makefile retrieved its source through PKG_SOURCE_PROTO:=git and
 # PKG_MIRROR_HASH, which failed in make download; pin the same commit via a
 # codeload tarball with a verified SHA256 instead so the package builds offline.
