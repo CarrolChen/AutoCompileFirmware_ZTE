@@ -1,0 +1,5 @@
+163361350623	第1步 · 检查上游是否有新推送（force_build=true 时强制重建）	completed	success
+163361444810	调用四阶段构建并发布（公共插件+封装 → 三组并发组装 → 合并发布） / 第1阶段 · 锁定上游提交与发布标签	completed	success
+163361510683	调用四阶段构建并发布（公共插件+封装 → 三组并发组装 → 合并发布） / 第2阶段 · 编译共用插件 + 全量 kmods + ImageBuilder 封装（all_kmods=true）	completed	failure
+163476476476	调用四阶段构建并发布（公共插件+封装 → 三组并发组装 → 合并发布） / 第3阶段 · 并发组装 · ${{ matrix.label }}	completed	skipped
+163476477445	调用四阶段构建并发布（公共插件+封装 → 三组并发组装 → 合并发布） / 第4阶段 · 合并产物并发布 Release	completed	skipped
