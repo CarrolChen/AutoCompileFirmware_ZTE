@@ -20,13 +20,9 @@ jobs:
           gh run view -R "$REPO" 52608455741 --job 162792299151 --log > /tmp/job.log 2> /tmp/err.txt
           echo "gh_rc=$?"
           wc -l -c /tmp/job.log /tmp/err.txt
-          head -c 500 /tmp/err.txt
-      - name: B extract log
+      - name: B extract targeted
         run: |
-          wc -l -c /tmp/job.log
-          tail -n 220 /tmp/job.log | awk '{print substr($0,1,1000)}' > /tmp/extract.txt
-          echo '===GREP===' >> /tmp/extract.txt
-          grep -n -i -E 'ERROR:|failed to build|error:|No such|No space|undefined reference|implicit declaration|fatal error|cannot find|404 Not Found|timed out' /tmp/job.log | tail -n 220 | awk '{print substr($0,1,1000)}' >> /tmp/extract.txt || true
+          grep -n -i -E 'speedtestcli|failed to build|ERROR: package|oaf_compat|strncpy|libpfring|netatop|jool|fibocom|macremapper' /tmp/job.log | tail -n 400 | awk '{print substr($0,1,1000)}' > /tmp/extract.txt || true
           wc -l -c /tmp/extract.txt
       - name: C upload extract
         env:
@@ -38,10 +34,10 @@ jobs:
           raw = open('/tmp/extract.txt','rb').read()
           print('raw bytes', len(raw))
           body = {
-            'message': 'diag: run64 extract',
+            'message': 'diag: run64 targeted extract',
             'content': base64.b64encode(raw).decode(),
             'branch': 'diag/run64-log',
           }
           open('/tmp/body.json','w').write(json.dumps(body))
           PY
-          gh api -X PUT "repos/${REPO}/contents/diag/run64_job_extract.txt" --input /tmp/body.json
+          gh api -X PUT "repos/${REPO}/contents/diag/run64_targeted.txt" --input /tmp/body.json
