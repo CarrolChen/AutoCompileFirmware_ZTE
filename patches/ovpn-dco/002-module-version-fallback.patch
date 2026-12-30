@@ -1,0 +1,10 @@
+--- a/drivers/net/ovpn/main.c
++++ b/drivers/net/ovpn/main.c
+@@ -368,4 +368,7 @@ module_exit(ovpn_cleanup);
+ MODULE_DESCRIPTION("OpenVPN data channel offload (ovpn)");
+ MODULE_AUTHOR("Antonio Quartulli <antonio@openvpn.net>");
+ MODULE_LICENSE("GPL");
++#ifndef OVPN_MODULE_VERSION
++#define OVPN_MODULE_VERSION "ovpn-backports"
++#endif
+ MODULE_VERSION(OVPN_MODULE_VERSION);
