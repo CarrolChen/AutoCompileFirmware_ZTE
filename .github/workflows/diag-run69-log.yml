@@ -25,24 +25,7 @@ jobs:
           echo "jobs_bytes=$(wc -c < /tmp/jobs.json)" >> diag/run69_status.txt
           echo "gh_err:" >> diag/run69_status.txt
           head -c 2000 /tmp/gh_err.txt >> diag/run69_status.txt || true
-          python3 - <<'PY'
-import json,re
-open('/tmp/jobs.json','r',errors='ignore')
-try:
-    d=json.load(open('/tmp/jobs.json'))
-    with open('diag/run69_jobs.txt','w') as f:
-        for j in d.get('jobs',[]):
-            f.write(f"{j.get('databaseId')}\t{j.get('name')}\t{j.get('status')}\t{j.get('conclusion')}\n")
-except Exception as e:
-    open('diag/run69_jobs.txt','w').write('parse error: '+repr(e)+'\n')
-lines=open('/tmp/failed.log','r',errors='ignore').read().splitlines()
-with open('diag/run69_tail.txt','w') as f:
-    f.write('\n'.join(l[-400:] for l in lines[-160:]))
-pat=re.compile(r'error:|ERROR:|Error [0-9]|failed to build|FAILED|failed!|Patch failed|can.t find|No such file|not found|fatal:|undefined reference|unrecognized|implicit declaration|modpost:|make.*\*\*\*')
-match=[l for l in lines if pat.search(l)]
-with open('diag/run69_err.txt','w') as f:
-    f.write('\n'.join(l[-400:] for l in match[-400:]))
-PY
+          python3 .github/scripts/diag_extract.py
           git config user.name diag-bot
           git config user.email diag-bot@users.noreply.github.com
           git add diag/run69_status.txt diag/run69_jobs.txt diag/run69_err.txt diag/run69_tail.txt
