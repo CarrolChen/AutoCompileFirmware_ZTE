@@ -5,41 +5,13 @@ on:
     paths:
       - '.github/workflows/apply-v520-fix.yml'
 permissions:
-  contents: write
   actions: write
 jobs:
-  apply:
+  trigger:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - name: Cancel previous stuck apply run
+      - name: Trigger Sync ZWRT Source on updated main
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run cancel 52816190786 -R CarrolChen/AutoCompileFirmware_ZTE || true
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
-      - name: Apply files and push to main
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -e
-          C='curl -fL --connect-timeout 10 --max-time 90 --retry 3 --retry-all-errors'
-          $C 'https://aka.doubaocdn.com/s/ehidkDNJ6d' -o README.md
-          $C 'https://aka.doubaocdn.com/s/3GkdOnIdW0' -o configs/my_shared.config
-          $C 'https://aka.doubaocdn.com/s/teDAcJ2ZVU' -o patches/open-app-filter/overlay.mk
-          $C 'https://aka.doubaocdn.com/s/SErB2qJQA5' -o patches/speedtestcli/Makefile
-          mkdir -p patches/quectel-qmi-wwan
-          $C 'https://aka.doubaocdn.com/s/ydWil9iblC' -o patches/quectel-qmi-wwan/011-fix-build-for-kernel-6.12.patch
-          $C 'https://aka.doubaocdn.com/s/U2rE7aoU7l' -o scripts/build_pages_site.py
-          $C 'https://aka.doubaocdn.com/s/vh7AduXfE3' -o configs/devices.json
-          $C 'https://aka.doubaocdn.com/s/fExmauVmf6' -o scripts/portal_assets/body.py
-          $C 'https://aka.doubaocdn.com/s/1cnju83oR8' -o scripts/portal_assets/template.py
-          git config user.name 'CarrolChen'
-          git config user.email '54614118+CarrolChen@users.noreply.github.com'
-          git add README.md configs/my_shared.config patches/open-app-filter/overlay.mk patches/speedtestcli/Makefile patches/quectel-qmi-wwan/011-fix-build-for-kernel-6.12.patch scripts/build_pages_site.py configs/devices.json scripts/portal_assets/body.py scripts/portal_assets/template.py
-          git commit -m 'fix(quectel): V5.20 Linux 7.3 bh/hrtimer 兼容补丁并适配上游 master 分支'
-          git push origin HEAD:main
           gh workflow run sync.yml -R CarrolChen/AutoCompileFirmware_ZTE --ref main -f force_build=true
