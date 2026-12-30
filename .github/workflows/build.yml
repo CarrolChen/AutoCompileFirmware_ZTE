@@ -1,9 +1,9 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：Beta V5.20
+# 版本：V0.00
 # 更新日期：2026-12-31
 # V5.20 变更：上游 fxfall/ZWRT 默认分支由已删除的 next 切换为 master；
-#           配套 overlay 注入 quectel-qmi-wwan 011 兼容补丁（见仓库 README）。
+#           配套 patched overlay 注入 quectel-qmi-wwan 011 兼容补丁（见仓库 README）。
 # ============================================================
 name: Build ZWRT Firmware
 on:
@@ -679,8 +679,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.prepare.outputs.tag }}
-          name: "ZWRT ${{ needs.prepare.outputs.tag }}"
+          name: "ZWRT V0.0.0.1 · ${{ needs.prepare.outputs.tag }}"
           body: |
+            - Firmware Version: `V0.0.0.1`
             - Source: `fxfall/ZWRT@master` (`${{ needs.prepare.outputs.sha }}`)
             - Config: `configs/my_wifi_fttr.config`（有 WiFi + 下联光口组：`zte_g7615` / `zte_g7615av5` / `zte_g7615v2` / `zte_g7715v5`）
             - Config: `configs/my_wifi_only.config`（只有 WiFi 无下联光口组：`zte_f7615tv3`）
