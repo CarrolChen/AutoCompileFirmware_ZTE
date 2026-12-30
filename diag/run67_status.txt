@@ -1,0 +1,4 @@
+gh_status=0
+86840543 /tmp/job.log
+       0 /tmp/gh.err
+86840543 total
