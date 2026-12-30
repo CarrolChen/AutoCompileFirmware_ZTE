@@ -1,6 +1,17 @@
+diff -ruN a/fwx_client.c b/fwx_client.c
+--- a/fwx_client.c	2026-12-30 11:40:27.397226768 +0800
++++ b/fwx_client.c	2026-12-30 11:40:29.189242776 +0800
+@@ -8,6 +8,7 @@
+ #include <linux/version.h>
+ #include <net/tcp.h>
+ #include <linux/netfilter.h>
++#include <linux/netfilter_ipv4.h>
+ #include <net/netfilter/nf_conntrack.h>
+ #include <net/netfilter/nf_conntrack_acct.h>
+ #include <linux/skbuff.h>
 diff -ruN a/fwx_client_fs.c b/fwx_client_fs.c
---- a/fwx_client_fs.c	2026-12-30 03:12:52.707996801 +0800
-+++ b/fwx_client_fs.c	2026-12-30 04:03:13.485108499 +0800
+--- a/fwx_client_fs.c	2026-12-30 11:40:28.072232798 +0800
++++ b/fwx_client_fs.c	2026-12-30 11:40:29.110242070 +0800
 @@ -28,6 +28,7 @@
  #include "k_json.h"
  #include "fwx_log.h"
@@ -19,8 +30,8 @@ diff -ruN a/fwx_client_fs.c b/fwx_client_fs.c
  	else{
  		strcpy(visiting_url, "none");
 diff -ruN a/fwx_main.c b/fwx_main.c
---- a/fwx_main.c	2026-12-30 03:12:52.709996810 +0800
-+++ b/fwx_main.c	2026-12-30 04:03:13.484108494 +0800
+--- a/fwx_main.c	2026-12-30 11:40:28.610237604 +0800
++++ b/fwx_main.c	2026-12-30 11:40:29.111242079 +0800
 @@ -41,6 +41,7 @@
  #include "fwx_config.h"
  #include "fwx_mac_filter.h"
@@ -225,8 +236,8 @@ diff -ruN a/fwx_main.c b/fwx_main.c
  			memcpy(new_node->mac, client->mac, MAC_ADDR_LEN);
  			new_node->src_ip = flow->src;
 diff -ruN a/fwx_utils.c b/fwx_utils.c
---- a/fwx_utils.c
-+++ b/fwx_utils.c
+--- a/fwx_utils.c	2026-12-30 11:40:29.087241865 +0800
++++ b/fwx_utils.c	2026-12-30 11:40:29.111242079 +0800
 @@ -11,6 +11,7 @@
  #include <linux/string.h>
  #include <linux/version.h>
@@ -255,7 +266,7 @@ diff -ruN a/fwx_utils.c b/fwx_utils.c
  int isprint_char(unsigned char c)
 diff -ruN a/oaf_compat.h b/oaf_compat.h
 --- a/oaf_compat.h	1970-01-01 07:30:00.000000000 +0730
-+++ b/oaf_compat.h	2026-12-30 04:03:13.481108481 +0800
++++ b/oaf_compat.h	2026-12-30 11:40:29.111242079 +0800
 @@ -0,0 +1,25 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#ifndef _OAF_COMPAT_H
