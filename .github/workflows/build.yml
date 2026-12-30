@@ -1,9 +1,9 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
-# 版本：V0.00
+# 版本：V0.0.0.1
 # 更新日期：2026-12-31
 # V5.20 变更：上游 fxfall/ZWRT 默认分支由已删除的 next 切换为 master；
-#           配套 patched overlay 注入 quectel-qmi-wwan 011 兼容补丁（见仓库 README）。
+#           配套 overlay 注入 quectel-qmi-wwan 011 兼容补丁（见仓库 README）。
 # ============================================================
 name: Build ZWRT Firmware
 on:
