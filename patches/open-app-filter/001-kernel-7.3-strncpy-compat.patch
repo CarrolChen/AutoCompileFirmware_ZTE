@@ -1,0 +1,255 @@
+diff -ruN a/oaf/src/af_client_fs.c b/oaf/src/af_client_fs.c
+--- a/oaf/src/af_client_fs.c	2026-04-20 14:00:45.000000000 +0800
++++ b/oaf/src/af_client_fs.c	2026-12-30 15:33:03.672951992 +0800
+@@ -19,6 +19,7 @@
+ #include <linux/proc_fs.h>
+ #include <linux/sysctl.h>
+ #include "af_utils.h"
++#include "oaf_compat.h"
+ 
+ #include "cJSON.h"
+ #include "af_log.h"
+@@ -205,7 +206,7 @@
+ 		visiting_app = node->visiting.visiting_app;
+ 	}
+ 	if ( af_get_timestamp_sec()  - node->visiting.url_time < 120 ){
+-		strncpy(visiting_url, node->visiting.visiting_url, sizeof(visiting_url));
++		oaf_compat_strncpy(visiting_url, node->visiting.visiting_url, sizeof(visiting_url));
+ 	}
+ 	else{
+ 		strcpy(visiting_url, "none");
+diff -ruN a/oaf/src/af_utils.c b/oaf/src/af_utils.c
+--- a/oaf/src/af_utils.c	2026-04-20 14:00:45.000000000 +0800
++++ b/oaf/src/af_utils.c	2026-12-30 15:33:03.672951992 +0800
+@@ -6,6 +6,7 @@
+ #include <linux/string.h>
+ #include <linux/version.h>
+ #include "af_utils.h"
++#include "oaf_compat.h"
+ #define MAX_DUMP_STR_LEN 256
+ 
+ u_int32_t af_get_timestamp_sec(void)
+@@ -55,7 +56,7 @@
+ 	if ((s != start) || (bk != last))
+ 	{
+ 		len = last - start + 1;
+-		strncpy(s, start, len);
++		oaf_compat_strncpy(s, start, len);
+ 		s[len] = '\0';
+ 	}
+ 	return s;
+@@ -80,7 +81,7 @@
+ 		len = MAX_DUMP_STR_LEN - 1;
+ 	}
+ 	printk("%s: ",name);
+-	strncpy(buf, p, len);
++	oaf_compat_strncpy(buf, p, len);
+ 	printk("[%s]\n", buf);
+ }
+ int isprint_char(unsigned char c)
+diff -ruN a/oaf/src/app_filter.c b/oaf/src/app_filter.c
+--- a/oaf/src/app_filter.c	2026-04-20 14:00:45.000000000 +0800
++++ b/oaf/src/app_filter.c	2026-12-30 15:33:03.663952130 +0800
+@@ -25,6 +25,7 @@
+ #include <linux/in6.h>
+ #include <linux/timer.h>
+ #include "app_filter.h"
++#include "oaf_compat.h"
+ #include "af_utils.h"
+ #include "af_log.h"
+ #include "af_client.h"
+@@ -120,7 +121,7 @@
+ 			if (*p == '|')
+ 			{
+ 				memset(pos, 0x0, sizeof(pos));
+-				strncpy(pos, begin, p - begin);
++				oaf_compat_strncpy(pos, begin, p - begin);
+ 				k_sscanf(pos, "%d:%x", &index, &value);
+ 				begin = p + 1;
+ 				node->pos_info[node->pos_num].pos = index;
+@@ -132,7 +133,7 @@
+ 		}
+ 
+ 		if (begin != dict)
+-			strncpy(pos, begin, p - begin);
++			oaf_compat_strncpy(pos, begin, p - begin);
+ 		else
+ 			strcpy(pos, dict);
+ 
+@@ -222,7 +223,7 @@
+ 		if (*p != '|')
+ 			continue;
+ 		memset(one_port_buf, 0x0, sizeof(one_port_buf));
+-		strncpy(one_port_buf, begin, p - begin);
++		oaf_compat_strncpy(one_port_buf, begin, p - begin);
+ 		if (0 == parse_range_value(one_port_buf, &info->range_list[info->num]))
+ 		{
+ 			info->num++;
+@@ -231,7 +232,7 @@
+ 		begin = p + 1;
+ 	}
+ 	memset(one_port_buf, 0x0, sizeof(one_port_buf));
+-	strncpy(one_port_buf, begin, p - begin);
++	oaf_compat_strncpy(one_port_buf, begin, p - begin);
+ 	if (0 == parse_range_value(one_port_buf, &info->range_list[info->num]))
+ 	{
+ 		info->num++;
+@@ -315,30 +316,30 @@
+ 		{
+ 
+ 		case AF_PROTO_PARAM_INDEX:
+-			strncpy(proto_str, begin, p - begin);
++			oaf_compat_strncpy(proto_str, begin, p - begin);
+ 			break;
+ 		case AF_SRC_PORT_PARAM_INDEX:
+-			strncpy(src_port_str, begin, p - begin);
++			oaf_compat_strncpy(src_port_str, begin, p - begin);
+ 			break;
+ 		case AF_DST_PORT_PARAM_INDEX:
+-			strncpy(dst_port_str, begin, p - begin);
++			oaf_compat_strncpy(dst_port_str, begin, p - begin);
+ 			break;
+ 
+ 		case AF_HOST_URL_PARAM_INDEX:
+-			strncpy(host_url, begin, p - begin);
++			oaf_compat_strncpy(host_url, begin, p - begin);
+ 			break;
+ 
+ 		case AF_REQUEST_URL_PARAM_INDEX:
+-			strncpy(request_url, begin, p - begin);
++			oaf_compat_strncpy(request_url, begin, p - begin);
+ 			break;
+ 		case AF_DICT_PARAM_INDEX:
+-			strncpy(dict, begin, p - begin);
++			oaf_compat_strncpy(dict, begin, p - begin);
+ 			break;
+ 		case AF_STR_PARAM_INDEX:
+-			strncpy(search_str, begin, p - begin);
++			oaf_compat_strncpy(search_str, begin, p - begin);
+ 			break;
+ 		case AF_IGNORE_PARAM_INDEX:
+-			strncpy(tmp_buf, begin, p - begin);
++			oaf_compat_strncpy(tmp_buf, begin, p - begin);
+ 			ignore = k_atoi(tmp_buf);
+ 			break;
+ 		}
+@@ -348,11 +349,11 @@
+ 
+ 	// old version
+ 	if (param_num == AF_DICT_PARAM_INDEX){
+-		strncpy(dict, begin, p - begin);
++		oaf_compat_strncpy(dict, begin, p - begin);
+ 	}
+ 	// new version
+ 	if (param_num == AF_IGNORE_PARAM_INDEX){
+-		strncpy(tmp_buf, begin, p - begin);
++		oaf_compat_strncpy(tmp_buf, begin, p - begin);
+ 		ignore = k_atoi(tmp_buf);
+ 	}
+ 
+@@ -411,7 +412,7 @@
+ 	}
+ 
+ 	if (pos && len)
+-		strncpy(feature_buf, pos, len);
++		oaf_compat_strncpy(feature_buf, pos, len);
+ 	p = feature_buf;
+ 	begin = feature_buf;
+ 
+@@ -517,7 +518,7 @@
+ 				continue;
+ 			}
+ 			memset(line, 0x0, sizeof(line));
+-			strncpy(line, begin, p - begin);
++			oaf_compat_strncpy(line, begin, p - begin);
+ 			af_init_feature(line);
+ 			begin = p + 1;
+ 		}
+@@ -528,7 +529,7 @@
+ 		if (p - begin < MIN_FEATURE_LINE_LEN || p - begin > MAX_FEATURE_LINE_LEN)
+ 			return 0;
+ 		memset(line, 0x0, sizeof(line));
+-		strncpy(line, begin, p - begin);
++		oaf_compat_strncpy(line, begin, p - begin);
+ 		af_init_feature(line);
+ 		begin = p + 1;
+ 	}
+@@ -560,7 +561,7 @@
+ 		printk("warn, feature data len = %d\n", len);
+ 		return;
+ 	}
+-	strncpy(feature, data, len);
++	oaf_compat_strncpy(feature, data, len);
+ 	AF_INFO("add feature %s\n", feature);
+ 	af_init_feature(feature);
+ }
+@@ -937,16 +938,16 @@
+ 	if (flow->https.match == AF_TRUE && flow->https.url_pos)
+ 	{
+ 		if (flow->https.url_len >= MAX_URL_MATCH_LEN)
+-			strncpy(reg_url_buf, flow->https.url_pos, MAX_URL_MATCH_LEN - 1);
++			oaf_compat_strncpy(reg_url_buf, flow->https.url_pos, MAX_URL_MATCH_LEN - 1);
+ 		else
+-			strncpy(reg_url_buf, flow->https.url_pos, flow->https.url_len);
++			oaf_compat_strncpy(reg_url_buf, flow->https.url_pos, flow->https.url_len);
+ 	}
+ 	else if (flow->http.match == AF_TRUE && flow->http.host_pos)
+ 	{
+ 		if (flow->http.host_len >= MAX_URL_MATCH_LEN)
+-			strncpy(reg_url_buf, flow->http.host_pos, MAX_URL_MATCH_LEN - 1);
++			oaf_compat_strncpy(reg_url_buf, flow->http.host_pos, MAX_URL_MATCH_LEN - 1);
+ 		else
+-			strncpy(reg_url_buf, flow->http.host_pos, flow->http.host_len);
++			oaf_compat_strncpy(reg_url_buf, flow->http.host_pos, flow->http.host_len);
+ 	}
+ 	if (strlen(reg_url_buf) > 0 && strlen(node->host_url) > 0 && regexp_match(node->host_url, reg_url_buf))
+ 	{
+@@ -960,9 +961,9 @@
+ 	{
+ 		memset(reg_url_buf, 0x0, sizeof(reg_url_buf));
+ 		if (flow->http.url_len >= MAX_URL_MATCH_LEN)
+-			strncpy(reg_url_buf, flow->http.url_pos, MAX_URL_MATCH_LEN - 1);
++			oaf_compat_strncpy(reg_url_buf, flow->http.url_pos, MAX_URL_MATCH_LEN - 1);
+ 		else
+-			strncpy(reg_url_buf, flow->http.url_pos, flow->http.url_len);
++			oaf_compat_strncpy(reg_url_buf, flow->http.url_pos, flow->http.url_len);
+ 		if (strlen(reg_url_buf) > 0 && strlen(node->request_url) && regexp_match(node->request_url, reg_url_buf))
+ 		{
+ 			AF_DEBUG("match request:%s   reg:%s appid=%d\n",
+@@ -1069,7 +1070,7 @@
+ 				AF_LMT_INFO("match feature, appid=%d, feature = %s\n", node->app_id, node->feature);
+ 				flow->app_id = node->app_id;
+ 				flow->feature = node;
+-				strncpy(flow->app_name, node->app_name, sizeof(flow->app_name) - 1);
++				oaf_compat_strncpy(flow->app_name, node->app_name, sizeof(flow->app_name) - 1);
+ 				feature_list_read_unlock();
+ 				return AF_TRUE;
+ 			}
+diff -ruN a/oaf/src/oaf_compat.h b/oaf/src/oaf_compat.h
+--- a/oaf/src/oaf_compat.h	1970-01-01 07:30:00.000000000 +0730
++++ b/oaf/src/oaf_compat.h	2026-12-30 15:33:03.672951992 +0800
+@@ -0,0 +1,24 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _OPEN_APP_FILTER_OAF_COMPAT_H
++#define _OPEN_APP_FILTER_OAF_COMPAT_H
++
++#include <linux/types.h>
++
++/*
++ * Linux 7.3 removed the kernel strncpy() helper/declaration. open-app-filter
++ * parses feature strings by copying exact byte spans that are not always
++ * NUL-terminated, so keep a small local equivalent of strncpy()'s
++ * zero-padding semantics instead of switching to strscpy().
++ */
++static inline char *oaf_compat_strncpy(char *dest, const char *src, size_t count)
++{
++	size_t i;
++
++	for (i = 0; i < count && src[i] != '\0'; i++)
++		dest[i] = src[i];
++	for (; i < count; i++)
++		dest[i] = '\0';
++	return dest;
++}
++
++#endif /* _OPEN_APP_FILTER_OAF_COMPAT_H */
