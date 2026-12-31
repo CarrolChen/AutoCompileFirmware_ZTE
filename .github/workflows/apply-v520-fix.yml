@@ -15,25 +15,25 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Download and apply Run 79 docs/config updates
+      - name: Download and apply Run 80 docs/config updates
         run: |
           set -euo pipefail
           mkdir -p /tmp/fwfix
           dl() { curl -fsSL --connect-timeout 15 --max-time 120 --retry 3 "$1" -o "$2" || { echo "::error::download failed: $1"; exit 1; }; }
-          dl 'https://paste.c-net.org/MongooseEileen' /tmp/fwfix/README.md
-          dl 'https://paste.c-net.org/BroughtBreaks' /tmp/fwfix/my_shared.config
+          dl 'https://paste.c-net.org/EnforcerFrazzled' /tmp/fwfix/README.md
+          dl 'https://paste.c-net.org/PolicyWinthrop' /tmp/fwfix/my_shared.config
           wc -c /tmp/fwfix/*
-          echo '958adbe57a58d93942537ce58f8528f38c5c9d3606130f3b13c845355e84db6d  /tmp/fwfix/README.md' | sha256sum -c -
-          echo '0983f5f497aed48bd84ed077611504c53f106d6e3acc98090e3e1b1d0c91306b  /tmp/fwfix/my_shared.config' | sha256sum -c -
-          grep -q 'Run 79' /tmp/fwfix/README.md
-          grep -q 'Run 79' /tmp/fwfix/my_shared.config
-          grep -q 'batman-adv' /tmp/fwfix/README.md
-          grep -q 'batman-adv' /tmp/fwfix/my_shared.config
+          echo '51e5cd3823778787d621d1647965b0248b5fc9a5e57c10fbd34b676298d6b040  /tmp/fwfix/README.md' | sha256sum -c -
+          echo 'e6099afecd17522799678507c4bb08a86064d060499392af495028240c363552  /tmp/fwfix/my_shared.config' | sha256sum -c -
+          grep -q 'Run 80' /tmp/fwfix/README.md
+          grep -q 'Run 80' /tmp/fwfix/my_shared.config
+          grep -q 'luci-app-shortcutmenu' /tmp/fwfix/README.md
+          grep -q 'luci-app-shortcutmenu' /tmp/fwfix/my_shared.config
           cp /tmp/fwfix/README.md README.md
           cp /tmp/fwfix/my_shared.config configs/my_shared.config
           git diff --stat
           git config user.name 'CarrolChen'
           git config user.email '54614118+CarrolChen@users.noreply.github.com'
           git add README.md configs/my_shared.config
-          git commit -m 'docs: record Run 79 batman-adv KCFLAGS compatibility fix'
+          git commit -m 'docs: record Run 80 luci-app-shortcutmenu apk version fix'
           git push origin HEAD:main
