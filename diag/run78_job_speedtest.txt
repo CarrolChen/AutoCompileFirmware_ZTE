@@ -1,444 +1,444 @@
 speedtest_refs=12
-REF line 5445: 2026-12-31T20:52:07.1099035Z Collecting package info: feeds/small/luci-app-speedtest-web
-REF line 5639: 2026-12-31T20:52:09.4273441Z Collecting package info: feeds/small/speedtest-web
-REF line 8190: 2026-12-31T20:52:42.5195876Z Installing package 'luci-app-speedtest-web' from small
-REF line 8191: 2026-12-31T20:52:42.5244997Z Installing package 'speedtest-web' from small
-REF line 8360: 2026-12-31T20:52:43.0938251Z if [ ! -d "feeds/small/speedtest-web" ] || [ ! -f "../patches/speedtest-web/Makefile" ]; then
-REF line 8361: 2026-12-31T20:52:43.0938819Z   echo "::error::缺少 speedtest-web 包目录或仓库内 patches/speedtest-web/Makefile"
-REF line 8364: 2026-12-31T20:52:43.0939786Z install -m 0644 "../patches/speedtest-web/Makefile" "feeds/small/speedtest-web/Makefile"
-REF line 8386: 2026-12-31T20:52:43.0949264Z echo "已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool / netatop / oaf 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 与 speedtestcli 固定 tar 源"
-REF line 8393: 2026-12-31T20:52:43.1249778Z 已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool / netatop / oaf 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 与 speedtestcli 固定 tar 源
-REF line 9150: 2026-12-31T20:55:02.6742416Z  make[2] -C feeds/small/luci-app-speedtest-web download
-REF line 9169: 2026-12-31T20:55:03.8530290Z  make[2] -C feeds/small/speedtest-web download
-REF line 9928: 2026-12-31T22:10:21.4062958Z  make[2] -C feeds/small/speedtest-web compile
-WINDOW 9848..10278
-2026-12-31T21:59:46.7889887Z  make[2] -C package/utils/jsonfilter compile
-2026-12-31T21:59:48.4321698Z  make[2] -C package/libs/pcre2 compile
-2026-12-31T21:59:51.4662152Z [编译进度] ██████████░░░░░░░░░░  48.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:04:33 | 预计剩余 01:09:35 | 已编译 148/1682 包 | 当前 package/libs/pcre2
-2026-12-31T21:59:51.6964396Z  make[2] -C package/system/usign compile
-2026-12-31T21:59:52.7672262Z  make[2] -C package/libs/ustream-ssl compile
-2026-12-31T21:59:54.4011778Z  make[2] -C feeds/packages/net/curl compile
-2026-12-31T21:59:54.5101934Z  make[2] -C package/libs/readline compile
-2026-12-31T22:00:11.5482361Z [编译进度] ██████████░░░░░░░░░░  48.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:04:53 | 预计剩余 01:09:29 | 已编译 152/1682 包 | 当前 package/libs/readline
-2026-12-31T22:00:26.0873954Z  make[2] -C feeds/packages/libs/db compile
-2026-12-31T22:00:31.6331736Z [编译进度] ██████████░░░░░░░░░░  48.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:05:13 | 预计剩余 01:09:23 | 已编译 153/1682 包 | 当前 feeds/packages/libs/db
-2026-12-31T22:00:51.6943418Z [编译进度] ██████████░░░░░░░░░░  48.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:05:33 | 预计剩余 01:09:16 | 已编译 153/1682 包 | 当前 feeds/packages/libs/db
-2026-12-31T22:01:08.1128961Z  make[2] -C feeds/packages/utils/pv compile
-2026-12-31T22:01:12.1530331Z [编译进度] ██████████░░░░░░░░░░  48.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:05:53 | 预计剩余 01:09:09 | 已编译 154/1682 包 | 当前 feeds/packages/utils/pv
-2026-12-31T22:01:21.0538464Z  make[2] -C feeds/packages/net/wget compile
-2026-12-31T22:01:32.5898749Z [编译进度] ██████████░░░░░░░░░░  49.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:06:14 | 预计剩余 01:09:02 | 已编译 155/1682 包 | 当前 feeds/packages/net/wget
-2026-12-31T22:01:52.6373020Z [编译进度] ██████████░░░░░░░░░░  49.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:06:34 | 预计剩余 01:08:55 | 已编译 155/1682 包 | 当前 feeds/packages/net/wget
-2026-12-31T22:01:56.6069474Z  make[2] -C feeds/packages/utils/bc compile
-2026-12-31T22:02:05.2956546Z  make[2] -C feeds/packages/utils/coreutils compile
-2026-12-31T22:02:12.8271941Z [编译进度] ██████████░░░░░░░░░░  49.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:06:54 | 预计剩余 01:08:49 | 已编译 157/1682 包 | 当前 feeds/packages/utils/coreutils
-2026-12-31T22:02:32.8690402Z [编译进度] ██████████░░░░░░░░░░  49.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:07:14 | 预计剩余 01:08:41 | 已编译 157/1682 包 | 当前 feeds/packages/utils/coreutils
-2026-12-31T22:02:39.2403371Z  make[2] -C feeds/packages/net/adguardhome compile
-2026-12-31T22:02:53.3404435Z [编译进度] ██████████░░░░░░░░░░  49.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:07:34 | 预计剩余 01:08:34 | 已编译 158/1682 包 | 当前 feeds/packages/net/adguardhome
-2026-12-31T22:03:01.1682177Z  make[2] -C package/libs/libbpf compile
-2026-12-31T22:03:13.7612721Z [编译进度] ██████████░░░░░░░░░░  49.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:07:55 | 预计剩余 01:08:27 | 已编译 159/1682 包 | 当前 package/libs/libbpf
-2026-12-31T22:03:25.6657088Z  make[2] -C feeds/luci/applications/luci-app-cifs-mount compile
-2026-12-31T22:03:27.8581950Z  make[2] -C feeds/packages/net/cloudflared compile
-2026-12-31T22:03:33.9282894Z [编译进度] ██████████░░░░░░░░░░  50.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:08:15 | 预计剩余 01:08:20 | 已编译 161/1682 包 | 当前 feeds/packages/net/cloudflared
-2026-12-31T22:03:41.0039823Z  make[2] -C feeds/packages/lang/golang/golang host-compile
-2026-12-31T22:03:41.7663734Z  make[2] -C feeds/packages/libs/gnutls compile
-2026-12-31T22:03:54.4302888Z [编译进度] ██████████░░░░░░░░░░  50.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:08:36 | 预计剩余 01:08:12 | 已编译 162/1682 包 | 当前 feeds/packages/libs/gnutls
-2026-12-31T22:04:14.4962687Z [编译进度] ██████████░░░░░░░░░░  50.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:08:56 | 预计剩余 01:08:05 | 已编译 162/1682 包 | 当前 feeds/packages/libs/gnutls
-2026-12-31T22:04:18.8163782Z  make[2] -C feeds/packages/utils/runc compile
-2026-12-31T22:04:34.9341636Z [编译进度] ██████████░░░░░░░░░░  50.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:09:16 | 预计剩余 01:07:57 | 已编译 163/1682 包 | 当前 feeds/packages/utils/runc
-2026-12-31T22:04:55.0393212Z [编译进度] ██████████░░░░░░░░░░  50.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:09:36 | 预计剩余 01:07:49 | 已编译 163/1682 包 | 当前 feeds/packages/utils/runc
-2026-12-31T22:05:02.8476504Z  make[2] -C feeds/packages/net/frp compile
-2026-12-31T22:05:09.2141840Z  make[2] -C feeds/packages/libs/glib2 compile
-2026-12-31T22:05:15.3253068Z [编译进度] ██████████░░░░░░░░░░  50.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:09:56 | 预计剩余 01:07:41 | 已编译 165/1682 包 | 当前 feeds/packages/libs/glib2
-2026-12-31T22:05:35.3830988Z [编译进度] ██████████░░░░░░░░░░  51.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:10:17 | 预计剩余 01:07:34 | 已编译 165/1682 包 | 当前 feeds/packages/libs/glib2
-2026-12-31T22:05:55.4927381Z [编译进度] ██████████░░░░░░░░░░  51.2% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:10:37 | 预计剩余 01:07:26 | 已编译 165/1682 包 | 当前 feeds/packages/libs/glib2
-2026-12-31T22:06:02.5218444Z  make[2] -C feeds/packages/lang/python/python-packaging host-compile
-2026-12-31T22:06:07.9372973Z  make[2] -C feeds/packages/lang/python/python-pyproject-hooks host-compile
-2026-12-31T22:06:09.6441985Z  make[2] -C package/network/utils/ipset compile
-2026-12-31T22:06:15.7381194Z [编译进度] ██████████░░░░░░░░░░  51.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:10:57 | 预计剩余 01:07:18 | 已编译 166/1682 包 | 当前 package/network/utils/ipset
-2026-12-31T22:06:29.6411957Z  make[2] -C feeds/packages/lang/lua/lua-lsqlite3 compile
-2026-12-31T22:06:35.7049788Z [编译进度] ██████████░░░░░░░░░░  51.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:11:17 | 预计剩余 01:07:10 | 已编译 167/1682 包 | 当前 feeds/packages/lang/lua/lua-lsqlite3
-2026-12-31T22:06:35.9866797Z  make[2] -C feeds/packages/net/nlbwmon compile
-2026-12-31T22:06:38.0501937Z  make[2] -C package/network/services/shellsync compile
-2026-12-31T22:06:39.7072163Z  make[2] -C feeds/packages/net/samba4 host-compile
-2026-12-31T22:06:55.7636494Z [编译进度] ██████████░░░░░░░░░░  51.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:11:37 | 预计剩余 01:07:02 | 已编译 169/1682 包 | 当前 feeds/packages/net/samba4
-2026-12-31T22:07:02.4672386Z  make[2] -C feeds/luci/applications/luci-app-smartdns compile
-2026-12-31T22:07:05.3952365Z  make[2] -C feeds/packages/libs/libwebsockets compile
-2026-12-31T22:07:16.0152808Z [编译进度] ██████████░░░░░░░░░░  51.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:11:57 | 预计剩余 01:06:53 | 已编译 171/1682 包 | 当前 feeds/packages/libs/libwebsockets
-2026-12-31T22:07:36.1102814Z [编译进度] ██████████░░░░░░░░░░  52.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:12:17 | 预计剩余 01:06:45 | 已编译 171/1682 包 | 当前 feeds/packages/libs/libwebsockets
-2026-12-31T22:07:56.2173261Z [编译进度] ██████████░░░░░░░░░░  52.2% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:12:37 | 预计剩余 01:06:37 | 已编译 171/1682 包 | 当前 feeds/packages/libs/libwebsockets
-2026-12-31T22:08:06.3702159Z  make[2] -C package/libs/libnetfilter-conntrack compile
-2026-12-31T22:08:13.7421362Z  make[2] -C feeds/packages/net/v2raya compile
-2026-12-31T22:08:16.3034143Z [编译进度] ██████████░░░░░░░░░░  52.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:12:57 | 预计剩余 01:06:28 | 已编译 173/1682 包 | 当前 feeds/packages/net/v2raya
-2026-12-31T22:08:36.4462919Z [编译进度] ██████████░░░░░░░░░░  52.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:13:18 | 预计剩余 01:06:20 | 已编译 173/1682 包 | 当前 feeds/packages/net/v2raya
-2026-12-31T22:08:46.0731910Z  make[2] -C feeds/packages/net/iputils compile
-2026-12-31T22:08:56.6129410Z [编译进度] ███████████░░░░░░░░░  52.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:13:38 | 预计剩余 01:06:11 | 已编译 174/1682 包 | 当前 feeds/packages/net/iputils
-2026-12-31T22:08:57.1950740Z  make[2] -C package/network/config/gre compile
-2026-12-31T22:08:58.1571152Z  make[2] -C package/network/config/xfrm compile
-2026-12-31T22:08:59.0312126Z  make[2] -C feeds/packages/net/cdnspeedtest compile
-2026-12-31T22:09:02.8226637Z  make[2] -C feeds/packages/libs/dmx_usb_module compile
-2026-12-31T22:09:06.4735497Z  make[2] -C feeds/packages/kernel/fibocom-qmi-wwan compile
-2026-12-31T22:09:07.0248670Z  make[2] -C feeds/packages/net/jool compile
-2026-12-31T22:09:12.1466118Z  make[2] -C feeds/packages/lang/lua/luaposix compile
-2026-12-31T22:09:16.7073332Z [编译进度] ███████████░░░░░░░░░  52.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:13:58 | 预计剩余 01:06:03 | 已编译 181/1682 包 | 当前 feeds/packages/lang/lua/luaposix
-2026-12-31T22:09:30.1820558Z  make[2] -C feeds/packages/net/nps compile
-2026-12-31T22:09:30.2851937Z  make[2] -C feeds/small/oaf compile
-2026-12-31T22:09:36.8862757Z [编译进度] ███████████░░░░░░░░░  53.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:14:18 | 预计剩余 01:05:54 | 已编译 183/1682 包 | 当前 feeds/small/oaf
-2026-12-31T22:09:48.8704479Z  make[2] -C feeds/packages/kernel/ovpn-dco compile
-2026-12-31T22:09:56.9332989Z [编译进度] ███████████░░░░░░░░░  53.2% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:14:38 | 预计剩余 01:05:45 | 已编译 184/1682 包 | 当前 feeds/packages/kernel/ovpn-dco
-2026-12-31T22:10:05.0603541Z  make[2] -C feeds/packages/kernel/quectel-qmi-wwan compile
-2026-12-31T22:10:14.0422394Z  make[2] -C feeds/packages/kernel/v4l2loopback compile
-2026-12-31T22:10:17.1093499Z [编译进度] ███████████░░░░░░░░░  53.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:14:58 | 预计剩余 01:05:36 | 已编译 186/1682 包 | 当前 feeds/packages/kernel/v4l2loopback
-2026-12-31T22:10:17.9826348Z  make[2] -C feeds/small/UnblockNeteaseMusic-Go compile
-2026-12-31T22:10:17.9889679Z DEPRECATION NOTICE: The use of AUTORELEASE has been deprecated. Fix your Makefile.
-2026-12-31T22:10:19.4965455Z  make[2] -C feeds/small/luci-app-autoipsetadder compile
-2026-12-31T22:10:20.6642332Z  make[2] -C feeds/small/luci-app-autoshell compile
-2026-12-31T22:10:21.4062958Z  make[2] -C feeds/small/speedtest-web compile
-2026-12-31T22:10:28.5250026Z  make[2] -C feeds/telephony/libs/dahdi-linux compile
-2026-12-31T22:10:31.2253777Z     ERROR: package/feeds/telephony/dahdi-linux failed to build.
-2026-12-31T22:10:37.2632955Z [编译进度] ███████████░░░░░░░░░  53.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:15:18 | 预计剩余 01:05:27 | 已编译 191/1682 包 | 当前 feeds/telephony/libs/dahdi-linux
-2026-12-31T22:10:57.3393274Z [编译进度] ███████████░░░░░░░░░  53.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:15:38 | 预计剩余 01:05:18 | 已编译 191/1682 包 | 当前 feeds/telephony/libs/dahdi-linux
-2026-12-31T22:11:17.3729132Z [编译进度] ███████████░░░░░░░░░  53.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:15:59 | 预计剩余 01:05:09 | 已编译 191/1682 包 | 当前 feeds/telephony/libs/dahdi-linux
-2026-12-31T22:11:37.4200096Z [编译进度] ███████████░░░░░░░░░  54.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:16:19 | 预计剩余 01:05:00 | 已编译 191/1682 包 | 当前 feeds/telephony/libs/dahdi-linux
-2026-12-31T22:11:40.8043533Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
-2026-12-31T22:11:40.8045278Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
-2026-12-31T22:11:40.8263360Z ##[error][编译进度] ███████████░░░░░░░░░  54.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:16:22 | 预计剩余 01:04:58 | 已编译 191/1682 包 | 失败于 package/feeds/telephony/dahdi-linux
-2026-12-31T22:11:40.8271111Z [编译进度] 构建失败：阶段 3/4 软件包与全量 kmods (package/compile) 退出码 2，总耗时 01:16:22
-2026-12-31T22:11:40.8301521Z ##[error]Process completed with exit code 2.
-2026-12-31T22:11:40.8396808Z ##[group]Run actions/cache/save@v4
-2026-12-31T22:11:40.8397138Z with:
-2026-12-31T22:11:40.8397353Z   path: zwrt/.ccache
-2026-12-31T22:11:40.8397851Z   key: zwrt-ccache-v6-shared-ae810f2-8b47a967e957cd5490591b627076f8ae42644cbddb5f02ae07a72e67256b2f4d
-2026-12-31T22:11:40.8398391Z   enableCrossOsArchive: false
-2026-12-31T22:11:40.8398647Z env:
-2026-12-31T22:11:40.8398861Z   CCACHE_COMPILERCHECK: content
-2026-12-31T22:11:40.8399164Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
-2026-12-31T22:11:40.8399481Z   CCACHE_MAXSIZE: 4G
-2026-12-31T22:11:40.8399704Z ##[endgroup]
-2026-12-31T22:11:40.9570742Z (node:1463674) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-2026-12-31T22:11:40.9572383Z (Use `node --trace-deprecation ...` to show where the warning was created)
-2026-12-31T22:11:40.9838080Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE --files-from manifest.txt --use-compress-program zstdmt
-2026-12-31T22:12:23.5137081Z (node:1463674) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
-2026-12-31T22:12:24.4921747Z Sent 0 of 772689838 (0.0%), 0.0 MBs/sec
-2026-12-31T22:12:25.4916986Z Sent 536870912 of 772689838 (69.5%), 256.0 MBs/sec
-2026-12-31T22:12:26.4327496Z Sent 772689838 of 772689838 (100.0%), 250.6 MBs/sec
-2026-12-31T22:12:26.6058097Z Cache saved with key: zwrt-ccache-v6-shared-ae810f2-8b47a967e957cd5490591b627076f8ae42644cbddb5f02ae07a72e67256b2f4d
-2026-12-31T22:12:26.6264648Z ##[group]Run set -euo pipefail
-2026-12-31T22:12:26.6265357Z set -euo pipefail
-2026-12-31T22:12:26.6265632Z TARGETS=()
-2026-12-31T22:12:26.6265918Z for d in build_dir staging_dir bin; do
-2026-12-31T22:12:26.6266483Z   [ -d "zwrt/$d" ] && TARGETS+=("$d")
-2026-12-31T22:12:26.6266795Z done
-2026-12-31T22:12:26.6267035Z if [ ${#TARGETS[@]} -eq 0 ]; then
-2026-12-31T22:12:26.6267456Z   echo "exists=false" >> "$GITHUB_OUTPUT"
-2026-12-31T22:12:26.6267910Z   exit 0
-2026-12-31T22:12:26.6268130Z fi
-2026-12-31T22:12:26.6268594Z tar -C zwrt --use-compress-program='zstd -T0 -3' -cf /tmp/zwrt-build-state.tar.zst "${TARGETS[@]}"
-2026-12-31T22:12:26.6269145Z ls -lh /tmp/zwrt-build-state.tar.zst
-2026-12-31T22:12:26.6269490Z echo "exists=true" >> "$GITHUB_OUTPUT"
-2026-12-31T22:12:26.6855422Z shell: /usr/bin/bash -e {0}
-2026-12-31T22:12:26.6855717Z env:
-2026-12-31T22:12:26.6855996Z   CCACHE_COMPILERCHECK: content
-2026-12-31T22:12:26.6856328Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
-2026-12-31T22:12:26.6856662Z   CCACHE_MAXSIZE: 4G
-2026-12-31T22:12:26.6856910Z ##[endgroup]
-2026-12-31T22:16:13.8271222Z -rw-r--r-- 1 runner runner 5.6G Dec 31 22:16 /tmp/zwrt-build-state.tar.zst
-2026-12-31T22:16:13.8342389Z ##[group]Run actions/upload-artifact@v4
-2026-12-31T22:16:13.8342732Z with:
-2026-12-31T22:16:13.8342960Z   name: zwrt-build-state-ae810f2
-2026-12-31T22:16:13.8343261Z   path: /tmp/zwrt-build-state.tar.zst
-2026-12-31T22:16:13.8343576Z   if-no-files-found: error
-2026-12-31T22:16:13.8343846Z   retention-days: 7
-2026-12-31T22:16:13.8344083Z   compression-level: 0
-2026-12-31T22:16:13.8344329Z   overwrite: false
-2026-12-31T22:16:13.8344564Z   include-hidden-files: false
-2026-12-31T22:16:13.8344827Z env:
-2026-12-31T22:16:13.8345041Z   CCACHE_COMPILERCHECK: content
-2026-12-31T22:16:13.8345353Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
-2026-12-31T22:16:13.8345679Z   CCACHE_MAXSIZE: 4G
-2026-12-31T22:16:13.8345911Z ##[endgroup]
-2026-12-31T22:16:14.0255505Z (node:1463721) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-2026-12-31T22:16:14.0256297Z (Use `node --trace-deprecation ...` to show where the warning was created)
-2026-12-31T22:16:14.0351864Z With the provided path, there will be 1 file uploaded
-2026-12-31T22:16:14.0354270Z Artifact name is valid!
-2026-12-31T22:16:14.0354767Z Root directory input is valid!
-2026-12-31T22:16:14.2401216Z Beginning upload of artifact content to blob storage
-2026-12-31T22:16:15.4623567Z (node:1463721) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
-2026-12-31T22:16:15.5993696Z Uploaded bytes 8388608
-2026-12-31T22:16:16.4518204Z Uploaded bytes 16777216
-2026-12-31T22:16:17.1452909Z Uploaded bytes 25165824
-2026-12-31T22:16:17.2097512Z Uploaded bytes 33554432
-2026-12-31T22:16:17.2802208Z Uploaded bytes 41943040
-2026-12-31T22:16:17.3254730Z Uploaded bytes 50331648
-2026-12-31T22:16:17.3431896Z Uploaded bytes 58720256
-2026-12-31T22:16:17.3807338Z Uploaded bytes 67108864
-2026-12-31T22:16:17.3987245Z Uploaded bytes 75497472
-2026-12-31T22:16:17.4239874Z Uploaded bytes 83886080
-2026-12-31T22:16:17.4470650Z Uploaded bytes 92274688
-2026-12-31T22:16:17.5058152Z Uploaded bytes 100663296
-2026-12-31T22:16:17.5392469Z Uploaded bytes 109051904
-2026-12-31T22:16:17.5499165Z Uploaded bytes 117440512
-2026-12-31T22:16:17.6322147Z Uploaded bytes 125829120
-2026-12-31T22:16:17.6361577Z Uploaded bytes 134217728
-2026-12-31T22:16:17.6870055Z Uploaded bytes 142606336
-2026-12-31T22:16:17.7060073Z Uploaded bytes 150994944
-2026-12-31T22:16:17.7372963Z Uploaded bytes 159383552
-2026-12-31T22:16:17.7676698Z Uploaded bytes 167772160
-2026-12-31T22:16:17.8222384Z Uploaded bytes 176160768
-2026-12-31T22:16:17.8402571Z Uploaded bytes 184549376
-2026-12-31T22:16:17.8795641Z Uploaded bytes 192937984
-2026-12-31T22:16:17.9593817Z Uploaded bytes 201326592
-2026-12-31T22:16:18.0295525Z Uploaded bytes 209715200
-2026-12-31T22:16:18.0403003Z Uploaded bytes 218103808
-2026-12-31T22:16:18.0577514Z Uploaded bytes 226492416
-2026-12-31T22:16:18.1016648Z Uploaded bytes 234881024
-2026-12-31T22:16:18.1682489Z Uploaded bytes 243269632
-2026-12-31T22:16:18.1844975Z Uploaded bytes 251658240
-2026-12-31T22:16:18.1986077Z Uploaded bytes 260046848
-2026-12-31T22:16:18.2753846Z Uploaded bytes 268435456
-2026-12-31T22:16:18.2848187Z Uploaded bytes 276824064
-2026-12-31T22:16:18.3508257Z Uploaded bytes 285212672
-2026-12-31T22:16:18.3650695Z Uploaded bytes 293601280
-2026-12-31T22:16:18.3725924Z Uploaded bytes 301989888
-2026-12-31T22:16:18.4041587Z Uploaded bytes 310378496
-2026-12-31T22:16:18.4859386Z Uploaded bytes 318767104
-2026-12-31T22:16:18.5138761Z Uploaded bytes 327155712
-2026-12-31T22:16:18.5267572Z Uploaded bytes 335544320
-2026-12-31T22:16:18.5767887Z Uploaded bytes 343932928
-2026-12-31T22:16:18.5950762Z Uploaded bytes 352321536
-2026-12-31T22:16:18.6224415Z Uploaded bytes 360710144
-2026-12-31T22:16:18.6321869Z Uploaded bytes 369098752
-2026-12-31T22:16:18.6945162Z Uploaded bytes 377487360
-2026-12-31T22:16:18.6991528Z Uploaded bytes 385875968
-2026-12-31T22:16:18.7694527Z Uploaded bytes 394264576
-2026-12-31T22:16:18.7771235Z Uploaded bytes 402653184
-2026-12-31T22:16:18.8609062Z Uploaded bytes 411041792
-2026-12-31T22:16:18.8674705Z Uploaded bytes 419430400
-2026-12-31T22:16:18.9202512Z Uploaded bytes 427819008
-2026-12-31T22:16:18.9335728Z Uploaded bytes 436207616
-2026-12-31T22:16:18.9541533Z Uploaded bytes 444596224
-2026-12-31T22:16:19.0046015Z Uploaded bytes 452984832
-2026-12-31T22:16:19.0188876Z Uploaded bytes 461373440
-2026-12-31T22:16:19.0952451Z Uploaded bytes 469762048
-2026-12-31T22:16:19.1284872Z Uploaded bytes 478150656
-2026-12-31T22:16:19.1576515Z Uploaded bytes 486539264
-2026-12-31T22:16:19.1826195Z Uploaded bytes 494927872
-2026-12-31T22:16:19.2727803Z Uploaded bytes 503316480
-2026-12-31T22:16:19.2774237Z Uploaded bytes 511705088
-2026-12-31T22:16:19.3011721Z Uploaded bytes 520093696
-2026-12-31T22:16:19.3396474Z Uploaded bytes 528482304
-2026-12-31T22:16:19.3958788Z Uploaded bytes 536870912
-2026-12-31T22:16:19.4612324Z Uploaded bytes 545259520
-2026-12-31T22:16:19.4943523Z Uploaded bytes 553648128
-2026-12-31T22:16:19.5003779Z Uploaded bytes 562036736
-2026-12-31T22:16:19.5554370Z Uploaded bytes 570425344
-2026-12-31T22:16:19.5782666Z Uploaded bytes 578813952
-2026-12-31T22:16:19.6050591Z Uploaded bytes 587202560
-2026-12-31T22:16:19.6377649Z Uploaded bytes 595591168
-2026-12-31T22:16:19.6884317Z Uploaded bytes 603979776
-2026-12-31T22:16:19.7299163Z Uploaded bytes 612368384
-2026-12-31T22:16:19.7302953Z Uploaded bytes 620756992
-2026-12-31T22:16:19.7754980Z Uploaded bytes 629145600
-2026-12-31T22:16:19.7984800Z Uploaded bytes 637534208
-2026-12-31T22:16:19.8638735Z Uploaded bytes 645922816
-2026-12-31T22:16:19.8875239Z Uploaded bytes 654311424
-2026-12-31T22:16:19.9272761Z Uploaded bytes 662700032
-2026-12-31T22:16:19.9638880Z Uploaded bytes 671088640
-2026-12-31T22:16:19.9962454Z Uploaded bytes 679477248
-2026-12-31T22:16:20.0068824Z Uploaded bytes 687865856
-2026-12-31T22:16:20.0668103Z Uploaded bytes 696254464
-2026-12-31T22:16:20.0991391Z Uploaded bytes 704643072
-2026-12-31T22:16:20.1571610Z Uploaded bytes 713031680
-2026-12-31T22:16:20.1855898Z Uploaded bytes 721420288
-2026-12-31T22:16:20.2089107Z Uploaded bytes 729808896
-2026-12-31T22:16:20.2373753Z Uploaded bytes 738197504
-2026-12-31T22:16:20.2750754Z Uploaded bytes 746586112
-2026-12-31T22:16:20.3749749Z Uploaded bytes 754974720
-2026-12-31T22:16:20.3981142Z Uploaded bytes 763363328
-2026-12-31T22:16:20.4017521Z Uploaded bytes 771751936
-2026-12-31T22:16:20.4777278Z Uploaded bytes 780140544
-2026-12-31T22:16:20.4983286Z Uploaded bytes 788529152
-2026-12-31T22:16:20.5057681Z Uploaded bytes 796917760
-2026-12-31T22:16:20.5246427Z Uploaded bytes 805306368
-2026-12-31T22:16:20.6041130Z Uploaded bytes 813694976
-2026-12-31T22:16:20.6266464Z Uploaded bytes 822083584
-2026-12-31T22:16:20.6417836Z Uploaded bytes 830472192
-2026-12-31T22:16:20.6877796Z Uploaded bytes 838860800
-2026-12-31T22:16:20.7371713Z Uploaded bytes 847249408
-2026-12-31T22:16:20.8332283Z Uploaded bytes 855638016
-2026-12-31T22:16:20.8351180Z Uploaded bytes 864026624
-2026-12-31T22:16:20.8703997Z Uploaded bytes 872415232
-2026-12-31T22:16:20.9196603Z Uploaded bytes 880803840
-2026-12-31T22:16:20.9517180Z Uploaded bytes 889192448
-2026-12-31T22:16:20.9644848Z Uploaded bytes 897581056
-2026-12-31T22:16:20.9733813Z Uploaded bytes 905969664
-2026-12-31T22:16:21.0085476Z Uploaded bytes 914358272
-2026-12-31T22:16:21.0831646Z Uploaded bytes 922746880
-2026-12-31T22:16:21.0852706Z Uploaded bytes 931135488
-2026-12-31T22:16:21.1743630Z Uploaded bytes 939524096
-2026-12-31T22:16:21.2518894Z Uploaded bytes 947912704
-2026-12-31T22:16:21.2694859Z Uploaded bytes 956301312
-2026-12-31T22:16:21.3105758Z Uploaded bytes 964689920
-2026-12-31T22:16:21.3274021Z Uploaded bytes 973078528
-2026-12-31T22:16:21.3771483Z Uploaded bytes 981467136
-2026-12-31T22:16:21.4561933Z Uploaded bytes 989855744
-2026-12-31T22:16:21.4717530Z Uploaded bytes 998244352
-2026-12-31T22:16:21.5251951Z Uploaded bytes 1006632960
-2026-12-31T22:16:21.5287548Z Uploaded bytes 1015021568
-2026-12-31T22:16:21.6312021Z Uploaded bytes 1023410176
-2026-12-31T22:16:21.6379077Z Uploaded bytes 1031798784
-2026-12-31T22:16:21.6449350Z Uploaded bytes 1040187392
-2026-12-31T22:16:21.6995964Z Uploaded bytes 1048576000
-2026-12-31T22:16:21.7856528Z Uploaded bytes 1056964608
-2026-12-31T22:16:21.8110363Z Uploaded bytes 1065353216
-2026-12-31T22:16:21.8241659Z Uploaded bytes 1073741824
-2026-12-31T22:16:21.8775677Z Uploaded bytes 1082130432
-2026-12-31T22:16:21.9002337Z Uploaded bytes 1090519040
-2026-12-31T22:16:21.9076035Z Uploaded bytes 1098907648
-2026-12-31T22:16:21.9609432Z Uploaded bytes 1107296256
-2026-12-31T22:16:22.0019219Z Uploaded bytes 1115684864
-2026-12-31T22:16:22.0319699Z Uploaded bytes 1124073472
-2026-12-31T22:16:22.0684515Z Uploaded bytes 1132462080
-2026-12-31T22:16:22.0923969Z Uploaded bytes 1140850688
-2026-12-31T22:16:22.1270592Z Uploaded bytes 1149239296
-2026-12-31T22:16:22.1295779Z Uploaded bytes 1157627904
-2026-12-31T22:16:22.1857284Z Uploaded bytes 1166016512
-2026-12-31T22:16:22.2174061Z Uploaded bytes 1174405120
-2026-12-31T22:16:22.2606348Z Uploaded bytes 1182793728
-2026-12-31T22:16:22.2950294Z Uploaded bytes 1191182336
-2026-12-31T22:16:22.2958329Z Uploaded bytes 1199570944
-2026-12-31T22:16:22.3652008Z Uploaded bytes 1207959552
-2026-12-31T22:16:22.3692069Z Uploaded bytes 1216348160
-2026-12-31T22:16:22.4214215Z Uploaded bytes 1224736768
-2026-12-31T22:16:22.4331496Z Uploaded bytes 1233125376
-2026-12-31T22:16:22.4858658Z Uploaded bytes 1241513984
-2026-12-31T22:16:22.5231496Z Uploaded bytes 1249902592
-2026-12-31T22:16:22.5568441Z Uploaded bytes 1258291200
-2026-12-31T22:16:22.5911421Z Uploaded bytes 1266679808
-2026-12-31T22:16:22.6496333Z Uploaded bytes 1275068416
-2026-12-31T22:16:22.6576888Z Uploaded bytes 1283457024
-2026-12-31T22:16:22.7032846Z Uploaded bytes 1291845632
-2026-12-31T22:16:22.7890022Z Uploaded bytes 1300234240
-2026-12-31T22:16:22.7943355Z Uploaded bytes 1308622848
-2026-12-31T22:16:22.8127301Z Uploaded bytes 1317011456
-2026-12-31T22:16:22.8599041Z Uploaded bytes 1325400064
-2026-12-31T22:16:22.9093228Z Uploaded bytes 1333788672
-2026-12-31T22:16:22.9276074Z Uploaded bytes 1342177280
-2026-12-31T22:16:22.9823385Z Uploaded bytes 1350565888
-2026-12-31T22:16:22.9963536Z Uploaded bytes 1358954496
-2026-12-31T22:16:23.0380439Z Uploaded bytes 1367343104
-2026-12-31T22:16:23.0598493Z Uploaded bytes 1375731712
-2026-12-31T22:16:23.1158546Z Uploaded bytes 1384120320
-2026-12-31T22:16:23.1354392Z Uploaded bytes 1392508928
-2026-12-31T22:16:23.1735353Z Uploaded bytes 1400897536
-2026-12-31T22:16:23.1770972Z Uploaded bytes 1409286144
-2026-12-31T22:16:23.2367668Z Uploaded bytes 1417674752
-2026-12-31T22:16:23.2897959Z Uploaded bytes 1426063360
-2026-12-31T22:16:23.2961639Z Uploaded bytes 1434451968
-2026-12-31T22:16:23.3364482Z Uploaded bytes 1442840576
-2026-12-31T22:16:23.3670005Z Uploaded bytes 1451229184
-2026-12-31T22:16:23.4196723Z Uploaded bytes 1459617792
-2026-12-31T22:16:23.4390189Z Uploaded bytes 1468006400
-2026-12-31T22:16:23.4732885Z Uploaded bytes 1476395008
-2026-12-31T22:16:23.5572056Z Uploaded bytes 1484783616
-2026-12-31T22:16:23.5731791Z Uploaded bytes 1493172224
-2026-12-31T22:16:23.5897778Z Uploaded bytes 1501560832
-2026-12-31T22:16:23.6255816Z Uploaded bytes 1509949440
-2026-12-31T22:16:23.6605255Z Uploaded bytes 1518338048
-2026-12-31T22:16:23.6617595Z Uploaded bytes 1526726656
-2026-12-31T22:16:23.7962102Z Uploaded bytes 1535115264
-2026-12-31T22:16:23.7983718Z Uploaded bytes 1543503872
-2026-12-31T22:16:23.8146631Z Uploaded bytes 1551892480
-2026-12-31T22:16:23.8352153Z Uploaded bytes 1560281088
-2026-12-31T22:16:23.9232177Z Uploaded bytes 1568669696
-2026-12-31T22:16:23.9332520Z Uploaded bytes 1577058304
-2026-12-31T22:16:23.9590550Z Uploaded bytes 1585446912
-2026-12-31T22:16:23.9647715Z Uploaded bytes 1593835520
-2026-12-31T22:16:24.0479837Z Uploaded bytes 1602224128
-2026-12-31T22:16:24.0985972Z Uploaded bytes 1610612736
-2026-12-31T22:16:24.1129506Z Uploaded bytes 1619001344
-2026-12-31T22:16:24.1689983Z Uploaded bytes 1627389952
-2026-12-31T22:16:24.2332513Z Uploaded bytes 1635778560
-2026-12-31T22:16:24.2512464Z Uploaded bytes 1644167168
-2026-12-31T22:16:24.2632739Z Uploaded bytes 1652555776
-2026-12-31T22:16:24.3169161Z Uploaded bytes 1660944384
-2026-12-31T22:16:24.3234379Z Uploaded bytes 1669332992
-2026-12-31T22:16:24.3529755Z Uploaded bytes 1677721600
-2026-12-31T22:16:24.4232289Z Uploaded bytes 1686110208
-2026-12-31T22:16:24.4540140Z Uploaded bytes 1694498816
-2026-12-31T22:16:24.4852244Z Uploaded bytes 1702887424
-2026-12-31T22:16:24.5271341Z Uploaded bytes 1711276032
-2026-12-31T22:16:24.5705509Z Uploaded bytes 1719664640
-2026-12-31T22:16:24.5762812Z Uploaded bytes 1728053248
-2026-12-31T22:16:24.6410775Z Uploaded bytes 1736441856
-2026-12-31T22:16:24.6429551Z Uploaded bytes 1744830464
-2026-12-31T22:16:24.7333234Z Uploaded bytes 1753219072
-2026-12-31T22:16:24.7444982Z Uploaded bytes 1761607680
-2026-12-31T22:16:24.7765174Z Uploaded bytes 1769996288
-2026-12-31T22:16:24.8012627Z Uploaded bytes 1778384896
-2026-12-31T22:16:24.8844103Z Uploaded bytes 1786773504
-2026-12-31T22:16:24.9211783Z Uploaded bytes 1795162112
-2026-12-31T22:16:24.9321946Z Uploaded bytes 1803550720
-2026-12-31T22:16:24.9675055Z Uploaded bytes 1811939328
-2026-12-31T22:16:25.0302093Z Uploaded bytes 1820327936
-2026-12-31T22:16:25.0405327Z Uploaded bytes 1828716544
-2026-12-31T22:16:25.0455788Z Uploaded bytes 1837105152
-2026-12-31T22:16:25.0654468Z Uploaded bytes 1845493760
-2026-12-31T22:16:25.1502787Z Uploaded bytes 1853882368
-2026-12-31T22:16:25.1672723Z Uploaded bytes 1862270976
-2026-12-31T22:16:25.1992033Z Uploaded bytes 1870659584
-2026-12-31T22:16:25.2273412Z Uploaded bytes 1879048192
-2026-12-31T22:16:25.2405335Z Uploaded bytes 1887436800
-2026-12-31T22:16:25.3164210Z Uploaded bytes 1895825408
-2026-12-31T22:16:25.3215647Z Uploaded bytes 1904214016
-2026-12-31T22:16:25.3912124Z Uploaded bytes 1912602624
-2026-12-31T22:16:25.4208109Z Uploaded bytes 1920991232
-2026-12-31T22:16:25.4373299Z Uploaded bytes 1929379840
-2026-12-31T22:16:25.4791992Z Uploaded bytes 1937768448
-2026-12-31T22:16:25.5049061Z Uploaded bytes 1946157056
-2026-12-31T22:16:25.5636577Z Uploaded bytes 1954545664
-2026-12-31T22:16:25.6228603Z Uploaded bytes 1962934272
-2026-12-31T22:16:25.6248856Z Uploaded bytes 1971322880
-2026-12-31T22:16:25.6768020Z Uploaded bytes 1979711488
-2026-12-31T22:16:25.7118804Z Uploaded bytes 1988100096
-2026-12-31T22:16:25.7174652Z Uploaded bytes 1996488704
-2026-12-31T22:16:25.7332571Z Uploaded bytes 2004877312
-2026-12-31T22:16:25.8061961Z Uploaded bytes 2013265920
-2026-12-31T22:16:25.8502524Z Uploaded bytes 2021654528
-2026-12-31T22:16:25.8991891Z Uploaded bytes 2030043136
-2026-12-31T22:16:25.9165949Z Uploaded bytes 2038431744
-2026-12-31T22:16:25.9616788Z Uploaded bytes 2046820352
-2026-12-31T22:16:25.9636592Z Uploaded bytes 2055208960
-2026-12-31T22:16:26.0317172Z Uploaded bytes 2063597568
-2026-12-31T22:16:26.0625921Z Uploaded bytes 2071986176
-2026-12-31T22:16:26.0702160Z Uploaded bytes 2080374784
-2026-12-31T22:16:26.1035944Z Uploaded bytes 2088763392
-2026-12-31T22:16:26.1962400Z Uploaded bytes 2097152000
-2026-12-31T22:16:26.2031394Z Uploaded bytes 2105540608
-2026-12-31T22:16:26.2076891Z Uploaded bytes 2113929216
-2026-12-31T22:16:26.2830212Z Uploaded bytes 2122317824
-2026-12-31T22:16:26.3091530Z Uploaded bytes 2130706432
-2026-12-31T22:16:26.3336377Z Uploaded bytes 2139095040
-2026-12-31T22:16:26.3997207Z Uploaded bytes 2147483648
-2026-12-31T22:16:26.4259987Z Uploaded bytes 2155872256
-2026-12-31T22:16:26.4382384Z Uploaded bytes 2164260864
-2026-12-31T22:16:26.4943595Z Uploaded bytes 2172649472
-2026-12-31T22:16:26.5284116Z Uploaded bytes 2181038080
-2026-12-31T22:16:26.5303031Z Uploaded bytes 2189426688
-2026-12-31T22:16:26.5413512Z Uploaded bytes 2197815296
-2026-12-31T22:16:26.5941206Z Uploaded bytes 2206203904
-2026-12-31T22:16:26.6540056Z Uploaded bytes 2214592512
-2026-12-31T22:16:26.6923649Z Uploaded bytes 2222981120
-2026-12-31T22:16:26.7244596Z Uploaded bytes 2231369728
-2026-12-31T22:16:26.7570577Z Uploaded bytes 2239758336
-2026-12-31T22:16:26.7857712Z Uploaded bytes 2248146944
-2026-12-31T22:16:26.7880670Z Uploaded bytes 2256535552
-2026-12-31T22:16:26.8208100Z Uploaded bytes 2264924160
-2026-12-31T22:16:26.8629801Z Uploaded bytes 2273312768
-2026-12-31T22:16:26.8824688Z Uploaded bytes 2281701376
-2026-12-31T22:16:26.9324423Z Uploaded bytes 2290089984
-2026-12-31T22:16:27.0003777Z Uploaded bytes 2298478592
-2026-12-31T22:16:27.0136415Z Uploaded bytes 2306867200
-2026-12-31T22:16:27.0912362Z Uploaded bytes 2315255808
-2026-12-31T22:16:27.0942017Z Uploaded bytes 2323644416
-2026-12-31T22:16:27.1316741Z Uploaded bytes 2332033024
-2026-12-31T22:16:27.1782418Z Uploaded bytes 2340421632
+REF line 5449: 2026-12-31T22:28:40.5551492Z Collecting package info: feeds/small/luci-app-speedtest-web
+REF line 5643: 2026-12-31T22:28:42.8961835Z Collecting package info: feeds/small/speedtest-web
+REF line 8194: 2026-12-31T22:29:16.2463019Z Installing package 'luci-app-speedtest-web' from small
+REF line 8195: 2026-12-31T22:29:16.2511615Z Installing package 'speedtest-web' from small
+REF line 8364: 2026-12-31T22:29:16.8256013Z if [ ! -d "feeds/small/speedtest-web" ] || [ ! -f "../patches/speedtest-web/Makefile" ]; then
+REF line 8365: 2026-12-31T22:29:16.8257361Z   echo "::error::缺少 speedtest-web 包目录或仓库内 patches/speedtest-web/Makefile"
+REF line 8368: 2026-12-31T22:29:16.8259403Z install -m 0644 "../patches/speedtest-web/Makefile" "feeds/small/speedtest-web/Makefile"
+REF line 8390: 2026-12-31T22:29:16.8271729Z echo "已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool / netatop / oaf 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 与 speedtestcli 固定 tar 源"
+REF line 8397: 2026-12-31T22:29:16.8599049Z 已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool / netatop / oaf 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 与 speedtestcli 固定 tar 源
+REF line 9171: 2026-12-31T22:33:15.7973100Z  make[2] -C feeds/small/luci-app-speedtest-web download
+REF line 9190: 2026-12-31T22:33:16.9699632Z  make[2] -C feeds/small/speedtest-web download
+REF line 9874: 2026-12-31T23:25:13.5715794Z  make[2] -C feeds/small/speedtest-web compile
+WINDOW 9794..10224
+2026-12-31T23:17:51.8389616Z  make[2] -C feeds/packages/libs/avahi compile
+2026-12-31T23:18:00.0482990Z  make[2] -C feeds/luci/applications/luci-app-vlmcsd compile
+2026-12-31T23:18:02.8000063Z  make[2] -C feeds/packages/net/httping compile
+2026-12-31T23:18:06.1465751Z  make[2] -C feeds/packages/net/iperf3 compile
+2026-12-31T23:18:06.8180781Z [编译进度] █████████░░░░░░░░░░░  47.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:44:34 | 预计剩余 00:49:20 | 已编译 135/1612 包 | 当前 feeds/packages/net/iperf3
+2026-12-31T23:18:08.2319753Z  make[2] -C feeds/packages/lang/lua/lua-bit32 compile
+2026-12-31T23:18:10.0916445Z  make[2] -C feeds/packages/admin/netatop compile
+2026-12-31T23:18:14.7959718Z  make[2] -C feeds/packages/net/openssh compile
+2026-12-31T23:18:18.7765557Z  make[2] -C package/libs/libunwind compile
+2026-12-31T23:18:26.8250721Z [编译进度] ██████████░░░░░░░░░░  47.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:44:54 | 预计剩余 00:49:22 | 已编译 139/1612 包 | 当前 package/libs/libunwind
+2026-12-31T23:18:27.0146850Z  make[2] -C feeds/routing/batctl compile
+2026-12-31T23:18:30.8959882Z  make[2] -C feeds/small/lua-ipops compile
+2026-12-31T23:18:30.9617585Z  make[2] -C package/zte/zte-wlan-caldata compile
+2026-12-31T23:18:31.1353281Z  make[2] -C package/libs/libubox compile
+2026-12-31T23:18:32.5260783Z  make[2] -C package/kernel/linux compile
+2026-12-31T23:18:33.4999685Z  make[2] -C package/libs/ncurses compile
+2026-12-31T23:18:47.0465984Z [编译进度] ██████████░░░░░░░░░░  47.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:45:14 | 预计剩余 00:49:24 | 已编译 145/1612 包 | 当前 package/libs/ncurses
+2026-12-31T23:18:48.7039837Z  make[2] -C package/utils/jsonfilter compile
+2026-12-31T23:18:50.0879737Z  make[2] -C package/libs/pcre2 compile
+2026-12-31T23:18:55.3790589Z  make[2] -C package/system/usign compile
+2026-12-31T23:18:57.4598438Z  make[2] -C package/libs/ustream-ssl compile
+2026-12-31T23:18:58.5200447Z  make[2] -C feeds/packages/net/curl compile
+2026-12-31T23:19:00.8595315Z  make[2] -C feeds/packages/libs/db compile
+2026-12-31T23:19:01.7180705Z  make[2] -C feeds/packages/net/wget compile
+2026-12-31T23:19:07.2560581Z [编译进度] ██████████░░░░░░░░░░  48.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:45:35 | 预计剩余 00:49:26 | 已编译 152/1612 包 | 当前 feeds/packages/net/wget
+2026-12-31T23:19:27.2999507Z [编译进度] ██████████░░░░░░░░░░  48.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:45:55 | 预计剩余 00:49:28 | 已编译 152/1612 包 | 当前 feeds/packages/net/wget
+2026-12-31T23:19:27.5889760Z  make[2] -C feeds/packages/utils/coreutils compile
+2026-12-31T23:19:31.5465443Z  make[2] -C feeds/packages/net/adguardhome compile
+2026-12-31T23:19:47.6653135Z [编译进度] ██████████░░░░░░░░░░  48.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:46:15 | 预计剩余 00:49:30 | 已编译 154/1612 包 | 当前 feeds/packages/net/adguardhome
+2026-12-31T23:20:07.8721025Z [编译进度] ██████████░░░░░░░░░░  48.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:46:35 | 预计剩余 00:49:31 | 已编译 154/1612 包 | 当前 feeds/packages/net/adguardhome
+2026-12-31T23:20:27.9342809Z [编译进度] ██████████░░░░░░░░░░  48.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:46:55 | 预计剩余 00:49:33 | 已编译 154/1612 包 | 当前 feeds/packages/net/adguardhome
+2026-12-31T23:20:39.6250724Z  make[2] -C package/libs/libbpf compile
+2026-12-31T23:20:40.8420320Z  make[2] -C feeds/packages/net/cloudflared compile
+2026-12-31T23:20:43.6642797Z  make[2] -C feeds/packages/lang/golang/golang host-compile
+2026-12-31T23:20:43.9064991Z  make[2] -C feeds/packages/libs/gnutls compile
+2026-12-31T23:20:44.6796062Z  make[2] -C feeds/packages/utils/runc compile
+2026-12-31T23:20:48.2560794Z [编译进度] ██████████░░░░░░░░░░  48.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:47:16 | 预计剩余 00:49:34 | 已编译 158/1612 包 | 当前 feeds/packages/utils/runc
+2026-12-31T23:21:08.4487415Z [编译进度] ██████████░░░░░░░░░░  49.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:47:36 | 预计剩余 00:49:35 | 已编译 158/1612 包 | 当前 feeds/packages/utils/runc
+2026-12-31T23:21:28.5350623Z [编译进度] ██████████░░░░░░░░░░  49.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:47:56 | 预计剩余 00:49:36 | 已编译 158/1612 包 | 当前 feeds/packages/utils/runc
+2026-12-31T23:21:48.6975653Z [编译进度] ██████████░░░░░░░░░░  49.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:48:16 | 预计剩余 00:49:37 | 已编译 158/1612 包 | 当前 feeds/packages/utils/runc
+2026-12-31T23:21:52.2193694Z  make[2] -C feeds/packages/net/frp compile
+2026-12-31T23:21:59.5400238Z  make[2] -C feeds/packages/libs/glib2 compile
+2026-12-31T23:22:09.1451493Z [编译进度] ██████████░░░░░░░░░░  49.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:48:37 | 预计剩余 00:49:37 | 已编译 160/1612 包 | 当前 feeds/packages/libs/glib2
+2026-12-31T23:22:29.2360102Z [编译进度] ██████████░░░░░░░░░░  49.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:48:57 | 预计剩余 00:49:38 | 已编译 160/1612 包 | 当前 feeds/packages/libs/glib2
+2026-12-31T23:22:49.2940278Z [编译进度] ██████████░░░░░░░░░░  49.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:49:17 | 预计剩余 00:49:38 | 已编译 160/1612 包 | 当前 feeds/packages/libs/glib2
+2026-12-31T23:22:50.8969842Z  make[2] -C feeds/packages/lang/python/python-packaging host-compile
+2026-12-31T23:22:53.6640380Z  make[2] -C feeds/packages/lang/python/python-pyproject-hooks host-compile
+2026-12-31T23:22:55.8669968Z  make[2] -C package/network/utils/ipset compile
+2026-12-31T23:22:56.3420000Z  make[2] -C feeds/packages/lang/lua/lua-lsqlite3 compile
+2026-12-31T23:22:56.9170310Z  make[2] -C feeds/packages/net/nlbwmon compile
+2026-12-31T23:22:59.4629757Z  make[2] -C package/network/services/shellsync compile
+2026-12-31T23:23:03.4729767Z  make[2] -C feeds/packages/net/samba4 host-compile
+2026-12-31T23:23:09.5190924Z [编译进度] ██████████░░░░░░░░░░  50.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:49:37 | 预计剩余 00:49:38 | 已编译 164/1612 包 | 当前 feeds/packages/net/samba4
+2026-12-31T23:23:26.8921346Z  make[2] -C feeds/luci/applications/luci-app-smartdns compile
+2026-12-31T23:23:28.6126559Z  make[2] -C feeds/packages/libs/libwebsockets compile
+2026-12-31T23:23:29.6418005Z [编译进度] ██████████░░░░░░░░░░  50.2% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:49:57 | 预计剩余 00:49:38 | 已编译 166/1612 包 | 当前 feeds/packages/libs/libwebsockets
+2026-12-31T23:23:41.8699693Z  make[2] -C package/libs/libnetfilter-conntrack compile
+2026-12-31T23:23:49.9491583Z [编译进度] ██████████░░░░░░░░░░  50.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:50:17 | 预计剩余 00:49:38 | 已编译 167/1612 包 | 当前 package/libs/libnetfilter-conntrack
+2026-12-31T23:23:49.9539506Z  make[2] -C feeds/packages/net/xray-core compile
+2026-12-31T23:24:02.5779546Z  make[2] -C feeds/packages/net/iputils compile
+2026-12-31T23:24:10.1690741Z [编译进度] ██████████░░░░░░░░░░  50.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:50:38 | 预计剩余 00:49:38 | 已编译 169/1612 包 | 当前 feeds/packages/net/iputils
+2026-12-31T23:24:14.9661149Z  make[2] -C package/network/config/gre compile
+2026-12-31T23:24:17.7136274Z  make[2] -C package/network/config/xfrm compile
+2026-12-31T23:24:20.3530153Z  make[2] -C feeds/packages/net/cdnspeedtest compile
+2026-12-31T23:24:23.5180180Z  make[2] -C feeds/packages/libs/dmx_usb_module compile
+2026-12-31T23:24:30.6018487Z [编译进度] ██████████░░░░░░░░░░  50.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:50:58 | 预计剩余 00:49:38 | 已编译 173/1612 包 | 当前 feeds/packages/libs/dmx_usb_module
+2026-12-31T23:24:33.7911310Z  make[2] -C feeds/packages/kernel/fibocom-qmi-wwan compile
+2026-12-31T23:24:37.3089677Z  make[2] -C feeds/packages/net/jool compile
+2026-12-31T23:24:38.4640038Z  make[2] -C feeds/packages/lang/lua/luaposix compile
+2026-12-31T23:24:51.0197769Z [编译进度] ██████████░░░░░░░░░░  50.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:51:18 | 预计剩余 00:49:37 | 已编译 176/1612 包 | 当前 feeds/packages/lang/lua/luaposix
+2026-12-31T23:24:52.9484004Z  make[2] -C feeds/packages/net/nps compile
+2026-12-31T23:24:53.2407897Z  make[2] -C feeds/small/oaf compile
+2026-12-31T23:24:56.7210215Z  make[2] -C feeds/packages/kernel/ovpn-dco compile
+2026-12-31T23:25:01.5229775Z  make[2] -C feeds/packages/kernel/quectel-qmi-wwan compile
+2026-12-31T23:25:05.5650477Z  make[2] -C feeds/packages/kernel/v4l2loopback compile
+2026-12-31T23:25:11.1130724Z [编译进度] ██████████░░░░░░░░░░  51.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:51:39 | 预计剩余 00:49:37 | 已编译 181/1612 包 | 当前 feeds/packages/kernel/v4l2loopback
+2026-12-31T23:25:11.6099652Z  make[2] -C feeds/small/UnblockNeteaseMusic-Go compile
+2026-12-31T23:25:11.6164682Z DEPRECATION NOTICE: The use of AUTORELEASE has been deprecated. Fix your Makefile.
+2026-12-31T23:25:11.9789060Z  make[2] -C feeds/small/luci-app-autoipsetadder compile
+2026-12-31T23:25:12.6760557Z  make[2] -C feeds/small/luci-app-autoshell compile
+2026-12-31T23:25:13.5715794Z  make[2] -C feeds/small/speedtest-web compile
+2026-12-31T23:25:23.0697772Z  make[2] -C feeds/telephony/libs/dahdi-linux compile
+2026-12-31T23:25:24.2728825Z     ERROR: package/feeds/telephony/dahdi-linux failed to build.
+2026-12-31T23:25:31.3268396Z [编译进度] ██████████░░░░░░░░░░  51.2% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:51:59 | 预计剩余 00:49:36 | 已编译 186/1612 包 | 当前 feeds/telephony/libs/dahdi-linux
+2026-12-31T23:25:51.3522243Z [编译进度] ██████████░░░░░░░░░░  51.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:52:19 | 预计剩余 00:49:35 | 已编译 186/1612 包 | 当前 feeds/telephony/libs/dahdi-linux
+2026-12-31T23:26:11.3749614Z [编译进度] ██████████░░░░░░░░░░  51.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:52:39 | 预计剩余 00:49:34 | 已编译 186/1612 包 | 当前 feeds/telephony/libs/dahdi-linux
+2026-12-31T23:26:31.3976767Z [编译进度] ██████████░░░░░░░░░░  51.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:52:59 | 预计剩余 00:49:33 | 已编译 186/1612 包 | 当前 feeds/telephony/libs/dahdi-linux
+2026-12-31T23:26:41.6175626Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+2026-12-31T23:26:41.6177254Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
+2026-12-31T23:26:41.6373333Z ##[error][编译进度] ██████████░░░░░░░░░░  51.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:53:09 | 预计剩余 00:49:33 | 已编译 186/1612 包 | 失败于 package/feeds/telephony/dahdi-linux
+2026-12-31T23:26:41.6382021Z [编译进度] 构建失败：阶段 3/4 软件包与全量 kmods (package/compile) 退出码 2，总耗时 00:53:09
+2026-12-31T23:26:41.6416677Z ##[error]Process completed with exit code 2.
+2026-12-31T23:26:41.6500611Z ##[group]Run actions/cache/save@v4
+2026-12-31T23:26:41.6500919Z with:
+2026-12-31T23:26:41.6501127Z   path: zwrt/.ccache
+2026-12-31T23:26:41.6501625Z   key: zwrt-ccache-v6-shared-ae810f2-944324411137e1ca8a82c0c11c840d54e1db0ec5afdf3714ef7b1439fc11eb3d
+2026-12-31T23:26:41.6502205Z   enableCrossOsArchive: false
+2026-12-31T23:26:41.6502456Z env:
+2026-12-31T23:26:41.6502668Z   CCACHE_COMPILERCHECK: content
+2026-12-31T23:26:41.6502973Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2026-12-31T23:26:41.6503290Z   CCACHE_MAXSIZE: 4G
+2026-12-31T23:26:41.6503517Z ##[endgroup]
+2026-12-31T23:26:41.7622642Z (node:1248053) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T23:26:41.7623489Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T23:26:41.7838729Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T23:27:28.3059990Z (node:1248053) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T23:27:29.2902218Z Sent 0 of 809360969 (0.0%), 0.0 MBs/sec
+2026-12-31T23:27:30.2657779Z Sent 809360969 of 809360969 (100.0%), 390.4 MBs/sec
+2026-12-31T23:27:30.4563429Z Cache saved with key: zwrt-ccache-v6-shared-ae810f2-944324411137e1ca8a82c0c11c840d54e1db0ec5afdf3714ef7b1439fc11eb3d
+2026-12-31T23:27:30.4724487Z ##[group]Run set +e
+2026-12-31T23:27:30.4740756Z set +e
+2026-12-31T23:27:30.4741235Z echo "===== failed package logs ====="
+2026-12-31T23:27:30.4741810Z find zwrt/logs -type f 2>/dev/null | tail -30
+2026-12-31T23:27:30.4742465Z for f in $(find zwrt/logs/package -type f 2>/dev/null); do
+2026-12-31T23:27:30.4743044Z   if [ -s "$f" ]; then
+2026-12-31T23:27:30.4743454Z     echo "----- $f -----"
+2026-12-31T23:27:30.4743878Z     tail -120 "$f"
+2026-12-31T23:27:30.4744254Z   fi
+2026-12-31T23:27:30.4744589Z done | tail -500
+2026-12-31T23:27:30.4955304Z shell: /usr/bin/bash -e {0}
+2026-12-31T23:27:30.4955614Z env:
+2026-12-31T23:27:30.4955837Z   CCACHE_COMPILERCHECK: content
+2026-12-31T23:27:30.4956181Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2026-12-31T23:27:30.4956521Z   CCACHE_MAXSIZE: 4G
+2026-12-31T23:27:30.4956762Z ##[endgroup]
+2026-12-31T23:27:30.5036244Z ===== failed package logs =====
+2026-12-31T23:27:30.5415234Z zwrt/logs/package/libs/libnl-tiny/compile.txt
+2026-12-31T23:27:30.5415886Z zwrt/logs/package/libs/libbpf/compile.txt
+2026-12-31T23:27:30.5416430Z zwrt/logs/package/libs/libjson-c/host-compile.txt
+2026-12-31T23:27:30.5416804Z zwrt/logs/package/libs/libjson-c/compile.txt
+2026-12-31T23:27:30.5417192Z zwrt/logs/package/libs/libunistring/host-compile.txt
+2026-12-31T23:27:30.5417570Z zwrt/logs/package/libs/libunwind/compile.txt
+2026-12-31T23:27:30.5417927Z zwrt/logs/package/libs/libiconv-full/host-compile.txt
+2026-12-31T23:27:30.5418291Z zwrt/logs/package/libs/libcap/compile.txt
+2026-12-31T23:27:30.5418904Z zwrt/logs/package/libs/mbedtls/compile.txt
+2026-12-31T23:27:30.5419675Z zwrt/logs/package/libs/libpcap/compile.txt
+2026-12-31T23:27:30.5419998Z zwrt/logs/package/libs/popt/compile.txt
+2026-12-31T23:27:30.5420358Z zwrt/logs/package/libs/ustream-ssl/openssl/compile.txt
+2026-12-31T23:27:30.5420731Z zwrt/logs/package/libs/libnftnl/compile.txt
+2026-12-31T23:27:30.5421108Z zwrt/logs/package/libs/libxml2/host-compile.txt
+2026-12-31T23:27:30.5421459Z zwrt/logs/package/libs/libxml2/compile.txt
+2026-12-31T23:27:30.5421778Z zwrt/logs/package/libs/musl-fts/compile.txt
+2026-12-31T23:27:30.5422264Z zwrt/logs/package/libs/libnetfilter-conntrack/compile.txt
+2026-12-31T23:27:30.5422951Z zwrt/logs/package/libs/libubox/host-compile.txt
+2026-12-31T23:27:30.5423543Z zwrt/logs/package/libs/libubox/compile.txt
+2026-12-31T23:27:30.5424080Z zwrt/logs/package/libs/jansson/compile.txt
+2026-12-31T23:27:30.5424655Z zwrt/logs/package/libs/gmp/compile.txt
+2026-12-31T23:27:30.5425188Z zwrt/logs/package/libs/zlib/compile.txt
+2026-12-31T23:27:30.5425729Z zwrt/logs/package/libs/libsepol/compile.txt
+2026-12-31T23:27:30.5426333Z zwrt/logs/package/devel/gperf/host-compile.txt
+2026-12-31T23:27:30.5426909Z zwrt/logs/package/error.txt
+2026-12-31T23:27:30.5427445Z zwrt/logs/package/zte/zte-wlan-caldata/compile.txt
+2026-12-31T23:27:30.5428076Z zwrt/logs/package/zte/zte-iptv-msd/compile.txt
+2026-12-31T23:27:30.5428871Z zwrt/logs/package/zte/zte-iptv-omcproxy/compile.txt
+2026-12-31T23:27:30.5429521Z zwrt/logs/package/zte/zx-sec-ctl/compile.txt
+2026-12-31T23:27:30.5430083Z zwrt/logs/target/linux/compile.txt
+2026-12-31T23:27:30.8888199Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/libjansson.so
+2026-12-31T23:27:30.8891524Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/include/jansson_config.h
+2026-12-31T23:27:30.8894624Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/include/jansson.h
+2026-12-31T23:27:30.8896697Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/pkgconfig/jansson.pc
+2026-12-31T23:27:30.8901282Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/cmake/jansson/janssonConfig.cmake
+2026-12-31T23:27:30.8903099Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/cmake/jansson/janssonConfigVersion.cmake
+2026-12-31T23:27:30.8904714Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/cmake/jansson/janssonTargets.cmake
+2026-12-31T23:27:30.8906183Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/cmake/jansson/janssonTargets-release.cmake
+2026-12-31T23:27:30.8907481Z removed '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/base/jansson4-2.14.1-r1.apk'
+2026-12-31T23:27:30.8909030Z rstrip.sh: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-aarch64_cortex-a53/jansson/usr/lib/libjansson.so.4.14.0: shared object
+2026-12-31T23:27:30.8909997Z time: package/libs/jansson/compile#8.84#4.33#26.54
+2026-12-31T23:27:30.8910377Z ----- zwrt/logs/package/libs/gmp/compile.txt -----
+2026-12-31T23:27:30.8910751Z make[6]: Nothing to be done for 'install-data-am'.
+2026-12-31T23:27:30.8911487Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpq'
+2026-12-31T23:27:30.8912823Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpq'
+2026-12-31T23:27:30.8913536Z Making install in mpf
+2026-12-31T23:27:30.8914203Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpf'
+2026-12-31T23:27:30.8915287Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpf'
+2026-12-31T23:27:30.8916008Z make[6]: Nothing to be done for 'install-exec-am'.
+2026-12-31T23:27:30.8916353Z make[6]: Nothing to be done for 'install-data-am'.
+2026-12-31T23:27:30.8917059Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpf'
+2026-12-31T23:27:30.8918128Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpf'
+2026-12-31T23:27:30.8919007Z Making install in printf
+2026-12-31T23:27:30.8919688Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/printf'
+2026-12-31T23:27:30.8920784Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/printf'
+2026-12-31T23:27:30.8921537Z make[6]: Nothing to be done for 'install-exec-am'.
+2026-12-31T23:27:30.8921878Z make[6]: Nothing to be done for 'install-data-am'.
+2026-12-31T23:27:30.8922603Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/printf'
+2026-12-31T23:27:30.8923702Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/printf'
+2026-12-31T23:27:30.8924399Z Making install in scanf
+2026-12-31T23:27:30.8925166Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/scanf'
+2026-12-31T23:27:30.8926279Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/scanf'
+2026-12-31T23:27:30.8927010Z make[6]: Nothing to be done for 'install-exec-am'.
+2026-12-31T23:27:30.8927346Z make[6]: Nothing to be done for 'install-data-am'.
+2026-12-31T23:27:30.8928058Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/scanf'
+2026-12-31T23:27:30.8929319Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/scanf'
+2026-12-31T23:27:30.8930024Z Making install in rand
+2026-12-31T23:27:30.8930666Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/rand'
+2026-12-31T23:27:30.8931741Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/rand'
+2026-12-31T23:27:30.8932460Z make[6]: Nothing to be done for 'install-exec-am'.
+2026-12-31T23:27:30.8932798Z make[6]: Nothing to be done for 'install-data-am'.
+2026-12-31T23:27:30.8933511Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/rand'
+2026-12-31T23:27:30.8934578Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/rand'
+2026-12-31T23:27:30.8935260Z Making install in cxx
+2026-12-31T23:27:30.8936038Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/cxx'
+2026-12-31T23:27:30.8937126Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/cxx'
+2026-12-31T23:27:30.8937848Z make[6]: Nothing to be done for 'install-exec-am'.
+2026-12-31T23:27:30.8938197Z make[6]: Nothing to be done for 'install-data-am'.
+2026-12-31T23:27:30.8939191Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/cxx'
+2026-12-31T23:27:30.8940277Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/cxx'
+2026-12-31T23:27:30.8940956Z Making install in demos
+2026-12-31T23:27:30.8941605Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
+2026-12-31T23:27:30.8942296Z Making install in calc
+2026-12-31T23:27:30.8942958Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
+2026-12-31T23:27:30.8943694Z make  install-am
+2026-12-31T23:27:30.8944369Z make[7]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
+2026-12-31T23:27:30.8945479Z make[8]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
+2026-12-31T23:27:30.8946218Z make[8]: Nothing to be done for 'install-exec-am'.
+2026-12-31T23:27:30.8946556Z make[8]: Nothing to be done for 'install-data-am'.
+2026-12-31T23:27:30.8947286Z make[8]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
+2026-12-31T23:27:30.8948402Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
+2026-12-31T23:27:30.8950031Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
+2026-12-31T23:27:30.8950755Z Making install in expr
+2026-12-31T23:27:30.8951409Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/expr'
+2026-12-31T23:27:30.8952528Z make[7]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/expr'
+2026-12-31T23:27:30.8953265Z make[7]: Nothing to be done for 'install-exec-am'.
+2026-12-31T23:27:30.8953614Z make[7]: Nothing to be done for 'install-data-am'.
+2026-12-31T23:27:30.8954334Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/expr'
+2026-12-31T23:27:30.8955443Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/expr'
+2026-12-31T23:27:30.8956542Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
+2026-12-31T23:27:30.8957619Z make[7]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
+2026-12-31T23:27:30.8958346Z make[7]: Nothing to be done for 'install-exec-am'.
+2026-12-31T23:27:30.8958906Z make[7]: Nothing to be done for 'install-data-am'.
+2026-12-31T23:27:30.8959826Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
+2026-12-31T23:27:30.8960920Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
+2026-12-31T23:27:30.8961994Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
+2026-12-31T23:27:30.8962682Z Making install in tune
+2026-12-31T23:27:30.8963323Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/tune'
+2026-12-31T23:27:30.8964399Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/tune'
+2026-12-31T23:27:30.8965117Z make[6]: Nothing to be done for 'install-exec-am'.
+2026-12-31T23:27:30.8965475Z make[6]: Nothing to be done for 'install-data-am'.
+2026-12-31T23:27:30.8966191Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/tune'
+2026-12-31T23:27:30.8967267Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/tune'
+2026-12-31T23:27:30.8967949Z Making install in doc
+2026-12-31T23:27:30.8968845Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/doc'
+2026-12-31T23:27:30.8969985Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/doc'
+2026-12-31T23:27:30.8970711Z make[6]: Nothing to be done for 'install-exec-am'.
+2026-12-31T23:27:30.8971466Z  /usr/bin/mkdir -p '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/info'
+2026-12-31T23:27:30.8973224Z  /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c -m 644 ./gmp.info ./gmp.info-1 ./gmp.info-2 '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/info'
+2026-12-31T23:27:30.8975418Z  install-info --info-dir='/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/info' '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/info/gmp.info'
+2026-12-31T23:27:30.8977109Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/doc'
+2026-12-31T23:27:30.8978186Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/doc'
+2026-12-31T23:27:30.8979543Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
+2026-12-31T23:27:30.8980654Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
+2026-12-31T23:27:30.8981754Z  /usr/bin/mkdir -p '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib'
+2026-12-31T23:27:30.8983380Z  /bin/bash ./libtool   --mode=install /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c   libgmp.la '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib'
+2026-12-31T23:27:30.8985660Z OpenWrt-libtool: install: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c .libs/libgmp.so.10.5.0 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/libgmp.so.10.5.0
+2026-12-31T23:27:30.8987709Z OpenWrt-libtool: install: (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib && { ln -s -f libgmp.so.10.5.0 libgmp.so.10 || { rm -f libgmp.so.10 && ln -s libgmp.so.10.5.0 libgmp.so.10; }; })
+2026-12-31T23:27:30.8989772Z OpenWrt-libtool: install: (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib && { ln -s -f libgmp.so.10.5.0 libgmp.so || { rm -f libgmp.so && ln -s libgmp.so.10.5.0 libgmp.so; }; })
+2026-12-31T23:27:30.8991746Z OpenWrt-libtool: install: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c .libs/libgmp.lai /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/libgmp.la
+2026-12-31T23:27:30.8993887Z OpenWrt-libtool: install: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c .libs/libgmp.a /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/libgmp.a
+2026-12-31T23:27:30.8995588Z OpenWrt-libtool: install: chmod 644 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/libgmp.a
+2026-12-31T23:27:30.8997037Z OpenWrt-libtool: install: aarch64-openwrt-linux-musl-gcc-ranlib /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/libgmp.a
+2026-12-31T23:27:30.8998052Z libtool: warning: remember to run 'libtool --finish /usr/lib'
+2026-12-31T23:27:30.8999065Z  /usr/bin/mkdir -p '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/include'
+2026-12-31T23:27:30.9000716Z  /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c -m 644 gmp.h '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/include'
+2026-12-31T23:27:30.9002263Z  /usr/bin/mkdir -p '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/pkgconfig'
+2026-12-31T23:27:30.9003825Z  /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c -m 644 gmp.pc '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/pkgconfig'
+2026-12-31T23:27:30.9004934Z make  install-data-hook
+2026-12-31T23:27:30.9005574Z make[7]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
+2026-12-31T23:27:30.9006162Z 
+2026-12-31T23:27:30.9006316Z +-------------------------------------------------------------+
+2026-12-31T23:27:30.9006692Z | CAUTION:                                                    |
+2026-12-31T23:27:30.9007026Z |                                                             |
+2026-12-31T23:27:30.9007386Z | If you have not already run "make check", then we strongly  |
+2026-12-31T23:27:30.9007773Z | recommend you do so.                                        |
+2026-12-31T23:27:30.9008123Z |                                                             |
+2026-12-31T23:27:30.9008481Z | GMP has been carefully tested by its authors, but compilers |
+2026-12-31T23:27:30.9009281Z | are all too often released with serious bugs.  GMP tends to |
+2026-12-31T23:27:30.9009719Z | explore interesting corners in compilers and has hit bugs   |
+2026-12-31T23:27:30.9010134Z | on quite a few occasions.                                   |
+2026-12-31T23:27:30.9010482Z |                                                             |
+2026-12-31T23:27:30.9010818Z +-------------------------------------------------------------+
+2026-12-31T23:27:30.9011051Z 
+2026-12-31T23:27:30.9011546Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
+2026-12-31T23:27:30.9012612Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
+2026-12-31T23:27:30.9013653Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
+2026-12-31T23:27:30.9014698Z make[4]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
+2026-12-31T23:27:30.9015737Z make[3]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
+2026-12-31T23:27:30.9016751Z removed '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/base/libgmp10-6.3.0-r2.apk'
+2026-12-31T23:27:30.9017972Z rstrip.sh: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-aarch64_cortex-a53/libgmp/usr/lib/libgmp.so.10.5.0: shared object
+2026-12-31T23:27:30.9019143Z time: package/libs/gmp/compile#54.76#28.36#166.69
+2026-12-31T23:27:30.9019510Z ----- zwrt/logs/package/libs/zlib/compile.txt -----
+2026-12-31T23:27:30.9019920Z Not searching for unused variables given on the command line.
+2026-12-31T23:27:30.9020320Z -- The C compiler identification is GNU 14.3.0
+2026-12-31T23:27:30.9020653Z -- Detecting C compiler ABI info
+2026-12-31T23:27:30.9020942Z -- Detecting C compiler ABI info - done
+2026-12-31T23:27:30.9021941Z -- Check for working C compiler: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/bin/aarch64-openwrt-linux-musl-gcc - skipped
+2026-12-31T23:27:30.9022824Z -- Detecting C compile features
+2026-12-31T23:27:30.9023108Z -- Detecting C compile features - done
+2026-12-31T23:27:30.9023400Z -- Looking for sys/types.h
+2026-12-31T23:27:30.9023668Z -- Looking for sys/types.h - found
+2026-12-31T23:27:30.9023946Z -- Looking for stdint.h
+2026-12-31T23:27:30.9024191Z -- Looking for stdint.h - found
+2026-12-31T23:27:30.9024451Z -- Looking for stddef.h
+2026-12-31T23:27:30.9024689Z -- Looking for stddef.h - found
+2026-12-31T23:27:30.9024950Z -- Check size of off64_t
+2026-12-31T23:27:30.9025197Z -- Check size of off64_t - done
+2026-12-31T23:27:30.9025463Z -- Looking for fseeko
+2026-12-31T23:27:30.9025701Z -- Looking for fseeko - found
+2026-12-31T23:27:30.9025960Z -- Looking for stdarg.h
+2026-12-31T23:27:30.9026193Z -- Looking for stdarg.h - found
+2026-12-31T23:27:30.9026448Z -- Looking for unistd.h
+2026-12-31T23:27:30.9026689Z -- Looking for unistd.h - found
+2026-12-31T23:27:30.9026967Z -- Performing Test HAVE___ATTR__VIS_HIDDEN
+2026-12-31T23:27:30.9027299Z -- Performing Test HAVE___ATTR__VIS_HIDDEN - Failed
+2026-12-31T23:27:30.9027625Z -- Configuring done (0.7s)
+2026-12-31T23:27:30.9027871Z -- Generating done (0.0s)
+2026-12-31T23:27:30.9028714Z -- Build files have been written to: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2
+2026-12-31T23:27:30.9029826Z ninja: Entering directory `/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2'
+2026-12-31T23:27:30.9030699Z ninja: warning: Ignoring jobserver: Pipe-based protocol is not supported! [--jobserver-auth=3,4]
+2026-12-31T23:27:30.9031354Z [1/47] Building C object CMakeFiles/zlib.dir/adler32.c.o
+2026-12-31T23:27:30.9031746Z [2/47] Building C object CMakeFiles/zlib.dir/compress.c.o
+2026-12-31T23:27:30.9032125Z [3/47] Building C object CMakeFiles/zlib.dir/gzlib.c.o
+2026-12-31T23:27:30.9032482Z [4/47] Building C object CMakeFiles/zlib.dir/crc32.c.o
+2026-12-31T23:27:30.9032847Z [5/47] Building C object CMakeFiles/zlib.dir/gzclose.c.o
+2026-12-31T23:27:30.9033212Z [6/47] Building C object CMakeFiles/zlib.dir/gzread.c.o
+2026-12-31T23:27:30.9033584Z [7/47] Building C object CMakeFiles/zlib.dir/deflate.c.o
+2026-12-31T23:27:30.9033948Z [8/47] Building C object CMakeFiles/zlib.dir/gzwrite.c.o
+2026-12-31T23:27:30.9034315Z [9/47] Building C object CMakeFiles/zlib.dir/inflate.c.o
+2026-12-31T23:27:30.9034686Z [10/47] Building C object CMakeFiles/zlib.dir/infback.c.o
+2026-12-31T23:27:30.9035073Z [11/47] Building C object CMakeFiles/zlib.dir/inftrees.c.o
+2026-12-31T23:27:30.9035453Z [12/47] Building C object CMakeFiles/zlib.dir/inffast.c.o
+2026-12-31T23:27:30.9035826Z [13/47] Building C object CMakeFiles/zlib.dir/trees.c.o
+2026-12-31T23:27:30.9036189Z [14/47] Building C object CMakeFiles/zlib.dir/uncompr.c.o
+2026-12-31T23:27:30.9036567Z [15/47] Building C object CMakeFiles/zlib.dir/zutil.c.o
+2026-12-31T23:27:30.9036956Z [16/47] Building C object CMakeFiles/zlibstatic.dir/adler32.c.o
+2026-12-31T23:27:30.9037390Z [17/47] Building C object CMakeFiles/zlibstatic.dir/compress.c.o
+2026-12-31T23:27:30.9037813Z [18/47] Building C object CMakeFiles/zlibstatic.dir/gzclose.c.o
+2026-12-31T23:27:30.9038220Z [19/47] Building C object CMakeFiles/zlibstatic.dir/crc32.c.o
+2026-12-31T23:27:30.9038850Z [20/47] Building C object CMakeFiles/zlibstatic.dir/deflate.c.o
+2026-12-31T23:27:30.9039275Z [21/47] Building C object CMakeFiles/zlibstatic.dir/gzlib.c.o
+2026-12-31T23:27:30.9039688Z [22/47] Building C object CMakeFiles/zlibstatic.dir/gzread.c.o
+2026-12-31T23:27:30.9040097Z [23/47] Building C object CMakeFiles/zlibstatic.dir/gzwrite.c.o
+2026-12-31T23:27:30.9040510Z [24/47] Building C object CMakeFiles/zlibstatic.dir/inflate.c.o
+2026-12-31T23:27:30.9040912Z [25/47] Building C object CMakeFiles/zlibstatic.dir/infback.c.o
+2026-12-31T23:27:30.9041437Z [26/47] Building C object CMakeFiles/zlibstatic.dir/inffast.c.o
+2026-12-31T23:27:30.9041858Z [27/47] Building C object CMakeFiles/zlibstatic.dir/inftrees.c.o
+2026-12-31T23:27:30.9042244Z [28/47] Linking C shared library libz.so.1.3.2
+2026-12-31T23:27:30.9042609Z [29/47] Building C object CMakeFiles/zlibstatic.dir/trees.c.o
+2026-12-31T23:27:30.9043013Z [30/47] Building C object CMakeFiles/zlibstatic.dir/uncompr.c.o
+2026-12-31T23:27:30.9043417Z [31/47] Building C object CMakeFiles/zlibstatic.dir/zutil.c.o
+2026-12-31T23:27:30.9043881Z [32/47] Building C object test/CMakeFiles/zlib_example.dir/example.c.o
+2026-12-31T23:27:30.9044342Z [33/47] Building C object test/CMakeFiles/minigzip.dir/minigzip.c.o
+2026-12-31T23:27:30.9044741Z [34/47] Creating library symlink libz.so.1 libz.so
+2026-12-31T23:27:30.9045168Z [35/47] Building C object test/CMakeFiles/static_minigzip.dir/minigzip.c.o
+2026-12-31T23:27:30.9045651Z [36/47] Building C object test/CMakeFiles/zlib_example64.dir/example.c.o
+2026-12-31T23:27:30.9046154Z [37/47] Building C object test/CMakeFiles/zlib_static_example.dir/example.c.o
+2026-12-31T23:27:30.9046631Z [38/47] Building C object test/CMakeFiles/infcover.dir/infcover.c.o
+2026-12-31T23:27:30.9047117Z [39/47] Building C object test/CMakeFiles/zlib_static_example64.dir/example.c.o
+2026-12-31T23:27:30.9047549Z [40/47] Linking C executable test/zlib_example
+2026-12-31T23:27:30.9047874Z [41/47] Linking C executable test/minigzip
+2026-12-31T23:27:30.9048175Z [42/47] Linking C static library libz.a
+2026-12-31T23:27:30.9048489Z [43/47] Linking C executable test/zlib_example64
+2026-12-31T23:27:30.9049073Z [44/47] Linking C executable test/zlib_static_example
+2026-12-31T23:27:30.9049447Z [45/47] Linking C executable test/zlib_static_example64
+2026-12-31T23:27:30.9049948Z [46/47] Linking C executable test/static_minigzip
+2026-12-31T23:27:30.9050274Z [47/47] Linking C executable test/infcover
+2026-12-31T23:27:30.9050970Z ninja: Entering directory `/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2'
+2026-12-31T23:27:30.9051848Z ninja: warning: Ignoring jobserver: Pipe-based protocol is not supported! [--jobserver-auth=3,4]
+2026-12-31T23:27:30.9052342Z [0/1] Install the project...
+2026-12-31T23:27:30.9052613Z -- Install configuration: "Release"
+2026-12-31T23:27:30.9053365Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/lib/libz.so.1.3.2
+2026-12-31T23:27:30.9054563Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/lib/libz.so.1
+2026-12-31T23:27:30.9055745Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/lib/libz.so
+2026-12-31T23:27:30.9057005Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/lib/cmake/zlib/ZLIB-shared.cmake
+2026-12-31T23:27:30.9058352Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/lib/cmake/zlib/ZLIB-shared-release.cmake
+2026-12-31T23:27:30.9059877Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/lib/libz.a
+2026-12-31T23:27:30.9061126Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/lib/cmake/zlib/ZLIB-static.cmake
+2026-12-31T23:27:30.9062472Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/lib/cmake/zlib/ZLIB-static-release.cmake
+2026-12-31T23:27:30.9063918Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/lib/cmake/zlib/ZLIBConfig.cmake
+2026-12-31T23:27:30.9065252Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/lib/cmake/zlib/ZLIBConfigVersion.cmake
+2026-12-31T23:27:30.9066530Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/include/zconf.h
+2026-12-31T23:27:30.9067724Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/include/zlib.h
+2026-12-31T23:27:30.9069144Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/share/man/man3/zlib.3
+2026-12-31T23:27:30.9070412Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/share/doc/zlib/zlib/LICENSE
+2026-12-31T23:27:30.9071703Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/share/doc/zlib/zlib/algorithm.txt
+2026-12-31T23:27:30.9073015Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/share/doc/zlib/zlib/crc-doc.1.0.pdf
+2026-12-31T23:27:30.9074327Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/share/doc/zlib/zlib/rfc1950.txt
+2026-12-31T23:27:30.9075740Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/share/doc/zlib/zlib/rfc1951.txt
+2026-12-31T23:27:30.9077033Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/share/doc/zlib/zlib/rfc1952.txt
+2026-12-31T23:27:30.9078327Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/share/doc/zlib/zlib/txtvsbin.txt
+2026-12-31T23:27:30.9079835Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-install/usr/lib/pkgconfig/zlib.pc
+2026-12-31T23:27:30.9080947Z removed '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/base/zlib-1.3.2-r2.apk'
+2026-12-31T23:27:30.9082130Z rstrip.sh: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2/ipkg-aarch64_cortex-a53/zlib/usr/lib/libz.so.1.3.2: shared object
+2026-12-31T23:27:30.9083018Z time: package/libs/zlib/compile#0.87#0.94#1.73
+2026-12-31T23:27:30.9083394Z ----- zwrt/logs/package/libs/libsepol/compile.txt -----
+2026-12-31T23:27:30.9087163Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o conditional.lo conditional.c
+2026-12-31T23:27:30.9094224Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o constraint.lo constraint.c
+2026-12-31T23:27:30.9101271Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o context.lo context.c
+2026-12-31T23:27:30.9108166Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o context_record.lo context_record.c
+2026-12-31T23:27:30.9115152Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o debug.lo debug.c
+2026-12-31T23:27:30.9122044Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o ebitmap.lo ebitmap.c
+2026-12-31T23:27:30.9128825Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o expand.lo expand.c
+2026-12-31T23:27:30.9135593Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o handle.lo handle.c
+2026-12-31T23:27:30.9142344Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o hashtab.lo hashtab.c
+2026-12-31T23:27:30.9149354Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o hierarchy.lo hierarchy.c
+2026-12-31T23:27:30.9156121Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o ibendport_record.lo ibendport_record.c
+2026-12-31T23:27:30.9163078Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o ibendports.lo ibendports.c
+2026-12-31T23:27:30.9169973Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o ibpkey_record.lo ibpkey_record.c
+2026-12-31T23:27:30.9176798Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o ibpkeys.lo ibpkeys.c
+2026-12-31T23:27:30.9183623Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o iface_record.lo iface_record.c
+2026-12-31T23:27:30.9190438Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o interfaces.lo interfaces.c
+2026-12-31T23:27:30.9197316Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o kernel_to_cil.lo kernel_to_cil.c
+2026-12-31T23:27:30.9204260Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o kernel_to_common.lo kernel_to_common.c
+2026-12-31T23:27:30.9211144Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o kernel_to_conf.lo kernel_to_conf.c
+2026-12-31T23:27:30.9217838Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o link.lo link.c
+2026-12-31T23:27:30.9224637Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o mls.lo mls.c
+2026-12-31T23:27:30.9231467Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o module.lo module.c
+2026-12-31T23:27:30.9238211Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o module_to_cil.lo module_to_cil.c
+2026-12-31T23:27:30.9245049Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o node_record.lo node_record.c
+2026-12-31T23:27:30.9251924Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o nodes.lo nodes.c
+2026-12-31T23:27:30.9258791Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o optimize.lo optimize.c
+2026-12-31T23:27:30.9265564Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o polcaps.lo polcaps.c
+2026-12-31T23:27:30.9272387Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o policydb.lo policydb.c
+2026-12-31T23:27:30.9279348Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o policydb_convert.lo policydb_convert.c
+2026-12-31T23:27:30.9286248Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o policydb_public.lo policydb_public.c
+2026-12-31T23:27:30.9293130Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o policydb_validate.lo policydb_validate.c
+2026-12-31T23:27:30.9300008Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o port_record.lo port_record.c
+2026-12-31T23:27:30.9306808Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o ports.lo ports.c
+2026-12-31T23:27:30.9313606Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o services.lo services.c
+2026-12-31T23:27:30.9320448Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o sidtab.lo sidtab.c
+2026-12-31T23:27:30.9327109Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o symtab.lo symtab.c
+2026-12-31T23:27:30.9333990Z ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libsepol-3.9=libsepol-3.9 -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/include/fortify  -I. -I../include -D_GNU_SOURCE -I../cil/include -DHAVE_REALLOCARRAY -fPIC -DSHARED -c -o user_record.lo user_record.c
