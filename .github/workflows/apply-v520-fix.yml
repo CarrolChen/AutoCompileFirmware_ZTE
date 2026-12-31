@@ -15,27 +15,25 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Download and apply xtables-addons fix files
+      - name: Download and apply Run 79 docs/config updates
         run: |
           set -euo pipefail
-          mkdir -p /tmp/fwfix patches/xtables-addons
+          mkdir -p /tmp/fwfix
           dl() { curl -fsSL --connect-timeout 15 --max-time 120 --retry 3 "$1" -o "$2" || { echo "::error::download failed: $1"; exit 1; }; }
-          dl 'https://paste.c-net.org/DominicPublic' /tmp/fwfix/README.md
-          dl 'https://paste.c-net.org/RadarPeroxide' /tmp/fwfix/my_shared.config
-          dl 'https://paste.c-net.org/DinosaurPithy' /tmp/fwfix/600-kernel-7.3-xtables-compat.patch
-          dl 'https://paste.c-net.org/TraineeAdmiral' /tmp/fwfix/overlay.mk
+          dl 'https://paste.c-net.org/MongooseEileen' /tmp/fwfix/README.md
+          dl 'https://paste.c-net.org/BroughtBreaks' /tmp/fwfix/my_shared.config
           wc -c /tmp/fwfix/*
-          grep -q 'Run 78' /tmp/fwfix/README.md
-          grep -q 'Run 78' /tmp/fwfix/my_shared.config
-          grep -q 'xtables-addons' /tmp/fwfix/overlay.mk
-          grep -q 'timer_container_of' /tmp/fwfix/600-kernel-7.3-xtables-compat.patch
+          echo '958adbe57a58d93942537ce58f8528f38c5c9d3606130f3b13c845355e84db6d  /tmp/fwfix/README.md' | sha256sum -c -
+          echo '0983f5f497aed48bd84ed077611504c53f106d6e3acc98090e3e1b1d0c91306b  /tmp/fwfix/my_shared.config' | sha256sum -c -
+          grep -q 'Run 79' /tmp/fwfix/README.md
+          grep -q 'Run 79' /tmp/fwfix/my_shared.config
+          grep -q 'batman-adv' /tmp/fwfix/README.md
+          grep -q 'batman-adv' /tmp/fwfix/my_shared.config
           cp /tmp/fwfix/README.md README.md
           cp /tmp/fwfix/my_shared.config configs/my_shared.config
-          cp /tmp/fwfix/600-kernel-7.3-xtables-compat.patch patches/xtables-addons/600-kernel-7.3-xtables-compat.patch
-          cp /tmp/fwfix/overlay.mk patches/open-app-filter/overlay.mk
           git diff --stat
           git config user.name 'CarrolChen'
           git config user.email '54614118+CarrolChen@users.noreply.github.com'
-          git add README.md configs/my_shared.config patches
-          git commit -m 'fix(xtables-addons): add Linux 7.3 Kbuild/string/timer/helper API compat for Run 78'
+          git add README.md configs/my_shared.config
+          git commit -m 'docs: record Run 79 batman-adv KCFLAGS compatibility fix'
           git push origin HEAD:main
