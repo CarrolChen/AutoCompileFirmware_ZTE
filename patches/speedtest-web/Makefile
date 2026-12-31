@@ -5,6 +5,8 @@
 # Upstream feed Makefile retrieved its source through PKG_SOURCE_PROTO:=git and
 # PKG_MIRROR_HASH, which failed in make download; pin the same commit via a
 # codeload tarball with a verified SHA256 instead so the package builds offline.
+# OpenWrt package-feed host tools install under STAGING_DIR_HOSTPKG/bin (not
+# STAGING_DIR_HOST/bin); resolve upx from hostpkg/PATH and depend on upx/host.
 #
 
 include $(TOPDIR)/rules.mk
@@ -25,7 +27,7 @@ PKG_CONFIG_DEPENDS:= \
 	CONFIG_SPEEDTEST_WEB_COMPRESS_GOPROXY \
 	CONFIG_SPEEDTEST_WEB_COMPRESS_UPX
 
-PKG_BUILD_DEPENDS:=golang/host
+PKG_BUILD_DEPENDS:=golang/host upx/host
 PKG_BUILD_PARALLEL:=1
 PKG_USE_MIPS16:=0
 
@@ -66,7 +68,10 @@ endef
 define Build/Compile
 	$(call GoPackage/Build/Compile)
 ifeq ($(CONFIG_SPEEDTEST_WEB_COMPRESS_UPX),y)
-	$(STAGING_DIR_HOST)/bin/upx --lzma --best $(GO_PKG_BUILD_BIN_DIR)/speedtest
+	UPX_BIN=$$(for p in "$(STAGING_DIR_HOST)/bin/upx" "$(STAGING_DIR_HOSTPKG)/bin/upx" "$(STAGING_DIR_HOSTPKG)/usr/bin/upx"; do [ -x "$$p" ] && { echo "$$p"; break; }; done); \
+	[ -n "$$UPX_BIN" ] || UPX_BIN=$$(command -v upx); \
+	if [ -z "$$UPX_BIN" ]; then echo "ERROR: upx host binary not found (checked STAGING_DIR_HOST/STAGING_DIR_HOSTPKG/PATH)" >&2; exit 1; fi; \
+	"$$UPX_BIN" --lzma --best $(GO_PKG_BUILD_BIN_DIR)/speedtest
 endif
 endef
 
