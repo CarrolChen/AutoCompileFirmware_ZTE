@@ -1,120 +1,120 @@
-2026-12-31T07:59:24.6239125Z checking the maximum length of command line arguments... 3145728
-2026-12-31T07:59:24.6258219Z checking how to convert x86_64-pc-linux-gnu file names to aarch64-openwrt-linux-gnu format... func_convert_file_noop
-2026-12-31T07:59:24.6259035Z checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
-2026-12-31T07:59:24.6275448Z checking for aarch64-openwrt-linux-musl-ld.bfd option to reload object files... -r
-2026-12-31T07:59:24.6275797Z checking for file... file
-2026-12-31T07:59:24.6276112Z checking for aarch64-openwrt-linux-objdump... aarch64-openwrt-linux-musl-objdump
-2026-12-31T07:59:24.6276487Z checking how to recognize dependent libraries... pass_all
-2026-12-31T07:59:24.6276779Z checking for aarch64-openwrt-linux-dlltool... no
-2026-12-31T07:59:24.6277006Z checking for dlltool... no
-2026-12-31T07:59:24.6277245Z checking how to associate runtime and link libraries... printf %s\n
-2026-12-31T07:59:24.6277821Z checking for aarch64-openwrt-linux-ranlib... aarch64-openwrt-linux-musl-gcc-ranlib
-2026-12-31T07:59:24.6278246Z checking for aarch64-openwrt-linux-ar... (cached) aarch64-openwrt-linux-musl-gcc-ar
-2026-12-31T07:59:24.6427857Z checking for archiver @FILE support... @
-2026-12-31T07:59:24.6428651Z checking for aarch64-openwrt-linux-strip... (cached) aarch64-openwrt-linux-musl-strip
-2026-12-31T07:59:24.6721889Z checking command to parse aarch64-openwrt-linux-musl-gcc-nm output from ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 object... ok
-2026-12-31T07:59:24.6735352Z checking for sysroot... no
-2026-12-31T07:59:24.6766878Z checking for a working dd... /usr/bin/dd
-2026-12-31T07:59:24.6793929Z checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
-2026-12-31T07:59:24.6799188Z checking for aarch64-openwrt-linux-mt... no
-2026-12-31T07:59:24.6801721Z checking for mt... mt
-2026-12-31T07:59:24.6802309Z configure: WARNING: using cross tools not prefixed with host triplet
-2026-12-31T07:59:24.6830977Z checking if mt is a manifest tool... no
-2026-12-31T07:59:24.6945994Z checking for stdio.h... yes
-2026-12-31T07:59:24.7058674Z checking for stdlib.h... yes
-2026-12-31T07:59:24.7174080Z checking for string.h... yes
-2026-12-31T07:59:24.7293057Z checking for inttypes.h... yes
-2026-12-31T07:59:24.7411814Z checking for stdint.h... yes
-2026-12-31T07:59:24.7530700Z checking for strings.h... yes
-2026-12-31T07:59:24.7651445Z checking for sys/stat.h... yes
-2026-12-31T07:59:24.7778161Z checking for sys/types.h... yes
-2026-12-31T07:59:24.7909069Z checking for unistd.h... yes
-2026-12-31T07:59:24.8040995Z checking for dlfcn.h... yes
-2026-12-31T07:59:24.8064904Z checking for objdir... .libs
-2026-12-31T07:59:24.8407208Z checking if ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 supports -fno-rtti -fno-exceptions... no
-2026-12-31T07:59:24.8408049Z checking for ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 option to produce PIC... -fPIC -DPIC
-2026-12-31T07:59:24.8476781Z checking if ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 PIC flag -fPIC -DPIC works... yes
-2026-12-31T07:59:24.8646974Z checking if ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 static flag -static works... yes
-2026-12-31T07:59:24.8773597Z checking if ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 supports -c -o file.o... yes
-2026-12-31T07:59:24.8774101Z checking if ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 supports -c -o file.o... (cached) yes
-2026-12-31T07:59:24.8842194Z checking whether the ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 linker (aarch64-openwrt-linux-musl-ld.bfd) supports shared libraries... yes
-2026-12-31T07:59:24.8946895Z checking whether -lc should be explicitly linked in... no
-2026-12-31T07:59:24.9282572Z checking dynamic linker characteristics... GNU/Linux ld.so
-2026-12-31T07:59:24.9283081Z checking how to hardcode library paths into programs... immediate
-2026-12-31T07:59:24.9293322Z checking whether stripping libraries is possible... yes
-2026-12-31T07:59:24.9293708Z checking if libtool supports shared libraries... yes
-2026-12-31T07:59:24.9303035Z checking whether to build shared libraries... yes
-2026-12-31T07:59:24.9303363Z checking whether to build static libraries... no
-2026-12-31T07:59:24.9551890Z checking for linux/netfilter/x_tables.h... yes
-2026-12-31T07:59:24.9566757Z checking pkg-config is at least version 0.9.0... yes
-2026-12-31T07:59:24.9639627Z checking for xtables >= 1.6.0... yes
-2026-12-31T07:59:24.9655745Z checking Xtables module directory... /usr/lib/iptables
-2026-12-31T07:59:24.9798998Z checking kernel version that we will build against... 7.3.10.0 in /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10
-2026-12-31T07:59:24.9799729Z WARNING: That kernel version is not officially supported yet. Continue at own luck.
-2026-12-31T07:59:24.9955484Z checking that generated files are newer than configure... done
-2026-12-31T07:59:24.9956038Z configure: creating ./config.status
-2026-12-31T07:59:25.2577699Z config.status: creating Makefile
-2026-12-31T07:59:25.2654318Z config.status: creating Makefile.iptrules
-2026-12-31T07:59:25.2730244Z config.status: creating Makefile.mans
-2026-12-31T07:59:25.2805158Z config.status: creating extensions/Makefile
-2026-12-31T07:59:25.2898704Z config.status: creating extensions/ACCOUNT/Makefile
-2026-12-31T07:59:25.2993243Z config.status: creating extensions/pknock/Makefile
-2026-12-31T07:59:25.3087749Z config.status: creating config.h
-2026-12-31T07:59:25.3153072Z config.status: executing depfiles commands
-2026-12-31T07:59:25.3164414Z config.status: executing libtool commands
-2026-12-31T07:59:25.3223078Z configure: WARNING: unrecognized options: --disable-nls
-2026-12-31T07:59:25.3460298Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/.configured_68b329da9893e34099c7d8ad5cb9c940
-2026-12-31T07:59:25.3475013Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/.built
-2026-12-31T07:59:25.3499640Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/.built_check
-s/trelay.symvers /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/symvers/ubootenv-nvram.symvers /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/symvers/v4l2loopback.symvers" CC="ccache aarch64-openwrt-linux-musl-gcc" KERNELRELEASE=7.3.10 DESTDIR="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/ipkg-install" DEPMOD="/bin/true" all
-2026-12-31T07:59:25.3539146Z make[3]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27'
-2026-12-31T07:59:25.3550943Z make  all-recursive
-2026-12-31T07:59:25.3569204Z make[4]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27'
-2026-12-31T07:59:25.3590697Z Making all in extensions
-2026-12-31T07:59:25.3603824Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions'
-2026-12-31T07:59:25.3800978Z Xtables-addons 3.27 - Linux 7.3.10
-2026-12-31T07:59:25.3806083Z if [ -n "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10" ]; then make -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10 M=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions modules; fi;
-2026-12-31T07:59:25.3821759Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10'
-2026-12-31T07:59:25.3844058Z make[7]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions'
-2026-12-31T07:59:25.6518881Z   CC [M]  ACCOUNT/xt_ACCOUNT.o
-2026-12-31T07:59:26.4587439Z ACCOUNT/xt_ACCOUNT.c:40:10: fatal error: compat_xtables.h: No such file or directory
-2026-12-31T07:59:26.4588116Z    40 | #include "compat_xtables.h"
-2026-12-31T07:59:26.4588363Z       |          ^~~~~~~~~~~~~~~~~~
-2026-12-31T07:59:26.4588640Z compilation terminated.
-2026-12-31T07:59:26.4652879Z make[10]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:290: ACCOUNT/xt_ACCOUNT.o] Error 1
-2026-12-31T07:59:26.4653989Z make[9]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:551: ACCOUNT] Error 2
-2026-12-31T07:59:26.4655462Z make[8]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2230: .] Error 2
-2026-12-31T07:59:26.4658359Z make[7]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
-2026-12-31T07:59:26.4659432Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions'
-2026-12-31T07:59:26.4660458Z make[6]: *** [Makefile:248: __sub-make] Error 2
-2026-12-31T07:59:26.4661143Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10'
-2026-12-31T07:59:26.4662435Z make[5]: *** [Makefile:462: modules] Error 2
-2026-12-31T07:59:26.4663485Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions'
-2026-12-31T07:59:26.4666290Z make[4]: *** [Makefile:624: all-recursive] Error 1
-2026-12-31T07:59:26.4666999Z make[4]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27'
-2026-12-31T07:59:26.4667977Z make[3]: *** [Makefile:396: all] Error 2
-2026-12-31T07:59:26.4669617Z make[3]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27'
-2026-12-31T07:59:26.4670589Z make[2]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/packages/net/xtables-addons'
-2026-12-31T07:59:26.4675862Z make[2]: *** [Makefile:213: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/.built] Error 2
-2026-12-31T07:59:26.4676805Z time: package/feeds/packages/xtables-addons/compile#15.38#1.07#17.29
-2026-12-31T07:59:26.4682928Z     ERROR: package/feeds/packages/xtables-addons failed to build.
-2026-12-31T07:59:26.4686195Z make[1]: *** [package/Makefile:190: package/feeds/packages/xtables-addons/compile] Error 1
-2026-12-31T07:59:26.4695604Z make[1]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt'
-2026-12-31T07:59:26.4732840Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 2
-2026-12-31T07:59:26.4748475Z ##[error]Process completed with exit code 2.
-2026-12-31T07:59:26.4866281Z Post job cleanup.
-2026-12-31T07:59:26.5552078Z [command]/usr/bin/git version
-2026-12-31T07:59:26.5571028Z git version 2.56.1
-2026-12-31T07:59:26.5596514Z Temporarily overriding HOME='/home/runner/work/_temp/8760d875-0ce4-4aa3-815a-689463949657' before making global git config changes
-2026-12-31T07:59:26.5597677Z Adding repository directory to the temporary git global config as a safe directory
-2026-12-31T07:59:26.5600423Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
-2026-12-31T07:59:26.5633467Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-2026-12-31T07:59:26.5657236Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-2026-12-31T07:59:26.5831218Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-2026-12-31T07:59:26.5853137Z http.https://github.com/.extraheader
-2026-12-31T07:59:26.5860831Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-2026-12-31T07:59:26.5915527Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-2026-12-31T07:59:26.6099141Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-2026-12-31T07:59:26.6100157Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-2026-12-31T07:59:26.6372890Z Cleaning up orphan processes
-2026-12-31T07:59:26.6775734Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-12-31T11:23:17.7158502Z   821 |         INIT_DELAYED_WORK(&hard_iface->bat_v.aggr_wq,
+2026-12-31T11:23:17.7158729Z       |         ^~~~~~~~~~~~~~~~~
+2026-12-31T11:23:17.7159026Z bat_v.c:821:40: error: 'struct batadv_hard_iface' has no member named 'bat_v'; did you mean 'bat_iv'?
+2026-12-31T11:23:17.7159376Z   821 |         INIT_DELAYED_WORK(&hard_iface->bat_v.aggr_wq,
+2026-12-31T11:23:17.7159614Z       |                                        ^~~~~
+2026-12-31T11:23:17.7159935Z ../../../linux-7.3.10/include/linux/workqueue.h:296:18: note: in definition of macro '__INIT_WORK_KEY'
+2026-12-31T11:23:17.7160307Z   296 |                 (_work)->data = (atomic_long_t) WORK_DATA_INIT();       \
+2026-12-31T11:23:17.7160560Z       |                  ^~~~~
+2026-12-31T11:23:17.7160849Z ../../../linux-7.3.10/include/linux/workqueue.h:310:9: note: in expansion of macro '__INIT_WORK'
+2026-12-31T11:23:17.7161175Z   310 |         __INIT_WORK((_work), (_func), 0)
+2026-12-31T11:23:17.7161378Z       |         ^~~~~~~~~~~
+2026-12-31T11:23:17.7161663Z ../../../linux-7.3.10/include/linux/workqueue.h:320:17: note: in expansion of macro 'INIT_WORK'
+2026-12-31T11:23:17.7162027Z   320 |                 INIT_WORK(&(_work)->work, (_func));                     \
+2026-12-31T11:23:17.7162277Z       |                 ^~~~~~~~~
+2026-12-31T11:23:17.7162575Z ../../../linux-7.3.10/include/linux/workqueue.h:335:9: note: in expansion of macro '__INIT_DELAYED_WORK'
+2026-12-31T11:23:17.7162918Z   335 |         __INIT_DELAYED_WORK(_work, _func, 0)
+2026-12-31T11:23:17.7163133Z       |         ^~~~~~~~~~~~~~~~~~~
+2026-12-31T11:23:17.7163365Z bat_v.c:821:9: note: in expansion of macro 'INIT_DELAYED_WORK'
+2026-12-31T11:23:17.7163634Z   821 |         INIT_DELAYED_WORK(&hard_iface->bat_v.aggr_wq,
+2026-12-31T11:23:17.7163987Z       |         ^~~~~~~~~~~~~~~~~
+2026-12-31T11:23:17.7164342Z bat_v.c:821:40: error: 'struct batadv_hard_iface' has no member named 'bat_v'; did you mean 'bat_iv'?
+2026-12-31T11:23:17.7164697Z   821 |         INIT_DELAYED_WORK(&hard_iface->bat_v.aggr_wq,
+2026-12-31T11:23:17.7164942Z       |                                        ^~~~~
+2026-12-31T11:23:17.7165264Z ../../../linux-7.3.10/include/linux/workqueue.h:297:34: note: in definition of macro '__INIT_WORK_KEY'
+2026-12-31T11:23:17.7165670Z   297 |                 INIT_LIST_HEAD(&(_work)->entry);                        \
+2026-12-31T11:23:17.7165944Z       |                                  ^~~~~
+2026-12-31T11:23:17.7166310Z ../../../linux-7.3.10/include/linux/workqueue.h:310:9: note: in expansion of macro '__INIT_WORK'
+2026-12-31T11:23:17.7166695Z   310 |         __INIT_WORK((_work), (_func), 0)
+2026-12-31T11:23:17.7166899Z       |         ^~~~~~~~~~~
+2026-12-31T11:23:17.7167215Z ../../../linux-7.3.10/include/linux/workqueue.h:320:17: note: in expansion of macro 'INIT_WORK'
+2026-12-31T11:23:17.7167581Z   320 |                 INIT_WORK(&(_work)->work, (_func));                     \
+2026-12-31T11:23:17.7167827Z       |                 ^~~~~~~~~
+2026-12-31T11:23:17.7168134Z ../../../linux-7.3.10/include/linux/workqueue.h:335:9: note: in expansion of macro '__INIT_DELAYED_WORK'
+2026-12-31T11:23:17.7168475Z   335 |         __INIT_DELAYED_WORK(_work, _func, 0)
+2026-12-31T11:23:17.7168686Z       |         ^~~~~~~~~~~~~~~~~~~
+2026-12-31T11:23:17.7168908Z bat_v.c:821:9: note: in expansion of macro 'INIT_DELAYED_WORK'
+2026-12-31T11:23:17.7169182Z   821 |         INIT_DELAYED_WORK(&hard_iface->bat_v.aggr_wq,
+2026-12-31T11:23:17.7169407Z       |         ^~~~~~~~~~~~~~~~~
+2026-12-31T11:23:17.7169743Z bat_v.c:821:40: error: 'struct batadv_hard_iface' has no member named 'bat_v'; did you mean 'bat_iv'?
+2026-12-31T11:23:17.7170104Z   821 |         INIT_DELAYED_WORK(&hard_iface->bat_v.aggr_wq,
+2026-12-31T11:23:17.7170342Z       |                                        ^~~~~
+2026-12-31T11:23:17.7170664Z ../../../linux-7.3.10/include/linux/workqueue.h:298:18: note: in definition of macro '__INIT_WORK_KEY'
+2026-12-31T11:23:17.7171051Z   298 |                 (_work)->func = (_func);                                \
+2026-12-31T11:23:17.7171296Z       |                  ^~~~~
+2026-12-31T11:23:17.7171587Z ../../../linux-7.3.10/include/linux/workqueue.h:310:9: note: in expansion of macro '__INIT_WORK'
+2026-12-31T11:23:17.7171908Z   310 |         __INIT_WORK((_work), (_func), 0)
+2026-12-31T11:23:17.7172114Z       |         ^~~~~~~~~~~
+2026-12-31T11:23:17.7172390Z ../../../linux-7.3.10/include/linux/workqueue.h:320:17: note: in expansion of macro 'INIT_WORK'
+2026-12-31T11:23:17.7172737Z   320 |                 INIT_WORK(&(_work)->work, (_func));                     \
+2026-12-31T11:23:17.7172979Z       |                 ^~~~~~~~~
+2026-12-31T11:23:17.7173280Z ../../../linux-7.3.10/include/linux/workqueue.h:335:9: note: in expansion of macro '__INIT_DELAYED_WORK'
+2026-12-31T11:23:17.7173652Z   335 |         __INIT_DELAYED_WORK(_work, _func, 0)
+2026-12-31T11:23:17.7174003Z       |         ^~~~~~~~~~~~~~~~~~~
+2026-12-31T11:23:17.7174237Z bat_v.c:821:9: note: in expansion of macro 'INIT_DELAYED_WORK'
+2026-12-31T11:23:17.7174505Z   821 |         INIT_DELAYED_WORK(&hard_iface->bat_v.aggr_wq,
+2026-12-31T11:23:17.7174728Z       |         ^~~~~~~~~~~~~~~~~
+2026-12-31T11:23:17.7175091Z In file included from ../../../../../../staging_dir/target-aarch64_cortex-a53_musl/usr/include/mac80211-backport/linux/timer.h:4,
+2026-12-31T11:23:17.7175518Z                  from ../../../linux-7.3.10/include/linux/uprobes.h:18,
+2026-12-31T11:23:17.7175790Z                  from ../../../linux-7.3.10/include/linux/mm_types.h:16:
+2026-12-31T11:23:17.7176137Z bat_v.c:821:40: error: 'struct batadv_hard_iface' has no member named 'bat_v'; did you mean 'bat_iv'?
+2026-12-31T11:23:17.7176474Z   821 |         INIT_DELAYED_WORK(&hard_iface->bat_v.aggr_wq,
+2026-12-31T11:23:17.7176706Z       |                                        ^~~~~
+2026-12-31T11:23:17.7177001Z ../../../linux-7.3.10/include/linux/timer.h:105:25: note: in definition of macro '__timer_init'
+2026-12-31T11:23:17.7177337Z   105 |         timer_init_key((_timer), (_fn), (_flags), NULL, NULL)
+2026-12-31T11:23:17.7177575Z       |                         ^~~~~~
+2026-12-31T11:23:17.7177882Z ../../../linux-7.3.10/include/linux/workqueue.h:335:9: note: in expansion of macro '__INIT_DELAYED_WORK'
+2026-12-31T11:23:17.7178247Z   335 |         __INIT_DELAYED_WORK(_work, _func, 0)
+2026-12-31T11:23:17.7178452Z       |         ^~~~~~~~~~~~~~~~~~~
+2026-12-31T11:23:17.7178675Z bat_v.c:821:9: note: in expansion of macro 'INIT_DELAYED_WORK'
+2026-12-31T11:23:17.7178934Z   821 |         INIT_DELAYED_WORK(&hard_iface->bat_v.aggr_wq,
+2026-12-31T11:23:17.7179154Z       |         ^~~~~~~~~~~~~~~~~
+2026-12-31T11:23:17.7179329Z bat_v.c: At top level:
+2026-12-31T11:23:17.7179533Z bat_v.c:832:5: error: redefinition of 'batadv_v_mesh_init'
+2026-12-31T11:23:17.7179828Z   832 | int batadv_v_mesh_init(struct batadv_priv *bat_priv)
+2026-12-31T11:23:17.7180062Z       |     ^~~~~~~~~~~~~~~~~~
+2026-12-31T11:23:17.7180359Z bat_v.h:30:19: note: previous definition of 'batadv_v_mesh_init' with type 'int(struct batadv_priv *)'
+2026-12-31T11:23:17.7180760Z    30 | static inline int batadv_v_mesh_init(struct batadv_priv *bat_priv)
+2026-12-31T11:23:17.7181029Z       |                   ^~~~~~~~~~~~~~~~~~
+2026-12-31T11:23:17.7181262Z bat_v.c:847:6: error: redefinition of 'batadv_v_mesh_free'
+2026-12-31T11:23:17.7181533Z   847 | void batadv_v_mesh_free(struct batadv_priv *bat_priv)
+2026-12-31T11:23:17.7181759Z       |      ^~~~~~~~~~~~~~~~~~
+2026-12-31T11:23:17.7182055Z bat_v.h:35:20: note: previous definition of 'batadv_v_mesh_free' with type 'void(struct batadv_priv *)'
+2026-12-31T11:23:17.7182476Z    35 | static inline void batadv_v_mesh_free(struct batadv_priv *bat_priv)
+2026-12-31T11:23:17.7182752Z       |                    ^~~~~~~~~~~~~~~~~~
+2026-12-31T11:23:17.7182979Z bat_v.c:860:12: error: redefinition of 'batadv_v_init'
+2026-12-31T11:23:17.7183208Z   860 | int __init batadv_v_init(void)
+2026-12-31T11:23:17.7183389Z       |            ^~~~~~~~~~~~~
+2026-12-31T11:23:17.7183656Z bat_v.h:21:19: note: previous definition of 'batadv_v_init' with type 'int(void)'
+2026-12-31T11:23:17.7184065Z    21 | static inline int batadv_v_init(void)
+2026-12-31T11:23:17.7184273Z       |                   ^~~~~~~~~~~~~
+2026-12-31T11:23:17.7184840Z make[6]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:290: bat_v.o] Error 1
+2026-12-31T11:23:17.7185721Z make[5]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2230: .] Error 2
+2026-12-31T11:23:17.7186569Z make[4]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
+2026-12-31T11:23:17.7187126Z make[3]: *** [Makefile:248: __sub-make] Error 2
+2026-12-31T11:23:17.7187692Z make[4]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/batman-adv-2025.4/net/batman-adv'
+2026-12-31T11:23:17.7188545Z make[3]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10'
+2026-12-31T11:23:17.7189395Z make[2]: *** [Makefile:98: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/batman-adv-2025.4/.built] Error 2
+2026-12-31T11:23:17.7190011Z make[1]: *** [package/Makefile:190: package/feeds/routing/batman-adv/compile] Error 1
+2026-12-31T11:23:17.7190559Z make[2]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/routing/batman-adv'
+2026-12-31T11:23:17.7191001Z time: package/feeds/routing/batman-adv/compile#2.87#0.54#3.35
+2026-12-31T11:23:17.7191284Z     ERROR: package/feeds/routing/batman-adv failed to build.
+2026-12-31T11:23:17.7191656Z make[1]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt'
+2026-12-31T11:23:17.7197417Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 2
+2026-12-31T11:23:17.7213618Z ##[error]Process completed with exit code 2.
+2026-12-31T11:23:17.7340617Z Post job cleanup.
+2026-12-31T11:23:17.8033247Z [command]/usr/bin/git version
+2026-12-31T11:23:17.8066218Z git version 2.56.1
+2026-12-31T11:23:17.8092489Z Temporarily overriding HOME='/home/runner/work/_temp/7da4bc11-0ba0-400a-a071-17e2fa13b85c' before making global git config changes
+2026-12-31T11:23:17.8093394Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T11:23:17.8096826Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
+2026-12-31T11:23:17.8128863Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T11:23:17.8155745Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T11:23:17.8341457Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T11:23:17.8364120Z http.https://github.com/.extraheader
+2026-12-31T11:23:17.8372416Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T11:23:17.8396845Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T11:23:17.8584673Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T11:23:17.8608566Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T11:23:17.8894217Z Cleaning up orphan processes
+2026-12-31T11:23:17.9282783Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
