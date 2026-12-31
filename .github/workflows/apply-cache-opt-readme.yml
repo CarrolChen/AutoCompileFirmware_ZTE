@@ -1,0 +1,52 @@
+name: apply-cache-opt-readme
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-cache-opt-readme.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Patch README
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('README.md')
+          s = p.read_text(encoding='utf-8')
+          pairs = [
+              ("ccache 写入 `zwrt-cache-v5-shared-*`、`zwrt/dl` 缓存共享", "`zwrt/dl` 与 `zwrt/.ccache` 拆分为两个独立缓存（v6：稳定 key、构建失败也保存、ccache 上限 4 GB）"),
+              ("| Restore ccache & dl cache (shared) | 恢复/保存 `zwrt/.ccache` 与 `zwrt/dl`，key 为 `zwrt-cache-v5-shared-<短SHA>-<run_id>` |", "| Restore dl cache / Restore ccache | 分别用 `actions/cache/restore@v4` 恢复 `zwrt/dl`（key `zwrt-dl-v6-<短SHA>`）与 `zwrt/.ccache`（key `zwrt-ccache-v6-shared-<短SHA>-<configs/my_shared.config 与 patches/** 哈希>`），不再带 `run_id`；恢复后输出命中情况、目录大小与 `ccache -s` |\n| Save ccache / Save dl cache | 构建步骤结束后（含构建失败）用 `actions/cache/save@v4` 写回两个缓存；`cache-hit=true` 时跳过重复上传 |"),
+              ("（均并行执行，失败各自回退 `make -j1 V=s`）", "（均以 `make -j\"$(nproc)\"` 单次并行执行并快速失败，不再回退 `-j1 V=s` 串行重跑）"),
+              ("`CCACHE_MAXSIZE` 默认 2 GB；", "`CCACHE_MAXSIZE` 默认 4 GB；`zwrt/dl` 与 `zwrt/.ccache` 拆分为两个独立缓存条目（v6），恢复使用稳定 key，构建结束后（含失败）显式保存。"),
+              ("必要时看回退的 `make -j1 V=s package/compile` 日志", "并直接查看失败步骤日志中的 `ERROR: package/... failed to build.`"),
+              ("优先检查 ccache/dl 缓存命中与下载速度；", "优先查看 `Cache diagnostics` 输出的 dl/ccache 命中状态与实际大小，再检查 ccache 命中率；"),
+          ]
+          changed = False
+          for old, new in pairs:
+              if old in s:
+                  assert s.count(old) == 1, old[:40]
+                  s = s.replace(old, new)
+                  changed = True
+                  print('applied:', old[:40])
+              else:
+                  print('skip:', old[:40])
+          if changed:
+              p.write_text(s, encoding='utf-8')
+          PY
+      - name: Commit and push README
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then echo "README already up to date"; exit 0; fi
+          git add README.md
+          git commit -m "docs: sync README with v6 cache optimization and fail-fast build"
+          git push origin HEAD:main
