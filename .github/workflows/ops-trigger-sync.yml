@@ -1,0 +1,21 @@
+name: ops-trigger-sync
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ops-trigger-sync.yml'
+permissions:
+  actions: write
+  contents: read
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch Sync ZWRT Source (force_build=true)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run sync.yml -R CarrolChen/AutoCompileFirmware_ZTE --ref main -f force_build=true
+          sleep 10
+          gh run list -R CarrolChen/AutoCompileFirmware_ZTE --workflow sync.yml --limit 3 --json databaseId,runNumber,status,conclusion,headSha,url,createdAt
