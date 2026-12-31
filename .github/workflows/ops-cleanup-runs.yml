@@ -1,0 +1,41 @@
+name: ops-cleanup-runs
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ops-cleanup-runs.yml'
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete workflow runs except Run 84
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO="CarrolChen/AutoCompileFirmware_ZTE"
+          KEEP="53018901978"
+          SELF="${{ github.run_id }}"
+          echo "self=$SELF keep=$KEEP"
+          ids=$(gh api --paginate "repos/${REPO}/actions/runs?per_page=100" --jq '.workflow_runs[].id')
+          for id in $ids; do
+            if [ "$id" = "$KEEP" ] || [ "$id" = "$SELF" ]; then
+              continue
+            fi
+            echo "Deleting workflow run $id"
+            gh api -X DELETE "repos/${REPO}/actions/runs/${id}" >/dev/null || echo "delete failed: $id"
+          done
+      - name: Delete self run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SELF="${{ github.run_id }}"
+          REPO="CarrolChen/AutoCompileFirmware_ZTE"
+          gh api -X DELETE "repos/${REPO}/actions/runs/${SELF}" || true
