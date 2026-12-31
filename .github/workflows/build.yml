@@ -6,6 +6,8 @@
 #           配套 overlay 注入 quectel-qmi-wwan 011 兼容补丁（见仓库 README）。
 # 2027-01-01 缓存策略优化：dl 与 ccache 拆分为两个独立缓存（v6 稳定 key，构建失败也保存），
 #           CCACHE_MAXSIZE 提升到 4G；去掉失败后 make -j1 V=s 整阶段串行重跑，改为单次并行编译快速失败。
+# 2027-01-01 编译进度可视化：第 2 阶段 4 条 make 改由 .github/scripts/build_progress.py 包装，
+#           日志每 20 秒输出一行进度条（百分比/阶段/已用/预计剩余/包进度/当前包），原始日志不变。
 # ============================================================
 name: Build ZWRT Firmware
 on:
@@ -369,10 +371,11 @@ jobs:
           if [ "${ENABLE_CCACHE}" = "true" ]; then
             CCACHE_DIR="$PWD/.ccache" ccache -z || true
           fi
-          make -j"$(nproc)" prepare
-          make -j"$(nproc)" target/compile
-          make -j"$(nproc)" package/compile
-          make -j"$(nproc)" target/install
+          python3 "${GITHUB_WORKSPACE}/.github/scripts/build_progress.py" \
+            --jobs "$(nproc)" \
+            --root "$PWD" \
+            --interval 20 \
+            prepare target/compile package/compile target/install
           if [ "${ENABLE_CCACHE}" = "true" ]; then
             echo "===== 第2阶段 ccache 命中率统计 ====="
             CCACHE_DIR="$PWD/.ccache" ccache -s || true
