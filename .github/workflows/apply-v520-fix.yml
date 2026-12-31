@@ -18,12 +18,21 @@ jobs:
       - name: Download and apply xtables-addons fix files
         run: |
           set -euo pipefail
-          curl -fsSL --connect-timeout 15 --max-time 180 --retry 5 --retry-all-errors --retry-delay 3 'https://envs.sh/4kHv3AHt.gz' -o /tmp/fwfix.tar.gz
-          echo '7b23a82715e0ec0029f1c98e95d76226d3ab4a97643fa9be75a035669a54cc05  /tmp/fwfix.tar.gz' | sha256sum -c -
-          tar -xzf /tmp/fwfix.tar.gz
-          grep -q 'xtables-addons' patches/open-app-filter/overlay.mk
-          grep -q '600-kernel-7.3-xtables-compat.patch' patches/xtables-addons/600-kernel-7.3-xtables-compat.patch
-          grep -q 'Run 78' configs/my_shared.config
+          mkdir -p /tmp/fwfix patches/xtables-addons
+          dl() { curl -fsSL --connect-timeout 15 --max-time 120 --retry 3 "$1" -o "$2" || { echo "::error::download failed: $1"; exit 1; }; }
+          dl 'https://paste.c-net.org/DominicPublic' /tmp/fwfix/README.md
+          dl 'https://paste.c-net.org/RadarPeroxide' /tmp/fwfix/my_shared.config
+          dl 'https://paste.c-net.org/DinosaurPithy' /tmp/fwfix/600-kernel-7.3-xtables-compat.patch
+          dl 'https://paste.c-net.org/TraineeAdmiral' /tmp/fwfix/overlay.mk
+          wc -c /tmp/fwfix/*
+          grep -q 'Run 78' /tmp/fwfix/README.md
+          grep -q 'Run 78' /tmp/fwfix/my_shared.config
+          grep -q 'xtables-addons' /tmp/fwfix/overlay.mk
+          grep -q 'timer_container_of' /tmp/fwfix/600-kernel-7.3-xtables-compat.patch
+          cp /tmp/fwfix/README.md README.md
+          cp /tmp/fwfix/my_shared.config configs/my_shared.config
+          cp /tmp/fwfix/600-kernel-7.3-xtables-compat.patch patches/xtables-addons/600-kernel-7.3-xtables-compat.patch
+          cp /tmp/fwfix/overlay.mk patches/open-app-filter/overlay.mk
           git diff --stat
           git config user.name 'CarrolChen'
           git config user.email '54614118+CarrolChen@users.noreply.github.com'
