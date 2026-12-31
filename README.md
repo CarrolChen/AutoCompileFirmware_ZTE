@@ -45,7 +45,7 @@
 | 共用插件与内核只编一次 | 第 2 阶段以 `configs/my_shared.config`（全 7 款 profile + 291 条 `CONFIG_PACKAGE_*=y`（含 2 个编译选项，实际包 289 个）+ `CONFIG_ALL_KMODS=y` + `make defconfig` 后按 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单动态屏蔽非白名单 Wi-Fi 驱动 kmod（白名单见 6.1）+ `CONFIG_IB=y`）执行 `prepare → target/compile → package/compile → target/install`，产出 `carrolchen-imagebuilder.tar.zst`（镜像封装）、`carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`；第 3 阶段只解包封装并装入这些预编译 ipk，**不克隆 ZWRT、不跑 feeds、不执行 `make world`、不重复编包** |
 | ImageBuilder 镜像封装 | 第 2 阶段打开 `CONFIG_IB=y`（关闭 `IB_STANDALONE`）与分离 XZ initramfs，`target/install` 产出含预编译内核/DTB/host 工具的 ImageBuilder；第 3 阶段用 `scripts/build_initramfs_itb.sh` 直接复用预编译内核 + 每机型 rootfs 组装 `initramfs.itb`，不重编内核 |
 | 上游持续跟随 | `sync.yml` 每 4 小时比对 `fxfall/ZWRT@master` 最新提交与最近 Release 内的短 SHA，有更新才触发一次 `build.yml`；手动/修复触发的 `workflow_dispatch` 默认 `force_build=true`，可忽略该比对直接重建；`prepare` job 锁定同一上游 SHA / Tag，四个阶段共用同一提交 |
-| 构建加速 | 把耗时最大的编译集中到第 2 阶段一次完成：`zwrt/dl` 与 `zwrt/.ccache` 拆分为两个独立缓存（v6：稳定 key、构建失败也保存、ccache 上限 4 GB）；第 3 阶段 3 组并发只做镜像组装（解包 IB、opkg 安装预编译 ipk、squashfs、FIT） |
+| 构建加速 | 把耗时最大的编译集中到第 2 阶段一次完成：`zwrt/dl` 与 `zwrt/.ccache` 拆分为两个独立缓存（v6：稳定 key、构建失败也保存、ccache 上限 4 GB）；第 3 阶段 3 组并发只做镜像组装（解包 IB、opkg 安装预编译 ipk、squashfs、FIT）；第 2 阶段构建由 `.github/scripts/build_progress.py` 包装，每 20 秒向日志输出一行实时进度条（百分比/阶段/包进度/ETA） |
 | 固件可定制 | 追加第三方 feeds、本地单包主题仓库、菜单冲突修补、关键包强校验；第 2 阶段统一编译全部插件，分组差异只体现在第 3 阶段传入 ImageBuilder 的 `PACKAGES` 列表 |
 | 可追溯发布 | 同一上游提交只对应一个 Release，Tag 内嵌上游短 SHA；7 款机型各自 `profiles.json` 分组合并后再统一合并，`sha256sums` 在合并后统一重算 |
 | 可视化门户 | 纯标准库 Python 生成静态站，内嵌数据，展示构建状态、34 款机型对照表、7 款实机下载按钮、共用插件包与全量 kmods 归档（已屏蔽除 MT7915/MT7916 与 G7715V5 所需 ath12k 外的全部其它 Wi-Fi 驱动）、刷机指南、Release 历史与全量附件浏览器 |
@@ -90,6 +90,8 @@ flowchart TD
 ```text
 AutoCompileFirmware_ZTE/
 ├── .github/
+│   ├── scripts/
+│   │   └── build_progress.py  # 第 2 阶段编译进度条包装器：每 20 秒输出总进度/阶段/包进度/ETA，原样转发 make 输出
 │   └── workflows/
 │       ├── build.yml          # Build ZWRT Firmware：prepare → shared-plugins → 3 组并发 ImageBuilder 组装 → publish（V0.0.0.1）
 │       ├── sync.yml           # Sync ZWRT Source：每 4h 检查上游，有更新才调用一次 build.yml；workflow_dispatch 默认 force_build=true 强制重建（V0.0.0.1）
@@ -219,7 +221,7 @@ AutoCompileFirmware_ZTE/
 | Patch LuCI menu conflict | 将 Vantage 仪表盘从 `admin/dashboard` 迁移到 `admin/status/vantage`，保留 Maofan 为首页，两者共存 |
 | Apply shared .config | 复制 `configs/my_shared.config`，按参数追加 `CONFIG_DEVEL=y` / `CONFIG_CCACHE=y`，**固定追加 `CONFIG_ALL_KMODS=y`**；`make defconfig` 后解析 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单，枚举全部无线驱动 kmod 并用 `sed` 把白名单之外的所有包写为 `# ... is not set`（含此前已知不兼容的 ath9k / carl9170 / b43）；白名单：`kmod-cfg80211`、`kmod-mac80211`、`kmod-mt76-core`、`kmod-mt76-connac`、`kmod-mt7915e`、`kmod-mt7915-firmware`、`kmod-mt7916-firmware`、`kmod-ath`、`kmod-qcom-qmi-helpers`、`kmod-ath12k`。再校验 `CONFIG_ALL_KMODS=y`、`CONFIG_IB=y`、关闭 `IB_STANDALONE`、`CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y`、firewall/firewall4 不冲突、10 个关键包为 `=y`、白名单全部保持选中、黑名单全部不再处于选中状态 |
 | Download sources | `make download -j$(nproc)`，清理 `dl/` 顶层小于 1 KB 的异常文件 |
-| Build shared packages + ImageBuilder kit | 依次执行 `make prepare` → `make target/compile` → `make package/compile` → `make target/install`（均以 `make -j"$(nproc)"` 单次并行执行并快速失败，不再回退 `-j1 V=s` 串行重跑）；`target/install` 在 `CONFIG_IB=y` 下同时产出 ImageBuilder 封装 tar.zst |
+| Build shared packages + ImageBuilder kit | 由 `.github/scripts/build_progress.py` 包装并依次执行 `make prepare` → `make target/compile` → `make package/compile` → `make target/install`（均以 `make -j"$(nproc)"` 单次并行执行并快速失败，不再回退 `-j1 V=s` 串行重跑）；脚本原样转发 make 输出，并每 20 秒追加一行 `[编译进度] 进度条+百分比 · 阶段 n/4 · 已用 · 预计剩余 · 已编译 X/Y 包 · 当前包`；`target/install` 在 `CONFIG_IB=y` 下同时产出 ImageBuilder 封装 tar.zst |
 | Collect shared artifacts | 校验 ImageBuilder tar.zst 存在且非空；打包 `carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`；校验 3 个归档均 ≥ 1 MB |
 | Upload shared artifacts | 上传 `shared-plugins` artifact（保留 3 天） |
 
@@ -555,6 +557,7 @@ python -m http.server 8080 --directory site
 - 新增第三方 feeds：在 `Add custom feeds / plugins` 步骤追加 `src-git <name> <repo>;<branch>`；注意**单包仓库**（根目录即包 Makefile）不能作为 feeds，应浅克隆到 `package/custom/<pkg>` 作为本地包。第 3 阶段不再拉 feeds，所有插件都必须由第 2 阶段 `shared-plugins` 编译进 ipk 归档，否则 ImageBuilder 会因缺包失败。
 - 替换某个内置包：参考 `rtp2httpd` 的做法，在 `feeds update -a` 后原地覆盖包目录，避免同名包重复定义。
 - 调整 ccache：仅第 2 阶段 `shared-plugins` 使用 ccache，`CCACHE_MAXSIZE` 默认 4 GB；`zwrt/dl` 与 `zwrt/.ccache` 拆分为两个独立缓存条目（v6），恢复使用稳定 key，构建结束后（含失败）显式保存。第 3 阶段只做 ImageBuilder 镜像组装，不使用 ccache。若超出 GitHub Actions 10 GB 缓存总额，可继续调小该值。
+- 编译进度显示：第 2 阶段 4 条 make 由 `.github/scripts/build_progress.py` 顺序执行并包装，默认每 20 秒（`--interval`）输出一行 `[编译进度]` 日志进度条，包含总百分比、阶段 n/4、已用时间、预计剩余、已编译 X/Y 包与当前编译包。阶段进度按预期耗时加权（prepare 5% / target/compile 30% / package/compile 60% / target/install 5%），`package/compile` 阶段再结合 `.config` 启用包数与 `staging_dir/target-*/stamp/.*_installed`（及 `build_dir/target-*/*/.built`）产物数校正（包进度最多领先时间进度 25 个百分点）。GitHub Actions 没有原生百分比进度控件，进度以日志文本流呈现，刷新存在几十秒延迟，ETA 为按预期耗时的估算值。
 - 新增会在三组间重名的共享附件时，记得在 `Collect artifacts` 给它加 `carrolchen-${CONFIG_ID}-` 前缀，否则 `publish` 会以「并发产物出现重名文件」失败；`profiles.json` / `sha256sums` 属于 `publish` 统一处理的范围，不要自行拷贝；`kmods` / `plugins` 归档只在第 2 阶段生成一次，不要再放进分组 `Collect artifacts`。
 
 ### 12.3 门户站点二次开发
