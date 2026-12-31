@@ -8,6 +8,8 @@
 #           CCACHE_MAXSIZE 提升到 4G；去掉失败后 make -j1 V=s 整阶段串行重跑，改为单次并行编译快速失败。
 # 2027-01-01 编译进度可视化：第 2 阶段 4 条 make 改由 .github/scripts/build_progress.py 包装，
 #           日志每 20 秒输出一行进度条（百分比/阶段/已用/预计剩余/包进度/当前包），原始日志不变。
+# 2027-01-01 断点续编：第 2 阶段失败时上传 build_dir/staging_dir/bin 断点状态 artifact，
+#           下一次同上游提交运行自动恢复并跳过已编译包；同时开启 BUILD_LOG 输出失败包日志。
 # ============================================================
 name: Build ZWRT Firmware
 on:
@@ -24,6 +26,7 @@ on:
         default: true
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: zwrt-firmware-build
   cancel-in-progress: false
@@ -356,6 +359,32 @@ jobs:
               exit 1
             fi
           done
+      - name: Restore incremental build state (断点续编)
+        id: buildstate
+        if: ${{ inputs.enable_ccache }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ARTIFACT="zwrt-build-state-${{ needs.prepare.outputs.short }}"
+          RUN_ID=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=${ARTIFACT}&per_page=50" \
+            --jq ".artifacts[] | select(.expired == false) | select(.workflow_run.id != ${GITHUB_RUN_ID}) | [.created_at, (.workflow_run.id|tostring)] | @tsv" \
+            | sort -r | head -1 | cut -f2 || true)
+          if [ -z "${RUN_ID:-}" ]; then
+            echo "未找到可恢复的断点构建状态 artifact：${ARTIFACT}"
+            exit 0
+          fi
+          rm -rf /tmp/zwrt-state && mkdir -p /tmp/zwrt-state
+          gh run download "${RUN_ID}" --repo "${GITHUB_REPOSITORY}" -n "${ARTIFACT}" -D /tmp/zwrt-state
+          STATE_TAR="$(find /tmp/zwrt-state -type f -name '*.tar.zst' | head -n1)"
+          if [ -z "${STATE_TAR}" ]; then
+            echo "artifact 内未找到 tar.zst，跳过恢复"
+            exit 0
+          fi
+          echo "恢复断点构建状态：run ${RUN_ID} artifact ${ARTIFACT}"
+          tar --zstd -xf "${STATE_TAR}" -C zwrt
+          du -sh zwrt/build_dir zwrt/staging_dir zwrt/bin 2>/dev/null || true
       - name: Download sources
         working-directory: zwrt
         run: |
@@ -366,6 +395,7 @@ jobs:
         working-directory: zwrt
         env:
           ENABLE_CCACHE: ${{ inputs.enable_ccache }}
+          BUILD_LOG: "1"
         run: |
           set -euo pipefail
           if [ "${ENABLE_CCACHE}" = "true" ]; then
@@ -392,6 +422,43 @@ jobs:
         with:
           path: zwrt/dl
           key: ${{ steps.dlcache.outputs.cache-primary-key }}
+      - name: Show failed package build logs
+        if: steps.build.outcome == 'failure'
+        run: |
+          set +e
+          echo "===== failed package logs ====="
+          find zwrt/logs -type f 2>/dev/null | tail -30
+          for f in $(find zwrt/logs/package -type f 2>/dev/null); do
+            if [ -s "$f" ]; then
+              echo "----- $f -----"
+              tail -120 "$f"
+            fi
+          done | tail -500
+      - name: Prepare incremental build state archive (also on build failure)
+        id: save_state
+        if: always() && inputs.enable_ccache && steps.build.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          TARGETS=()
+          for d in build_dir staging_dir bin; do
+            [ -d "zwrt/$d" ] && TARGETS+=("$d")
+          done
+          if [ ${#TARGETS[@]} -eq 0 ]; then
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          tar -C zwrt --use-compress-program='zstd -T0 -3' -cf /tmp/zwrt-build-state.tar.zst "${TARGETS[@]}"
+          ls -lh /tmp/zwrt-build-state.tar.zst
+          echo "exists=true" >> "$GITHUB_OUTPUT"
+      - name: Upload incremental build state
+        if: always() && steps.save_state.outputs.exists == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: zwrt-build-state-${{ needs.prepare.outputs.short }}
+          path: /tmp/zwrt-build-state.tar.zst
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
       - name: Collect shared plugin + ImageBuilder artifacts
         run: |
           set -euo pipefail
