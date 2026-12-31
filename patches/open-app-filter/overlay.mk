@@ -44,3 +44,9 @@ ifeq ($(wildcard $(XTABLES_ADDONS_PATCH_600)),)
 $(error 缺少 xtables-addons 兼容补丁 $(XTABLES_ADDONS_PATCH_600))
 endif
 $(shell if [ -d "$(TOPDIR)/feeds/packages/net/xtables-addons" ]; then mkdir -p "$(XTABLES_ADDONS_PATCH_DIR)" && install -m 0644 "$(XTABLES_ADDONS_PATCH_600)" "$(XTABLES_ADDONS_PATCH_DIR)/600-kernel-7.3-xtables-compat.patch"; fi)
+BATMAN_ADV_PKG_MAKEFILE := $(TOPDIR)/../patches/batman-adv/Makefile
+BATMAN_ADV_PKG_DIR := $(TOPDIR)/feeds/routing/batman-adv
+ifeq ($(wildcard $(BATMAN_ADV_PKG_MAKEFILE)),)
+$(error 缺少 batman-adv 兼容 Makefile $(BATMAN_ADV_PKG_MAKEFILE))
+endif
+$(shell if [ -d "$(BATMAN_ADV_PKG_DIR)" ]; then install -m 0644 "$(BATMAN_ADV_PKG_MAKEFILE)" "$(BATMAN_ADV_PKG_DIR)/Makefile"; fi)
