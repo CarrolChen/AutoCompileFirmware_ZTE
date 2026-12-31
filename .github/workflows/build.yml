@@ -8,8 +8,9 @@
 #           CCACHE_MAXSIZE 提升到 4G；去掉失败后 make -j1 V=s 整阶段串行重跑，改为单次并行编译快速失败。
 # 2027-01-01 编译进度可视化：第 2 阶段 4 条 make 改由 .github/scripts/build_progress.py 包装，
 #           日志每 20 秒输出一行进度条（百分比/阶段/已用/预计剩余/包进度/当前包），原始日志不变。
-# 2027-01-01 断点续编：第 2 阶段失败时上传 build_dir/staging_dir/bin 断点状态 artifact，
+# 2027-01-01 断点续编：第 2 阶段失败时上传 build_dir/staging_dir/bin/logs 断点状态 artifact，
 #           下一次同上游提交运行自动恢复并跳过已编译包；同时开启 BUILD_LOG 输出失败包日志。
+#           Run 86 复盘：恢复后需刷新 stamp mtime（新 checkout 源码更新会触发展开重编）；失败日志需按 error.txt 精确定位包日志。
 # ============================================================
 name: Build ZWRT Firmware
 on:
@@ -384,6 +385,14 @@ jobs:
           fi
           echo "恢复断点构建状态：run ${RUN_ID} artifact ${ARTIFACT}"
           tar --zstd -xf "${STATE_TAR}" -C zwrt
+          # 新 checkout 的源码 mtime 晚于 artifact 内 stamp 文件，直接 make 会被判定过期而重编。
+          # 恢复后统一把已生成的 stamp 刷新到当前时间，确保真正跳过已编译包与 host 工具。
+          find zwrt/staging_dir -type f -path '*/stamp/*' -exec touch {} + 2>/dev/null || true
+          find zwrt/build_dir -type f \( \
+            -name '.built' -o -name '.built_check' -o \
+            -name '.configured' -o -name '.configured_check' -o \
+            -name '.prepared' -o -name '.prepared_check' \
+          \) -exec touch {} + 2>/dev/null || true
           du -sh zwrt/build_dir zwrt/staging_dir zwrt/bin 2>/dev/null || true
       - name: Download sources
         working-directory: zwrt
@@ -428,6 +437,19 @@ jobs:
           set +e
           echo "===== failed package logs ====="
           find zwrt/logs -type f 2>/dev/null | tail -30
+          if [ -s zwrt/logs/package/error.txt ]; then
+            echo "----- error.txt -----"
+            cat zwrt/logs/package/error.txt
+            FAILED_REL=$(sed -n 's/.*ERROR: package\/\([^ ]*\) failed to build.*/\1/p' zwrt/logs/package/error.txt | head -n1)
+            if [ -n "${FAILED_REL:-}" ]; then
+              for f in "zwrt/logs/package/${FAILED_REL}/compile.txt" "zwrt/logs/package/${FAILED_REL}/host-compile.txt"; do
+                if [ -s "$f" ]; then
+                  echo "===== exact failed package log: $f ====="
+                  cat "$f"
+                fi
+              done
+            fi
+          fi
           for f in $(find zwrt/logs/package -type f 2>/dev/null); do
             if [ -s "$f" ]; then
               echo "----- $f -----"
@@ -440,7 +462,7 @@ jobs:
         run: |
           set -euo pipefail
           TARGETS=()
-          for d in build_dir staging_dir bin; do
+          for d in build_dir staging_dir bin logs; do
             [ -d "zwrt/$d" ] && TARGETS+=("$d")
           done
           if [ ${#TARGETS[@]} -eq 0 ]; then
