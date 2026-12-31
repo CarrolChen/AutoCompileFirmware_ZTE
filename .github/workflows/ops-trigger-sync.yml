@@ -1,5 +1,5 @@
 name: ops-trigger-sync
-# Run 80 luci-app-shortcutmenu apk version fix dispatch (force_build=true)
+# Run 83 speedtest-web UPX host path fix dispatch (force_build=true)
 on:
   workflow_dispatch:
   push:
