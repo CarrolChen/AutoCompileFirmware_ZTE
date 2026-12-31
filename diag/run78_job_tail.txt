@@ -1,120 +1,120 @@
-2026-12-31T18:04:44.3525945Z  make[2] -C feeds/packages/utils/zoneinfo compile
-2026-12-31T18:04:45.2522967Z  make[2] -C feeds/small/luci-app-alpha-config compile
-2026-12-31T18:04:45.7238880Z  make[2] -C feeds/small/speedtestcli compile
-2026-12-31T18:04:46.5579418Z  make[2] -C feeds/small/luci-app-wan-mac compile
-2026-12-31T18:04:47.2438122Z  make[2] -C feeds/small/luci-theme-alpha compile
-2026-12-31T18:04:49.6571239Z  make[2] -C package/firmware/zte compile
-2026-12-31T18:04:50.8769882Z  make[2] -C package/fxfall/zmesh-agent/zmesh-agent compile
-2026-12-31T18:04:51.1428410Z  make[2] -C package/network/utils/tcpdump compile
-2026-12-31T18:04:57.3153185Z  make[2] -C package/network/services/dropbear compile
-2026-12-31T18:05:01.7668817Z  make[2] -C package/network/utils/wwan compile
-2026-12-31T18:05:05.7906062Z  make[2] -C package/zte/zte-iptv-msd compile
-2026-12-31T18:05:07.9608140Z  make[2] -C package/zte/zte-iptv-omcproxy compile
-2026-12-31T18:05:09.1958369Z  make[2] -C package/libs/libnl-tiny compile
-2026-12-31T18:05:11.8408781Z  make[2] -C package/libs/libjson-c compile
-2026-12-31T18:05:18.2088493Z  make[2] -C package/utils/lua compile
-2026-12-31T18:05:33.3213779Z  make[2] -C package/libs/libmd compile
-2026-12-31T18:05:37.5884750Z  make[2] -C package/libs/zlib compile
-2026-12-31T18:05:42.3528435Z  make[2] -C package/firmware/linux-firmware compile
-2026-12-31T18:05:44.8378292Z  make[2] -C package/libs/ncurses compile
-2026-12-31T18:06:05.0946582Z  make[2] -C package/libs/pcre2 compile
-2026-12-31T18:06:07.3308696Z  make[2] -C package/libs/libnftnl compile
-2026-12-31T18:06:27.4828293Z  make[2] -C package/libs/openssl compile
-2026-12-31T18:06:53.8918360Z  make[2] -C feeds/luci/libs/luci-lib-ip compile
-2026-12-31T18:06:55.2523413Z  make[2] -C feeds/luci/libs/luci-lib-jsonc compile
-2026-12-31T18:06:56.1328900Z  make[2] -C feeds/luci/libs/luci-lib-nixio compile
-2026-12-31T18:06:59.6206610Z  make[2] -C package/libs/libxml2 compile
-2026-12-31T18:07:17.6605307Z  make[2] -C feeds/packages/utils/jq compile
-2026-12-31T18:07:29.8384501Z  make[2] -C feeds/packages/utils/acl compile
-2026-12-31T18:07:31.9344550Z  make[2] -C feeds/packages/lang/golang/golang1.27 host-compile
-2026-12-31T18:07:57.9118301Z  make[2] -C package/libs/elfutils compile
-2026-12-31T18:08:00.0678365Z  make[2] -C feeds/packages/libs/libgcrypt compile
-2026-12-31T18:10:48.4871472Z  make[2] -C package/network/utils/iw compile
-2026-12-31T18:11:02.0018158Z  make[2] -C feeds/packages/lang/golang/golang host-compile
-2026-12-31T18:11:05.4428304Z  make[2] -C package/libs/nettle compile
-2026-12-31T18:11:33.5058088Z  make[2] -C feeds/packages/utils/runc compile
-2026-12-31T18:12:09.1994714Z  make[2] -C feeds/packages/net/frp compile
-2026-12-31T18:12:11.2338273Z  make[2] -C feeds/packages/libs/file compile
-2026-12-31T18:12:28.2328406Z  make[2] -C feeds/packages/utils/kmod compile
-2026-12-31T18:12:48.5398346Z  make[2] -C feeds/packages/utils/dbus compile
-2026-12-31T18:12:58.8786734Z  make[2] -C feeds/packages/libs/glib2 compile
-2026-12-31T18:13:07.5125637Z  make[2] -C feeds/packages/lang/python/python-flit-core host-compile
-2026-12-31T18:13:08.4998307Z  make[2] -C feeds/packages/libs/sqlite3 compile
-2026-12-31T18:13:14.2085598Z  make[2] -C feeds/packages/net/rpcbind compile
-2026-12-31T18:13:22.8919705Z  make[2] -C feeds/luci/applications/luci-app-rtp2httpd compile
-2026-12-31T18:13:24.3865203Z  make[2] -C feeds/packages/libs/rpcsvc-proto host-compile
-2026-12-31T18:13:48.4597271Z  make[2] -C feeds/packages/libs/avahi compile
-2026-12-31T18:14:21.8968341Z  make[2] -C feeds/packages/utils/rrdtool1 compile
-2026-12-31T18:14:52.7778368Z  make[2] -C feeds/packages/net/xray-core compile
-2026-12-31T18:15:07.6864548Z  make[2] -C feeds/packages/libs/avahi compile
-2026-12-31T18:15:14.9598228Z  make[2] -C feeds/packages/libs/avahi compile
-2026-12-31T18:15:22.2648582Z  make[2] -C feeds/luci/applications/luci-app-vlmcsd compile
-2026-12-31T18:15:24.2557554Z  make[2] -C feeds/packages/net/cdnspeedtest compile
-2026-12-31T18:15:24.3618663Z  make[2] -C feeds/packages/net/httping compile
-2026-12-31T18:15:31.6598291Z  make[2] -C feeds/packages/net/iperf3 compile
-2026-12-31T18:15:37.4409176Z  make[2] -C feeds/packages/lang/lua/lua-bit32 compile
-2026-12-31T18:15:39.5425511Z  make[2] -C feeds/packages/admin/netatop compile
-2026-12-31T18:15:40.1049490Z  make[2] -C feeds/packages/net/nps compile
-2026-12-31T18:15:51.8638320Z  make[2] -C feeds/packages/net/openssh compile
-2026-12-31T18:16:06.3102095Z  make[2] -C package/libs/libunwind compile
-2026-12-31T18:16:09.8358976Z  make[2] -C feeds/routing/batctl compile
-2026-12-31T18:16:17.3584677Z  make[2] -C feeds/small/UnblockNeteaseMusic-Go compile
-2026-12-31T18:16:17.3677318Z DEPRECATION NOTICE: The use of AUTORELEASE has been deprecated. Fix your Makefile.
-2026-12-31T18:16:17.4004035Z  make[2] -C feeds/small/speedtest-web compile
-2026-12-31T18:16:27.5969774Z     ERROR: package/feeds/small/speedtest-web failed to build.
-2026-12-31T18:17:20.6541456Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
-2026-12-31T18:17:20.6542402Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
-2026-12-31T18:17:20.6579575Z ##[error]Process completed with exit code 2.
-2026-12-31T18:17:20.6707591Z ##[group]Run actions/cache/save@v4
-2026-12-31T18:17:20.6707877Z with:
-2026-12-31T18:17:20.6708050Z   path: zwrt/.ccache
-2026-12-31T18:17:20.6708452Z   key: zwrt-ccache-v6-shared-9ed68e8-2184f81a7672ecc06a4d64e8efae1a44923898bbf3a09e5c34e3c2f1daead937
-2026-12-31T18:17:20.6708886Z   enableCrossOsArchive: false
-2026-12-31T18:17:20.6709090Z env:
-2026-12-31T18:17:20.6709257Z   CCACHE_COMPILERCHECK: content
-2026-12-31T18:17:20.6709518Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
-2026-12-31T18:17:20.6709766Z   CCACHE_MAXSIZE: 4G
-2026-12-31T18:17:20.6709941Z ##[endgroup]
-2026-12-31T18:17:20.7705393Z (node:1372193) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-2026-12-31T18:17:20.7706080Z (Use `node --trace-deprecation ...` to show where the warning was created)
-2026-12-31T18:17:20.7845466Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE --files-from manifest.txt --use-compress-program zstdmt
-2026-12-31T18:17:36.6244585Z (node:1372193) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
-2026-12-31T18:17:37.6125504Z Sent 134217728 of 401007692 (33.5%), 128.0 MBs/sec
-2026-12-31T18:17:38.4185962Z Sent 401007692 of 401007692 (100.0%), 211.8 MBs/sec
-2026-12-31T18:17:38.5520026Z Cache saved with key: zwrt-ccache-v6-shared-9ed68e8-2184f81a7672ecc06a4d64e8efae1a44923898bbf3a09e5c34e3c2f1daead937
-2026-12-31T18:17:38.5708277Z ##[group]Run actions/cache/save@v4
-2026-12-31T18:17:38.5708524Z with:
-2026-12-31T18:17:38.5708695Z   path: zwrt/dl
-2026-12-31T18:17:38.5708885Z   key: zwrt-dl-v6-9ed68e8
-2026-12-31T18:17:38.5709103Z   enableCrossOsArchive: false
-2026-12-31T18:17:38.5709311Z env:
-2026-12-31T18:17:38.5709503Z   CCACHE_COMPILERCHECK: content
-2026-12-31T18:17:38.5709762Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
-2026-12-31T18:17:38.5710024Z   CCACHE_MAXSIZE: 4G
-2026-12-31T18:17:38.5710213Z ##[endgroup]
-2026-12-31T18:17:38.6622824Z (node:1372220) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-2026-12-31T18:17:38.6623451Z (Use `node --trace-deprecation ...` to show where the warning was created)
-2026-12-31T18:17:38.6815907Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE --files-from manifest.txt --use-compress-program zstdmt
-2026-12-31T18:17:51.8647738Z (node:1372220) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
-2026-12-31T18:17:52.8511107Z Sent 67108864 of 2151216109 (3.1%), 64.0 MBs/sec
-2026-12-31T18:17:53.8514674Z Sent 805306368 of 2151216109 (37.4%), 383.8 MBs/sec
-2026-12-31T18:17:54.8539226Z Sent 1409286144 of 2151216109 (65.5%), 447.9 MBs/sec
-2026-12-31T18:17:55.8523701Z Sent 2016998381 of 2151216109 (93.8%), 480.6 MBs/sec
-2026-12-31T18:17:56.5689393Z Sent 2151216109 of 2151216109 (100.0%), 434.8 MBs/sec
-2026-12-31T18:17:56.7811201Z Cache saved with key: zwrt-dl-v6-9ed68e8
-2026-12-31T18:17:56.8039326Z Post job cleanup.
-2026-12-31T18:17:56.8864724Z [command]/usr/bin/git version
-2026-12-31T18:17:56.8905195Z git version 2.56.1
-2026-12-31T18:17:56.8940549Z Temporarily overriding HOME='/home/runner/work/_temp/0a547c2b-3af7-4ddb-9020-2b6a38594b8a' before making global git config changes
-2026-12-31T18:17:56.8941931Z Adding repository directory to the temporary git global config as a safe directory
-2026-12-31T18:17:56.8945452Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
-2026-12-31T18:17:56.8989543Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-2026-12-31T18:17:56.9021390Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-2026-12-31T18:17:56.9299732Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-2026-12-31T18:17:56.9328979Z http.https://github.com/.extraheader
-2026-12-31T18:17:56.9345438Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-2026-12-31T18:17:56.9380625Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-2026-12-31T18:17:56.9610708Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-2026-12-31T18:17:56.9657560Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-2026-12-31T18:17:57.0063344Z Cleaning up orphan processes
-2026-12-31T18:17:57.0642501Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-12-31T20:28:59.5553625Z [编译进度] ██████████░░░░░░░░░░  48.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:38:25 | 预计剩余 01:46:47 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
+2026-12-31T20:29:19.6063717Z [编译进度] ██████████░░░░░░░░░░  48.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:38:45 | 预计剩余 01:46:26 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
+2026-12-31T20:29:39.6395242Z [编译进度] ██████████░░░░░░░░░░  48.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:39:05 | 预计剩余 01:46:05 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
+2026-12-31T20:29:50.6674694Z  make[2] -C package/network/utils/iw compile
+2026-12-31T20:29:59.7355527Z [编译进度] ██████████░░░░░░░░░░  48.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:39:25 | 预计剩余 01:45:44 | 已编译 119/1682 包 | 当前 package/network/utils/iw
+2026-12-31T20:30:05.5032555Z  make[2] -C feeds/packages/lang/golang/golang host-compile
+2026-12-31T20:30:06.2753070Z  make[2] -C package/libs/nettle compile
+2026-12-31T20:30:19.8287799Z [编译进度] ██████████░░░░░░░░░░  48.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:39:45 | 预计剩余 01:45:23 | 已编译 120/1682 包 | 当前 package/libs/nettle
+2026-12-31T20:30:38.7652700Z  make[2] -C feeds/packages/utils/runc compile
+2026-12-31T20:30:40.2804069Z [编译进度] ██████████░░░░░░░░░░  48.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:40:05 | 预计剩余 01:45:01 | 已编译 121/1682 包 | 当前 feeds/packages/utils/runc
+2026-12-31T20:30:57.8132898Z  make[2] -C feeds/packages/net/frp compile
+2026-12-31T20:31:00.3844377Z [编译进度] ██████████░░░░░░░░░░  49.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:40:25 | 预计剩余 01:44:40 | 已编译 122/1682 包 | 当前 feeds/packages/net/frp
+2026-12-31T20:31:20.4664604Z [编译进度] ██████████░░░░░░░░░░  49.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:40:46 | 预计剩余 01:44:19 | 已编译 122/1682 包 | 当前 feeds/packages/net/frp
+2026-12-31T20:31:30.9452616Z  make[2] -C feeds/packages/libs/file compile
+2026-12-31T20:31:40.5214260Z [编译进度] ██████████░░░░░░░░░░  49.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:41:06 | 预计剩余 01:43:58 | 已编译 123/1682 包 | 当前 feeds/packages/libs/file
+2026-12-31T20:31:51.6686922Z  make[2] -C feeds/packages/utils/kmod compile
+2026-12-31T20:31:56.7815957Z  make[2] -C feeds/packages/utils/dbus compile
+2026-12-31T20:31:58.0062789Z  make[2] -C feeds/packages/libs/glib2 compile
+2026-12-31T20:32:00.5399278Z [编译进度] ██████████░░░░░░░░░░  49.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:41:26 | 预计剩余 01:43:37 | 已编译 126/1682 包 | 当前 feeds/packages/libs/glib2
+2026-12-31T20:32:16.6992966Z  make[2] -C feeds/packages/lang/python/python-installer host-compile
+2026-12-31T20:32:17.6211888Z  make[2] -C feeds/packages/libs/sqlite3 compile
+2026-12-31T20:32:20.6493683Z [编译进度] ██████████░░░░░░░░░░  49.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:41:46 | 预计剩余 01:43:16 | 已编译 127/1682 包 | 当前 feeds/packages/libs/sqlite3
+2026-12-31T20:32:40.6985801Z [编译进度] ██████████░░░░░░░░░░  49.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:42:06 | 预计剩余 01:42:54 | 已编译 127/1682 包 | 当前 feeds/packages/libs/sqlite3
+2026-12-31T20:32:55.7052652Z  make[2] -C feeds/packages/net/rpcbind compile
+2026-12-31T20:33:00.7443555Z [编译进度] ██████████░░░░░░░░░░  50.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:42:26 | 预计剩余 01:42:33 | 已编译 128/1682 包 | 当前 feeds/packages/net/rpcbind
+2026-12-31T20:33:12.6726095Z  make[2] -C feeds/luci/applications/luci-app-rtp2httpd compile
+2026-12-31T20:33:13.3119367Z  make[2] -C feeds/packages/libs/rpcsvc-proto host-compile
+2026-12-31T20:33:15.9492915Z  make[2] -C feeds/packages/libs/avahi compile
+2026-12-31T20:33:20.9843425Z [编译进度] ██████████░░░░░░░░░░  50.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:42:46 | 预计剩余 01:42:12 | 已编译 130/1682 包 | 当前 feeds/packages/libs/avahi
+2026-12-31T20:33:41.0253606Z [编译进度] ██████████░░░░░░░░░░  50.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:43:06 | 预计剩余 01:41:51 | 已编译 130/1682 包 | 当前 feeds/packages/libs/avahi
+2026-12-31T20:33:45.0537462Z  make[2] -C feeds/packages/utils/rrdtool1 compile
+2026-12-31T20:34:01.1173553Z [编译进度] ██████████░░░░░░░░░░  50.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:43:26 | 预计剩余 01:41:30 | 已编译 131/1682 包 | 当前 feeds/packages/utils/rrdtool1
+2026-12-31T20:34:09.9574172Z  make[2] -C feeds/packages/net/xray-core compile
+2026-12-31T20:34:21.5353942Z [编译进度] ██████████░░░░░░░░░░  50.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:43:47 | 预计剩余 01:41:09 | 已编译 132/1682 包 | 当前 feeds/packages/net/xray-core
+2026-12-31T20:34:41.6057535Z [编译进度] ██████████░░░░░░░░░░  50.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:44:07 | 预计剩余 01:40:48 | 已编译 132/1682 包 | 当前 feeds/packages/net/xray-core
+2026-12-31T20:34:52.2713012Z  make[2] -C feeds/packages/libs/avahi compile
+2026-12-31T20:34:59.2914043Z  make[2] -C feeds/packages/libs/avahi compile
+2026-12-31T20:35:01.8643549Z [编译进度] ██████████░░░░░░░░░░  51.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:44:27 | 预计剩余 01:40:26 | 已编译 132/1682 包 | 当前 feeds/packages/libs/avahi
+2026-12-31T20:35:06.6528744Z  make[2] -C feeds/luci/applications/luci-app-vlmcsd compile
+2026-12-31T20:35:08.8441836Z  make[2] -C feeds/packages/net/cdnspeedtest compile
+2026-12-31T20:35:17.5572838Z  make[2] -C feeds/packages/lang/lua/lua-bit32 compile
+2026-12-31T20:35:18.4552521Z  make[2] -C feeds/packages/admin/netatop compile
+2026-12-31T20:35:19.0359186Z  make[2] -C feeds/packages/net/nps compile
+2026-12-31T20:35:21.2815731Z  make[2] -C package/libs/libunwind compile
+2026-12-31T20:35:22.3679125Z [编译进度] ██████████░░░░░░░░░░  51.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:44:47 | 预计剩余 01:40:05 | 已编译 138/1682 包 | 当前 package/libs/libunwind
+2026-12-31T20:35:24.3591947Z  make[2] -C feeds/routing/batctl compile
+2026-12-31T20:35:29.3112701Z  make[2] -C feeds/small/UnblockNeteaseMusic-Go compile
+2026-12-31T20:35:29.3202878Z DEPRECATION NOTICE: The use of AUTORELEASE has been deprecated. Fix your Makefile.
+2026-12-31T20:35:37.4202638Z  make[2] -C feeds/small/speedtest-web compile
+2026-12-31T20:35:37.8782560Z  make[2] -C feeds/small/lua-ipops compile
+2026-12-31T20:35:38.0569492Z  make[2] -C package/zte/zte-wlan-caldata compile
+2026-12-31T20:35:38.9432905Z  make[2] -C package/libs/libubox compile
+2026-12-31T20:35:40.0122673Z  make[2] -C package/kernel/linux compile
+2026-12-31T20:35:42.5823469Z [编译进度] ██████████░░░░░░░░░░  51.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:45:08 | 预计剩余 01:39:44 | 已编译 145/1682 包 | 当前 package/kernel/linux
+2026-12-31T20:35:47.6512988Z  make[2] -C package/utils/util-linux compile
+2026-12-31T20:35:48.1023137Z     ERROR: package/feeds/small/speedtest-web failed to build.
+2026-12-31T20:36:02.6730863Z [编译进度] ██████████░░░░░░░░░░  51.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:45:28 | 预计剩余 01:39:23 | 已编译 146/1682 包 | 当前 package/utils/util-linux
+2026-12-31T20:36:22.7529021Z [编译进度] ██████████░░░░░░░░░░  51.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:45:48 | 预计剩余 01:39:02 | 已编译 146/1682 包 | 当前 package/utils/util-linux
+2026-12-31T20:36:42.8073814Z [编译进度] ██████████░░░░░░░░░░  51.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:46:08 | 预计剩余 01:38:41 | 已编译 146/1682 包 | 当前 package/utils/util-linux
+2026-12-31T20:37:02.8244846Z [编译进度] ██████████░░░░░░░░░░  52.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:46:28 | 预计剩余 01:38:20 | 已编译 146/1682 包 | 当前 package/utils/util-linux
+2026-12-31T20:37:22.8444123Z [编译进度] ██████████░░░░░░░░░░  52.2% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:46:48 | 预计剩余 01:37:59 | 已编译 146/1682 包 | 当前 package/utils/util-linux
+2026-12-31T20:37:42.8617181Z [编译进度] ██████████░░░░░░░░░░  52.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:47:08 | 预计剩余 01:37:38 | 已编译 146/1682 包 | 当前 package/utils/util-linux
+2026-12-31T20:37:45.8574111Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+2026-12-31T20:37:45.8575107Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
+2026-12-31T20:37:45.8747228Z ##[error][编译进度] ██████████░░░░░░░░░░  52.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:47:11 | 预计剩余 01:37:35 | 已编译 146/1682 包 | 失败于 package/feeds/small/speedtest-web
+2026-12-31T20:37:45.8762341Z [编译进度] 构建失败：阶段 3/4 软件包与全量 kmods (package/compile) 退出码 2，总耗时 01:47:11
+2026-12-31T20:37:45.8787664Z ##[error]Process completed with exit code 2.
+2026-12-31T20:37:45.8880412Z ##[group]Run actions/cache/save@v4
+2026-12-31T20:37:45.8880692Z with:
+2026-12-31T20:37:45.8880897Z   path: zwrt/.ccache
+2026-12-31T20:37:45.8881361Z   key: zwrt-ccache-v6-shared-ae810f2-7d3cc0f91c9861ebe210e3eead3ab951bb6921dd14041a6a327951fa34f6b35b
+2026-12-31T20:37:45.8882195Z   enableCrossOsArchive: false
+2026-12-31T20:37:45.8882434Z env:
+2026-12-31T20:37:45.8882643Z   CCACHE_COMPILERCHECK: content
+2026-12-31T20:37:45.8882932Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2026-12-31T20:37:45.8883224Z   CCACHE_MAXSIZE: 4G
+2026-12-31T20:37:45.8883446Z ##[endgroup]
+2026-12-31T20:37:46.0016751Z (node:1389793) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T20:37:46.0017896Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T20:37:46.0242865Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T20:38:25.3015387Z (node:1389793) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T20:38:26.2856210Z Sent 469762048 of 710279369 (66.1%), 448.0 MBs/sec
+2026-12-31T20:38:26.9695768Z Sent 710279369 of 710279369 (100.0%), 402.2 MBs/sec
+2026-12-31T20:38:27.1064739Z Cache saved with key: zwrt-ccache-v6-shared-ae810f2-7d3cc0f91c9861ebe210e3eead3ab951bb6921dd14041a6a327951fa34f6b35b
+2026-12-31T20:38:27.1223960Z ##[group]Run actions/cache/save@v4
+2026-12-31T20:38:27.1224409Z with:
+2026-12-31T20:38:27.1224715Z   path: zwrt/dl
+2026-12-31T20:38:27.1225057Z   key: zwrt-dl-v6-ae810f2
+2026-12-31T20:38:27.1225439Z   enableCrossOsArchive: false
+2026-12-31T20:38:27.1225847Z env:
+2026-12-31T20:38:27.1226148Z   CCACHE_COMPILERCHECK: content
+2026-12-31T20:38:27.1226590Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2026-12-31T20:38:27.1227017Z   CCACHE_MAXSIZE: 4G
+2026-12-31T20:38:27.1227374Z ##[endgroup]
+2026-12-31T20:38:27.2317717Z (node:1389813) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T20:38:27.2318927Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T20:38:27.2533261Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T20:38:39.8898095Z (node:1389813) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T20:38:40.8772961Z Sent 268435456 of 2151779173 (12.5%), 256.0 MBs/sec
+2026-12-31T20:38:41.8740526Z Sent 1006632960 of 2151779173 (46.8%), 480.0 MBs/sec
+2026-12-31T20:38:42.8739966Z Sent 1409286144 of 2151779173 (65.5%), 448.0 MBs/sec
+2026-12-31T20:38:43.8772882Z Sent 2017561445 of 2151779173 (93.8%), 480.9 MBs/sec
+2026-12-31T20:38:44.3042576Z Sent 2151779173 of 2151779173 (100.0%), 463.1 MBs/sec
+2026-12-31T20:38:44.4994754Z Cache saved with key: zwrt-dl-v6-ae810f2
+2026-12-31T20:38:44.5198858Z Post job cleanup.
+2026-12-31T20:38:44.6075685Z [command]/usr/bin/git version
+2026-12-31T20:38:44.6123786Z git version 2.56.1
+2026-12-31T20:38:44.6165588Z Temporarily overriding HOME='/home/runner/work/_temp/1fab29a2-f8c9-4b4e-afd8-b73f37c76cdb' before making global git config changes
+2026-12-31T20:38:44.6166383Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T20:38:44.6173136Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
+2026-12-31T20:38:44.6215733Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T20:38:44.6248691Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T20:38:44.6478144Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T20:38:44.6509424Z http.https://github.com/.extraheader
+2026-12-31T20:38:44.6520054Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T20:38:44.6552434Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T20:38:44.6786410Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T20:38:44.6815482Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T20:38:44.7216373Z Cleaning up orphan processes
+2026-12-31T20:38:44.7797049Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,192 +1,192 @@
----- line 2740 ----
-2026-12-31T16:22:29.2551071Z echo "checked out ${ACTUAL}"
-2026-12-31T16:22:29.2551308Z if [ "${ACTUAL}" != "${WANT}" ]; then
-2026-12-31T16:22:29.2551614Z   echo "::error::实际检出的上游提交 ${ACTUAL} 与 prepare 阶段锁定的 ${WANT} 不一致"
-2026-12-31T16:22:29.2551917Z   exit 1
-2026-12-31T16:22:29.2552095Z fi
----- line 8266 ----
-2026-12-31T16:23:52.6513511Z PATCH_DIR="feeds/packages/kernel/macremapper/patches"
-2026-12-31T16:23:52.6513978Z if [ ! -f "${PATCH_SRC}" ]; then
-2026-12-31T16:23:52.6514683Z   echo "::error::缺少 macremapper 兼容补丁 ${PATCH_SRC}"
-2026-12-31T16:23:52.6515058Z   exit 1
-2026-12-31T16:23:52.6515307Z fi
----- line 8270 ----
-2026-12-31T16:23:52.6515307Z fi
-2026-12-31T16:23:52.6515552Z if [ ! -d "${PATCH_DIR}" ]; then
-2026-12-31T16:23:52.6515928Z   echo "::error::未找到 macremapper 包目录 ${PATCH_DIR}"
-2026-12-31T16:23:52.6516318Z   exit 1
-2026-12-31T16:23:52.6516567Z fi
----- line 8287 ----
-2026-12-31T16:23:52.6688335Z FB_PATCH_DIR="feeds/packages/kernel/fibocom-qmi-wwan/patches"
-2026-12-31T16:23:52.6688779Z if [ ! -f "${FB_PATCH_SRC}" ]; then
-2026-12-31T16:23:52.6689189Z   echo "::error::缺少 fibocom-qmi-wwan 兼容补丁 ${FB_PATCH_SRC}"
-2026-12-31T16:23:52.6689619Z   exit 1
-2026-12-31T16:23:52.6689867Z fi
----- line 8291 ----
-2026-12-31T16:23:52.6689867Z fi
-2026-12-31T16:23:52.6690145Z if [ ! -d "${FB_PATCH_DIR}" ]; then
-2026-12-31T16:23:52.6690580Z   echo "::error::未找到 fibocom-qmi-wwan 包目录 ${FB_PATCH_DIR}"
-2026-12-31T16:23:52.6690887Z   exit 1
-2026-12-31T16:23:52.6691060Z fi
----- line 8298 ----
-2026-12-31T16:23:52.6692194Z JOOL_PATCH_DIR="feeds/packages/net/jool/patches"
-2026-12-31T16:23:52.6692472Z if [ ! -f "${JOOL_PATCH_SRC}" ]; then
-2026-12-31T16:23:52.6692729Z   echo "::error::缺少 jool 兼容补丁 ${JOOL_PATCH_SRC}"
-2026-12-31T16:23:52.6692979Z   exit 1
-2026-12-31T16:23:52.6693151Z fi
+---- line 2739 ----
+2026-12-31T18:46:24.0477339Z echo "checked out ${ACTUAL}"
+2026-12-31T18:46:24.0477610Z if [ "${ACTUAL}" != "${WANT}" ]; then
+2026-12-31T18:46:24.0477959Z   echo "::error::实际检出的上游提交 ${ACTUAL} 与 prepare 阶段锁定的 ${WANT} 不一致"
+2026-12-31T18:46:24.0478285Z   exit 1
+2026-12-31T18:46:24.0478485Z fi
 ---- line 8302 ----
-2026-12-31T16:23:52.6693151Z fi
-2026-12-31T16:23:52.6693362Z if [ ! -d "feeds/packages/net/jool" ]; then
-2026-12-31T16:23:52.6693662Z   echo "::error::未找到 jool 包目录 feeds/packages/net/jool"
-2026-12-31T16:23:52.6693914Z   exit 1
-2026-12-31T16:23:52.6694073Z fi
----- line 8313 ----
-2026-12-31T16:23:52.6696148Z    || [ ! -f "../patches/libpfring/patches/001-fix-cross-compiling.patch" ] \
-2026-12-31T16:23:52.6696664Z    || [ ! -f "../patches/libpfring/patches/100-fix-compilation-warning.patch" ]; then
-2026-12-31T16:23:52.6697419Z   echo "::error::缺少 libpfring 包目录或仓库内 Makefile / 9.4.0 配套补丁"
-2026-12-31T16:23:52.6697793Z   exit 1
-2026-12-31T16:23:52.6698020Z fi
----- line 8322 ----
-2026-12-31T16:23:52.6700734Z install -m 0644 "../patches/libpfring/patches/100-fix-compilation-warning.patch" "${LIBPFRING_PATCH_DIR}/100-fix-compilation-warning.patch"
-2026-12-31T16:23:52.6701351Z if [ ! -d "feeds/small/speedtest-web" ] || [ ! -f "../patches/speedtest-web/Makefile" ]; then
-2026-12-31T16:23:52.6701784Z   echo "::error::缺少 speedtest-web 包目录或仓库内 patches/speedtest-web/Makefile"
-2026-12-31T16:23:52.6702084Z   exit 1
-2026-12-31T16:23:52.6702250Z fi
----- line 8329 ----
-2026-12-31T16:23:52.6703288Z NETATOP_PATCH_SRC="../patches/netatop/001-kernel-7.3-strscpy.patch"
-2026-12-31T16:23:52.6703667Z if [ ! -d "${NETATOP_DIR}" ] || [ ! -f "${NETATOP_PATCH_SRC}" ]; then
-2026-12-31T16:23:52.6704175Z   echo "::error::缺少 netatop 包目录或仓库内兼容补丁 ${NETATOP_PATCH_SRC}"
-2026-12-31T16:23:52.6704449Z   exit 1
-2026-12-31T16:23:52.6704619Z fi
----- line 8337 ----
-2026-12-31T16:23:52.6705850Z OAF_PATCH_SRC="../patches/oaf/001-kernel-7.3-strncpy-compat.patch"
-2026-12-31T16:23:52.6706201Z if [ ! -d "${OAF_DIR}" ] || [ ! -f "${OAF_PATCH_SRC}" ]; then
-2026-12-31T16:23:52.6706500Z   echo "::error::缺少 oaf 包目录或仓库内兼容补丁 ${OAF_PATCH_SRC}"
-2026-12-31T16:23:52.6706753Z   exit 1
-2026-12-31T16:23:52.6706921Z fi
----- line 8343 ----
-2026-12-31T16:23:52.6707690Z install -m 0644 "${OAF_PATCH_SRC}" "${OAF_DIR}/patches/001-kernel-7.3-strncpy-compat.patch"
-2026-12-31T16:23:52.6708170Z if [ ! -d "feeds/small/speedtestcli" ] || [ ! -f "../patches/speedtestcli/Makefile" ]; then
-2026-12-31T16:23:52.6708592Z   echo "::error::缺少 speedtestcli 包目录或仓库内 patches/speedtestcli/Makefile"
-2026-12-31T16:23:52.6708894Z   exit 1
-2026-12-31T16:23:52.6709067Z fi
----- line 8394 ----
-2026-12-31T16:23:52.7510254Z KEEP_WIFI_KMODS="kmod-cfg80211 kmod-mac80211 kmod-mt76-core kmod-mt76-connac kmod-mt7915e kmod-mt7915-firmware kmod-mt7916-firmware kmod-ath kmod-qcom-qmi-helpers kmod-ath12k"
-2026-12-31T16:23:52.7510909Z if [ ! -f tmp/.config-package.in ]; then
-2026-12-31T16:23:52.7511331Z   echo "::error::缺少 tmp/.config-package.in，无法枚举 Wireless Drivers 子菜单"
-2026-12-31T16:23:52.7511718Z   exit 1
-2026-12-31T16:23:52.7511897Z fi
----- line 8434 ----
-2026-12-31T16:23:52.7523728Z done
-2026-12-31T16:23:52.7523956Z if ! grep -q '^CONFIG_ALL_KMODS=y$' .config; then
-2026-12-31T16:23:52.7524297Z   echo "::error::第 2 阶段 make defconfig 后 CONFIG_ALL_KMODS 未生效"
-2026-12-31T16:23:52.7524577Z   exit 1
-2026-12-31T16:23:52.7524748Z fi
----- line 8438 ----
-2026-12-31T16:23:52.7524748Z fi
-2026-12-31T16:23:52.7524949Z if ! grep -q '^CONFIG_IB=y$' .config; then
-2026-12-31T16:23:52.7525282Z   echo "::error::第 2 阶段 make defconfig 后 CONFIG_IB 未生效（无法产出 ImageBuilder 封装）"
-2026-12-31T16:23:52.7525587Z   exit 1
-2026-12-31T16:23:52.7525753Z fi
----- line 8442 ----
-2026-12-31T16:23:52.7525753Z fi
-2026-12-31T16:23:52.7525971Z if grep -q '^CONFIG_IB_STANDALONE=y$' .config; then
-2026-12-31T16:23:52.7526349Z   echo "::error::CONFIG_IB_STANDALONE 不应开启（ipk 由 kmods/plugins 归档单独提供）"
-2026-12-31T16:23:52.7526664Z   exit 1
-2026-12-31T16:23:52.7526833Z fi
----- line 8446 ----
-2026-12-31T16:23:52.7526833Z fi
-2026-12-31T16:23:52.7527323Z if ! grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y$' .config; then
-2026-12-31T16:23:52.7527738Z   echo "::error::第 2 阶段未开启分离 initramfs，无法在第 3 阶段用预编译内核组装 initramfs.itb"
-2026-12-31T16:23:52.7528057Z   exit 1
-2026-12-31T16:23:52.7528232Z fi
----- line 8450 ----
-2026-12-31T16:23:52.7528232Z fi
-2026-12-31T16:23:52.7528572Z if grep -q '^CONFIG_PACKAGE_firewall=y$' .config && grep -q '^CONFIG_PACKAGE_firewall4=y$' .config; then
-2026-12-31T16:23:52.7529067Z   echo "::error::firewall 与 firewall4 同时被选中，请检查 uci-firewall 虚拟包提供者"
-2026-12-31T16:23:52.7529365Z   exit 1
-2026-12-31T16:23:52.7529533Z fi
----- line 8456 ----
-2026-12-31T16:23:52.7531037Z for pkg in ${CRITICAL_PKGS}; do
-2026-12-31T16:23:52.7531326Z   if ! grep -q "^CONFIG_PACKAGE_${pkg}=y$" .config; then
-2026-12-31T16:23:52.7531687Z     echo "::error::共用插件编译配置缺少关键包 ${pkg}，请检查 configs/my_shared.config 与 feeds"
-2026-12-31T16:23:52.7531989Z     exit 1
-2026-12-31T16:23:52.7532171Z   fi
----- line 8462 ----
-2026-12-31T16:23:52.7532536Z for pkg in ${KEEP_WIFI_KMODS}; do
-2026-12-31T16:23:52.7532832Z   if ! grep -qE "^CONFIG_PACKAGE_${pkg}=(y|m)$" .config; then
-2026-12-31T16:23:52.7533232Z     echo "::error::白名单无线驱动 ${pkg} 在 defconfig 后未被选中，请检查 .config 或 Wireless Drivers 屏蔽逻辑是否误伤"
-2026-12-31T16:23:52.7533563Z     exit 1
-2026-12-31T16:23:52.7533739Z   fi
----- line 8468 ----
-2026-12-31T16:23:52.7534224Z for pkg in ${ALL_MASKED_KMODS}; do
-2026-12-31T16:23:52.7534519Z   if grep -qE "^CONFIG_PACKAGE_${pkg}=(y|m)$" .config; then
-2026-12-31T16:23:52.7534899Z     echo "::error::第 2 阶段已屏蔽的 ${pkg} 仍处于选中状态（defconfig 后直接改写 .config 未生效），请检查 build.yml"
-2026-12-31T16:23:52.7535240Z     exit 1
-2026-12-31T16:23:52.7535446Z   fi
----- line 8491 ----
-2026-12-31T16:24:18.7998013Z WARNING: Makefile 'package/feeds/small/natflow/Makefile' has a dependency on 'urllogger', which does not exist
-2026-12-31T16:24:18.8215490Z WARNING: Makefile 'package/feeds/small/trojan-plus/Makefile' has a dependency on 'boost-system', which does not exist
-2026-12-31T16:24:21.5533170Z tmp/.config-package.in:145368:error: recursive dependency detected!
-2026-12-31T16:24:21.5533738Z tmp/.config-package.in:145368:	symbol PACKAGE_xz-utils is selected by PACKAGE_mise-runtime
-2026-12-31T16:24:21.5534310Z tmp/.config-package.in:154088:	symbol PACKAGE_mise-runtime is selected by PACKAGE_luci-app-hermes
+2026-12-31T18:48:10.0139172Z PATCH_DIR="feeds/packages/kernel/macremapper/patches"
+2026-12-31T18:48:10.0139514Z if [ ! -f "${PATCH_SRC}" ]; then
+2026-12-31T18:48:10.0139847Z   echo "::error::缺少 macremapper 兼容补丁 ${PATCH_SRC}"
+2026-12-31T18:48:10.0140141Z   exit 1
+2026-12-31T18:48:10.0140346Z fi
+---- line 8306 ----
+2026-12-31T18:48:10.0140346Z fi
+2026-12-31T18:48:10.0140554Z if [ ! -d "${PATCH_DIR}" ]; then
+2026-12-31T18:48:10.0140858Z   echo "::error::未找到 macremapper 包目录 ${PATCH_DIR}"
+2026-12-31T18:48:10.0141147Z   exit 1
+2026-12-31T18:48:10.0141337Z fi
+---- line 8323 ----
+2026-12-31T18:48:10.0266122Z FB_PATCH_DIR="feeds/packages/kernel/fibocom-qmi-wwan/patches"
+2026-12-31T18:48:10.0266497Z if [ ! -f "${FB_PATCH_SRC}" ]; then
+2026-12-31T18:48:10.0266844Z   echo "::error::缺少 fibocom-qmi-wwan 兼容补丁 ${FB_PATCH_SRC}"
+2026-12-31T18:48:10.0267165Z   exit 1
+2026-12-31T18:48:10.0267365Z fi
+---- line 8327 ----
+2026-12-31T18:48:10.0267365Z fi
+2026-12-31T18:48:10.0267583Z if [ ! -d "${FB_PATCH_DIR}" ]; then
+2026-12-31T18:48:10.0267923Z   echo "::error::未找到 fibocom-qmi-wwan 包目录 ${FB_PATCH_DIR}"
+2026-12-31T18:48:10.0268231Z   exit 1
+2026-12-31T18:48:10.0268425Z fi
+---- line 8334 ----
+2026-12-31T18:48:10.0269741Z JOOL_PATCH_DIR="feeds/packages/net/jool/patches"
+2026-12-31T18:48:10.0270074Z if [ ! -f "${JOOL_PATCH_SRC}" ]; then
+2026-12-31T18:48:10.0270428Z   echo "::error::缺少 jool 兼容补丁 ${JOOL_PATCH_SRC}"
+2026-12-31T18:48:10.0270706Z   exit 1
+2026-12-31T18:48:10.0270908Z fi
+---- line 8338 ----
+2026-12-31T18:48:10.0270908Z fi
+2026-12-31T18:48:10.0271153Z if [ ! -d "feeds/packages/net/jool" ]; then
+2026-12-31T18:48:10.0271714Z   echo "::error::未找到 jool 包目录 feeds/packages/net/jool"
+2026-12-31T18:48:10.0272168Z   exit 1
+2026-12-31T18:48:10.0272380Z fi
+---- line 8349 ----
+2026-12-31T18:48:10.0274942Z    || [ ! -f "../patches/libpfring/patches/001-fix-cross-compiling.patch" ] \
+2026-12-31T18:48:10.0275460Z    || [ ! -f "../patches/libpfring/patches/100-fix-compilation-warning.patch" ]; then
+2026-12-31T18:48:10.0275937Z   echo "::error::缺少 libpfring 包目录或仓库内 Makefile / 9.4.0 配套补丁"
+2026-12-31T18:48:10.0276251Z   exit 1
+2026-12-31T18:48:10.0276460Z fi
+---- line 8358 ----
+2026-12-31T18:48:10.0278926Z install -m 0644 "../patches/libpfring/patches/100-fix-compilation-warning.patch" "${LIBPFRING_PATCH_DIR}/100-fix-compilation-warning.patch"
+2026-12-31T18:48:10.0279670Z if [ ! -d "feeds/small/speedtest-web" ] || [ ! -f "../patches/speedtest-web/Makefile" ]; then
+2026-12-31T18:48:10.0280198Z   echo "::error::缺少 speedtest-web 包目录或仓库内 patches/speedtest-web/Makefile"
+2026-12-31T18:48:10.0280562Z   exit 1
+2026-12-31T18:48:10.0280764Z fi
+---- line 8365 ----
+2026-12-31T18:48:10.0282230Z NETATOP_PATCH_SRC="../patches/netatop/001-kernel-7.3-strscpy.patch"
+2026-12-31T18:48:10.0282827Z if [ ! -d "${NETATOP_DIR}" ] || [ ! -f "${NETATOP_PATCH_SRC}" ]; then
+2026-12-31T18:48:10.0283363Z   echo "::error::缺少 netatop 包目录或仓库内兼容补丁 ${NETATOP_PATCH_SRC}"
+2026-12-31T18:48:10.0283693Z   exit 1
+2026-12-31T18:48:10.0283897Z fi
+---- line 8373 ----
+2026-12-31T18:48:10.0285374Z OAF_PATCH_SRC="../patches/oaf/001-kernel-7.3-strncpy-compat.patch"
+2026-12-31T18:48:10.0285802Z if [ ! -d "${OAF_DIR}" ] || [ ! -f "${OAF_PATCH_SRC}" ]; then
+2026-12-31T18:48:10.0286189Z   echo "::error::缺少 oaf 包目录或仓库内兼容补丁 ${OAF_PATCH_SRC}"
+2026-12-31T18:48:10.0286495Z   exit 1
+2026-12-31T18:48:10.0286707Z fi
+---- line 8379 ----
+2026-12-31T18:48:10.0287361Z install -m 0644 "${OAF_PATCH_SRC}" "${OAF_DIR}/patches/001-kernel-7.3-strncpy-compat.patch"
+2026-12-31T18:48:10.0287938Z if [ ! -d "feeds/small/speedtestcli" ] || [ ! -f "../patches/speedtestcli/Makefile" ]; then
+2026-12-31T18:48:10.0288452Z   echo "::error::缺少 speedtestcli 包目录或仓库内 patches/speedtestcli/Makefile"
+2026-12-31T18:48:10.0288817Z   exit 1
+2026-12-31T18:48:10.0289019Z fi
+---- line 8430 ----
+2026-12-31T18:48:10.0978260Z KEEP_WIFI_KMODS="kmod-cfg80211 kmod-mac80211 kmod-mt76-core kmod-mt76-connac kmod-mt7915e kmod-mt7915-firmware kmod-mt7916-firmware kmod-ath kmod-qcom-qmi-helpers kmod-ath12k"
+2026-12-31T18:48:10.0979000Z if [ ! -f tmp/.config-package.in ]; then
+2026-12-31T18:48:10.0979428Z   echo "::error::缺少 tmp/.config-package.in，无法枚举 Wireless Drivers 子菜单"
+2026-12-31T18:48:10.0979851Z   exit 1
+2026-12-31T18:48:10.0980061Z fi
+---- line 8470 ----
+2026-12-31T18:48:10.0994116Z done
+2026-12-31T18:48:10.0994381Z if ! grep -q '^CONFIG_ALL_KMODS=y$' .config; then
+2026-12-31T18:48:10.0994773Z   echo "::error::第 2 阶段 make defconfig 后 CONFIG_ALL_KMODS 未生效"
+2026-12-31T18:48:10.0995108Z   exit 1
+2026-12-31T18:48:10.0995318Z fi
+---- line 8474 ----
+2026-12-31T18:48:10.0995318Z fi
+2026-12-31T18:48:10.0995568Z if ! grep -q '^CONFIG_IB=y$' .config; then
+2026-12-31T18:48:10.0995962Z   echo "::error::第 2 阶段 make defconfig 后 CONFIG_IB 未生效（无法产出 ImageBuilder 封装）"
+2026-12-31T18:48:10.0996351Z   exit 1
+2026-12-31T18:48:10.0996552Z fi
+---- line 8478 ----
+2026-12-31T18:48:10.0996552Z fi
+2026-12-31T18:48:10.0996811Z if grep -q '^CONFIG_IB_STANDALONE=y$' .config; then
+2026-12-31T18:48:10.0997238Z   echo "::error::CONFIG_IB_STANDALONE 不应开启（ipk 由 kmods/plugins 归档单独提供）"
+2026-12-31T18:48:10.0997592Z   exit 1
+2026-12-31T18:48:10.0997790Z fi
+---- line 8482 ----
+2026-12-31T18:48:10.0997790Z fi
+2026-12-31T18:48:10.0998112Z if ! grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y$' .config; then
+2026-12-31T18:48:10.0998563Z   echo "::error::第 2 阶段未开启分离 initramfs，无法在第 3 阶段用预编译内核组装 initramfs.itb"
+2026-12-31T18:48:10.0998911Z   exit 1
+2026-12-31T18:48:10.0999108Z fi
+---- line 8486 ----
+2026-12-31T18:48:10.0999108Z fi
+2026-12-31T18:48:10.0999490Z if grep -q '^CONFIG_PACKAGE_firewall=y$' .config && grep -q '^CONFIG_PACKAGE_firewall4=y$' .config; then
+2026-12-31T18:48:10.1000043Z   echo "::error::firewall 与 firewall4 同时被选中，请检查 uci-firewall 虚拟包提供者"
+2026-12-31T18:48:10.1000382Z   exit 1
+2026-12-31T18:48:10.1000605Z fi
+---- line 8492 ----
+2026-12-31T18:48:10.1002436Z for pkg in ${CRITICAL_PKGS}; do
+2026-12-31T18:48:10.1002782Z   if ! grep -q "^CONFIG_PACKAGE_${pkg}=y$" .config; then
+2026-12-31T18:48:10.1003216Z     echo "::error::共用插件编译配置缺少关键包 ${pkg}，请检查 configs/my_shared.config 与 feeds"
+2026-12-31T18:48:10.1003587Z     exit 1
+2026-12-31T18:48:10.1003808Z   fi
 ---- line 8498 ----
-2026-12-31T16:24:21.5535619Z subsection "Kconfig recursive dependency limitations"
-2026-12-31T16:24:21.5535855Z 
-2026-12-31T16:24:21.5556050Z tmp/.config-package.in:37075:error: recursive dependency detected!
-2026-12-31T16:24:21.5556732Z tmp/.config-package.in:37075:	symbol PACKAGE_php8 is selected by PACKAGE_luci-app-nekobox
-2026-12-31T16:24:21.5557449Z tmp/.config-package.in:71089:	symbol PACKAGE_luci-app-nekobox depends on PHP8_INTL
----- line 8505 ----
-2026-12-31T16:24:21.5558693Z subsection "Kconfig recursive dependency limitations"
-2026-12-31T16:24:21.5558881Z 
-2026-12-31T16:24:21.5610521Z tmp/.config-package.in:131664:error: recursive dependency detected!
-2026-12-31T16:24:21.5611277Z tmp/.config-package.in:131664:	symbol PACKAGE_strongswan-minimal is selected by PACKAGE_strongswan-mod-openssl
-2026-12-31T16:24:21.5611887Z tmp/.config-package.in:132132:	symbol PACKAGE_strongswan-mod-openssl is selected by PACKAGE_strongswan-minimal
----- line 8511 ----
-2026-12-31T16:24:21.5613213Z subsection "Kconfig recursive dependency limitations"
-2026-12-31T16:24:21.5613399Z 
-2026-12-31T16:24:21.5776827Z tmp/.config-package.in:121238:error: recursive dependency detected!
-2026-12-31T16:24:21.5777557Z tmp/.config-package.in:121238:	symbol PACKAGE_ua2f is selected by PACKAGE_luci-app-ua2f
-2026-12-31T16:24:21.5778053Z tmp/.config-package.in:73184:	symbol PACKAGE_luci-app-ua2f depends on PACKAGE_ua2f
----- line 8517 ----
-2026-12-31T16:24:21.5778820Z subsection "Kconfig recursive dependency limitations"
-2026-12-31T16:24:21.5779020Z 
-2026-12-31T16:24:21.5793498Z tmp/.config-package.in:142953:error: recursive dependency detected!
-2026-12-31T16:24:21.5794073Z tmp/.config-package.in:142953:	symbol PACKAGE_tor is selected by PACKAGE_luci-app-torbp
-2026-12-31T16:24:21.5794589Z tmp/.config-package.in:74849:	symbol PACKAGE_luci-app-torbp depends on PACKAGE_tor
----- line 8523 ----
-2026-12-31T16:24:21.5795366Z subsection "Kconfig recursive dependency limitations"
-2026-12-31T16:24:21.5795909Z 
-2026-12-31T16:24:21.6162374Z tmp/.config-package.in:121360:error: recursive dependency detected!
-2026-12-31T16:24:21.6162897Z tmp/.config-package.in:121360:	symbol PACKAGE_mentohust is selected by PACKAGE_mentohust
-2026-12-31T16:24:21.6163353Z For a resolution refer to Documentation/kbuild/kconfig-language.rst
----- line 8528 ----
-2026-12-31T16:24:21.6163713Z subsection "Kconfig recursive dependency limitations"
-2026-12-31T16:24:21.6163899Z 
-2026-12-31T16:24:21.6225489Z tmp/.config-package.in:113895:error: recursive dependency detected!
-2026-12-31T16:24:21.6225976Z tmp/.config-package.in:113895:	symbol PACKAGE_minieap is selected by PACKAGE_minieap
-2026-12-31T16:24:21.6226403Z For a resolution refer to Documentation/kbuild/kconfig-language.rst
----- line 8533 ----
-2026-12-31T16:24:21.6226788Z subsection "Kconfig recursive dependency limitations"
-2026-12-31T16:24:21.6226980Z 
-2026-12-31T16:24:21.6398963Z tmp/.config-package.in:22461:error: recursive dependency detected!
-2026-12-31T16:24:21.6399486Z tmp/.config-package.in:22461:	symbol PACKAGE_kmod-oaf is selected by PACKAGE_kmod-oaf
-2026-12-31T16:24:21.6399935Z For a resolution refer to Documentation/kbuild/kconfig-language.rst
----- line 9574 ----
-2026-12-31T18:16:17.3677318Z DEPRECATION NOTICE: The use of AUTORELEASE has been deprecated. Fix your Makefile.
-2026-12-31T18:16:17.4004035Z  make[2] -C feeds/small/speedtest-web compile
-2026-12-31T18:16:27.5969774Z     ERROR: package/feeds/small/speedtest-web failed to build.
-2026-12-31T18:17:20.6541456Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
-2026-12-31T18:17:20.6542402Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
----- line 9575 ----
-2026-12-31T18:16:17.4004035Z  make[2] -C feeds/small/speedtest-web compile
-2026-12-31T18:16:27.5969774Z     ERROR: package/feeds/small/speedtest-web failed to build.
-2026-12-31T18:17:20.6541456Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
-2026-12-31T18:17:20.6542402Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
-2026-12-31T18:17:20.6579575Z ##[error]Process completed with exit code 2.
----- line 9576 ----
-2026-12-31T18:16:27.5969774Z     ERROR: package/feeds/small/speedtest-web failed to build.
-2026-12-31T18:17:20.6541456Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
-2026-12-31T18:17:20.6542402Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
-2026-12-31T18:17:20.6579575Z ##[error]Process completed with exit code 2.
-2026-12-31T18:17:20.6707591Z ##[group]Run actions/cache/save@v4
+2026-12-31T18:48:10.1004255Z for pkg in ${KEEP_WIFI_KMODS}; do
+2026-12-31T18:48:10.1004606Z   if ! grep -qE "^CONFIG_PACKAGE_${pkg}=(y|m)$" .config; then
+2026-12-31T18:48:10.1005071Z     echo "::error::白名单无线驱动 ${pkg} 在 defconfig 后未被选中，请检查 .config 或 Wireless Drivers 屏蔽逻辑是否误伤"
+2026-12-31T18:48:10.1005469Z     exit 1
+2026-12-31T18:48:10.1005690Z   fi
+---- line 8504 ----
+2026-12-31T18:48:10.1006110Z for pkg in ${ALL_MASKED_KMODS}; do
+2026-12-31T18:48:10.1006465Z   if grep -qE "^CONFIG_PACKAGE_${pkg}=(y|m)$" .config; then
+2026-12-31T18:48:10.1006907Z     echo "::error::第 2 阶段已屏蔽的 ${pkg} 仍处于选中状态（defconfig 后直接改写 .config 未生效），请检查 build.yml"
+2026-12-31T18:48:10.1007305Z     exit 1
+2026-12-31T18:48:10.1007514Z   fi
+---- line 8527 ----
+2026-12-31T18:48:35.7644077Z WARNING: Makefile 'package/feeds/small/natflow/Makefile' has a dependency on 'urllogger', which does not exist
+2026-12-31T18:48:35.7854880Z WARNING: Makefile 'package/feeds/small/trojan-plus/Makefile' has a dependency on 'boost-system', which does not exist
+2026-12-31T18:48:38.6370892Z tmp/.config-package.in:145368:error: recursive dependency detected!
+2026-12-31T18:48:38.6372093Z tmp/.config-package.in:145368:	symbol PACKAGE_xz-utils is selected by PACKAGE_mise-runtime
+2026-12-31T18:48:38.6372959Z tmp/.config-package.in:154088:	symbol PACKAGE_mise-runtime is selected by PACKAGE_luci-app-hermes
+---- line 8534 ----
+2026-12-31T18:48:38.6375217Z subsection "Kconfig recursive dependency limitations"
+2026-12-31T18:48:38.6375633Z 
+2026-12-31T18:48:38.6390651Z tmp/.config-package.in:37075:error: recursive dependency detected!
+2026-12-31T18:48:38.6391218Z tmp/.config-package.in:37075:	symbol PACKAGE_php8 is selected by PACKAGE_luci-app-nekobox
+2026-12-31T18:48:38.6391934Z tmp/.config-package.in:71089:	symbol PACKAGE_luci-app-nekobox depends on PHP8_INTL
+---- line 8541 ----
+2026-12-31T18:48:38.6393276Z subsection "Kconfig recursive dependency limitations"
+2026-12-31T18:48:38.6393489Z 
+2026-12-31T18:48:38.6436661Z tmp/.config-package.in:131664:error: recursive dependency detected!
+2026-12-31T18:48:38.6437509Z tmp/.config-package.in:131664:	symbol PACKAGE_strongswan-minimal is selected by PACKAGE_strongswan-mod-openssl
+2026-12-31T18:48:38.6438204Z tmp/.config-package.in:132132:	symbol PACKAGE_strongswan-mod-openssl is selected by PACKAGE_strongswan-minimal
+---- line 8547 ----
+2026-12-31T18:48:38.6439161Z subsection "Kconfig recursive dependency limitations"
+2026-12-31T18:48:38.6439386Z 
+2026-12-31T18:48:38.6580679Z tmp/.config-package.in:121238:error: recursive dependency detected!
+2026-12-31T18:48:38.6581410Z tmp/.config-package.in:121238:	symbol PACKAGE_ua2f is selected by PACKAGE_luci-app-ua2f
+2026-12-31T18:48:38.6582254Z tmp/.config-package.in:73184:	symbol PACKAGE_luci-app-ua2f depends on PACKAGE_ua2f
+---- line 8553 ----
+2026-12-31T18:48:38.6583117Z subsection "Kconfig recursive dependency limitations"
+2026-12-31T18:48:38.6583335Z 
+2026-12-31T18:48:38.6595644Z tmp/.config-package.in:142953:error: recursive dependency detected!
+2026-12-31T18:48:38.6596921Z tmp/.config-package.in:142953:	symbol PACKAGE_tor is selected by PACKAGE_luci-app-torbp
+2026-12-31T18:48:38.6597473Z tmp/.config-package.in:74849:	symbol PACKAGE_luci-app-torbp depends on PACKAGE_tor
+---- line 8559 ----
+2026-12-31T18:48:38.6598365Z subsection "Kconfig recursive dependency limitations"
+2026-12-31T18:48:38.6598694Z 
+2026-12-31T18:48:38.6911755Z tmp/.config-package.in:121360:error: recursive dependency detected!
+2026-12-31T18:48:38.6912458Z tmp/.config-package.in:121360:	symbol PACKAGE_mentohust is selected by PACKAGE_mentohust
+2026-12-31T18:48:38.6912973Z For a resolution refer to Documentation/kbuild/kconfig-language.rst
+---- line 8564 ----
+2026-12-31T18:48:38.6913378Z subsection "Kconfig recursive dependency limitations"
+2026-12-31T18:48:38.6913605Z 
+2026-12-31T18:48:38.6971748Z tmp/.config-package.in:113895:error: recursive dependency detected!
+2026-12-31T18:48:38.6972500Z tmp/.config-package.in:113895:	symbol PACKAGE_minieap is selected by PACKAGE_minieap
+2026-12-31T18:48:38.6972978Z For a resolution refer to Documentation/kbuild/kconfig-language.rst
+---- line 8569 ----
+2026-12-31T18:48:38.6973372Z subsection "Kconfig recursive dependency limitations"
+2026-12-31T18:48:38.6973576Z 
+2026-12-31T18:48:38.7118944Z tmp/.config-package.in:22461:error: recursive dependency detected!
+2026-12-31T18:48:38.7119743Z tmp/.config-package.in:22461:	symbol PACKAGE_kmod-oaf is selected by PACKAGE_kmod-oaf
+2026-12-31T18:48:38.7120220Z For a resolution refer to Documentation/kbuild/kconfig-language.rst
+---- line 9941 ----
+2026-12-31T20:35:42.5823469Z [编译进度] ██████████░░░░░░░░░░  51.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:45:08 | 预计剩余 01:39:44 | 已编译 145/1682 包 | 当前 package/kernel/linux
+2026-12-31T20:35:47.6512988Z  make[2] -C package/utils/util-linux compile
+2026-12-31T20:35:48.1023137Z     ERROR: package/feeds/small/speedtest-web failed to build.
+2026-12-31T20:36:02.6730863Z [编译进度] ██████████░░░░░░░░░░  51.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:45:28 | 预计剩余 01:39:23 | 已编译 146/1682 包 | 当前 package/utils/util-linux
+2026-12-31T20:36:22.7529021Z [编译进度] ██████████░░░░░░░░░░  51.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:45:48 | 预计剩余 01:39:02 | 已编译 146/1682 包 | 当前 package/utils/util-linux
+---- line 9948 ----
+2026-12-31T20:37:22.8444123Z [编译进度] ██████████░░░░░░░░░░  52.2% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:46:48 | 预计剩余 01:37:59 | 已编译 146/1682 包 | 当前 package/utils/util-linux
+2026-12-31T20:37:42.8617181Z [编译进度] ██████████░░░░░░░░░░  52.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:47:08 | 预计剩余 01:37:38 | 已编译 146/1682 包 | 当前 package/utils/util-linux
+2026-12-31T20:37:45.8574111Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+2026-12-31T20:37:45.8575107Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
+2026-12-31T20:37:45.8747228Z ##[error][编译进度] ██████████░░░░░░░░░░  52.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:47:11 | 预计剩余 01:37:35 | 已编译 146/1682 包 | 失败于 package/feeds/small/speedtest-web
+---- line 9949 ----
+2026-12-31T20:37:42.8617181Z [编译进度] ██████████░░░░░░░░░░  52.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:47:08 | 预计剩余 01:37:38 | 已编译 146/1682 包 | 当前 package/utils/util-linux
+2026-12-31T20:37:45.8574111Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+2026-12-31T20:37:45.8575107Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
+2026-12-31T20:37:45.8747228Z ##[error][编译进度] ██████████░░░░░░░░░░  52.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:47:11 | 预计剩余 01:37:35 | 已编译 146/1682 包 | 失败于 package/feeds/small/speedtest-web
+2026-12-31T20:37:45.8762341Z [编译进度] 构建失败：阶段 3/4 软件包与全量 kmods (package/compile) 退出码 2，总耗时 01:47:11
