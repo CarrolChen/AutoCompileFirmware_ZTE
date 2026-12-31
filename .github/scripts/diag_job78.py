@@ -1,4 +1,4 @@
-import re, sys
+import re
 p='/tmp/job.log'
 raw=open(p,'rb').read().decode('utf-8','ignore')
 raw=re.sub(r'\x1b\[[0-9;]*[A-Za-z]','',raw)
@@ -17,4 +17,4 @@ with open('diag/run78_job_err.txt','w') as f:
 with open('diag/run78_job_status.txt','w') as f:
     f.write(f'bytes={len(raw)} lines={len(lines)} matches={len(idx)}\n')
     f.write('LAST_MATCHES\n')
-    f.write('\n'.join(l[-600:] for l in lines[idx[-15:]]) if idx else 'none')
+    f.write('\n'.join(lines[i][-600:] for i in idx[-15:]) if idx else 'none')
