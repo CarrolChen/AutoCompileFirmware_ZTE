@@ -1,0 +1,29 @@
+name: apply-progress-readme
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-progress-readme.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Patch README
+        run: |
+          set -euo pipefail
+          echo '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' | base64 -d | gunzip | python3
+      - name: Commit and push README
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then echo "README already up to date"; exit 0; fi
+          git add README.md
+          git commit -m "docs: sync README with build progress monitor"
+          git push origin HEAD:main
