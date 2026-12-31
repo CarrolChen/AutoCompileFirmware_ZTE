@@ -423,7 +423,7 @@ jobs:
           path: zwrt/dl
           key: ${{ steps.dlcache.outputs.cache-primary-key }}
       - name: Show failed package build logs
-        if: steps.build.outcome == 'failure'
+        if: failure()
         run: |
           set +e
           echo "===== failed package logs ====="
