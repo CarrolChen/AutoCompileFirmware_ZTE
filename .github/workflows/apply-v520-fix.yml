@@ -10,28 +10,39 @@ jobs:
   push:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
-      - name: Download and apply Run 80 docs/config updates
+      - name: Apply Run 80 docs updates
         run: |
           set -euo pipefail
-          mkdir -p /tmp/fwfix
-          dl() { curl -fsSL --connect-timeout 15 --max-time 120 --retry 3 "$1" -o "$2" || { echo "::error::download failed: $1"; exit 1; }; }
-          dl 'https://paste.c-net.org/EnforcerFrazzled' /tmp/fwfix/README.md
-          dl 'https://paste.c-net.org/PolicyWinthrop' /tmp/fwfix/my_shared.config
-          wc -c /tmp/fwfix/*
-          echo '51e5cd3823778787d621d1647965b0248b5fc9a5e57c10fbd34b676298d6b040  /tmp/fwfix/README.md' | sha256sum -c -
-          echo 'e6099afecd17522799678507c4bb08a86064d060499392af495028240c363552  /tmp/fwfix/my_shared.config' | sha256sum -c -
-          grep -q 'Run 80' /tmp/fwfix/README.md
-          grep -q 'Run 80' /tmp/fwfix/my_shared.config
-          grep -q 'luci-app-shortcutmenu' /tmp/fwfix/README.md
-          grep -q 'luci-app-shortcutmenu' /tmp/fwfix/my_shared.config
-          cp /tmp/fwfix/README.md README.md
-          cp /tmp/fwfix/my_shared.config configs/my_shared.config
-          git diff --stat
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('README.md'); s=p.read_text(encoding='utf-8')
+          anchor='│   ├── batman-adv/\n│   │   └── Makefile           # 覆盖 feeds/routing/batman-adv 包定义：Linux 7.3 Kbuild 已不再读取 EXTRA_CFLAGS，改用 KCFLAGS 传递 PKG_EXTRA_CFLAGS（CONFIG_BATMAN_ADV_* 宏）\n'
+          add='│   ├── luci-app-shortcutmenu/\n│   │   └── Makefile           # 覆盖 feeds/small/luci-app-shortcutmenu 包定义：apk 要求版本号以数字开头，PKG_VERSION 由 v0.0.5 改为 0.0.5\n'
+          assert anchor in s and add not in s
+          s=s.replace(anchor,anchor+add,1)
+          old='xtables-addons / batman-adv) |'; assert old in s
+          s=s.replace(old,'xtables-addons / batman-adv / luci-app-shortcutmenu) |',1)
+          old='上述十三项均非 Wi-Fi 包'; assert old in s
+          s=s.replace(old,'V0.0.0.1（Run 80）起同一 overlay 同时把 `patches/luci-app-shortcutmenu/Makefile` 覆盖到 `feeds/small/luci-app-shortcutmenu/Makefile`，将 `PKG_VERSION:=v0.0.5` 改为 `PKG_VERSION:=0.0.5`，修复 apk 报 `package version is invalid`；上述十四项均非 Wi-Fi 包',1)
+          old='2026-12-31 修复 Run 79（`52934494879`）'; assert old in s
+          ins='2026-12-31 修复 Run 80（`52958452907`）第 2 阶段 `luci-app-shortcutmenu` apk 打包失败：`ERROR: info field version has invalid value: package version is invalid`（产物 `luci-app-shortcutmenu-v0.0.5-r1.apk`）；根因是 small feed 包 Makefile 的 `PKG_VERSION:=v0.0.5` 带前导 v，apk 版本号必须以数字开头。新增 `patches/luci-app-shortcutmenu/Makefile` 改为 `0.0.5`，由 `patches/open-app-filter/overlay.mk` 在 `make defconfig` 元数据解析阶段覆盖安装；跨 feeds 预检确认其他已启用包无此问题；全量 kmod 与无线白名单保持不变。 '
+          s=s.replace(old,ins+old,1)
+          old='| 第 3 阶段完全没有启动 |'; assert old in s
+          row='| 第 2 阶段 `luci-app-shortcutmenu` 报 `ERROR: info field version has invalid value: package version is invalid` | 原因：small feed 包的 `PKG_VERSION:=v0.0.5` 前导 v 不符合 apk 版本规则。处理：V0.0.0.1（Run 80）的 overlay 会用 `patches/luci-app-shortcutmenu/Makefile` 覆盖，将 `PKG_VERSION` 改为 `0.0.5`；若仍报错，检查覆盖是否生效 |\n'
+          s=s.replace(old,row+old,1); p.write_text(s,encoding='utf-8')
+          p=Path('configs/my_shared.config'); s=p.read_text(encoding='utf-8')
+          old='# V0.0.0.1 修复（2026-12-31，Run 79）：'; assert old in s
+          ins='# V0.0.0.1 修复（2026-12-31，Run 80）：第 2 阶段 small feed 的 luci-app-shortcutmenu 在 apk 打包时报 package version is invalid；根因是该包 Makefile 的 PKG_VERSION:=v0.0.5 带前导 v，apk 要求版本号以数字开头。新增 patches/luci-app-shortcutmenu/Makefile 改为 0.0.5，由 patches/open-app-filter/overlay.mk 在 make defconfig 元数据解析阶段覆盖 feeds/small/luci-app-shortcutmenu/Makefile；本配置文件无需改动无线白名单或全量 kmod 选项。\n'
+          s=s.replace(old,ins+old,1); p.write_text(s,encoding='utf-8')
+          PY
+          grep -q 'Run 80' README.md
+          grep -q 'luci-app-shortcutmenu' README.md
+          grep -q 'Run 80' configs/my_shared.config
+          grep -q 'shortcutmenu' configs/my_shared.config
           git config user.name 'CarrolChen'
           git config user.email '54614118+CarrolChen@users.noreply.github.com'
           git add README.md configs/my_shared.config
