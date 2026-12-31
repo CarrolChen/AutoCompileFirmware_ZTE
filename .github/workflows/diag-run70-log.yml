@@ -19,15 +19,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p diag
-          gh run view 52847166736 -R CarrolChen/AutoCompileFirmware_ZTE --json jobs > /tmp/jobs.json 2>/tmp/jobs_err.txt || true
-          gh run view 52847166736 -R CarrolChen/AutoCompileFirmware_ZTE --log-failed > /tmp/failed.log 2>/tmp/gh_err.txt || true
-          echo "log_bytes=$(wc -c < /tmp/failed.log)" > diag/run76_status.txt
-          echo "jobs_bytes=$(wc -c < /tmp/jobs.json)" >> diag/run76_status.txt
-          echo "gh_err:" >> diag/run76_status.txt
-          head -c 2000 /tmp/gh_err.txt >> diag/run76_status.txt || true
+          gh run view 52907135454 -R CarrolChen/AutoCompileFirmware_ZTE --json jobs > /tmp/jobs.json 2>/tmp/jobs_err.txt || true
+          gh run view 52907135454 -R CarrolChen/AutoCompileFirmware_ZTE --log-failed > /tmp/failed.log 2>/tmp/gh_err.txt || true
+          echo "log_bytes=$(wc -c < /tmp/failed.log)" > diag/run78_status.txt
+          echo "jobs_bytes=$(wc -c < /tmp/jobs.json)" >> diag/run78_status.txt
+          echo "gh_err:" >> diag/run78_status.txt
+          head -c 2000 /tmp/gh_err.txt >> diag/run78_status.txt || true
+          echo "jobs_err:" >> diag/run78_status.txt
+          head -c 2000 /tmp/jobs_err.txt >> diag/run78_status.txt || true
           python3 .github/scripts/diag_extract.py
           git config user.name diag-bot
           git config user.email diag-bot@users.noreply.github.com
-          git add diag/run76_status.txt diag/run76_jobs.txt diag/run76_err.txt diag/run76_tail.txt
-          git commit -m 'diag: Run 76 compact logs' || true
+          git add diag/run78_status.txt diag/run78_jobs.txt diag/run78_err.txt diag/run78_tail.txt
+          git commit -m 'diag: Run 78 compact logs' || true
           git push origin HEAD:diag/run70-log || true
