@@ -1,0 +1,41 @@
+name: ops-cancel-and-trigger
+on:
+  push:
+    paths:
+      - '.github/workflows/ops-cancel-and-trigger.yml'
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  restart:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cancel active Sync runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO=CarrolChen/AutoCompileFirmware_ZTE
+          for wf in sync.yml build.yml; do
+            ids=$(gh run list -R "$REPO" -w "$wf" --limit 50 --json databaseId,status --jq '.[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending" or .status=="requested") | .databaseId' || true)
+            for id in $ids; do
+              echo "cancelling $wf run $id"
+              gh run cancel "$id" -R "$REPO" || true
+            done
+          done
+          for i in $(seq 1 60); do
+            left=$(gh run list -R "$REPO" -w sync.yml --limit 50 --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending" or .status=="requested")] | length')
+            echo "remaining active sync runs: $left"
+            [ "$left" = "0" ] && break
+            sleep 5
+          done
+      - name: Dispatch Sync ZWRT Source on main (force_build=true)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO=CarrolChen/AutoCompileFirmware_ZTE
+          gh workflow run sync.yml -R "$REPO" --ref main -f force_build=true
+          sleep 10
+          gh run list -R "$REPO" -w sync.yml --limit 3 --json databaseId,runNumber,status,conclusion,headSha,url,createdAt
