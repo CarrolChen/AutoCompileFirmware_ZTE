@@ -30,3 +30,10 @@ ifeq ($(wildcard $(QUECTEL_QMI_WWAN_PATCH_011)),)
 $(error 缺少 quectel-qmi-wwan 兼容补丁 $(QUECTEL_QMI_WWAN_PATCH_011))
 endif
 $(shell if [ -d "$(TOPDIR)/feeds/packages/kernel/quectel-qmi-wwan" ]; then mkdir -p "$(QUECTEL_QMI_WWAN_PATCH_DIR)" && install -m 0644 "$(QUECTEL_QMI_WWAN_PATCH_011)" "$(QUECTEL_QMI_WWAN_PATCH_DIR)/011-fix-build-for-kernel-6.12.patch"; fi)
+V4L2LOOPBACK_PATCH_REPO := $(TOPDIR)/../patches/v4l2loopback
+V4L2LOOPBACK_PATCH_001 := $(V4L2LOOPBACK_PATCH_REPO)/001-kernel-6.18-v4l2-fh-api.patch
+V4L2LOOPBACK_PATCH_DIR := $(TOPDIR)/feeds/packages/kernel/v4l2loopback/patches
+ifeq ($(wildcard $(V4L2LOOPBACK_PATCH_001)),)
+$(error 缺少 v4l2loopback 兼容补丁 $(V4L2LOOPBACK_PATCH_001))
+endif
+$(shell if [ -d "$(TOPDIR)/feeds/packages/kernel/v4l2loopback" ]; then mkdir -p "$(V4L2LOOPBACK_PATCH_DIR)" && install -m 0644 "$(V4L2LOOPBACK_PATCH_001)" "$(V4L2LOOPBACK_PATCH_DIR)/001-kernel-6.18-v4l2-fh-api.patch"; fi)

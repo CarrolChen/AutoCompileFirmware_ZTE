@@ -11,7 +11,7 @@
 
 include $(TOPDIR)/rules.mk
 
-# V0.0.0.1 (reset): install open-app-filter, ovpn-dco and quectel-qmi-wwan Linux 7.3 compatibility overlays before package builds.
+# V0.0.0.1 (reset): install open-app-filter, ovpn-dco, quectel-qmi-wwan and v4l2loopback Linux 7.3 compatibility overlays before package builds.
 include $(TOPDIR)/../patches/open-app-filter/overlay.mk
 
 PKG_NAME:=speedtestcli
