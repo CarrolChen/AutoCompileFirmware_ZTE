@@ -1,120 +1,120 @@
-2026-12-31T15:29:39.5755331Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/targets/zte/zx279133/packages /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo
-2026-12-31T15:29:39.5775498Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/etc/uci-defaults
-2026-12-31T15:29:39.5797641Z echo "uci set luci.languages.zh_cn='简体中文 (Simplified Chinese)'; uci commit luci" > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/etc/uci-defaults/luci-i18n-ota-zh-cn
-2026-12-31T15:29:39.5810712Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/usr/lib/lua/luci/i18n
-2026-12-31T15:29:39.5837383Z po2lmo /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/small/luci-app-ota/po/zh_Hans/ota.po /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/usr/lib/lua/luci/i18n/ota.zh-cn.lmo;
-2026-12-31T15:29:39.5862366Z find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn -name 'CVS' -o -name '.svn' -o -name '.#*' -o -name '*~'| xargs -r rm -rf
-arch64-openwrt-linux-musl-nm" STRIP="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/sstrip -z" STRIP_KMOD="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/scripts/strip-kmod.sh" PATCHELF="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/patchelf" /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/scripts/rstrip.sh /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn
-2026-12-31T15:29:39.6178950Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/small
-2026-12-31T15:29:39.6200363Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/apk-all/luci-i18n-ota-zh-cn/
-2026-12-31T15:29:39.6220313Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/lib/apk/packages/
-2026-12-31T15:29:39.6240673Z (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/apk-all/luci-i18n-ota-zh-cn; )
-n-ota-zh-cn"'; echo "add_group_and_user"; echo "default_postinst"; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/apk-all/luci-i18n-ota-zh-cn/postinst-pkg ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/apk-all/luci-i18n-ota-zh-cn/postinst-pkg"; ) > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/apk-all/luci-i18n-ota-zh-cn/post-install;
-15:29:39.6274563Z ( echo "#!/bin/sh"; echo 'export PKG_UPGRADE=1'; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/apk-all/luci-i18n-ota-zh-cn/post-install ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/apk-all/luci-i18n-ota-zh-cn/post-install"; ) > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/apk-all/luci-i18n-ota-zh-cn/post-upgrade;
-}"'; echo 'export pkgname="luci-i18n-ota-zh-cn"'; echo "default_prerm"; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/apk-all/luci-i18n-ota-zh-cn/prerm-pkg ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/apk-all/luci-i18n-ota-zh-cn/prerm-pkg"; ) > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/apk-all/luci-i18n-ota-zh-cn/pre-deinstall;
-2026-12-31T15:29:39.6314745Z [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/apk-all/luci-i18n-ota-zh-cn/postrm ] || sed -zi 's/^\s*#!/#!/' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/apk-all/luci-i18n-ota-zh-cn/postrm";
-2026-12-31T15:29:39.6326884Z if [ -n "" ]; then echo  > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/lib/apk/packages/luci-i18n-ota-zh-cn.rusers; fi;
-2026-12-31T15:29:39.6339350Z if [ -n "" ]; then echo  > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/lib/apk/packages/luci-i18n-ota-zh-cn.alternatives; fi;
-home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn && find . -type f,l -printf "/%P\n" | sort > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/luci-i18n-ota-zh-cn.list && mv /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/luci-i18n-ota-zh-cn.list /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/lib/apk/packages/luci-i18n-ota-zh-cn.list)
-2026-12-31T15:29:39.6389695Z # Move conffiles to IDIR and build conffiles_static with csums
--aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/$file ] || continue; csum=$(/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/mkhash sha256 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/$file); echo $file $csum >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/lib/apk/packages/luci-i18n-ota-zh-cn.conffiles_static; done; fi
-2026-12-31T15:29:39.6415620Z # Some package (base-files) manually append stuff to conffiles
-2026-12-31T15:29:39.6428247Z # Append stuff from it and delete the CONTROL directory since everything else should be migrated
-st/bin/mkhash sha256 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/$file); echo $file $csum >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/lib/apk/packages/luci-i18n-ota-zh-cn.conffiles_static; done; rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/CONTROL/conffiles; fi
-k/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/CONTROL 2>/dev/null)" ]; then rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/CONTROL; else echo "CONTROL directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn/CONTROL is not empty! This is not right and should be checked!" >&2; exit 1; fi
-ta/apk-all/luci-i18n-ota-zh-cn/post-upgrade" --script "pre-deinstall:/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/apk-all/luci-i18n-ota-zh-cn/pre-deinstall" --info "depends:libc luci-app-ota" --files "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/ipkg-all/luci-i18n-ota-zh-cn" --output "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/small/luci-i18n-ota-zh-cn-26.365.42218~6ae5797.apk"
-2026-12-31T15:29:39.6690859Z echo "luci-app-ota" >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-app-ota.default.install
-2026-12-31T15:29:39.6712702Z rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/.pkgdir/luci-i18n-ota-zh-cn.installed /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/.pkgdir/luci-i18n-ota-zh-cn
-2026-12-31T15:29:39.6736852Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/.pkgdir/luci-i18n-ota-zh-cn
-2026-12-31T15:29:39.6757094Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/.pkgdir/luci-i18n-ota-zh-cn/etc/uci-defaults
-2026-12-31T15:29:39.6778864Z echo "uci set luci.languages.zh_cn='简体中文 (Simplified Chinese)'; uci commit luci" > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/.pkgdir/luci-i18n-ota-zh-cn/etc/uci-defaults/luci-i18n-ota-zh-cn
-2026-12-31T15:29:39.6791534Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/.pkgdir/luci-i18n-ota-zh-cn/usr/lib/lua/luci/i18n
-2026-12-31T15:29:39.6813668Z po2lmo /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/small/luci-app-ota/po/zh_Hans/ota.po /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/.pkgdir/luci-i18n-ota-zh-cn/usr/lib/lua/luci/i18n/ota.zh-cn.lmo;
-2026-12-31T15:29:39.6834031Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/.pkgdir/luci-i18n-ota-zh-cn.installed
-2026-12-31T15:29:39.6851764Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/stamp
-2026-12-31T15:29:39.6879866Z SHELL= flock /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/.root-copy.flock -c 'cp -fpR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-ota/.pkgdir/luci-i18n-ota-zh-cn/. /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/'
-2026-12-31T15:29:39.6913871Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/stamp/.luci-i18n-ota-zh-cn_installed
-2026-12-31T15:29:39.6931724Z echo "luci-i18n-ota-zh-cn" >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-app-ota.default.install
-2026-12-31T15:29:39.6951774Z make[2]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/small/luci-app-ota'
-2026-12-31T15:29:39.6960121Z time: package/feeds/small/luci-app-ota/compile#0.18#0.30#0.44
-2026-12-31T15:29:39.7336558Z make[2]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/small/luci-app-shortcutmenu'
-2026-12-31T15:29:39.8210528Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.prepared_82d7790bc4b730879a55d1570d1f47b9_6664517399ebbbc92a37c5bb081b5c53_check
-2026-12-31T15:29:39.8229206Z for d in luasrc ucode htdocs root src; do if [ -d ./$d ]; then mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/$d; cp -fpR ./$d/* /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/$d/; fi; done
-2026-12-31T15:29:39.8709694Z true
-2026-12-31T15:29:39.8724666Z find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu -mindepth 1 -type f -not -name '.*' -not -name 'version.date' -printf '%T@\n' 2>/dev/null | cut -d. -f1 | sort -n | tail -n1 > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/version.date
-2026-12-31T15:29:39.8754564Z [ ! -d ./src/ ] || cp -fpR ./src/. /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu
-2026-12-31T15:29:39.8781214Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.prepared_82d7790bc4b730879a55d1570d1f47b9_6664517399ebbbc92a37c5bb081b5c53
-2026-12-31T15:29:39.8798855Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.configured_*
-2026-12-31T15:29:39.8826988Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/stamp/.luci-app-shortcutmenu_installed
-2026-12-31T15:29:39.8860764Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.configured_811dc2f0ccfbe4b68a068320f8578dbe
-2026-12-31T15:29:39.8878600Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.built
-2026-12-31T15:29:39.8905583Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.built_check
-2026-12-31T15:29:39.8923515Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.built
-2026-12-31T15:29:39.8942059Z rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.pkgdir/luci-app-shortcutmenu.installed /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.pkgdir/luci-app-shortcutmenu
-2026-12-31T15:29:39.8967079Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.pkgdir/luci-app-shortcutmenu
-2026-12-31T15:29:39.8987825Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.pkgdir/luci-app-shortcutmenu/usr/lib/lua/luci
-2026-12-31T15:29:39.9010112Z cp -pR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/luasrc/* /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.pkgdir/luci-app-shortcutmenu/usr/lib/lua/luci/
-2026-12-31T15:29:39.9032708Z find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.pkgdir/luci-app-shortcutmenu/usr/lib/lua/luci/ -type f -name '*.luadoc' | xargs -r rm
-2026-12-31T15:29:39.9054831Z true
--e 's/<%# *\([^ ]*\)PKG_VERSION *%>/\1v0.0.5/g' -e 's/"\(<%= *\(media\|resource\) *%>[^"]*\.\(js\|css\)\)"/"\1?v=v0.0.5"/g' "$src"; done; find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.pkgdir/luci-app-shortcutmenu/usr/lib/lua/luci/ -type f -name '*.ut' | while read src; do /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/sed -i -e 's/{# *\([^ ]*\)PKG_VERSION *#}/\1v0.0.5/g' -e 's/"\({{ *\(media\|resource\) *}}[^"]*\.\(js\|css\)\)"/"\1?v=v0.0.5"/g' "$src"; done
-2026-12-31T15:29:39.9100674Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.pkgdir/luci-app-shortcutmenu/
-2026-12-31T15:29:39.9122034Z cp -pR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/root/* /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.pkgdir/luci-app-shortcutmenu/
-2026-12-31T15:29:39.9146395Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.pkgdir/luci-app-shortcutmenu.installed
-2026-12-31T15:29:39.9164326Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/stamp
-2026-12-31T15:29:39.9193954Z SHELL= flock /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/.root-copy.flock -c 'cp -fpR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/.pkgdir/luci-app-shortcutmenu/. /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/'
-2026-12-31T15:29:39.9229361Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/stamp/.luci-app-shortcutmenu_installed
-2026-12-31T15:29:39.9262808Z rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu
-2026-12-31T15:29:39.9361034Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/targets/zte/zx279133/packages /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo
-2026-12-31T15:29:39.9381440Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/usr/lib/lua/luci
-2026-12-31T15:29:39.9404119Z cp -pR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/luasrc/* /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/usr/lib/lua/luci/
-2026-12-31T15:29:39.9426669Z find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/usr/lib/lua/luci/ -type f -name '*.luadoc' | xargs -r rm
-2026-12-31T15:29:39.9454918Z true
-e 's/<%# *\([^ ]*\)PKG_VERSION *%>/\1v0.0.5/g' -e 's/"\(<%= *\(media\|resource\) *%>[^"]*\.\(js\|css\)\)"/"\1?v=v0.0.5"/g' "$src"; done; find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/usr/lib/lua/luci/ -type f -name '*.ut' | while read src; do /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/sed -i -e 's/{# *\([^ ]*\)PKG_VERSION *#}/\1v0.0.5/g' -e 's/"\({{ *\(media\|resource\) *}}[^"]*\.\(js\|css\)\)"/"\1?v=v0.0.5"/g' "$src"; done
-2026-12-31T15:29:39.9504847Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/
-2026-12-31T15:29:39.9526125Z cp -pR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/root/* /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/
-2026-12-31T15:29:39.9550077Z find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu -name 'CVS' -o -name '.svn' -o -name '.#*' -o -name '*~'| xargs -r rm -rf
-wrt-linux-musl-nm" STRIP="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/sstrip -z" STRIP_KMOD="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/scripts/strip-kmod.sh" PATCHELF="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/patchelf" /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/scripts/rstrip.sh /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu
-2026-12-31T15:29:40.0004102Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/small
-2026-12-31T15:29:40.0025750Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/apk-all/luci-app-shortcutmenu/
-2026-12-31T15:29:40.0047537Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/lib/apk/packages/
-2026-12-31T15:29:40.0068253Z (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/apk-all/luci-app-shortcutmenu; echo "$V_Package_luci_app_shortcutmenu_postinst" > postinst-pkg; chmod 0755 postinst-pkg;)
-d_user"; echo "default_postinst"; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/apk-all/luci-app-shortcutmenu/postinst-pkg ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/apk-all/luci-app-shortcutmenu/postinst-pkg"; ) > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/apk-all/luci-app-shortcutmenu/post-install;
-sh"; echo 'export PKG_UPGRADE=1'; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/apk-all/luci-app-shortcutmenu/post-install ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/apk-all/luci-app-shortcutmenu/post-install"; ) > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/apk-all/luci-app-shortcutmenu/post-upgrade;
--shortcutmenu"'; echo "default_prerm"; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/apk-all/luci-app-shortcutmenu/prerm-pkg ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/apk-all/luci-app-shortcutmenu/prerm-pkg"; ) > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/apk-all/luci-app-shortcutmenu/pre-deinstall;
-2026-12-31T15:29:40.0157225Z [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/apk-all/luci-app-shortcutmenu/postrm ] || sed -zi 's/^\s*#!/#!/' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/apk-all/luci-app-shortcutmenu/postrm";
-2026-12-31T15:29:40.0169277Z if [ -n "" ]; then echo  > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/lib/apk/packages/luci-app-shortcutmenu.rusers; fi;
-2026-12-31T15:29:40.0182359Z if [ -n "" ]; then echo  > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/lib/apk/packages/luci-app-shortcutmenu.alternatives; fi;
-Firmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu && find . -type f,l -printf "/%P\n" | sort > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/luci-app-shortcutmenu.list && mv /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/luci-app-shortcutmenu.list /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/lib/apk/packages/luci-app-shortcutmenu.list)
-2026-12-31T15:29:40.0233883Z # Move conffiles to IDIR and build conffiles_static with csums
-hortcutmenu/ipkg-all/luci-app-shortcutmenu/$file ] || continue; csum=$(/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/mkhash sha256 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/$file); echo $file $csum >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/lib/apk/packages/luci-app-shortcutmenu.conffiles_static; done; fi
-2026-12-31T15:29:40.0260618Z # Some package (base-files) manually append stuff to conffiles
-2026-12-31T15:29:40.0273198Z # Append stuff from it and delete the CONTROL directory since everything else should be migrated
-ork/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/$file); echo $file $csum >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/lib/apk/packages/luci-app-shortcutmenu.conffiles_static; done; rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/CONTROL/conffiles; fi
-pileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/CONTROL 2>/dev/null)" ]; then rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/CONTROL; else echo "CONTROL directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu/CONTROL is not empty! This is not right and should be checked!" >&2; exit 1; fi
--shortcutmenu/post-upgrade" --script "pre-deinstall:/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/apk-all/luci-app-shortcutmenu/pre-deinstall" --info "depends:libc luci-lua-runtime" --files "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-shortcutmenu/ipkg-all/luci-app-shortcutmenu" --output "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/small/luci-app-shortcutmenu-v0.0.5-r1.apk"
-2026-12-31T15:29:40.0433242Z ERROR: info field 'version' has invalid value: package version is invalid
-2026-12-31T15:29:40.0433874Z ERROR: failed to create package: package version is invalid
-2026-12-31T15:29:40.0438836Z make[2]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/luci/luci.mk:382: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/small/luci-app-shortcutmenu-v0.0.5-r1.apk] Error 99
-2026-12-31T15:29:40.0440368Z make[2]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/small/luci-app-shortcutmenu'
-2026-12-31T15:29:40.0446841Z time: package/feeds/small/luci-app-shortcutmenu/compile#0.14#0.19#0.34
-2026-12-31T15:29:40.0454229Z     ERROR: package/feeds/small/luci-app-shortcutmenu failed to build.
-2026-12-31T15:29:40.0456980Z make[1]: *** [package/Makefile:190: package/feeds/small/luci-app-shortcutmenu/compile] Error 1
-2026-12-31T15:29:40.0466765Z make[1]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt'
-2026-12-31T15:29:40.0512633Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 2
-2026-12-31T15:29:40.0542597Z ##[error]Process completed with exit code 2.
-2026-12-31T15:29:40.0891221Z Post job cleanup.
-2026-12-31T15:29:40.1634437Z [command]/usr/bin/git version
-2026-12-31T15:29:40.1672879Z git version 2.56.1
-2026-12-31T15:29:40.1707472Z Temporarily overriding HOME='/home/runner/work/_temp/e5d0667b-0258-45e4-b65e-d3da1583881b' before making global git config changes
-2026-12-31T15:29:40.1708829Z Adding repository directory to the temporary git global config as a safe directory
-2026-12-31T15:29:40.1712838Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
-2026-12-31T15:29:40.1754157Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-2026-12-31T15:29:40.1788726Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-2026-12-31T15:29:40.2082682Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-2026-12-31T15:29:40.2120734Z http.https://github.com/.extraheader
-2026-12-31T15:29:40.2126340Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-2026-12-31T15:29:40.2184795Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-2026-12-31T15:29:40.2394217Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-2026-12-31T15:29:40.2432711Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-2026-12-31T15:29:40.2816043Z Cleaning up orphan processes
-2026-12-31T15:29:40.3976212Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-12-31T18:04:44.3525945Z  make[2] -C feeds/packages/utils/zoneinfo compile
+2026-12-31T18:04:45.2522967Z  make[2] -C feeds/small/luci-app-alpha-config compile
+2026-12-31T18:04:45.7238880Z  make[2] -C feeds/small/speedtestcli compile
+2026-12-31T18:04:46.5579418Z  make[2] -C feeds/small/luci-app-wan-mac compile
+2026-12-31T18:04:47.2438122Z  make[2] -C feeds/small/luci-theme-alpha compile
+2026-12-31T18:04:49.6571239Z  make[2] -C package/firmware/zte compile
+2026-12-31T18:04:50.8769882Z  make[2] -C package/fxfall/zmesh-agent/zmesh-agent compile
+2026-12-31T18:04:51.1428410Z  make[2] -C package/network/utils/tcpdump compile
+2026-12-31T18:04:57.3153185Z  make[2] -C package/network/services/dropbear compile
+2026-12-31T18:05:01.7668817Z  make[2] -C package/network/utils/wwan compile
+2026-12-31T18:05:05.7906062Z  make[2] -C package/zte/zte-iptv-msd compile
+2026-12-31T18:05:07.9608140Z  make[2] -C package/zte/zte-iptv-omcproxy compile
+2026-12-31T18:05:09.1958369Z  make[2] -C package/libs/libnl-tiny compile
+2026-12-31T18:05:11.8408781Z  make[2] -C package/libs/libjson-c compile
+2026-12-31T18:05:18.2088493Z  make[2] -C package/utils/lua compile
+2026-12-31T18:05:33.3213779Z  make[2] -C package/libs/libmd compile
+2026-12-31T18:05:37.5884750Z  make[2] -C package/libs/zlib compile
+2026-12-31T18:05:42.3528435Z  make[2] -C package/firmware/linux-firmware compile
+2026-12-31T18:05:44.8378292Z  make[2] -C package/libs/ncurses compile
+2026-12-31T18:06:05.0946582Z  make[2] -C package/libs/pcre2 compile
+2026-12-31T18:06:07.3308696Z  make[2] -C package/libs/libnftnl compile
+2026-12-31T18:06:27.4828293Z  make[2] -C package/libs/openssl compile
+2026-12-31T18:06:53.8918360Z  make[2] -C feeds/luci/libs/luci-lib-ip compile
+2026-12-31T18:06:55.2523413Z  make[2] -C feeds/luci/libs/luci-lib-jsonc compile
+2026-12-31T18:06:56.1328900Z  make[2] -C feeds/luci/libs/luci-lib-nixio compile
+2026-12-31T18:06:59.6206610Z  make[2] -C package/libs/libxml2 compile
+2026-12-31T18:07:17.6605307Z  make[2] -C feeds/packages/utils/jq compile
+2026-12-31T18:07:29.8384501Z  make[2] -C feeds/packages/utils/acl compile
+2026-12-31T18:07:31.9344550Z  make[2] -C feeds/packages/lang/golang/golang1.27 host-compile
+2026-12-31T18:07:57.9118301Z  make[2] -C package/libs/elfutils compile
+2026-12-31T18:08:00.0678365Z  make[2] -C feeds/packages/libs/libgcrypt compile
+2026-12-31T18:10:48.4871472Z  make[2] -C package/network/utils/iw compile
+2026-12-31T18:11:02.0018158Z  make[2] -C feeds/packages/lang/golang/golang host-compile
+2026-12-31T18:11:05.4428304Z  make[2] -C package/libs/nettle compile
+2026-12-31T18:11:33.5058088Z  make[2] -C feeds/packages/utils/runc compile
+2026-12-31T18:12:09.1994714Z  make[2] -C feeds/packages/net/frp compile
+2026-12-31T18:12:11.2338273Z  make[2] -C feeds/packages/libs/file compile
+2026-12-31T18:12:28.2328406Z  make[2] -C feeds/packages/utils/kmod compile
+2026-12-31T18:12:48.5398346Z  make[2] -C feeds/packages/utils/dbus compile
+2026-12-31T18:12:58.8786734Z  make[2] -C feeds/packages/libs/glib2 compile
+2026-12-31T18:13:07.5125637Z  make[2] -C feeds/packages/lang/python/python-flit-core host-compile
+2026-12-31T18:13:08.4998307Z  make[2] -C feeds/packages/libs/sqlite3 compile
+2026-12-31T18:13:14.2085598Z  make[2] -C feeds/packages/net/rpcbind compile
+2026-12-31T18:13:22.8919705Z  make[2] -C feeds/luci/applications/luci-app-rtp2httpd compile
+2026-12-31T18:13:24.3865203Z  make[2] -C feeds/packages/libs/rpcsvc-proto host-compile
+2026-12-31T18:13:48.4597271Z  make[2] -C feeds/packages/libs/avahi compile
+2026-12-31T18:14:21.8968341Z  make[2] -C feeds/packages/utils/rrdtool1 compile
+2026-12-31T18:14:52.7778368Z  make[2] -C feeds/packages/net/xray-core compile
+2026-12-31T18:15:07.6864548Z  make[2] -C feeds/packages/libs/avahi compile
+2026-12-31T18:15:14.9598228Z  make[2] -C feeds/packages/libs/avahi compile
+2026-12-31T18:15:22.2648582Z  make[2] -C feeds/luci/applications/luci-app-vlmcsd compile
+2026-12-31T18:15:24.2557554Z  make[2] -C feeds/packages/net/cdnspeedtest compile
+2026-12-31T18:15:24.3618663Z  make[2] -C feeds/packages/net/httping compile
+2026-12-31T18:15:31.6598291Z  make[2] -C feeds/packages/net/iperf3 compile
+2026-12-31T18:15:37.4409176Z  make[2] -C feeds/packages/lang/lua/lua-bit32 compile
+2026-12-31T18:15:39.5425511Z  make[2] -C feeds/packages/admin/netatop compile
+2026-12-31T18:15:40.1049490Z  make[2] -C feeds/packages/net/nps compile
+2026-12-31T18:15:51.8638320Z  make[2] -C feeds/packages/net/openssh compile
+2026-12-31T18:16:06.3102095Z  make[2] -C package/libs/libunwind compile
+2026-12-31T18:16:09.8358976Z  make[2] -C feeds/routing/batctl compile
+2026-12-31T18:16:17.3584677Z  make[2] -C feeds/small/UnblockNeteaseMusic-Go compile
+2026-12-31T18:16:17.3677318Z DEPRECATION NOTICE: The use of AUTORELEASE has been deprecated. Fix your Makefile.
+2026-12-31T18:16:17.4004035Z  make[2] -C feeds/small/speedtest-web compile
+2026-12-31T18:16:27.5969774Z     ERROR: package/feeds/small/speedtest-web failed to build.
+2026-12-31T18:17:20.6541456Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+2026-12-31T18:17:20.6542402Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
+2026-12-31T18:17:20.6579575Z ##[error]Process completed with exit code 2.
+2026-12-31T18:17:20.6707591Z ##[group]Run actions/cache/save@v4
+2026-12-31T18:17:20.6707877Z with:
+2026-12-31T18:17:20.6708050Z   path: zwrt/.ccache
+2026-12-31T18:17:20.6708452Z   key: zwrt-ccache-v6-shared-9ed68e8-2184f81a7672ecc06a4d64e8efae1a44923898bbf3a09e5c34e3c2f1daead937
+2026-12-31T18:17:20.6708886Z   enableCrossOsArchive: false
+2026-12-31T18:17:20.6709090Z env:
+2026-12-31T18:17:20.6709257Z   CCACHE_COMPILERCHECK: content
+2026-12-31T18:17:20.6709518Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2026-12-31T18:17:20.6709766Z   CCACHE_MAXSIZE: 4G
+2026-12-31T18:17:20.6709941Z ##[endgroup]
+2026-12-31T18:17:20.7705393Z (node:1372193) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T18:17:20.7706080Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T18:17:20.7845466Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T18:17:36.6244585Z (node:1372193) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T18:17:37.6125504Z Sent 134217728 of 401007692 (33.5%), 128.0 MBs/sec
+2026-12-31T18:17:38.4185962Z Sent 401007692 of 401007692 (100.0%), 211.8 MBs/sec
+2026-12-31T18:17:38.5520026Z Cache saved with key: zwrt-ccache-v6-shared-9ed68e8-2184f81a7672ecc06a4d64e8efae1a44923898bbf3a09e5c34e3c2f1daead937
+2026-12-31T18:17:38.5708277Z ##[group]Run actions/cache/save@v4
+2026-12-31T18:17:38.5708524Z with:
+2026-12-31T18:17:38.5708695Z   path: zwrt/dl
+2026-12-31T18:17:38.5708885Z   key: zwrt-dl-v6-9ed68e8
+2026-12-31T18:17:38.5709103Z   enableCrossOsArchive: false
+2026-12-31T18:17:38.5709311Z env:
+2026-12-31T18:17:38.5709503Z   CCACHE_COMPILERCHECK: content
+2026-12-31T18:17:38.5709762Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2026-12-31T18:17:38.5710024Z   CCACHE_MAXSIZE: 4G
+2026-12-31T18:17:38.5710213Z ##[endgroup]
+2026-12-31T18:17:38.6622824Z (node:1372220) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T18:17:38.6623451Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T18:17:38.6815907Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T18:17:51.8647738Z (node:1372220) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T18:17:52.8511107Z Sent 67108864 of 2151216109 (3.1%), 64.0 MBs/sec
+2026-12-31T18:17:53.8514674Z Sent 805306368 of 2151216109 (37.4%), 383.8 MBs/sec
+2026-12-31T18:17:54.8539226Z Sent 1409286144 of 2151216109 (65.5%), 447.9 MBs/sec
+2026-12-31T18:17:55.8523701Z Sent 2016998381 of 2151216109 (93.8%), 480.6 MBs/sec
+2026-12-31T18:17:56.5689393Z Sent 2151216109 of 2151216109 (100.0%), 434.8 MBs/sec
+2026-12-31T18:17:56.7811201Z Cache saved with key: zwrt-dl-v6-9ed68e8
+2026-12-31T18:17:56.8039326Z Post job cleanup.
+2026-12-31T18:17:56.8864724Z [command]/usr/bin/git version
+2026-12-31T18:17:56.8905195Z git version 2.56.1
+2026-12-31T18:17:56.8940549Z Temporarily overriding HOME='/home/runner/work/_temp/0a547c2b-3af7-4ddb-9020-2b6a38594b8a' before making global git config changes
+2026-12-31T18:17:56.8941931Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T18:17:56.8945452Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
+2026-12-31T18:17:56.8989543Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T18:17:56.9021390Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T18:17:56.9299732Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T18:17:56.9328979Z http.https://github.com/.extraheader
+2026-12-31T18:17:56.9345438Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T18:17:56.9380625Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T18:17:56.9610708Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T18:17:56.9657560Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T18:17:57.0063344Z Cleaning up orphan processes
+2026-12-31T18:17:57.0642501Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

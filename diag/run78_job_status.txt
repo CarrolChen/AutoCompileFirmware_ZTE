@@ -1,17 +1,17 @@
-bytes=55966222 lines=173622 matches=2245
+bytes=810477 lines=9631 matches=32
 LAST_MATCHES
-2026-12-31T15:27:26.0388362Z   MODPOST Module.symvers
-2026-12-31T15:27:38.4248636Z configure: WARNING: unrecognized options: --disable-nls
-2026-12-31T15:27:39.8701743Z configure: WARNING: unrecognized options: --disable-nls
-2026-12-31T15:28:25.1619581Z   MODPOST Module.symvers
-2026-12-31T15:28:25.1753558Z WARNING: modpost: compat_xtables.ko: missing MODULE_DESCRIPTION()
-2026-12-31T15:28:45.3021827Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/routing/batman-adv/patches/0017-batman-adv-bla-put-backbone-reference-on-failed-clai.patch using plaintext: 
-2026-12-31T15:28:45.3969503Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/routing/batman-adv/patches/0078-batman-adv-frag-fix-primary_if-leak-on-failed-linear.patch using plaintext: 
-2026-12-31T15:28:45.4240694Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/routing/batman-adv/patches/0097-batman-adv-bla-avoid-double-free-after-failed-backbo.patch using plaintext: 
-2026-12-31T15:29:14.6007845Z   MODPOST Module.symvers
-2026-12-31T15:29:40.0433242Z ERROR: info field 'version' has invalid value: package version is invalid
-2026-12-31T15:29:40.0433874Z ERROR: failed to create package: package version is invalid
-2026-12-31T15:29:40.0438836Z make[2]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/luci/luci.mk:382: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/small/luci-app-shortcutmenu-v0.0.5-r1.apk] Error 99
-2026-12-31T15:29:40.0454229Z     ERROR: package/feeds/small/luci-app-shortcutmenu failed to build.
-2026-12-31T15:29:40.0456980Z make[1]: *** [package/Makefile:190: package/feeds/small/luci-app-shortcutmenu/compile] Error 1
-2026-12-31T15:29:40.0512633Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 2
+2026-12-31T16:23:52.7529067Z   echo "::error::firewall 与 firewall4 同时被选中，请检查 uci-firewall 虚拟包提供者"
+2026-12-31T16:23:52.7531687Z     echo "::error::共用插件编译配置缺少关键包 ${pkg}，请检查 configs/my_shared.config 与 feeds"
+2026-12-31T16:23:52.7533232Z     echo "::error::白名单无线驱动 ${pkg} 在 defconfig 后未被选中，请检查 .config 或 Wireless Drivers 屏蔽逻辑是否误伤"
+2026-12-31T16:23:52.7534899Z     echo "::error::第 2 阶段已屏蔽的 ${pkg} 仍处于选中状态（defconfig 后直接改写 .config 未生效），请检查 build.yml"
+2026-12-31T16:24:21.5533170Z tmp/.config-package.in:145368:error: recursive dependency detected!
+2026-12-31T16:24:21.5556050Z tmp/.config-package.in:37075:error: recursive dependency detected!
+2026-12-31T16:24:21.5610521Z tmp/.config-package.in:131664:error: recursive dependency detected!
+2026-12-31T16:24:21.5776827Z tmp/.config-package.in:121238:error: recursive dependency detected!
+2026-12-31T16:24:21.5793498Z tmp/.config-package.in:142953:error: recursive dependency detected!
+2026-12-31T16:24:21.6162374Z tmp/.config-package.in:121360:error: recursive dependency detected!
+2026-12-31T16:24:21.6225489Z tmp/.config-package.in:113895:error: recursive dependency detected!
+2026-12-31T16:24:21.6398963Z tmp/.config-package.in:22461:error: recursive dependency detected!
+2026-12-31T18:16:27.5969774Z     ERROR: package/feeds/small/speedtest-web failed to build.
+2026-12-31T18:17:20.6541456Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+2026-12-31T18:17:20.6542402Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
