@@ -1,9 +1,11 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
 # 版本：V0.0.0.1
-# 更新日期：2026-12-31
+# 更新日期：2027-01-01
 # V5.20 变更：上游 fxfall/ZWRT 默认分支由已删除的 next 切换为 master；
 #           配套 overlay 注入 quectel-qmi-wwan 011 兼容补丁（见仓库 README）。
+# 2027-01-01 缓存策略优化：dl 与 ccache 拆分为两个独立缓存（v6 稳定 key，构建失败也保存），
+#           CCACHE_MAXSIZE 提升到 4G；去掉失败后 make -j1 V=s 整阶段串行重跑，改为单次并行编译快速失败。
 # ============================================================
 name: Build ZWRT Firmware
 on:
@@ -58,7 +60,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     env:
-      CCACHE_MAXSIZE: 2G
+      CCACHE_MAXSIZE: 4G
     steps:
       - name: Checkout config repo
         uses: actions/checkout@v4
@@ -99,18 +101,34 @@ jobs:
             echo "::error::实际检出的上游提交 ${ACTUAL} 与 prepare 阶段锁定的 ${WANT} 不一致"
             exit 1
           fi
-      - name: Restore ccache & dl cache (shared)
+      - name: Restore dl cache (v6, keyed by upstream commit)
+        id: dlcache
         if: ${{ inputs.enable_ccache }}
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
-          path: |
-            zwrt/.ccache
-            zwrt/dl
-          key: zwrt-cache-v5-shared-${{ needs.prepare.outputs.short }}-${{ github.run_id }}
+          path: zwrt/dl
+          key: zwrt-dl-v6-${{ needs.prepare.outputs.short }}
           restore-keys: |
-            zwrt-cache-v5-shared-${{ needs.prepare.outputs.short }}-
-            zwrt-cache-v5-shared-
-            zwrt-cache-v4-shared-
+            zwrt-dl-v6-
+            zwrt-dl-v5-
+      - name: Restore ccache (v6, keyed by upstream commit + config/patches hash)
+        id: ccache
+        if: ${{ inputs.enable_ccache }}
+        uses: actions/cache/restore@v4
+        with:
+          path: zwrt/.ccache
+          key: zwrt-ccache-v6-shared-${{ needs.prepare.outputs.short }}-${{ hashFiles('configs/my_shared.config', 'patches/**') }}
+          restore-keys: |
+            zwrt-ccache-v6-shared-${{ needs.prepare.outputs.short }}-
+            zwrt-ccache-v6-shared-
+            zwrt-ccache-v5-shared-
+      - name: Cache diagnostics (before build)
+        if: ${{ inputs.enable_ccache }}
+        run: |
+          echo "dl 缓存精确命中: ${{ steps.dlcache.outputs.cache-hit }}"
+          echo "ccache 缓存精确命中: ${{ steps.ccache.outputs.cache-hit }}"
+          du -sh zwrt/dl zwrt/.ccache 2>/dev/null || true
+          CCACHE_DIR="$PWD/zwrt/.ccache" ccache -s || true
       - name: Add custom feeds / plugins (optional)
         working-directory: zwrt
         run: |
@@ -342,6 +360,7 @@ jobs:
           make download -j$(nproc)
           find dl -maxdepth 1 -type f -size -1024c -exec rm -f {} \;
       - name: Build shared packages + ImageBuilder kit (第2阶段，只编译一次)
+        id: build
         working-directory: zwrt
         env:
           ENABLE_CCACHE: ${{ inputs.enable_ccache }}
@@ -350,14 +369,26 @@ jobs:
           if [ "${ENABLE_CCACHE}" = "true" ]; then
             CCACHE_DIR="$PWD/.ccache" ccache -z || true
           fi
-          make -j$(nproc) prepare || make -j1 V=s prepare
-          make -j$(nproc) target/compile || make -j1 V=s target/compile
-          make -j$(nproc) package/compile || make -j1 V=s package/compile
-          make -j$(nproc) target/install || make -j1 V=s target/install
+          make -j"$(nproc)" prepare
+          make -j"$(nproc)" target/compile
+          make -j"$(nproc)" package/compile
+          make -j"$(nproc)" target/install
           if [ "${ENABLE_CCACHE}" = "true" ]; then
             echo "===== 第2阶段 ccache 命中率统计 ====="
             CCACHE_DIR="$PWD/.ccache" ccache -s || true
           fi
+      - name: Save ccache (also on build failure)
+        if: always() && inputs.enable_ccache && steps.build.outcome != 'skipped' && steps.ccache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: zwrt/.ccache
+          key: ${{ steps.ccache.outputs.cache-primary-key }}
+      - name: Save dl cache (also on build failure)
+        if: always() && inputs.enable_ccache && steps.build.outcome != 'skipped' && steps.dlcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: zwrt/dl
+          key: ${{ steps.dlcache.outputs.cache-primary-key }}
       - name: Collect shared plugin + ImageBuilder artifacts
         run: |
           set -euo pipefail
