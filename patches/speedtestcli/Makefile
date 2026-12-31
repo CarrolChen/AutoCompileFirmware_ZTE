@@ -6,7 +6,7 @@
 # speedtestcli-binary-1.2.0.tar.gz, which now returns HTTP 404, causing the
 # selected luci-app-systools -> speedtestcli dependency to fail in
 # Download sources and package/compile. Pin the official Ookla Speedtest CLI
-# 2.0.0 aarch64 tarball (static ELF) with a verified SHA256 instead.
+# 1.2.0 aarch64 tarball (static ELF) with a verified SHA256 instead.
 #
 
 include $(TOPDIR)/rules.mk
