@@ -1,0 +1,61 @@
+name: apply-run83-doc
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/apply-run83-doc.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply Run 83 documentation updates
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+
+          def rep(p, old, new, count=1):
+              path = Path(p)
+              s = path.read_text(encoding='utf-8')
+              if new in s and old not in s:
+                  print(f'{p}: already applied')
+                  return
+              if old not in s:
+                  print(f'{p}: ANCHOR NOT FOUND: {old[:80]!r}')
+                  sys.exit(1)
+              path.write_text(s.replace(old, new, count), encoding='utf-8')
+              print(f'{p}: patched')
+
+          p = 'README.md'
+          rep(p,
+              '；第 3 阶段不再重复编包，只做 ImageBuilder 镜像组装；2026-12-31 修复 Run 80',
+              '；第 3 阶段不再重复编包，只做 ImageBuilder 镜像组装；2027-01-01 修复 Run 83（`52998095043`）第 2 阶段 `speedtest-web` 编译失败（覆盖 Makefile 的 UPX host 路径改为 `STAGING_DIR_HOSTPKG/bin/upx`/PATH 解析并增加 `upx/host` 依赖）；2026-12-31 修复 Run 80')
+          rep(p,
+              '用 `patches/speedtest-web/Makefile` 将 `feeds/small/speedtest-web` 改为同一固定提交的 codeload tar + SHA256 下载；',
+              '用 `patches/speedtest-web/Makefile` 将 `feeds/small/speedtest-web` 改为同一固定提交的 codeload tar + SHA256 下载，V0.0.0.1（Run 83）起同一覆盖 Makefile 增加 `upx/host` 构建依赖并把 UPX host 调用从 `STAGING_DIR_HOST/bin/upx` 修正为优先解析 `STAGING_DIR_HOSTPKG/bin/upx` 与 PATH；')
+          rep(p,
+              '  - **V0.0.0.1 Run 78 xtables-addons Linux 7.3 兼容补丁**：',
+              '  - **V0.0.0.1 Run 83 speedtest-web UPX host 路径修复**：Run 83（`52998095043`，提交 `3a3f8c1`）第 2 阶段 `build.shared-plugins` 运行约 1h 59m 后失败，唯一失败包为 `package/feeds/small/speedtest-web`（`speedtest-web 1.1.5`），报 `ERROR: package/feeds/small/speedtest-web failed to build.`。根因：`patches/speedtest-web/Makefile` 的 `Build/Compile` 调用 `$(STAGING_DIR_HOST)/bin/upx`，但 OpenWrt 包 feed 内的 host 包 `feeds/packages/utils/upx`（UPX 5.0.1）安装到 `STAGING_DIR_HOSTPKG/bin/upx`，`STAGING_DIR_HOST/bin/upx` 不存在，且包定义未声明 `upx/host` 构建依赖。修复：在 `PKG_BUILD_DEPENDS` 增加 `upx/host`，并在 `Build/Compile` 中按 `STAGING_DIR_HOST/bin/upx` → `STAGING_DIR_HOSTPKG/bin/upx` → `STAGING_DIR_HOSTPKG/usr/bin/upx` → `PATH` 顺序解析 UPX 后执行 `--lzma --best`；`CONFIG_SPEEDTEST_WEB_COMPRESS_UPX` 默认保持 y，全量 kmod 与无线白名单保持不变。\n  - **V0.0.0.1 Run 78 xtables-addons Linux 7.3 兼容补丁**：')
+          rep(p,
+              '| `Download sources` 报 `speedtest-web failed to build` | 原因：`feeds/small/speedtest-web` 原 `PKG_SOURCE_PROTO:=git` 源下载失败，间接影响已选中的 `luci-app-speedtest-web`。处理：V5.9 用 `patches/speedtest-web/Makefile` 覆盖为同一固定提交的 codeload tar + SHA256 源；若仍失败，检查覆盖步骤和 `PKG_HASH` |',
+              '| `Download sources` 或第 2 阶段 `speedtest-web failed to build` | 原因：下载阶段原 `PKG_SOURCE_PROTO:=git` 源不可用；第 2 阶段编译阶段则是覆盖 Makefile 调用了不存在的 `$(STAGING_DIR_HOST)/bin/upx`（feed host 包实际安装到 `STAGING_DIR_HOSTPKG/bin/upx`）。处理：V5.9 用 `patches/speedtest-web/Makefile` 固定同一提交的 codeload tar + SHA256 源；V0.0.0.1（Run 83）增加 `upx/host` 依赖并按 `STAGING_DIR_HOSTPKG/bin/upx`/PATH 解析 upx；若仍失败，检查覆盖步骤、`PKG_HASH`、`STAGING_DIR_HOSTPKG/bin/upx` 与 UPX 压缩日志 |')
+
+          p = 'configs/my_shared.config'
+          rep(p, '# 更新日期：2026-12-31', '# 更新日期：2027-01-01')
+          anchor = '# V0.0.0.1 修复（2026-12-31，Run 80）：第 2 阶段 small feed 的 luci-app-shortcutmenu 在 apk 打包时报 package version is invalid；根因是该包 Makefile 的 PKG_VERSION:=v0.0.5 带前导 v，apk 要求版本号以数字开头。新增 patches/luci-app-shortcutmenu/Makefile 改为 0.0.5，由 patches/open-app-filter/overlay.mk 在 make defconfig 元数据解析阶段覆盖 feeds/small/luci-app-shortcutmenu/Makefile；本配置文件无需改动无线白名单或全量 kmod 选项。\n'
+          rep(p, anchor,
+              anchor + '# V0.0.0.1 修复（2027-01-01，Run 83）：第 2 阶段 small feed 的 speedtest-web 编译失败；根因是覆盖 Makefile 的 Build/Compile 调用 $(STAGING_DIR_HOST)/bin/upx，而 feeds/packages/utils/upx 的 host 二进制安装到 STAGING_DIR_HOSTPKG/bin（UPX 5.0.1），且未声明 upx/host 构建依赖。patches/speedtest-web/Makefile 已增加 upx/host 依赖并按 STAGING_DIR_HOST/bin → STAGING_DIR_HOSTPKG/bin → STAGING_DIR_HOSTPKG/usr/bin → PATH 解析 upx；本配置文件无需改动无线白名单或全量 kmod 选项。\n')
+          PY
+          git diff --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md configs/my_shared.config
+          git commit -m 'docs: record Run 83 speedtest-web UPX host path fix' || true
+          git pull --rebase origin main
+          git push origin HEAD:main
