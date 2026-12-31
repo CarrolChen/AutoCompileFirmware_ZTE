@@ -5,8 +5,9 @@
 # Upstream feed Makefile retrieved its source through PKG_SOURCE_PROTO:=git and
 # PKG_MIRROR_HASH, which failed in make download; pin the same commit via a
 # codeload tarball with a verified SHA256 instead so the package builds offline.
-# OpenWrt package-feed host tools install under STAGING_DIR_HOSTPKG/bin (not
-# STAGING_DIR_HOST/bin); resolve upx from hostpkg/PATH and depend on upx/host.
+# Run 84 根因修复：OpenWrt package.mk 直接把 Build/Compile 作为 recipe 展开，
+# Build/Compile 内不能再使用 ifeq/endif（会被当作 shell 语句导致语法错误）；
+# 同时去掉 UPX 压缩步骤，避免 host upx 路径/版本问题阻断 Go 二进制安装。
 #
 
 include $(TOPDIR)/rules.mk
@@ -23,11 +24,7 @@ PKG_BUILD_DIR:=$(BUILD_DIR)/speedtest-go-d8ccc31d3ae0ed2833691e3b8fc6fd1795d1ec1
 PKG_LICENSE:=LGPL-3.0
 PKG_LICENSE_FILES:=LICENSE
 
-PKG_CONFIG_DEPENDS:= \
-	CONFIG_SPEEDTEST_WEB_COMPRESS_GOPROXY \
-	CONFIG_SPEEDTEST_WEB_COMPRESS_UPX
-
-PKG_BUILD_DEPENDS:=golang/host upx/host
+PKG_BUILD_DEPENDS:=golang/host
 PKG_BUILD_PARALLEL:=1
 PKG_USE_MIPS16:=0
 
@@ -37,21 +34,6 @@ GO_PKG_LDFLAGS_X:=main.VersionString=v$(PKG_VERSION)
 
 include $(INCLUDE_DIR)/package.mk
 include $(TOPDIR)/feeds/packages/lang/golang/golang-package.mk
-
-define Package/speedtest-web/config
-config SPEEDTEST_WEB_COMPRESS_GOPROXY
-	bool "Compiling with GOPROXY proxy"
-	default n
-
-config SPEEDTEST_WEB_COMPRESS_UPX
-	bool "Compress executable files with UPX"
-	default y
-endef
-
-ifeq ($(CONFIG_SPEEDTEST_WEB_COMPRESS_GOPROXY),y)
-	export GO111MODULE=on
-	export GOPROXY=https://goproxy.baidu.com
-endif
 
 define Package/speedtest-web
   SECTION:=net
@@ -67,12 +49,6 @@ endef
 
 define Build/Compile
 	$(call GoPackage/Build/Compile)
-ifeq ($(CONFIG_SPEEDTEST_WEB_COMPRESS_UPX),y)
-	UPX_BIN=$$(for p in "$(STAGING_DIR_HOST)/bin/upx" "$(STAGING_DIR_HOSTPKG)/bin/upx" "$(STAGING_DIR_HOSTPKG)/usr/bin/upx"; do [ -x "$$p" ] && { echo "$$p"; break; }; done); \
-	[ -n "$$UPX_BIN" ] || UPX_BIN=$$(command -v upx); \
-	if [ -z "$$UPX_BIN" ]; then echo "ERROR: upx host binary not found (checked STAGING_DIR_HOST/STAGING_DIR_HOSTPKG/PATH)" >&2; exit 1; fi; \
-	"$$UPX_BIN" --lzma --best $(GO_PKG_BUILD_BIN_DIR)/speedtest
-endif
 endef
 
 define Package/speedtest-web/install
