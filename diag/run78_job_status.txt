@@ -1,17 +1,17 @@
-bytes=54983973 lines=171076 matches=2274
+bytes=55966222 lines=173622 matches=2245
 LAST_MATCHES
-2026-12-31T11:23:17.7159026Z bat_v.c:821:40: error: 'struct batadv_hard_iface' has no member named 'bat_v'; did you mean 'bat_iv'?
-2026-12-31T11:23:17.7164342Z bat_v.c:821:40: error: 'struct batadv_hard_iface' has no member named 'bat_v'; did you mean 'bat_iv'?
-2026-12-31T11:23:17.7169743Z bat_v.c:821:40: error: 'struct batadv_hard_iface' has no member named 'bat_v'; did you mean 'bat_iv'?
-2026-12-31T11:23:17.7176137Z bat_v.c:821:40: error: 'struct batadv_hard_iface' has no member named 'bat_v'; did you mean 'bat_iv'?
-2026-12-31T11:23:17.7179533Z bat_v.c:832:5: error: redefinition of 'batadv_v_mesh_init'
-2026-12-31T11:23:17.7181262Z bat_v.c:847:6: error: redefinition of 'batadv_v_mesh_free'
-2026-12-31T11:23:17.7182979Z bat_v.c:860:12: error: redefinition of 'batadv_v_init'
-2026-12-31T11:23:17.7184840Z make[6]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:290: bat_v.o] Error 1
-2026-12-31T11:23:17.7185721Z make[5]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2230: .] Error 2
-2026-12-31T11:23:17.7186569Z make[4]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
-2026-12-31T11:23:17.7187126Z make[3]: *** [Makefile:248: __sub-make] Error 2
-2026-12-31T11:23:17.7189395Z make[2]: *** [Makefile:98: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/batman-adv-2025.4/.built] Error 2
-2026-12-31T11:23:17.7190011Z make[1]: *** [package/Makefile:190: package/feeds/routing/batman-adv/compile] Error 1
-2026-12-31T11:23:17.7191284Z     ERROR: package/feeds/routing/batman-adv failed to build.
-2026-12-31T11:23:17.7197417Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 2
+2026-12-31T15:27:26.0388362Z   MODPOST Module.symvers
+2026-12-31T15:27:38.4248636Z configure: WARNING: unrecognized options: --disable-nls
+2026-12-31T15:27:39.8701743Z configure: WARNING: unrecognized options: --disable-nls
+2026-12-31T15:28:25.1619581Z   MODPOST Module.symvers
+2026-12-31T15:28:25.1753558Z WARNING: modpost: compat_xtables.ko: missing MODULE_DESCRIPTION()
+2026-12-31T15:28:45.3021827Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/routing/batman-adv/patches/0017-batman-adv-bla-put-backbone-reference-on-failed-clai.patch using plaintext: 
+2026-12-31T15:28:45.3969503Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/routing/batman-adv/patches/0078-batman-adv-frag-fix-primary_if-leak-on-failed-linear.patch using plaintext: 
+2026-12-31T15:28:45.4240694Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/routing/batman-adv/patches/0097-batman-adv-bla-avoid-double-free-after-failed-backbo.patch using plaintext: 
+2026-12-31T15:29:14.6007845Z   MODPOST Module.symvers
+2026-12-31T15:29:40.0433242Z ERROR: info field 'version' has invalid value: package version is invalid
+2026-12-31T15:29:40.0433874Z ERROR: failed to create package: package version is invalid
+2026-12-31T15:29:40.0438836Z make[2]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/luci/luci.mk:382: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/small/luci-app-shortcutmenu-v0.0.5-r1.apk] Error 99
+2026-12-31T15:29:40.0454229Z     ERROR: package/feeds/small/luci-app-shortcutmenu failed to build.
+2026-12-31T15:29:40.0456980Z make[1]: *** [package/Makefile:190: package/feeds/small/luci-app-shortcutmenu/compile] Error 1
+2026-12-31T15:29:40.0512633Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 2
