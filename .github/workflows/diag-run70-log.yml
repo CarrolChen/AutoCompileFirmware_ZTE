@@ -14,22 +14,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: diag/run70-log
-      - name: Fetch and compact logs
+      - name: Fetch and compact job log
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p diag
-          gh run view 52907135454 -R CarrolChen/AutoCompileFirmware_ZTE --json jobs > /tmp/jobs.json 2>/tmp/jobs_err.txt || true
-          gh run view 52907135454 -R CarrolChen/AutoCompileFirmware_ZTE --log-failed > /tmp/failed.log 2>/tmp/gh_err.txt || true
-          echo "log_bytes=$(wc -c < /tmp/failed.log)" > diag/run78_status.txt
-          echo "jobs_bytes=$(wc -c < /tmp/jobs.json)" >> diag/run78_status.txt
-          echo "gh_err:" >> diag/run78_status.txt
-          head -c 2000 /tmp/gh_err.txt >> diag/run78_status.txt || true
-          echo "jobs_err:" >> diag/run78_status.txt
-          head -c 2000 /tmp/jobs_err.txt >> diag/run78_status.txt || true
-          python3 .github/scripts/diag_extract.py
+          curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/CarrolChen/AutoCompileFirmware_ZTE/actions/jobs/163800203343/logs -o /tmp/job.log
+          echo "job_log_bytes=$(wc -c < /tmp/job.log)" > diag/run78_job_status.txt
+          python3 .github/scripts/diag_job78.py
+          cat diag/run78_job_status.txt | tail -1 >> diag/run78_job_status.txt || true
           git config user.name diag-bot
           git config user.email diag-bot@users.noreply.github.com
-          git add diag/run78_status.txt diag/run78_jobs.txt diag/run78_err.txt diag/run78_tail.txt
-          git commit -m 'diag: Run 78 compact logs' || true
+          git add diag/run78_job_status.txt diag/run78_job_err.txt diag/run78_job_tail.txt
+          git commit -m 'diag: Run 78 failed job log extract' || true
           git push origin HEAD:diag/run70-log || true
