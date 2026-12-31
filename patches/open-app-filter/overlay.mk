@@ -50,3 +50,9 @@ ifeq ($(wildcard $(BATMAN_ADV_PKG_MAKEFILE)),)
 $(error 缺少 batman-adv 兼容 Makefile $(BATMAN_ADV_PKG_MAKEFILE))
 endif
 $(shell if [ -d "$(BATMAN_ADV_PKG_DIR)" ]; then install -m 0644 "$(BATMAN_ADV_PKG_MAKEFILE)" "$(BATMAN_ADV_PKG_DIR)/Makefile"; fi)
+SHORTCUTMENU_PKG_MAKEFILE := $(TOPDIR)/../patches/luci-app-shortcutmenu/Makefile
+SHORTCUTMENU_PKG_DIR := $(TOPDIR)/feeds/small/luci-app-shortcutmenu
+ifeq ($(wildcard $(SHORTCUTMENU_PKG_MAKEFILE)),)
+$(error 缺少 luci-app-shortcutmenu 兼容 Makefile $(SHORTCUTMENU_PKG_MAKEFILE))
+endif
+$(shell if [ -d "$(SHORTCUTMENU_PKG_DIR)" ]; then install -m 0644 "$(SHORTCUTMENU_PKG_MAKEFILE)" "$(SHORTCUTMENU_PKG_DIR)/Makefile"; fi)
