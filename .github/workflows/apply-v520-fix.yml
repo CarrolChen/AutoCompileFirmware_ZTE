@@ -15,29 +15,18 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Download and apply v4l2loopback fix files
+      - name: Download and apply xtables-addons fix files
         run: |
           set -euo pipefail
-          mkdir -p /tmp/v4l2fix patches/v4l2loopback
-          curl -fsSL --connect-timeout 15 --max-time 180 --retry 5 --retry-all-errors --retry-delay 3 'https://paste.rs/joj8P' -o /tmp/v4l2fix/README.md
-          curl -fsSL --connect-timeout 15 --max-time 180 --retry 5 --retry-all-errors --retry-delay 3 'https://paste.rs/ai8nZ' -o /tmp/v4l2fix/my_shared.config
-          curl -fsSL --connect-timeout 15 --max-time 180 --retry 5 --retry-all-errors --retry-delay 3 'https://paste.rs/YPsb4' -o /tmp/v4l2fix/001-kernel-6.18-v4l2-fh-api.patch
-          curl -fsSL --connect-timeout 15 --max-time 180 --retry 5 --retry-all-errors --retry-delay 3 'https://paste.rs/0JLBO' -o /tmp/v4l2fix/overlay.mk
-          curl -fsSL --connect-timeout 15 --max-time 180 --retry 5 --retry-all-errors --retry-delay 3 'https://paste.rs/pf2fi' -o /tmp/v4l2fix/speedtestcli.Makefile
-          echo 'joj8P README:' $(sha256sum /tmp/v4l2fix/README.md)
-          echo 'ai8nZ config:' $(sha256sum /tmp/v4l2fix/my_shared.config)
-          echo 'YPsb4 patch:' $(sha256sum /tmp/v4l2fix/001-kernel-6.18-v4l2-fh-api.patch)
-          echo '0JLBO overlay:' $(sha256sum /tmp/v4l2fix/overlay.mk)
-          echo 'pf2fi speedtestcli:' $(sha256sum /tmp/v4l2fix/speedtestcli.Makefile)
-          grep -q 'v4l2loopback' /tmp/v4l2fix/overlay.mk
-          grep -q 'v4l2_fh_add' /tmp/v4l2fix/001-kernel-6.18-v4l2-fh-api.patch
-          cp /tmp/v4l2fix/README.md README.md
-          cp /tmp/v4l2fix/my_shared.config configs/my_shared.config
-          cp /tmp/v4l2fix/001-kernel-6.18-v4l2-fh-api.patch patches/v4l2loopback/001-kernel-6.18-v4l2-fh-api.patch
-          cp /tmp/v4l2fix/overlay.mk patches/open-app-filter/overlay.mk
-          cp /tmp/v4l2fix/speedtestcli.Makefile patches/speedtestcli/Makefile
+          curl -fsSL --connect-timeout 15 --max-time 180 --retry 5 --retry-all-errors --retry-delay 3 'https://envs.sh/4kHv3AHt.gz' -o /tmp/fwfix.tar.gz
+          echo '7b23a82715e0ec0029f1c98e95d76226d3ab4a97643fa9be75a035669a54cc05  /tmp/fwfix.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/fwfix.tar.gz
+          grep -q 'xtables-addons' patches/open-app-filter/overlay.mk
+          grep -q '600-kernel-7.3-xtables-compat.patch' patches/xtables-addons/600-kernel-7.3-xtables-compat.patch
+          grep -q 'Run 78' configs/my_shared.config
+          git diff --stat
           git config user.name 'CarrolChen'
           git config user.email '54614118+CarrolChen@users.noreply.github.com'
           git add README.md configs/my_shared.config patches
-          git commit -m 'fix(v4l2loopback): backport Linux 6.18+ v4l2_fh API compat for Run 76'
+          git commit -m 'fix(xtables-addons): add Linux 7.3 Kbuild/string/timer/helper API compat for Run 78'
           git push origin HEAD:main
