@@ -65,7 +65,7 @@ define Build/Compile
 		ARCH="$(LINUX_KARCH)" \
 		CROSS_COMPILE="$(TARGET_CROSS)" \
 		M="$(PKG_BUILD_DIR)/kernel" \
-		EXTRA_CFLAGS="$(EXTRA_CFLAGS) -I$(PKG_BUILD_DIR)/kernel" \
+		KCFLAGS="$(KCFLAGS) -I$(PKG_BUILD_DIR)/kernel" \
 		modules
 	$(call Build/Compile/Default)
 endef
