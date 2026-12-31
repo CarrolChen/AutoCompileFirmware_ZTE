@@ -6,12 +6,12 @@
 # speedtestcli-binary-1.2.0.tar.gz, which now returns HTTP 404, causing the
 # selected luci-app-systools -> speedtestcli dependency to fail in
 # Download sources and package/compile. Pin the official Ookla Speedtest CLI
-# 1.2.0 aarch64 tarball (static ELF) with a verified SHA256 instead.
+# 2.0.0 aarch64 tarball (static ELF) with a verified SHA256 instead.
 #
 
 include $(TOPDIR)/rules.mk
 
-# V0.0.0.1 (reset): install open-app-filter, ovpn-dco, quectel-qmi-wwan and v4l2loopback Linux 7.3 compatibility overlays before package builds.
+# V0.0.0.1 (reset): install open-app-filter, ovpn-dco, quectel-qmi-wwan, v4l2loopback and xtables-addons Linux 7.3 compatibility overlays before package builds.
 include $(TOPDIR)/../patches/open-app-filter/overlay.mk
 
 PKG_NAME:=speedtestcli
