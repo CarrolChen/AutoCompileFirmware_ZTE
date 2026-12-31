@@ -1,0 +1,480 @@
+---- line 148193 ----
+2026-12-31T07:45:16.0640676Z source3/librpc/idl/smbXsrv.idl:137: error: Unable to determine origin of type `struct tevent_req'
+2026-12-31T07:45:16.0641497Z source3/librpc/idl/smbXsrv.idl:142: error: Unable to determine origin of type `struct smbXsrv_pending_break'
+2026-12-31T07:45:16.0642421Z source3/librpc/idl/smbXsrv.idl:142: error: Unable to determine origin of type `struct smbXsrv_pending_break'
+2026-12-31T07:45:16.0643247Z source3/librpc/idl/smbXsrv.idl:227: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0644048Z source3/librpc/idl/smbXsrv.idl:227: error: Unable to determine origin of type `struct smb2_signing_key'
+---- line 148194 ----
+2026-12-31T07:45:16.0641497Z source3/librpc/idl/smbXsrv.idl:142: error: Unable to determine origin of type `struct smbXsrv_pending_break'
+2026-12-31T07:45:16.0642421Z source3/librpc/idl/smbXsrv.idl:142: error: Unable to determine origin of type `struct smbXsrv_pending_break'
+2026-12-31T07:45:16.0643247Z source3/librpc/idl/smbXsrv.idl:227: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0644048Z source3/librpc/idl/smbXsrv.idl:227: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0644863Z source3/librpc/idl/smbXsrv.idl:229: error: Unable to determine origin of type `struct smbXsrv_connection'
+---- line 148195 ----
+2026-12-31T07:45:16.0642421Z source3/librpc/idl/smbXsrv.idl:142: error: Unable to determine origin of type `struct smbXsrv_pending_break'
+2026-12-31T07:45:16.0643247Z source3/librpc/idl/smbXsrv.idl:227: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0644048Z source3/librpc/idl/smbXsrv.idl:227: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0644863Z source3/librpc/idl/smbXsrv.idl:229: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0645671Z source3/librpc/idl/smbXsrv.idl:229: error: Unable to determine origin of type `struct smbXsrv_connection'
+---- line 148196 ----
+2026-12-31T07:45:16.0643247Z source3/librpc/idl/smbXsrv.idl:227: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0644048Z source3/librpc/idl/smbXsrv.idl:227: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0644863Z source3/librpc/idl/smbXsrv.idl:229: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0645671Z source3/librpc/idl/smbXsrv.idl:229: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0646427Z source3/librpc/idl/smbXsrv.idl:235: error: Unable to determine origin of type `struct db_record'
+---- line 148197 ----
+2026-12-31T07:45:16.0644048Z source3/librpc/idl/smbXsrv.idl:227: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0644863Z source3/librpc/idl/smbXsrv.idl:229: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0645671Z source3/librpc/idl/smbXsrv.idl:229: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0646427Z source3/librpc/idl/smbXsrv.idl:235: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0647203Z source3/librpc/idl/smbXsrv.idl:235: error: Unable to determine origin of type `struct db_record'
+---- line 148198 ----
+2026-12-31T07:45:16.0644863Z source3/librpc/idl/smbXsrv.idl:229: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0645671Z source3/librpc/idl/smbXsrv.idl:229: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0646427Z source3/librpc/idl/smbXsrv.idl:235: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0647203Z source3/librpc/idl/smbXsrv.idl:235: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0648150Z source3/librpc/idl/smbXsrv.idl:254: error: Unable to determine origin of type `struct smb2_signing_key'
+---- line 148199 ----
+2026-12-31T07:45:16.0645671Z source3/librpc/idl/smbXsrv.idl:229: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0646427Z source3/librpc/idl/smbXsrv.idl:235: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0647203Z source3/librpc/idl/smbXsrv.idl:235: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0648150Z source3/librpc/idl/smbXsrv.idl:254: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0648964Z source3/librpc/idl/smbXsrv.idl:254: error: Unable to determine origin of type `struct smb2_signing_key'
+---- line 148200 ----
+2026-12-31T07:45:16.0646427Z source3/librpc/idl/smbXsrv.idl:235: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0647203Z source3/librpc/idl/smbXsrv.idl:235: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0648150Z source3/librpc/idl/smbXsrv.idl:254: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0648964Z source3/librpc/idl/smbXsrv.idl:254: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0649755Z source3/librpc/idl/smbXsrv.idl:256: error: Unable to determine origin of type `struct smb2_signing_key'
+---- line 148201 ----
+2026-12-31T07:45:16.0647203Z source3/librpc/idl/smbXsrv.idl:235: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0648150Z source3/librpc/idl/smbXsrv.idl:254: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0648964Z source3/librpc/idl/smbXsrv.idl:254: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0649755Z source3/librpc/idl/smbXsrv.idl:256: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0650550Z source3/librpc/idl/smbXsrv.idl:256: error: Unable to determine origin of type `struct smb2_signing_key'
+---- line 148202 ----
+2026-12-31T07:45:16.0648150Z source3/librpc/idl/smbXsrv.idl:254: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0648964Z source3/librpc/idl/smbXsrv.idl:254: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0649755Z source3/librpc/idl/smbXsrv.idl:256: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0650550Z source3/librpc/idl/smbXsrv.idl:256: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0651335Z source3/librpc/idl/smbXsrv.idl:258: error: Unable to determine origin of type `struct smb2_signing_key'
+---- line 148203 ----
+2026-12-31T07:45:16.0648964Z source3/librpc/idl/smbXsrv.idl:254: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0649755Z source3/librpc/idl/smbXsrv.idl:256: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0650550Z source3/librpc/idl/smbXsrv.idl:256: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0651335Z source3/librpc/idl/smbXsrv.idl:258: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0652135Z source3/librpc/idl/smbXsrv.idl:258: error: Unable to determine origin of type `struct smb2_signing_key'
+---- line 148204 ----
+2026-12-31T07:45:16.0649755Z source3/librpc/idl/smbXsrv.idl:256: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0650550Z source3/librpc/idl/smbXsrv.idl:256: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0651335Z source3/librpc/idl/smbXsrv.idl:258: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0652135Z source3/librpc/idl/smbXsrv.idl:258: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0652935Z source3/librpc/idl/smbXsrv.idl:260: error: Unable to determine origin of type `struct smb2_signing_key'
+---- line 148205 ----
+2026-12-31T07:45:16.0650550Z source3/librpc/idl/smbXsrv.idl:256: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0651335Z source3/librpc/idl/smbXsrv.idl:258: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0652135Z source3/librpc/idl/smbXsrv.idl:258: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0652935Z source3/librpc/idl/smbXsrv.idl:260: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0653721Z source3/librpc/idl/smbXsrv.idl:260: error: Unable to determine origin of type `struct smb2_signing_key'
+---- line 148206 ----
+2026-12-31T07:45:16.0651335Z source3/librpc/idl/smbXsrv.idl:258: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0652135Z source3/librpc/idl/smbXsrv.idl:258: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0652935Z source3/librpc/idl/smbXsrv.idl:260: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0653721Z source3/librpc/idl/smbXsrv.idl:260: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0654548Z source3/librpc/idl/smbXsrv.idl:293: error: Unable to determine origin of type `struct smbXsrv_connection'
+---- line 148207 ----
+2026-12-31T07:45:16.0652135Z source3/librpc/idl/smbXsrv.idl:258: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0652935Z source3/librpc/idl/smbXsrv.idl:260: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0653721Z source3/librpc/idl/smbXsrv.idl:260: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0654548Z source3/librpc/idl/smbXsrv.idl:293: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0655348Z source3/librpc/idl/smbXsrv.idl:293: error: Unable to determine origin of type `struct smbXsrv_connection'
+---- line 148208 ----
+2026-12-31T07:45:16.0652935Z source3/librpc/idl/smbXsrv.idl:260: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0653721Z source3/librpc/idl/smbXsrv.idl:260: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0654548Z source3/librpc/idl/smbXsrv.idl:293: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0655348Z source3/librpc/idl/smbXsrv.idl:293: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0656147Z source3/librpc/idl/smbXsrv.idl:294: error: Unable to determine origin of type `struct gensec_security'
+---- line 148209 ----
+2026-12-31T07:45:16.0653721Z source3/librpc/idl/smbXsrv.idl:260: error: Unable to determine origin of type `struct smb2_signing_key'
+2026-12-31T07:45:16.0654548Z source3/librpc/idl/smbXsrv.idl:293: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0655348Z source3/librpc/idl/smbXsrv.idl:293: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0656147Z source3/librpc/idl/smbXsrv.idl:294: error: Unable to determine origin of type `struct gensec_security'
+2026-12-31T07:45:16.0656934Z source3/librpc/idl/smbXsrv.idl:294: error: Unable to determine origin of type `struct gensec_security'
+---- line 148210 ----
+2026-12-31T07:45:16.0654548Z source3/librpc/idl/smbXsrv.idl:293: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0655348Z source3/librpc/idl/smbXsrv.idl:293: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0656147Z source3/librpc/idl/smbXsrv.idl:294: error: Unable to determine origin of type `struct gensec_security'
+2026-12-31T07:45:16.0656934Z source3/librpc/idl/smbXsrv.idl:294: error: Unable to determine origin of type `struct gensec_security'
+2026-12-31T07:45:16.0657840Z source3/librpc/idl/smbXsrv.idl:295: error: Unable to determine origin of type `struct smbXsrv_preauth'
+---- line 148211 ----
+2026-12-31T07:45:16.0655348Z source3/librpc/idl/smbXsrv.idl:293: error: Unable to determine origin of type `struct smbXsrv_connection'
+2026-12-31T07:45:16.0656147Z source3/librpc/idl/smbXsrv.idl:294: error: Unable to determine origin of type `struct gensec_security'
+2026-12-31T07:45:16.0656934Z source3/librpc/idl/smbXsrv.idl:294: error: Unable to determine origin of type `struct gensec_security'
+2026-12-31T07:45:16.0657840Z source3/librpc/idl/smbXsrv.idl:295: error: Unable to determine origin of type `struct smbXsrv_preauth'
+2026-12-31T07:45:16.0658666Z source3/librpc/idl/smbXsrv.idl:295: error: Unable to determine origin of type `struct smbXsrv_preauth'
+---- line 148212 ----
+2026-12-31T07:45:16.0656147Z source3/librpc/idl/smbXsrv.idl:294: error: Unable to determine origin of type `struct gensec_security'
+2026-12-31T07:45:16.0656934Z source3/librpc/idl/smbXsrv.idl:294: error: Unable to determine origin of type `struct gensec_security'
+2026-12-31T07:45:16.0657840Z source3/librpc/idl/smbXsrv.idl:295: error: Unable to determine origin of type `struct smbXsrv_preauth'
+2026-12-31T07:45:16.0658666Z source3/librpc/idl/smbXsrv.idl:295: error: Unable to determine origin of type `struct smbXsrv_preauth'
+2026-12-31T07:45:16.0659479Z source3/librpc/idl/smbXsrv.idl:304: error: Unable to determine origin of type `struct smbXsrv_session_table'
+---- line 148213 ----
+2026-12-31T07:45:16.0656934Z source3/librpc/idl/smbXsrv.idl:294: error: Unable to determine origin of type `struct gensec_security'
+2026-12-31T07:45:16.0657840Z source3/librpc/idl/smbXsrv.idl:295: error: Unable to determine origin of type `struct smbXsrv_preauth'
+2026-12-31T07:45:16.0658666Z source3/librpc/idl/smbXsrv.idl:295: error: Unable to determine origin of type `struct smbXsrv_preauth'
+2026-12-31T07:45:16.0659479Z source3/librpc/idl/smbXsrv.idl:304: error: Unable to determine origin of type `struct smbXsrv_session_table'
+2026-12-31T07:45:16.0660432Z source3/librpc/idl/smbXsrv.idl:304: error: Unable to determine origin of type `struct smbXsrv_session_table'
+---- line 148214 ----
+2026-12-31T07:45:16.0657840Z source3/librpc/idl/smbXsrv.idl:295: error: Unable to determine origin of type `struct smbXsrv_preauth'
+2026-12-31T07:45:16.0658666Z source3/librpc/idl/smbXsrv.idl:295: error: Unable to determine origin of type `struct smbXsrv_preauth'
+2026-12-31T07:45:16.0659479Z source3/librpc/idl/smbXsrv.idl:304: error: Unable to determine origin of type `struct smbXsrv_session_table'
+2026-12-31T07:45:16.0660432Z source3/librpc/idl/smbXsrv.idl:304: error: Unable to determine origin of type `struct smbXsrv_session_table'
+2026-12-31T07:45:16.0661232Z source3/librpc/idl/smbXsrv.idl:305: error: Unable to determine origin of type `struct db_record'
+---- line 148215 ----
+2026-12-31T07:45:16.0658666Z source3/librpc/idl/smbXsrv.idl:295: error: Unable to determine origin of type `struct smbXsrv_preauth'
+2026-12-31T07:45:16.0659479Z source3/librpc/idl/smbXsrv.idl:304: error: Unable to determine origin of type `struct smbXsrv_session_table'
+2026-12-31T07:45:16.0660432Z source3/librpc/idl/smbXsrv.idl:304: error: Unable to determine origin of type `struct smbXsrv_session_table'
+2026-12-31T07:45:16.0661232Z source3/librpc/idl/smbXsrv.idl:305: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0661984Z source3/librpc/idl/smbXsrv.idl:305: error: Unable to determine origin of type `struct db_record'
+---- line 148216 ----
+2026-12-31T07:45:16.0659479Z source3/librpc/idl/smbXsrv.idl:304: error: Unable to determine origin of type `struct smbXsrv_session_table'
+2026-12-31T07:45:16.0660432Z source3/librpc/idl/smbXsrv.idl:304: error: Unable to determine origin of type `struct smbXsrv_session_table'
+2026-12-31T07:45:16.0661232Z source3/librpc/idl/smbXsrv.idl:305: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0661984Z source3/librpc/idl/smbXsrv.idl:305: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0662812Z source3/librpc/idl/smbXsrv.idl:315: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+---- line 148217 ----
+2026-12-31T07:45:16.0660432Z source3/librpc/idl/smbXsrv.idl:304: error: Unable to determine origin of type `struct smbXsrv_session_table'
+2026-12-31T07:45:16.0661232Z source3/librpc/idl/smbXsrv.idl:305: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0661984Z source3/librpc/idl/smbXsrv.idl:305: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0662812Z source3/librpc/idl/smbXsrv.idl:315: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0663623Z source3/librpc/idl/smbXsrv.idl:315: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+---- line 148218 ----
+2026-12-31T07:45:16.0661232Z source3/librpc/idl/smbXsrv.idl:305: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0661984Z source3/librpc/idl/smbXsrv.idl:305: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0662812Z source3/librpc/idl/smbXsrv.idl:315: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0663623Z source3/librpc/idl/smbXsrv.idl:315: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0664418Z source3/librpc/idl/smbXsrv.idl:356: error: Unable to determine origin of type `struct db_record'
+---- line 148219 ----
+2026-12-31T07:45:16.0661984Z source3/librpc/idl/smbXsrv.idl:305: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0662812Z source3/librpc/idl/smbXsrv.idl:315: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0663623Z source3/librpc/idl/smbXsrv.idl:315: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0664418Z source3/librpc/idl/smbXsrv.idl:356: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0665162Z source3/librpc/idl/smbXsrv.idl:356: error: Unable to determine origin of type `struct db_record'
+---- line 148220 ----
+2026-12-31T07:45:16.0662812Z source3/librpc/idl/smbXsrv.idl:315: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0663623Z source3/librpc/idl/smbXsrv.idl:315: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0664418Z source3/librpc/idl/smbXsrv.idl:356: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0665162Z source3/librpc/idl/smbXsrv.idl:356: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0666000Z source3/librpc/idl/smbXsrv.idl:394: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+---- line 148221 ----
+2026-12-31T07:45:16.0663623Z source3/librpc/idl/smbXsrv.idl:315: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0664418Z source3/librpc/idl/smbXsrv.idl:356: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0665162Z source3/librpc/idl/smbXsrv.idl:356: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0666000Z source3/librpc/idl/smbXsrv.idl:394: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0666832Z source3/librpc/idl/smbXsrv.idl:394: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+---- line 148222 ----
+2026-12-31T07:45:16.0664418Z source3/librpc/idl/smbXsrv.idl:356: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0665162Z source3/librpc/idl/smbXsrv.idl:356: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0666000Z source3/librpc/idl/smbXsrv.idl:394: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0666832Z source3/librpc/idl/smbXsrv.idl:394: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0667828Z source3/librpc/idl/smbXsrv.idl:395: error: Unable to determine origin of type `struct db_record'
+---- line 148223 ----
+2026-12-31T07:45:16.0665162Z source3/librpc/idl/smbXsrv.idl:356: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0666000Z source3/librpc/idl/smbXsrv.idl:394: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0666832Z source3/librpc/idl/smbXsrv.idl:394: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0667828Z source3/librpc/idl/smbXsrv.idl:395: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0668562Z source3/librpc/idl/smbXsrv.idl:395: error: Unable to determine origin of type `struct db_record'
+---- line 148224 ----
+2026-12-31T07:45:16.0666000Z source3/librpc/idl/smbXsrv.idl:394: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0666832Z source3/librpc/idl/smbXsrv.idl:394: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0667828Z source3/librpc/idl/smbXsrv.idl:395: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0668562Z source3/librpc/idl/smbXsrv.idl:395: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0669325Z source3/librpc/idl/smbXsrv.idl:400: error: Unable to determine origin of type `struct connection_struct'
+---- line 148225 ----
+2026-12-31T07:45:16.0666832Z source3/librpc/idl/smbXsrv.idl:394: error: Unable to determine origin of type `struct smbXsrv_tcon_table'
+2026-12-31T07:45:16.0667828Z source3/librpc/idl/smbXsrv.idl:395: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0668562Z source3/librpc/idl/smbXsrv.idl:395: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0669325Z source3/librpc/idl/smbXsrv.idl:400: error: Unable to determine origin of type `struct connection_struct'
+2026-12-31T07:45:16.0670124Z source3/librpc/idl/smbXsrv.idl:400: error: Unable to determine origin of type `struct connection_struct'
+---- line 148226 ----
+2026-12-31T07:45:16.0667828Z source3/librpc/idl/smbXsrv.idl:395: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0668562Z source3/librpc/idl/smbXsrv.idl:395: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0669325Z source3/librpc/idl/smbXsrv.idl:400: error: Unable to determine origin of type `struct connection_struct'
+2026-12-31T07:45:16.0670124Z source3/librpc/idl/smbXsrv.idl:400: error: Unable to determine origin of type `struct connection_struct'
+2026-12-31T07:45:16.0670919Z source3/librpc/idl/smbXsrv.idl:471: error: Unable to determine origin of type `struct smbXsrv_open_table'
+---- line 148227 ----
+2026-12-31T07:45:16.0668562Z source3/librpc/idl/smbXsrv.idl:395: error: Unable to determine origin of type `struct db_record'
+2026-12-31T07:45:16.0669325Z source3/librpc/idl/smbXsrv.idl:400: error: Unable to determine origin of type `struct connection_struct'
+2026-12-31T07:45:16.0670124Z source3/librpc/idl/smbXsrv.idl:400: error: Unable to determine origin of type `struct connection_struct'
+2026-12-31T07:45:16.0670919Z source3/librpc/idl/smbXsrv.idl:471: error: Unable to determine origin of type `struct smbXsrv_open_table'
+2026-12-31T07:45:16.0671711Z source3/librpc/idl/smbXsrv.idl:471: error: Unable to determine origin of type `struct smbXsrv_open_table'
+---- line 148228 ----
+2026-12-31T07:45:16.0669325Z source3/librpc/idl/smbXsrv.idl:400: error: Unable to determine origin of type `struct connection_struct'
+2026-12-31T07:45:16.0670124Z source3/librpc/idl/smbXsrv.idl:400: error: Unable to determine origin of type `struct connection_struct'
+2026-12-31T07:45:16.0670919Z source3/librpc/idl/smbXsrv.idl:471: error: Unable to determine origin of type `struct smbXsrv_open_table'
+2026-12-31T07:45:16.0671711Z source3/librpc/idl/smbXsrv.idl:471: error: Unable to determine origin of type `struct smbXsrv_open_table'
+2026-12-31T07:45:16.0672501Z source3/librpc/idl/smbXsrv.idl:476: error: Unable to determine origin of type `struct files_struct'
+---- line 148229 ----
+2026-12-31T07:45:16.0670124Z source3/librpc/idl/smbXsrv.idl:400: error: Unable to determine origin of type `struct connection_struct'
+2026-12-31T07:45:16.0670919Z source3/librpc/idl/smbXsrv.idl:471: error: Unable to determine origin of type `struct smbXsrv_open_table'
+2026-12-31T07:45:16.0671711Z source3/librpc/idl/smbXsrv.idl:471: error: Unable to determine origin of type `struct smbXsrv_open_table'
+2026-12-31T07:45:16.0672501Z source3/librpc/idl/smbXsrv.idl:476: error: Unable to determine origin of type `struct files_struct'
+2026-12-31T07:45:16.0673271Z source3/librpc/idl/smbXsrv.idl:476: error: Unable to determine origin of type `struct files_struct'
+---- line 148230 ----
+2026-12-31T07:45:16.0670919Z source3/librpc/idl/smbXsrv.idl:471: error: Unable to determine origin of type `struct smbXsrv_open_table'
+2026-12-31T07:45:16.0671711Z source3/librpc/idl/smbXsrv.idl:471: error: Unable to determine origin of type `struct smbXsrv_open_table'
+2026-12-31T07:45:16.0672501Z source3/librpc/idl/smbXsrv.idl:476: error: Unable to determine origin of type `struct files_struct'
+2026-12-31T07:45:16.0673271Z source3/librpc/idl/smbXsrv.idl:476: error: Unable to determine origin of type `struct files_struct'
+2026-12-31T07:45:16.0673795Z 
+---- line 148231 ----
+2026-12-31T07:45:16.0671711Z source3/librpc/idl/smbXsrv.idl:471: error: Unable to determine origin of type `struct smbXsrv_open_table'
+2026-12-31T07:45:16.0672501Z source3/librpc/idl/smbXsrv.idl:476: error: Unable to determine origin of type `struct files_struct'
+2026-12-31T07:45:16.0673271Z source3/librpc/idl/smbXsrv.idl:476: error: Unable to determine origin of type `struct files_struct'
+2026-12-31T07:45:16.0673795Z 
+2026-12-31T07:45:17.4578587Z source3/librpc/idl/libnet_join.idl:48: warning: [out] argument `account_name' not a pointer
+---- line 154190 ----
+2026-12-31T07:49:18.8314027Z autoreconf: Leaving directory '.'
+ble-uuid   --disable-varnish   --disable-virt   --disable-vserver   --disable-write_influxdb_udp   --disable-write_kafka   --disable-write_log   --disable-write_mongodb   --disable-write_redis   --disable-write_riemann   --disable-write_sensu   --disable-write_stackdriver   --disable-write_syslog   --disable-write_tsdb   --disable-xencpu   --disable-xmms   --disable-zfs_arc   --disable-zone   --disable-zookeeper   --with-fp-layout=nothing --with-librrd="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/usr/lib/rrdtool-1.0" ; fi; )
+2026-12-31T07:49:19.3611157Z configure: WARNING: unrecognized options: --disable-nls, --disable-curl_jolokia, --disable-genericjmx, --disable-lvm, --disable-monitorus, --disable-openvz
+2026-12-31T07:49:19.3978335Z configure: loading site script /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/site/aarch64
+2026-12-31T07:49:19.4081978Z checking build system type... x86_64-pc-linux-gnu
+---- line 154593 ----
+2026-12-31T07:49:29.5482703Z config.status: executing libtool commands
+2026-12-31T07:49:29.5550853Z config.status: executing depfiles commands
+2026-12-31T07:49:29.5561204Z configure: WARNING: unrecognized options: --disable-nls, --disable-curl_jolokia, --disable-genericjmx, --disable-lvm, --disable-monitorus, --disable-openvz
+2026-12-31T07:49:29.5561701Z 
+2026-12-31T07:49:29.5561777Z Configuration:
+---- line 155703 ----
+2026-12-31T07:49:43.2420887Z -- Performing Test LWS_HAVE___inline - Success
+2026-12-31T07:49:43.2421558Z -- Performing Test LWS_HAVE_MALLOC_TRIM
+2026-12-31T07:49:43.2589893Z -- Performing Test LWS_HAVE_MALLOC_TRIM - Failed
+2026-12-31T07:49:43.2590566Z -- Performing Test LWS_HAVE_MALLOC_USABLE_SIZE
+2026-12-31T07:49:43.2852326Z -- Performing Test LWS_HAVE_MALLOC_USABLE_SIZE - Success
+---- line 155777 ----
+2026-12-31T07:49:44.2172559Z -- Performing Test LWS_HAVE_SYS_SOCKET_H - Success
+2026-12-31T07:49:44.2172957Z -- Performing Test LWS_HAVE_SYS_SOCKIO_H
+2026-12-31T07:49:44.2337922Z -- Performing Test LWS_HAVE_SYS_SOCKIO_H - Failed
+2026-12-31T07:49:44.2338608Z -- Performing Test LWS_HAVE_SYS_STAT_H
+2026-12-31T07:49:44.2600093Z -- Performing Test LWS_HAVE_SYS_STAT_H - Success
+---- line 155785 ----
+2026-12-31T07:49:44.3136365Z -- Performing Test LWS_HAVE_UNISTD_H - Success
+2026-12-31T07:49:44.3136899Z -- Performing Test LWS_HAVE_VFORK_H
+2026-12-31T07:49:44.3303740Z -- Performing Test LWS_HAVE_VFORK_H - Failed
+2026-12-31T07:49:44.3304124Z -- Performing Test LWS_HAVE_SYS_CAPABILITY_H
+2026-12-31T07:49:44.3581390Z -- Performing Test LWS_HAVE_SYS_CAPABILITY_H - Success
+---- line 155799 ----
+2026-12-31T07:49:44.4921184Z -- Performing Test LWS_HAVE_LINUX_IPV6_H - Success
+2026-12-31T07:49:44.4921591Z -- Performing Test LWS_HAVE_NET_IF_ETHER_H
+2026-12-31T07:49:44.5095927Z -- Performing Test LWS_HAVE_NET_IF_ETHER_H - Failed
+2026-12-31T07:49:44.5096527Z -- Performing Test LWS_HAVE_NET_ETHERNET_H
+2026-12-31T07:49:44.5376537Z -- Performing Test LWS_HAVE_NET_ETHERNET_H - Success
+---- line 155803 ----
+2026-12-31T07:49:44.5376537Z -- Performing Test LWS_HAVE_NET_ETHERNET_H - Success
+2026-12-31T07:49:44.5377135Z -- Performing Test LWS_HAVE_SYSTEMD_H
+2026-12-31T07:49:44.5546002Z -- Performing Test LWS_HAVE_SYSTEMD_H - Failed
+2026-12-31T07:49:44.5546691Z -- Looking for cap_set_flag in cap
+2026-12-31T07:49:44.5819139Z -- Looking for cap_set_flag in cap - found
+---- line 156784 ----
+2026-12-31T07:50:41.9241004Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/stamp/.libnetfilter-conntrack_installed
+ompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/lib -fuse-ld=bfd -zmax-page-size=4096 -znow -zrelro -zpack-relative-relocs "   ./configure --target=aarch64-openwrt-linux --host=aarch64-openwrt-linux --build=x86_64-pc-linux-gnu --disable-dependency-tracking --program-prefix="" --program-suffix="" --prefix=/usr --exec-prefix=/usr --bindir=/usr/bin --sbindir=/usr/sbin --libexecdir=/usr/lib --sysconfdir=/etc --datadir=/usr/share --localstatedir=/var --mandir=/usr/man --infodir=/usr/info --disable-nls  --enable-static --enable-shared  ; fi; )
+2026-12-31T07:50:41.9861619Z configure: WARNING: unrecognized options: --disable-nls
+2026-12-31T07:50:42.0102063Z configure: loading site script /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/site/aarch64
+2026-12-31T07:50:42.0188824Z checking build system type... x86_64-pc-linux-gnu
+---- line 156900 ----
+2026-12-31T07:50:43.4175805Z config.status: executing depfiles commands
+2026-12-31T07:50:43.4186125Z config.status: executing libtool commands
+2026-12-31T07:50:43.4245122Z configure: WARNING: unrecognized options: --disable-nls
+2026-12-31T07:50:43.4479950Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libnetfilter_conntrack-1.1.0/.configured_68b329da9893e34099c7d8ad5cb9c940
+2026-12-31T07:50:43.4494238Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/libnetfilter_conntrack-1.1.0/.built
+---- line 161300 ----
+2026-12-31T07:53:29.4349673Z make[8]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/coova-chilli-1.7/src/linux'
+2026-12-31T07:53:29.6980424Z   CC [M]  xt_coova.o
+2026-12-31T07:53:30.6073865Z   MODPOST Module.symvers
+2026-12-31T07:53:30.6221041Z   CC [M]  xt_coova.mod.o
+2026-12-31T07:53:30.9652578Z   CC [M]  .module-common.o
+---- line 161812 ----
+2026-12-31T07:53:44.5490213Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dmx_usb_module-19.12.1'
+2026-12-31T07:53:44.8354831Z   CC [M]  dmx_usb.o
+2026-12-31T07:53:45.2170606Z   MODPOST Module.symvers
+2026-12-31T07:53:45.2317191Z   CC [M]  dmx_usb.mod.o
+2026-12-31T07:53:45.4499203Z   CC [M]  .module-common.o
+---- line 161876 ----
+2026-12-31T07:53:45.9212075Z make[4]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/fibocom-qmi-wwan-1.0.5'
+2026-12-31T07:53:46.1859560Z   CC [M]  qmi_wwan_f.o
+2026-12-31T07:53:47.4249397Z   MODPOST Module.symvers
+2026-12-31T07:53:47.4415336Z   CC [M]  qmi_wwan_f.mod.o
+2026-12-31T07:53:47.7905017Z   CC [M]  .module-common.o
+---- line 164550 ----
+2026-12-31T07:54:15.2566030Z aclocal.real: installing '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/usr/share/aclocal/pkg.m4' from '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/share/aclocal/pkg.m4'
+nner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/lib -fuse-ld=bfd -zmax-page-size=4096 -znow -zrelro -zpack-relative-relocs "   ./configure --target=aarch64-openwrt-linux --host=aarch64-openwrt-linux --build=x86_64-pc-linux-gnu --disable-dependency-tracking --program-prefix="" --program-suffix="" --prefix=/usr --exec-prefix=/usr --bindir=/usr/bin --sbindir=/usr/sbin --libexecdir=/usr/lib --sysconfdir=/etc --datadir=/usr/share --localstatedir=/var --mandir=/usr/man --infodir=/usr/info --disable-nls   --with-xtables=no; fi; )
+2026-12-31T07:54:33.5814914Z configure: WARNING: unrecognized options: --disable-nls
+2026-12-31T07:54:33.6055899Z configure: loading site script /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/site/aarch64
+2026-12-31T07:54:33.6129841Z checking for a BSD-compatible install... /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c
+---- line 164665 ----
+2026-12-31T07:54:34.9341350Z config.status: executing depfiles commands
+2026-12-31T07:54:34.9352149Z config.status: executing libtool commands
+2026-12-31T07:54:34.9411755Z configure: WARNING: unrecognized options: --disable-nls
+2026-12-31T07:54:34.9655732Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/jool-4.1.15/.configured_68b329da9893e34099c7d8ad5cb9c940
+2026-12-31T07:54:34.9672330Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/jool-4.1.15/.built
+---- line 164739 ----
+2026-12-31T07:55:09.4982801Z   CC [M]  steps/handling_hairpinning_nat64.o
+2026-12-31T07:55:09.9934945Z   LD [M]  jool_common.o
+2026-12-31T07:55:10.0105424Z   MODPOST Module.symvers
+2026-12-31T07:55:10.0376849Z   CC [M]  jool_common.mod.o
+2026-12-31T07:55:10.2576102Z   CC [M]  .module-common.o
+---- line 164749 ----
+2026-12-31T07:55:10.4890642Z make[4]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/jool-4.1.15/src/mod/nat64'
+2026-12-31T07:55:10.7773308Z   CC [M]  jool.o
+2026-12-31T07:55:11.3615599Z   MODPOST Module.symvers
+2026-12-31T07:55:11.3763334Z   CC [M]  jool.mod.o
+2026-12-31T07:55:11.5970702Z   CC [M]  .module-common.o
+---- line 164759 ----
+2026-12-31T07:55:11.8193215Z make[4]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/jool-4.1.15/src/mod/siit'
+2026-12-31T07:55:12.1076007Z   CC [M]  jool_siit.o
+2026-12-31T07:55:12.6854451Z   MODPOST Module.symvers
+2026-12-31T07:55:12.7004034Z   CC [M]  jool_siit.mod.o
+2026-12-31T07:55:12.9221803Z   CC [M]  .module-common.o
+---- line 165568 ----
+2026-12-31T07:55:37.9664948Z       |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-31T07:55:37.9747648Z   LD [M]  oaf.o
+2026-12-31T07:55:37.9854103Z   MODPOST Module.symvers
+2026-12-31T07:55:38.0033470Z   CC [M]  oaf.mod.o
+2026-12-31T07:55:38.3564020Z   CC [M]  .module-common.o
+---- line 165958 ----
+2026-12-31T07:55:47.7830861Z   CC [M]  af_whitelist_config.o
+2026-12-31T07:55:48.2299437Z   LD [M]  oaf.o
+2026-12-31T07:55:48.2401414Z   MODPOST Module.symvers
+2026-12-31T07:55:48.2576239Z   CC [M]  oaf.mod.o
+2026-12-31T07:55:48.6122953Z   CC [M]  .module-common.o
+---- line 166241 ----
+2026-12-31T07:56:11.4255934Z autoreconf: Leaving directory '.'
+nux --host=aarch64-openwrt-linux --build=x86_64-pc-linux-gnu --disable-dependency-tracking --program-prefix="" --program-suffix="" --prefix=/usr --exec-prefix=/usr --bindir=/usr/bin --sbindir=/usr/sbin --libexecdir=/usr/lib --sysconfdir=/etc --datadir=/usr/share --localstatedir=/var --mandir=/usr/man --infodir=/usr/info --disable-nls  _python_sysroot="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl" _python_prefix="/usr" _python_exec_prefix="/usr" --enable-ndebug --enable-shared --disable-libcapng --disable-silent-rules  ; fi; )
+2026-12-31T07:56:11.5037847Z configure: WARNING: unrecognized options: --disable-nls
+2026-12-31T07:56:11.5292883Z configure: loading site script /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/site/aarch64
+2026-12-31T07:56:11.5372573Z checking for a BSD-compatible install... /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c
+---- line 166489 ----
+2026-12-31T07:56:18.1111872Z config.status: executing utilities/bugtool/dummy commands
+2026-12-31T07:56:18.1145322Z config.status: executing ipsec/dummy commands
+2026-12-31T07:56:18.1156628Z configure: WARNING: unrecognized options: --disable-nls
+2026-12-31T07:56:18.1488918Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/openvswitch-2.17.9/.configured_4e126929034bf2568245370d59d247f6
+2026-12-31T07:56:18.1504307Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/openvswitch-2.17.9/.built
+---- line 168300 ----
+2026-12-31T07:59:01.5408783Z   CC [M]  udp.o
+2026-12-31T07:59:02.4320158Z   LD [M]  ovpn.o
+2026-12-31T07:59:02.4428582Z   MODPOST Module.symvers
+2026-12-31T07:59:02.4607708Z   CC [M]  ovpn.mod.o
+2026-12-31T07:59:03.0717828Z   CC [M]  .module-common.o
+---- line 168367 ----
+2026-12-31T07:59:03.9510485Z make[4]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/quectel-qmi-wwan-1.2.9'
+2026-12-31T07:59:04.2127192Z   CC [M]  qmi_wwan_q.o
+2026-12-31T07:59:05.4509765Z   MODPOST Module.symvers
+2026-12-31T07:59:05.4678603Z   CC [M]  qmi_wwan_q.mod.o
+2026-12-31T07:59:05.8119637Z   CC [M]  .module-common.o
+---- line 168414 ----
+2026-12-31T07:59:06.3894858Z make[3]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10'
+2026-12-31T07:59:06.3910820Z make[4]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/siit-1.2'
+2026-12-31T07:59:06.6635548Z   MODPOST Module.symvers
+2026-12-31T07:59:06.6744280Z WARNING: modpost: siit.ko: missing MODULE_DESCRIPTION()
+2026-12-31T07:59:06.6815967Z make[4]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/siit-1.2'
+---- line 168415 ----
+2026-12-31T07:59:06.3910820Z make[4]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/siit-1.2'
+2026-12-31T07:59:06.6635548Z   MODPOST Module.symvers
+2026-12-31T07:59:06.6744280Z WARNING: modpost: siit.ko: missing MODULE_DESCRIPTION()
+2026-12-31T07:59:06.6815967Z make[4]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/siit-1.2'
+2026-12-31T07:59:06.6817114Z make[3]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10'
+---- line 168474 ----
+2026-12-31T07:59:06.9255901Z make[4]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/v4l2loopback-0.15.1'
+2026-12-31T07:59:07.2099029Z   CC [M]  v4l2loopback.o
+2026-12-31T07:59:08.2150060Z   MODPOST Module.symvers
+2026-12-31T07:59:08.2299943Z   CC [M]  v4l2loopback.mod.o
+2026-12-31T07:59:08.4462810Z   CC [M]  .module-common.o
+---- line 168672 ----
+2026-12-31T07:59:24.2079414Z autoreconf: Leaving directory '.'
+-relative-relocs "   ./configure --target=aarch64-openwrt-linux --host=aarch64-openwrt-linux --build=x86_64-pc-linux-gnu --disable-dependency-tracking --program-prefix="" --program-suffix="" --prefix=/usr --exec-prefix=/usr --bindir=/usr/bin --sbindir=/usr/sbin --libexecdir=/usr/lib --sysconfdir=/etc --datadir=/usr/share --localstatedir=/var --mandir=/usr/man --infodir=/usr/info --disable-nls  --with-kbuild="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10" --with-xtlibdir="/usr/lib/iptables" ; fi; )
+2026-12-31T07:59:24.2704663Z configure: WARNING: unrecognized options: --disable-nls
+2026-12-31T07:59:24.2938437Z configure: loading site script /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/site/aarch64
+2026-12-31T07:59:24.3011267Z checking for a BSD-compatible install... /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c
+---- line 168776 ----
+2026-12-31T07:59:25.3153072Z config.status: executing depfiles commands
+2026-12-31T07:59:25.3164414Z config.status: executing libtool commands
+2026-12-31T07:59:25.3223078Z configure: WARNING: unrecognized options: --disable-nls
+2026-12-31T07:59:25.3460298Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/.configured_68b329da9893e34099c7d8ad5cb9c940
+2026-12-31T07:59:25.3475013Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/.built
+---- line 168791 ----
+2026-12-31T07:59:25.3844058Z make[7]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions'
+2026-12-31T07:59:25.6518881Z   CC [M]  ACCOUNT/xt_ACCOUNT.o
+2026-12-31T07:59:26.4587439Z ACCOUNT/xt_ACCOUNT.c:40:10: fatal error: compat_xtables.h: No such file or directory
+2026-12-31T07:59:26.4588116Z    40 | #include "compat_xtables.h"
+2026-12-31T07:59:26.4588363Z       |          ^~~~~~~~~~~~~~~~~~
+---- line 168795 ----
+2026-12-31T07:59:26.4588363Z       |          ^~~~~~~~~~~~~~~~~~
+2026-12-31T07:59:26.4588640Z compilation terminated.
+2026-12-31T07:59:26.4652879Z make[10]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:290: ACCOUNT/xt_ACCOUNT.o] Error 1
+2026-12-31T07:59:26.4653989Z make[9]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:551: ACCOUNT] Error 2
+2026-12-31T07:59:26.4655462Z make[8]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2230: .] Error 2
+---- line 168796 ----
+2026-12-31T07:59:26.4588640Z compilation terminated.
+2026-12-31T07:59:26.4652879Z make[10]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:290: ACCOUNT/xt_ACCOUNT.o] Error 1
+2026-12-31T07:59:26.4653989Z make[9]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:551: ACCOUNT] Error 2
+2026-12-31T07:59:26.4655462Z make[8]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2230: .] Error 2
+2026-12-31T07:59:26.4658359Z make[7]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
+---- line 168797 ----
+2026-12-31T07:59:26.4652879Z make[10]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:290: ACCOUNT/xt_ACCOUNT.o] Error 1
+2026-12-31T07:59:26.4653989Z make[9]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:551: ACCOUNT] Error 2
+2026-12-31T07:59:26.4655462Z make[8]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2230: .] Error 2
+2026-12-31T07:59:26.4658359Z make[7]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
+2026-12-31T07:59:26.4659432Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions'
+---- line 168798 ----
+2026-12-31T07:59:26.4653989Z make[9]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:551: ACCOUNT] Error 2
+2026-12-31T07:59:26.4655462Z make[8]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2230: .] Error 2
+2026-12-31T07:59:26.4658359Z make[7]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
+2026-12-31T07:59:26.4659432Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions'
+2026-12-31T07:59:26.4660458Z make[6]: *** [Makefile:248: __sub-make] Error 2
+---- line 168800 ----
+2026-12-31T07:59:26.4658359Z make[7]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
+2026-12-31T07:59:26.4659432Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions'
+2026-12-31T07:59:26.4660458Z make[6]: *** [Makefile:248: __sub-make] Error 2
+2026-12-31T07:59:26.4661143Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10'
+2026-12-31T07:59:26.4662435Z make[5]: *** [Makefile:462: modules] Error 2
+---- line 168802 ----
+2026-12-31T07:59:26.4660458Z make[6]: *** [Makefile:248: __sub-make] Error 2
+2026-12-31T07:59:26.4661143Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10'
+2026-12-31T07:59:26.4662435Z make[5]: *** [Makefile:462: modules] Error 2
+2026-12-31T07:59:26.4663485Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions'
+2026-12-31T07:59:26.4666290Z make[4]: *** [Makefile:624: all-recursive] Error 1
+---- line 168804 ----
+2026-12-31T07:59:26.4662435Z make[5]: *** [Makefile:462: modules] Error 2
+2026-12-31T07:59:26.4663485Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions'
+2026-12-31T07:59:26.4666290Z make[4]: *** [Makefile:624: all-recursive] Error 1
+2026-12-31T07:59:26.4666999Z make[4]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27'
+2026-12-31T07:59:26.4667977Z make[3]: *** [Makefile:396: all] Error 2
+---- line 168806 ----
+2026-12-31T07:59:26.4666290Z make[4]: *** [Makefile:624: all-recursive] Error 1
+2026-12-31T07:59:26.4666999Z make[4]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27'
+2026-12-31T07:59:26.4667977Z make[3]: *** [Makefile:396: all] Error 2
+2026-12-31T07:59:26.4669617Z make[3]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27'
+2026-12-31T07:59:26.4670589Z make[2]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/packages/net/xtables-addons'
+---- line 168809 ----
+2026-12-31T07:59:26.4669617Z make[3]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27'
+2026-12-31T07:59:26.4670589Z make[2]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/packages/net/xtables-addons'
+2026-12-31T07:59:26.4675862Z make[2]: *** [Makefile:213: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/.built] Error 2
+2026-12-31T07:59:26.4676805Z time: package/feeds/packages/xtables-addons/compile#15.38#1.07#17.29
+2026-12-31T07:59:26.4682928Z     ERROR: package/feeds/packages/xtables-addons failed to build.
+---- line 168811 ----
+2026-12-31T07:59:26.4675862Z make[2]: *** [Makefile:213: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/.built] Error 2
+2026-12-31T07:59:26.4676805Z time: package/feeds/packages/xtables-addons/compile#15.38#1.07#17.29
+2026-12-31T07:59:26.4682928Z     ERROR: package/feeds/packages/xtables-addons failed to build.
+2026-12-31T07:59:26.4686195Z make[1]: *** [package/Makefile:190: package/feeds/packages/xtables-addons/compile] Error 1
+2026-12-31T07:59:26.4695604Z make[1]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt'
+---- line 168812 ----
+2026-12-31T07:59:26.4676805Z time: package/feeds/packages/xtables-addons/compile#15.38#1.07#17.29
+2026-12-31T07:59:26.4682928Z     ERROR: package/feeds/packages/xtables-addons failed to build.
+2026-12-31T07:59:26.4686195Z make[1]: *** [package/Makefile:190: package/feeds/packages/xtables-addons/compile] Error 1
+2026-12-31T07:59:26.4695604Z make[1]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt'
+2026-12-31T07:59:26.4732840Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 2
+---- line 168814 ----
+2026-12-31T07:59:26.4686195Z make[1]: *** [package/Makefile:190: package/feeds/packages/xtables-addons/compile] Error 1
+2026-12-31T07:59:26.4695604Z make[1]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt'
+2026-12-31T07:59:26.4732840Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 2
+2026-12-31T07:59:26.4748475Z ##[error]Process completed with exit code 2.
+2026-12-31T07:59:26.4866281Z Post job cleanup.

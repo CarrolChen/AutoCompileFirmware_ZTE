@@ -1,0 +1,17 @@
+bytes=54464285 lines=168832 matches=2244
+LAST_MATCHES
+2026-12-31T07:59:24.2704663Z configure: WARNING: unrecognized options: --disable-nls
+2026-12-31T07:59:25.3223078Z configure: WARNING: unrecognized options: --disable-nls
+2026-12-31T07:59:26.4587439Z ACCOUNT/xt_ACCOUNT.c:40:10: fatal error: compat_xtables.h: No such file or directory
+2026-12-31T07:59:26.4652879Z make[10]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:290: ACCOUNT/xt_ACCOUNT.o] Error 1
+2026-12-31T07:59:26.4653989Z make[9]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:551: ACCOUNT] Error 2
+2026-12-31T07:59:26.4655462Z make[8]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2230: .] Error 2
+2026-12-31T07:59:26.4658359Z make[7]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
+2026-12-31T07:59:26.4660458Z make[6]: *** [Makefile:248: __sub-make] Error 2
+2026-12-31T07:59:26.4662435Z make[5]: *** [Makefile:462: modules] Error 2
+2026-12-31T07:59:26.4666290Z make[4]: *** [Makefile:624: all-recursive] Error 1
+2026-12-31T07:59:26.4667977Z make[3]: *** [Makefile:396: all] Error 2
+2026-12-31T07:59:26.4675862Z make[2]: *** [Makefile:213: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/.built] Error 2
+2026-12-31T07:59:26.4682928Z     ERROR: package/feeds/packages/xtables-addons failed to build.
+2026-12-31T07:59:26.4686195Z make[1]: *** [package/Makefile:190: package/feeds/packages/xtables-addons/compile] Error 1
+2026-12-31T07:59:26.4732840Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 2

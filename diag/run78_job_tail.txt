@@ -1,0 +1,120 @@
+2026-12-31T07:59:24.6239125Z checking the maximum length of command line arguments... 3145728
+2026-12-31T07:59:24.6258219Z checking how to convert x86_64-pc-linux-gnu file names to aarch64-openwrt-linux-gnu format... func_convert_file_noop
+2026-12-31T07:59:24.6259035Z checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+2026-12-31T07:59:24.6275448Z checking for aarch64-openwrt-linux-musl-ld.bfd option to reload object files... -r
+2026-12-31T07:59:24.6275797Z checking for file... file
+2026-12-31T07:59:24.6276112Z checking for aarch64-openwrt-linux-objdump... aarch64-openwrt-linux-musl-objdump
+2026-12-31T07:59:24.6276487Z checking how to recognize dependent libraries... pass_all
+2026-12-31T07:59:24.6276779Z checking for aarch64-openwrt-linux-dlltool... no
+2026-12-31T07:59:24.6277006Z checking for dlltool... no
+2026-12-31T07:59:24.6277245Z checking how to associate runtime and link libraries... printf %s\n
+2026-12-31T07:59:24.6277821Z checking for aarch64-openwrt-linux-ranlib... aarch64-openwrt-linux-musl-gcc-ranlib
+2026-12-31T07:59:24.6278246Z checking for aarch64-openwrt-linux-ar... (cached) aarch64-openwrt-linux-musl-gcc-ar
+2026-12-31T07:59:24.6427857Z checking for archiver @FILE support... @
+2026-12-31T07:59:24.6428651Z checking for aarch64-openwrt-linux-strip... (cached) aarch64-openwrt-linux-musl-strip
+2026-12-31T07:59:24.6721889Z checking command to parse aarch64-openwrt-linux-musl-gcc-nm output from ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 object... ok
+2026-12-31T07:59:24.6735352Z checking for sysroot... no
+2026-12-31T07:59:24.6766878Z checking for a working dd... /usr/bin/dd
+2026-12-31T07:59:24.6793929Z checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+2026-12-31T07:59:24.6799188Z checking for aarch64-openwrt-linux-mt... no
+2026-12-31T07:59:24.6801721Z checking for mt... mt
+2026-12-31T07:59:24.6802309Z configure: WARNING: using cross tools not prefixed with host triplet
+2026-12-31T07:59:24.6830977Z checking if mt is a manifest tool... no
+2026-12-31T07:59:24.6945994Z checking for stdio.h... yes
+2026-12-31T07:59:24.7058674Z checking for stdlib.h... yes
+2026-12-31T07:59:24.7174080Z checking for string.h... yes
+2026-12-31T07:59:24.7293057Z checking for inttypes.h... yes
+2026-12-31T07:59:24.7411814Z checking for stdint.h... yes
+2026-12-31T07:59:24.7530700Z checking for strings.h... yes
+2026-12-31T07:59:24.7651445Z checking for sys/stat.h... yes
+2026-12-31T07:59:24.7778161Z checking for sys/types.h... yes
+2026-12-31T07:59:24.7909069Z checking for unistd.h... yes
+2026-12-31T07:59:24.8040995Z checking for dlfcn.h... yes
+2026-12-31T07:59:24.8064904Z checking for objdir... .libs
+2026-12-31T07:59:24.8407208Z checking if ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 supports -fno-rtti -fno-exceptions... no
+2026-12-31T07:59:24.8408049Z checking for ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 option to produce PIC... -fPIC -DPIC
+2026-12-31T07:59:24.8476781Z checking if ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 PIC flag -fPIC -DPIC works... yes
+2026-12-31T07:59:24.8646974Z checking if ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 static flag -static works... yes
+2026-12-31T07:59:24.8773597Z checking if ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 supports -c -o file.o... yes
+2026-12-31T07:59:24.8774101Z checking if ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 supports -c -o file.o... (cached) yes
+2026-12-31T07:59:24.8842194Z checking whether the ccache aarch64-openwrt-linux-musl-gcc -std=gnu23 linker (aarch64-openwrt-linux-musl-ld.bfd) supports shared libraries... yes
+2026-12-31T07:59:24.8946895Z checking whether -lc should be explicitly linked in... no
+2026-12-31T07:59:24.9282572Z checking dynamic linker characteristics... GNU/Linux ld.so
+2026-12-31T07:59:24.9283081Z checking how to hardcode library paths into programs... immediate
+2026-12-31T07:59:24.9293322Z checking whether stripping libraries is possible... yes
+2026-12-31T07:59:24.9293708Z checking if libtool supports shared libraries... yes
+2026-12-31T07:59:24.9303035Z checking whether to build shared libraries... yes
+2026-12-31T07:59:24.9303363Z checking whether to build static libraries... no
+2026-12-31T07:59:24.9551890Z checking for linux/netfilter/x_tables.h... yes
+2026-12-31T07:59:24.9566757Z checking pkg-config is at least version 0.9.0... yes
+2026-12-31T07:59:24.9639627Z checking for xtables >= 1.6.0... yes
+2026-12-31T07:59:24.9655745Z checking Xtables module directory... /usr/lib/iptables
+2026-12-31T07:59:24.9798998Z checking kernel version that we will build against... 7.3.10.0 in /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10
+2026-12-31T07:59:24.9799729Z WARNING: That kernel version is not officially supported yet. Continue at own luck.
+2026-12-31T07:59:24.9955484Z checking that generated files are newer than configure... done
+2026-12-31T07:59:24.9956038Z configure: creating ./config.status
+2026-12-31T07:59:25.2577699Z config.status: creating Makefile
+2026-12-31T07:59:25.2654318Z config.status: creating Makefile.iptrules
+2026-12-31T07:59:25.2730244Z config.status: creating Makefile.mans
+2026-12-31T07:59:25.2805158Z config.status: creating extensions/Makefile
+2026-12-31T07:59:25.2898704Z config.status: creating extensions/ACCOUNT/Makefile
+2026-12-31T07:59:25.2993243Z config.status: creating extensions/pknock/Makefile
+2026-12-31T07:59:25.3087749Z config.status: creating config.h
+2026-12-31T07:59:25.3153072Z config.status: executing depfiles commands
+2026-12-31T07:59:25.3164414Z config.status: executing libtool commands
+2026-12-31T07:59:25.3223078Z configure: WARNING: unrecognized options: --disable-nls
+2026-12-31T07:59:25.3460298Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/.configured_68b329da9893e34099c7d8ad5cb9c940
+2026-12-31T07:59:25.3475013Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/.built
+2026-12-31T07:59:25.3499640Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/.built_check
+s/trelay.symvers /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/symvers/ubootenv-nvram.symvers /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/symvers/v4l2loopback.symvers" CC="ccache aarch64-openwrt-linux-musl-gcc" KERNELRELEASE=7.3.10 DESTDIR="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/ipkg-install" DEPMOD="/bin/true" all
+2026-12-31T07:59:25.3539146Z make[3]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27'
+2026-12-31T07:59:25.3550943Z make  all-recursive
+2026-12-31T07:59:25.3569204Z make[4]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27'
+2026-12-31T07:59:25.3590697Z Making all in extensions
+2026-12-31T07:59:25.3603824Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions'
+2026-12-31T07:59:25.3800978Z Xtables-addons 3.27 - Linux 7.3.10
+2026-12-31T07:59:25.3806083Z if [ -n "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10" ]; then make -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10 M=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions modules; fi;
+2026-12-31T07:59:25.3821759Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10'
+2026-12-31T07:59:25.3844058Z make[7]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions'
+2026-12-31T07:59:25.6518881Z   CC [M]  ACCOUNT/xt_ACCOUNT.o
+2026-12-31T07:59:26.4587439Z ACCOUNT/xt_ACCOUNT.c:40:10: fatal error: compat_xtables.h: No such file or directory
+2026-12-31T07:59:26.4588116Z    40 | #include "compat_xtables.h"
+2026-12-31T07:59:26.4588363Z       |          ^~~~~~~~~~~~~~~~~~
+2026-12-31T07:59:26.4588640Z compilation terminated.
+2026-12-31T07:59:26.4652879Z make[10]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:290: ACCOUNT/xt_ACCOUNT.o] Error 1
+2026-12-31T07:59:26.4653989Z make[9]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:551: ACCOUNT] Error 2
+2026-12-31T07:59:26.4655462Z make[8]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2230: .] Error 2
+2026-12-31T07:59:26.4658359Z make[7]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
+2026-12-31T07:59:26.4659432Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions'
+2026-12-31T07:59:26.4660458Z make[6]: *** [Makefile:248: __sub-make] Error 2
+2026-12-31T07:59:26.4661143Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10'
+2026-12-31T07:59:26.4662435Z make[5]: *** [Makefile:462: modules] Error 2
+2026-12-31T07:59:26.4663485Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/extensions'
+2026-12-31T07:59:26.4666290Z make[4]: *** [Makefile:624: all-recursive] Error 1
+2026-12-31T07:59:26.4666999Z make[4]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27'
+2026-12-31T07:59:26.4667977Z make[3]: *** [Makefile:396: all] Error 2
+2026-12-31T07:59:26.4669617Z make[3]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27'
+2026-12-31T07:59:26.4670589Z make[2]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/packages/net/xtables-addons'
+2026-12-31T07:59:26.4675862Z make[2]: *** [Makefile:213: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/xtables-addons-3.27/.built] Error 2
+2026-12-31T07:59:26.4676805Z time: package/feeds/packages/xtables-addons/compile#15.38#1.07#17.29
+2026-12-31T07:59:26.4682928Z     ERROR: package/feeds/packages/xtables-addons failed to build.
+2026-12-31T07:59:26.4686195Z make[1]: *** [package/Makefile:190: package/feeds/packages/xtables-addons/compile] Error 1
+2026-12-31T07:59:26.4695604Z make[1]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt'
+2026-12-31T07:59:26.4732840Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 2
+2026-12-31T07:59:26.4748475Z ##[error]Process completed with exit code 2.
+2026-12-31T07:59:26.4866281Z Post job cleanup.
+2026-12-31T07:59:26.5552078Z [command]/usr/bin/git version
+2026-12-31T07:59:26.5571028Z git version 2.56.1
+2026-12-31T07:59:26.5596514Z Temporarily overriding HOME='/home/runner/work/_temp/8760d875-0ce4-4aa3-815a-689463949657' before making global git config changes
+2026-12-31T07:59:26.5597677Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T07:59:26.5600423Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
+2026-12-31T07:59:26.5633467Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T07:59:26.5657236Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T07:59:26.5831218Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T07:59:26.5853137Z http.https://github.com/.extraheader
+2026-12-31T07:59:26.5860831Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T07:59:26.5915527Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T07:59:26.6099141Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T07:59:26.6100157Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T07:59:26.6372890Z Cleaning up orphan processes
+2026-12-31T07:59:26.6775734Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
