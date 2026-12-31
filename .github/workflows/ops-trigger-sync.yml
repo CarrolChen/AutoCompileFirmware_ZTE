@@ -1,4 +1,5 @@
 name: ops-trigger-sync
+# Run 78 xtables-addons fix dispatch (force_build=true)
 on:
   workflow_dispatch:
   push:
