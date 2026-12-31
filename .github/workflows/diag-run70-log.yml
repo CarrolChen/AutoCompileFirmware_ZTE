@@ -20,12 +20,13 @@ jobs:
         run: |
           mkdir -p diag
           curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/CarrolChen/AutoCompileFirmware_ZTE/actions/jobs/163800203343/logs -o /tmp/job.log
+            https://api.github.com/repos/CarrolChen/AutoCompileFirmware_ZTE/actions/jobs/163800203343/logs -o /tmp/job.log || true
           echo "job_log_bytes=$(wc -c < /tmp/job.log)" > diag/run78_job_status.txt
           python3 .github/scripts/diag_job78.py
-          cat diag/run78_job_status.txt | tail -1 >> diag/run78_job_status.txt || true
           git config user.name diag-bot
           git config user.email diag-bot@users.noreply.github.com
           git add diag/run78_job_status.txt diag/run78_job_err.txt diag/run78_job_tail.txt
-          git commit -m 'diag: Run 78 failed job log extract' || true
+          git commit -m 'diag: Run 78 failed job log extract v2' || true
+          git fetch origin diag/run70-log
+          git rebase origin/diag/run70-log || true
           git push origin HEAD:diag/run70-log || true
