@@ -1,0 +1,218 @@
+diff -ruN xta_base/extensions/ACCOUNT/Kbuild xta_new/extensions/ACCOUNT/Kbuild
+--- a/extensions/ACCOUNT/Kbuild	2024-11-20 04:45:12.000000000 +0800
++++ b/extensions/ACCOUNT/Kbuild	2026-12-31 16:44:03.980816673 +0800
+@@ -1,5 +1,5 @@
+ # -*- Makefile -*-
+ 
+-EXTRA_CFLAGS = -I${src}/..
++ccflags-y += -I${src}/..
+ 
+ obj-m += xt_ACCOUNT.o
+diff -ruN xta_base/extensions/ACCOUNT/xt_ACCOUNT.c xta_new/extensions/ACCOUNT/xt_ACCOUNT.c
+--- a/extensions/ACCOUNT/xt_ACCOUNT.c	2024-11-20 04:45:12.000000000 +0800
++++ b/extensions/ACCOUNT/xt_ACCOUNT.c	2026-12-31 16:44:03.980816673 +0800
+@@ -221,7 +221,7 @@
+ 			int j;  /* needs to be signed, otherwise we risk endless loop */
+ 
+ 			pr_debug("ACCOUNT: Found free slot: %d\n", i);
+-			strncpy(ipt_acc_tables[i].name, name, ACCOUNT_TABLE_NAME_LEN-1);
++			strscpy(ipt_acc_tables[i].name, name, sizeof(ipt_acc_tables[i].name));
+ 
+ 			ipt_acc_tables[i].ip = ip;
+ 			ipt_acc_tables[i].netmask = netmask;
+diff -ruN xta_base/extensions/LUA/Kbuild xta_new/extensions/LUA/Kbuild
+--- a/extensions/LUA/Kbuild	2026-12-31 16:44:03.890816636 +0800
++++ b/extensions/LUA/Kbuild	2026-12-31 16:44:03.980816673 +0800
+@@ -1,11 +1,11 @@
+ # -*- Makefile -*-
+ 
+ # Adding debug options
+-EXTRA_CFLAGS += -DDEBUG
++ccflags-y += -DDEBUG
+ 
+ obj-m += xt_LUA.o
+ 
+-EXTRA_CFLAGS += -I$(src)/prot_buf_new
++ccflags-y += -I$(src)/prot_buf_new
+ xt_LUA-y += xt_LUA_target.o \
+ 
+ xt_LUA-y += nf_lua.o \
+@@ -23,9 +23,9 @@
+ 
+ 
+ # Enable <stddef.h> <stdarg.h>
+-EXTRA_CFLAGS += -isystem $(shell $(CC) -print-file-name=include)
++ccflags-y += -isystem $(shell $(CC) -print-file-name=include)
+ # Adding Lua Support
+-EXTRA_CFLAGS += -I$(src)/lua -I$(src)/lua/include 
++ccflags-y += -I$(src)/lua -I$(src)/lua/include 
+ xt_LUA-y += lua/lapi.o \
+ 			lua/lbaselib.o \
+ 			lua/lcode.o \
+diff -ruN xta_base/extensions/LUA/lua/lobject.c xta_new/extensions/LUA/lua/lobject.c
+--- a/extensions/LUA/lua/lobject.c	2026-12-31 16:44:03.894816637 +0800
++++ b/extensions/LUA/lua/lobject.c	2026-12-31 16:44:03.981816673 +0800
+@@ -180,7 +180,7 @@
+ 
+ void luaO_chunkid (char *out, const char *source, size_t bufflen) {
+   if (*source == '=') {
+-    strncpy(out, source+1, bufflen);  /* remove first char */
++    strscpy(out, source+1, bufflen);  /* remove first char */
+     out[bufflen-1] = '\0';  /* ensures null termination */
+   }
+   else {  /* out = "source", or "...source" */
+diff -ruN xta_base/extensions/LUA/lua/lstrlib.c xta_new/extensions/LUA/lua/lstrlib.c
+--- a/extensions/LUA/lua/lstrlib.c	2026-12-31 16:44:03.895816638 +0800
++++ b/extensions/LUA/lua/lstrlib.c	2026-12-31 16:44:03.981816673 +0800
+@@ -754,7 +754,7 @@
+   if (isdigit(uchar(*p)))
+     luaL_error(L, "invalid format (width or precision too long)");
+   *(form++) = '%';
+-  strncpy(form, strfrmt, p - strfrmt + 1);
++  memcpy(form, strfrmt, p - strfrmt + 1);
+   form += p - strfrmt + 1;
+   *form = '\0';
+   return p;
+diff -ruN xta_base/extensions/LUA/xt_LUA_target.c xta_new/extensions/LUA/xt_LUA_target.c
+--- a/extensions/LUA/xt_LUA_target.c	2026-12-31 16:44:03.899816639 +0800
++++ b/extensions/LUA/xt_LUA_target.c	2026-12-31 16:44:03.981816673 +0800
+@@ -150,7 +150,7 @@
+ 	lua_setfield(env->L, -2, "STATE_ID");
+ 	lua_pop(env->L, 1); /* pop _G */
+ 
+-	strncpy(buf, script_buf, script_size);
++	memcpy(buf, script_buf, script_size);
+ 	ret = luaL_loadbuffer(env->L, buf, script_size, "PacketScript, loadbuffer") ||
+ 	      lua_pcall(env->L, 0, 1, 0);
+ 
+diff -ruN xta_base/extensions/pknock/Kbuild xta_new/extensions/pknock/Kbuild
+--- a/extensions/pknock/Kbuild	2024-11-20 04:45:12.000000000 +0800
++++ b/extensions/pknock/Kbuild	2026-12-31 16:44:03.980816673 +0800
+@@ -1,5 +1,5 @@
+ # -*- Makefile -*-
+ 
+-EXTRA_CFLAGS = -I${src}/..
++ccflags-y += -I${src}/..
+ 
+ obj-m += xt_pknock.o
+diff -ruN xta_base/extensions/pknock/xt_pknock.c xta_new/extensions/pknock/xt_pknock.c
+--- a/extensions/pknock/xt_pknock.c	2024-11-20 04:45:12.000000000 +0800
++++ b/extensions/pknock/xt_pknock.c	2026-12-31 16:44:03.980816673 +0800
+@@ -296,7 +296,7 @@
+ static void update_rule_gc_timer(struct xt_pknock_rule *rule)
+ {
+ 	if (timer_pending(&rule->timer))
+-		del_timer(&rule->timer);
++		timer_delete(&rule->timer);
+ 	rule->timer.expires = jiffies + msecs_to_jiffies(gc_expir_time);
+ 	add_timer(&rule->timer);
+ }
+@@ -355,7 +355,7 @@
+ static void peer_gc(struct timer_list *tl)
+ {
+ 	unsigned int i;
+-	struct xt_pknock_rule *rule = from_timer(rule, tl, timer);
++	struct xt_pknock_rule *rule = timer_container_of(rule, tl, timer);
+ 	struct peer *peer;
+ 	struct list_head *pos, *n;
+ 
+@@ -449,7 +449,7 @@
+ 		return false;
+ 
+ 	INIT_LIST_HEAD(&rule->head);
+-	strncpy(rule->rule_name, info->rule_name, info->rule_name_len);
++	strscpy(rule->rule_name, info->rule_name, sizeof(rule->rule_name));
+ 	rule->rule_name_len = info->rule_name_len;
+ 	rule->ref_count      = 1;
+ 	rule->max_time       = info->max_time;
+@@ -517,7 +517,7 @@
+ 		remove_proc_entry(info->rule_name, pde);
+ 	pr_debug("(D) rule deleted: %s.\n", rule->rule_name);
+ 	if (timer_pending(&rule->timer))
+-		del_timer(&rule->timer);
++		timer_delete(&rule->timer);
+ 	list_del(&rule->head);
+ 	kfree(rule->peer_head);
+ 	kfree(rule);
+diff -ruN xta_base/extensions/rtsp/nf_conntrack_rtsp.c xta_new/extensions/rtsp/nf_conntrack_rtsp.c
+--- a/extensions/rtsp/nf_conntrack_rtsp.c	2026-12-31 16:44:03.887816635 +0800
++++ b/extensions/rtsp/nf_conntrack_rtsp.c	2026-12-31 16:44:03.981816673 +0800
+@@ -676,6 +676,8 @@
+ }
+ 
+ static struct nf_conntrack_helper rtsp_helpers[MAX_PORTS];
++static struct nf_conntrack_helper *rtsp_registered[MAX_PORTS];
++static int rtsp_registered_count;
+ static char rtsp_names[MAX_PORTS][10];
+ 
+ /* This function is intentionally _NOT_ defined as __exit */
+@@ -683,10 +685,11 @@
+ fini(void)
+ {
+ 	int i;
+-	for (i = 0; i < num_ports; i++) {
++	for (i = 0; i < rtsp_registered_count; i++) {
+ 		pr_debug("unregistering port %d\n", ports[i]);
+-		nf_conntrack_helper_unregister(&rtsp_helpers[i]);
++		nf_conntrack_helper_unregister(rtsp_registered[i]);
+ 	}
++	rtsp_registered_count = 0;
+ 	kfree(rtsp_buffer);
+ }
+ 
+@@ -719,37 +722,25 @@
+ 
+ 	for (i = 0; (i < MAX_PORTS) && ports[i]; i++) {
+ 		hlpr = &rtsp_helpers[i];
+-		memset(hlpr, 0, sizeof(struct nf_conntrack_helper));
+-		hlpr->tuple.src.l3num = AF_INET;
+-		hlpr->tuple.src.u.tcp.port = htons(ports[i]);
+-		hlpr->tuple.dst.protonum = IPPROTO_TCP;
+-		hlpr->expect_policy = &rtsp_exp_policy;
+-		hlpr->me = THIS_MODULE;
+-		hlpr->help = help;
+-
+ 		tmpname = &rtsp_names[i][0];
+ 		if (ports[i] == RTSP_PORT) {
+-			sprintf(tmpname, "rtsp");
++			snprintf(tmpname, sizeof(rtsp_names[i]), "rtsp");
+ 		} else {
+-			sprintf(tmpname, "rtsp-%d", i);
++			snprintf(tmpname, sizeof(rtsp_names[i]), "rtsp-%d", i);
+ 		}
+ 
+-#if LINUX_VERSION_CODE >= KERNEL_VERSION(4,3,0)
+-		strscpy(hlpr->name, tmpname, sizeof(hlpr->name));
+-#elif LINUX_VERSION_CODE >= KERNEL_VERSION(3,6,0)
+-		strlcpy(hlpr->name, tmpname, sizeof(hlpr->name));
+-#else
+-		hlpr->name = tmpname;
+-#endif
++		nf_ct_helper_init(hlpr, AF_INET, IPPROTO_TCP, tmpname,
++				  &rtsp_exp_policy, 0, help, NULL, THIS_MODULE);
+ 		pr_debug("port #%d: %d\n", i, ports[i]);
+ 
+-		ret = nf_conntrack_helper_register(hlpr);
++		ret = nf_conntrack_helper_register(hlpr, &rtsp_registered[i]);
+ 
+ 		if (ret) {
+ 			printk("nf_conntrack_rtsp: ERROR registering port %d\n", ports[i]);
+ 			fini();
+ 			return -EBUSY;
+ 		}
++		rtsp_registered_count++;
+ 	}
+ 	return 0;
+ }
+diff -ruN xta_base/extensions/xt_quota2.c xta_new/extensions/xt_quota2.c
+--- a/extensions/xt_quota2.c	2024-11-20 04:45:12.000000000 +0800
++++ b/extensions/xt_quota2.c	2026-12-31 16:44:03.980816673 +0800
+@@ -142,7 +142,7 @@
+ 	if (!anon) {
+ 		INIT_LIST_HEAD(&e->list);
+ 		atomic_set(&e->ref, 1);
+-		strncpy(e->name, q->name, sizeof(e->name));
++		strscpy(e->name, q->name, sizeof(e->name));
+ 	}
+ 	return e;
+ }

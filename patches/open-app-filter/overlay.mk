@@ -37,3 +37,10 @@ ifeq ($(wildcard $(V4L2LOOPBACK_PATCH_001)),)
 $(error 缺少 v4l2loopback 兼容补丁 $(V4L2LOOPBACK_PATCH_001))
 endif
 $(shell if [ -d "$(TOPDIR)/feeds/packages/kernel/v4l2loopback" ]; then mkdir -p "$(V4L2LOOPBACK_PATCH_DIR)" && install -m 0644 "$(V4L2LOOPBACK_PATCH_001)" "$(V4L2LOOPBACK_PATCH_DIR)/001-kernel-6.18-v4l2-fh-api.patch"; fi)
+XTABLES_ADDONS_PATCH_REPO := $(TOPDIR)/../patches/xtables-addons
+XTABLES_ADDONS_PATCH_600 := $(XTABLES_ADDONS_PATCH_REPO)/600-kernel-7.3-xtables-compat.patch
+XTABLES_ADDONS_PATCH_DIR := $(TOPDIR)/feeds/packages/net/xtables-addons/patches
+ifeq ($(wildcard $(XTABLES_ADDONS_PATCH_600)),)
+$(error 缺少 xtables-addons 兼容补丁 $(XTABLES_ADDONS_PATCH_600))
+endif
+$(shell if [ -d "$(TOPDIR)/feeds/packages/net/xtables-addons" ]; then mkdir -p "$(XTABLES_ADDONS_PATCH_DIR)" && install -m 0644 "$(XTABLES_ADDONS_PATCH_600)" "$(XTABLES_ADDONS_PATCH_DIR)/600-kernel-7.3-xtables-compat.patch"; fi)
