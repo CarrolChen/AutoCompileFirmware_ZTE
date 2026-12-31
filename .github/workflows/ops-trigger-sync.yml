@@ -1,5 +1,5 @@
 name: ops-trigger-sync
-# Run 85 dahdi-linux failure: always print failed package logs; trigger Run 86 with resumable state (force_build=true)
+# Run 87: test restored-stamp touch (skip built packages) + exact failed package log on next failure (force_build=true)
 on:
   workflow_dispatch:
   push:
