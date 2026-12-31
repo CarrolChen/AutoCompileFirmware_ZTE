@@ -1,17 +1,17 @@
-bytes=864585 lines=10006 matches=32
+bytes=898677 lines=10731 matches=32
 LAST_MATCHES
-2026-12-31T18:48:10.1000043Z   echo "::error::firewall 与 firewall4 同时被选中，请检查 uci-firewall 虚拟包提供者"
-2026-12-31T18:48:10.1003216Z     echo "::error::共用插件编译配置缺少关键包 ${pkg}，请检查 configs/my_shared.config 与 feeds"
-2026-12-31T18:48:10.1005071Z     echo "::error::白名单无线驱动 ${pkg} 在 defconfig 后未被选中，请检查 .config 或 Wireless Drivers 屏蔽逻辑是否误伤"
-2026-12-31T18:48:10.1006907Z     echo "::error::第 2 阶段已屏蔽的 ${pkg} 仍处于选中状态（defconfig 后直接改写 .config 未生效），请检查 build.yml"
-2026-12-31T18:48:38.6370892Z tmp/.config-package.in:145368:error: recursive dependency detected!
-2026-12-31T18:48:38.6390651Z tmp/.config-package.in:37075:error: recursive dependency detected!
-2026-12-31T18:48:38.6436661Z tmp/.config-package.in:131664:error: recursive dependency detected!
-2026-12-31T18:48:38.6580679Z tmp/.config-package.in:121238:error: recursive dependency detected!
-2026-12-31T18:48:38.6595644Z tmp/.config-package.in:142953:error: recursive dependency detected!
-2026-12-31T18:48:38.6911755Z tmp/.config-package.in:121360:error: recursive dependency detected!
-2026-12-31T18:48:38.6971748Z tmp/.config-package.in:113895:error: recursive dependency detected!
-2026-12-31T18:48:38.7118944Z tmp/.config-package.in:22461:error: recursive dependency detected!
-2026-12-31T20:35:48.1023137Z     ERROR: package/feeds/small/speedtest-web failed to build.
-2026-12-31T20:37:45.8574111Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
-2026-12-31T20:37:45.8575107Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
+2026-12-31T20:52:43.1847279Z   echo "::error::firewall 与 firewall4 同时被选中，请检查 uci-firewall 虚拟包提供者"
+2026-12-31T20:52:43.1850550Z     echo "::error::共用插件编译配置缺少关键包 ${pkg}，请检查 configs/my_shared.config 与 feeds"
+2026-12-31T20:52:43.1852644Z     echo "::error::白名单无线驱动 ${pkg} 在 defconfig 后未被选中，请检查 .config 或 Wireless Drivers 屏蔽逻辑是否误伤"
+2026-12-31T20:52:43.1854560Z     echo "::error::第 2 阶段已屏蔽的 ${pkg} 仍处于选中状态（defconfig 后直接改写 .config 未生效），请检查 build.yml"
+2026-12-31T20:53:15.1726727Z tmp/.config-package.in:145359:error: recursive dependency detected!
+2026-12-31T20:53:15.1743405Z tmp/.config-package.in:37075:error: recursive dependency detected!
+2026-12-31T20:53:15.1785123Z tmp/.config-package.in:131664:error: recursive dependency detected!
+2026-12-31T20:53:15.1907381Z tmp/.config-package.in:121238:error: recursive dependency detected!
+2026-12-31T20:53:15.1919874Z tmp/.config-package.in:142944:error: recursive dependency detected!
+2026-12-31T20:53:15.2189560Z tmp/.config-package.in:121360:error: recursive dependency detected!
+2026-12-31T20:53:15.2238089Z tmp/.config-package.in:113895:error: recursive dependency detected!
+2026-12-31T20:53:15.2366579Z tmp/.config-package.in:22461:error: recursive dependency detected!
+2026-12-31T22:10:31.2253777Z     ERROR: package/feeds/telephony/dahdi-linux failed to build.
+2026-12-31T22:11:40.8043533Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+2026-12-31T22:11:40.8045278Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1

@@ -1,120 +1,120 @@
-2026-12-31T20:28:59.5553625Z [编译进度] ██████████░░░░░░░░░░  48.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:38:25 | 预计剩余 01:46:47 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
-2026-12-31T20:29:19.6063717Z [编译进度] ██████████░░░░░░░░░░  48.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:38:45 | 预计剩余 01:46:26 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
-2026-12-31T20:29:39.6395242Z [编译进度] ██████████░░░░░░░░░░  48.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:39:05 | 预计剩余 01:46:05 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
-2026-12-31T20:29:50.6674694Z  make[2] -C package/network/utils/iw compile
-2026-12-31T20:29:59.7355527Z [编译进度] ██████████░░░░░░░░░░  48.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:39:25 | 预计剩余 01:45:44 | 已编译 119/1682 包 | 当前 package/network/utils/iw
-2026-12-31T20:30:05.5032555Z  make[2] -C feeds/packages/lang/golang/golang host-compile
-2026-12-31T20:30:06.2753070Z  make[2] -C package/libs/nettle compile
-2026-12-31T20:30:19.8287799Z [编译进度] ██████████░░░░░░░░░░  48.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:39:45 | 预计剩余 01:45:23 | 已编译 120/1682 包 | 当前 package/libs/nettle
-2026-12-31T20:30:38.7652700Z  make[2] -C feeds/packages/utils/runc compile
-2026-12-31T20:30:40.2804069Z [编译进度] ██████████░░░░░░░░░░  48.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:40:05 | 预计剩余 01:45:01 | 已编译 121/1682 包 | 当前 feeds/packages/utils/runc
-2026-12-31T20:30:57.8132898Z  make[2] -C feeds/packages/net/frp compile
-2026-12-31T20:31:00.3844377Z [编译进度] ██████████░░░░░░░░░░  49.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:40:25 | 预计剩余 01:44:40 | 已编译 122/1682 包 | 当前 feeds/packages/net/frp
-2026-12-31T20:31:20.4664604Z [编译进度] ██████████░░░░░░░░░░  49.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:40:46 | 预计剩余 01:44:19 | 已编译 122/1682 包 | 当前 feeds/packages/net/frp
-2026-12-31T20:31:30.9452616Z  make[2] -C feeds/packages/libs/file compile
-2026-12-31T20:31:40.5214260Z [编译进度] ██████████░░░░░░░░░░  49.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:41:06 | 预计剩余 01:43:58 | 已编译 123/1682 包 | 当前 feeds/packages/libs/file
-2026-12-31T20:31:51.6686922Z  make[2] -C feeds/packages/utils/kmod compile
-2026-12-31T20:31:56.7815957Z  make[2] -C feeds/packages/utils/dbus compile
-2026-12-31T20:31:58.0062789Z  make[2] -C feeds/packages/libs/glib2 compile
-2026-12-31T20:32:00.5399278Z [编译进度] ██████████░░░░░░░░░░  49.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:41:26 | 预计剩余 01:43:37 | 已编译 126/1682 包 | 当前 feeds/packages/libs/glib2
-2026-12-31T20:32:16.6992966Z  make[2] -C feeds/packages/lang/python/python-installer host-compile
-2026-12-31T20:32:17.6211888Z  make[2] -C feeds/packages/libs/sqlite3 compile
-2026-12-31T20:32:20.6493683Z [编译进度] ██████████░░░░░░░░░░  49.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:41:46 | 预计剩余 01:43:16 | 已编译 127/1682 包 | 当前 feeds/packages/libs/sqlite3
-2026-12-31T20:32:40.6985801Z [编译进度] ██████████░░░░░░░░░░  49.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:42:06 | 预计剩余 01:42:54 | 已编译 127/1682 包 | 当前 feeds/packages/libs/sqlite3
-2026-12-31T20:32:55.7052652Z  make[2] -C feeds/packages/net/rpcbind compile
-2026-12-31T20:33:00.7443555Z [编译进度] ██████████░░░░░░░░░░  50.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:42:26 | 预计剩余 01:42:33 | 已编译 128/1682 包 | 当前 feeds/packages/net/rpcbind
-2026-12-31T20:33:12.6726095Z  make[2] -C feeds/luci/applications/luci-app-rtp2httpd compile
-2026-12-31T20:33:13.3119367Z  make[2] -C feeds/packages/libs/rpcsvc-proto host-compile
-2026-12-31T20:33:15.9492915Z  make[2] -C feeds/packages/libs/avahi compile
-2026-12-31T20:33:20.9843425Z [编译进度] ██████████░░░░░░░░░░  50.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:42:46 | 预计剩余 01:42:12 | 已编译 130/1682 包 | 当前 feeds/packages/libs/avahi
-2026-12-31T20:33:41.0253606Z [编译进度] ██████████░░░░░░░░░░  50.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:43:06 | 预计剩余 01:41:51 | 已编译 130/1682 包 | 当前 feeds/packages/libs/avahi
-2026-12-31T20:33:45.0537462Z  make[2] -C feeds/packages/utils/rrdtool1 compile
-2026-12-31T20:34:01.1173553Z [编译进度] ██████████░░░░░░░░░░  50.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:43:26 | 预计剩余 01:41:30 | 已编译 131/1682 包 | 当前 feeds/packages/utils/rrdtool1
-2026-12-31T20:34:09.9574172Z  make[2] -C feeds/packages/net/xray-core compile
-2026-12-31T20:34:21.5353942Z [编译进度] ██████████░░░░░░░░░░  50.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:43:47 | 预计剩余 01:41:09 | 已编译 132/1682 包 | 当前 feeds/packages/net/xray-core
-2026-12-31T20:34:41.6057535Z [编译进度] ██████████░░░░░░░░░░  50.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:44:07 | 预计剩余 01:40:48 | 已编译 132/1682 包 | 当前 feeds/packages/net/xray-core
-2026-12-31T20:34:52.2713012Z  make[2] -C feeds/packages/libs/avahi compile
-2026-12-31T20:34:59.2914043Z  make[2] -C feeds/packages/libs/avahi compile
-2026-12-31T20:35:01.8643549Z [编译进度] ██████████░░░░░░░░░░  51.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:44:27 | 预计剩余 01:40:26 | 已编译 132/1682 包 | 当前 feeds/packages/libs/avahi
-2026-12-31T20:35:06.6528744Z  make[2] -C feeds/luci/applications/luci-app-vlmcsd compile
-2026-12-31T20:35:08.8441836Z  make[2] -C feeds/packages/net/cdnspeedtest compile
-2026-12-31T20:35:17.5572838Z  make[2] -C feeds/packages/lang/lua/lua-bit32 compile
-2026-12-31T20:35:18.4552521Z  make[2] -C feeds/packages/admin/netatop compile
-2026-12-31T20:35:19.0359186Z  make[2] -C feeds/packages/net/nps compile
-2026-12-31T20:35:21.2815731Z  make[2] -C package/libs/libunwind compile
-2026-12-31T20:35:22.3679125Z [编译进度] ██████████░░░░░░░░░░  51.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:44:47 | 预计剩余 01:40:05 | 已编译 138/1682 包 | 当前 package/libs/libunwind
-2026-12-31T20:35:24.3591947Z  make[2] -C feeds/routing/batctl compile
-2026-12-31T20:35:29.3112701Z  make[2] -C feeds/small/UnblockNeteaseMusic-Go compile
-2026-12-31T20:35:29.3202878Z DEPRECATION NOTICE: The use of AUTORELEASE has been deprecated. Fix your Makefile.
-2026-12-31T20:35:37.4202638Z  make[2] -C feeds/small/speedtest-web compile
-2026-12-31T20:35:37.8782560Z  make[2] -C feeds/small/lua-ipops compile
-2026-12-31T20:35:38.0569492Z  make[2] -C package/zte/zte-wlan-caldata compile
-2026-12-31T20:35:38.9432905Z  make[2] -C package/libs/libubox compile
-2026-12-31T20:35:40.0122673Z  make[2] -C package/kernel/linux compile
-2026-12-31T20:35:42.5823469Z [编译进度] ██████████░░░░░░░░░░  51.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:45:08 | 预计剩余 01:39:44 | 已编译 145/1682 包 | 当前 package/kernel/linux
-2026-12-31T20:35:47.6512988Z  make[2] -C package/utils/util-linux compile
-2026-12-31T20:35:48.1023137Z     ERROR: package/feeds/small/speedtest-web failed to build.
-2026-12-31T20:36:02.6730863Z [编译进度] ██████████░░░░░░░░░░  51.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:45:28 | 预计剩余 01:39:23 | 已编译 146/1682 包 | 当前 package/utils/util-linux
-2026-12-31T20:36:22.7529021Z [编译进度] ██████████░░░░░░░░░░  51.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:45:48 | 预计剩余 01:39:02 | 已编译 146/1682 包 | 当前 package/utils/util-linux
-2026-12-31T20:36:42.8073814Z [编译进度] ██████████░░░░░░░░░░  51.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:46:08 | 预计剩余 01:38:41 | 已编译 146/1682 包 | 当前 package/utils/util-linux
-2026-12-31T20:37:02.8244846Z [编译进度] ██████████░░░░░░░░░░  52.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:46:28 | 预计剩余 01:38:20 | 已编译 146/1682 包 | 当前 package/utils/util-linux
-2026-12-31T20:37:22.8444123Z [编译进度] ██████████░░░░░░░░░░  52.2% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:46:48 | 预计剩余 01:37:59 | 已编译 146/1682 包 | 当前 package/utils/util-linux
-2026-12-31T20:37:42.8617181Z [编译进度] ██████████░░░░░░░░░░  52.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:47:08 | 预计剩余 01:37:38 | 已编译 146/1682 包 | 当前 package/utils/util-linux
-2026-12-31T20:37:45.8574111Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
-2026-12-31T20:37:45.8575107Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
-2026-12-31T20:37:45.8747228Z ##[error][编译进度] ██████████░░░░░░░░░░  52.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:47:11 | 预计剩余 01:37:35 | 已编译 146/1682 包 | 失败于 package/feeds/small/speedtest-web
-2026-12-31T20:37:45.8762341Z [编译进度] 构建失败：阶段 3/4 软件包与全量 kmods (package/compile) 退出码 2，总耗时 01:47:11
-2026-12-31T20:37:45.8787664Z ##[error]Process completed with exit code 2.
-2026-12-31T20:37:45.8880412Z ##[group]Run actions/cache/save@v4
-2026-12-31T20:37:45.8880692Z with:
-2026-12-31T20:37:45.8880897Z   path: zwrt/.ccache
-2026-12-31T20:37:45.8881361Z   key: zwrt-ccache-v6-shared-ae810f2-7d3cc0f91c9861ebe210e3eead3ab951bb6921dd14041a6a327951fa34f6b35b
-2026-12-31T20:37:45.8882195Z   enableCrossOsArchive: false
-2026-12-31T20:37:45.8882434Z env:
-2026-12-31T20:37:45.8882643Z   CCACHE_COMPILERCHECK: content
-2026-12-31T20:37:45.8882932Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
-2026-12-31T20:37:45.8883224Z   CCACHE_MAXSIZE: 4G
-2026-12-31T20:37:45.8883446Z ##[endgroup]
-2026-12-31T20:37:46.0016751Z (node:1389793) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-2026-12-31T20:37:46.0017896Z (Use `node --trace-deprecation ...` to show where the warning was created)
-2026-12-31T20:37:46.0242865Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE --files-from manifest.txt --use-compress-program zstdmt
-2026-12-31T20:38:25.3015387Z (node:1389793) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
-2026-12-31T20:38:26.2856210Z Sent 469762048 of 710279369 (66.1%), 448.0 MBs/sec
-2026-12-31T20:38:26.9695768Z Sent 710279369 of 710279369 (100.0%), 402.2 MBs/sec
-2026-12-31T20:38:27.1064739Z Cache saved with key: zwrt-ccache-v6-shared-ae810f2-7d3cc0f91c9861ebe210e3eead3ab951bb6921dd14041a6a327951fa34f6b35b
-2026-12-31T20:38:27.1223960Z ##[group]Run actions/cache/save@v4
-2026-12-31T20:38:27.1224409Z with:
-2026-12-31T20:38:27.1224715Z   path: zwrt/dl
-2026-12-31T20:38:27.1225057Z   key: zwrt-dl-v6-ae810f2
-2026-12-31T20:38:27.1225439Z   enableCrossOsArchive: false
-2026-12-31T20:38:27.1225847Z env:
-2026-12-31T20:38:27.1226148Z   CCACHE_COMPILERCHECK: content
-2026-12-31T20:38:27.1226590Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
-2026-12-31T20:38:27.1227017Z   CCACHE_MAXSIZE: 4G
-2026-12-31T20:38:27.1227374Z ##[endgroup]
-2026-12-31T20:38:27.2317717Z (node:1389813) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-2026-12-31T20:38:27.2318927Z (Use `node --trace-deprecation ...` to show where the warning was created)
-2026-12-31T20:38:27.2533261Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE --files-from manifest.txt --use-compress-program zstdmt
-2026-12-31T20:38:39.8898095Z (node:1389813) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
-2026-12-31T20:38:40.8772961Z Sent 268435456 of 2151779173 (12.5%), 256.0 MBs/sec
-2026-12-31T20:38:41.8740526Z Sent 1006632960 of 2151779173 (46.8%), 480.0 MBs/sec
-2026-12-31T20:38:42.8739966Z Sent 1409286144 of 2151779173 (65.5%), 448.0 MBs/sec
-2026-12-31T20:38:43.8772882Z Sent 2017561445 of 2151779173 (93.8%), 480.9 MBs/sec
-2026-12-31T20:38:44.3042576Z Sent 2151779173 of 2151779173 (100.0%), 463.1 MBs/sec
-2026-12-31T20:38:44.4994754Z Cache saved with key: zwrt-dl-v6-ae810f2
-2026-12-31T20:38:44.5198858Z Post job cleanup.
-2026-12-31T20:38:44.6075685Z [command]/usr/bin/git version
-2026-12-31T20:38:44.6123786Z git version 2.56.1
-2026-12-31T20:38:44.6165588Z Temporarily overriding HOME='/home/runner/work/_temp/1fab29a2-f8c9-4b4e-afd8-b73f37c76cdb' before making global git config changes
-2026-12-31T20:38:44.6166383Z Adding repository directory to the temporary git global config as a safe directory
-2026-12-31T20:38:44.6173136Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
-2026-12-31T20:38:44.6215733Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-2026-12-31T20:38:44.6248691Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-2026-12-31T20:38:44.6478144Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-2026-12-31T20:38:44.6509424Z http.https://github.com/.extraheader
-2026-12-31T20:38:44.6520054Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-2026-12-31T20:38:44.6552434Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-2026-12-31T20:38:44.6786410Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-2026-12-31T20:38:44.6815482Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-2026-12-31T20:38:44.7216373Z Cleaning up orphan processes
-2026-12-31T20:38:44.7797049Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-12-31T22:16:39.4439917Z Uploaded bytes 5142216704
+2026-12-31T22:16:39.5438316Z Uploaded bytes 5150605312
+2026-12-31T22:16:39.5866556Z Uploaded bytes 5158993920
+2026-12-31T22:16:39.5962295Z Uploaded bytes 5167382528
+2026-12-31T22:16:39.6210585Z Uploaded bytes 5175771136
+2026-12-31T22:16:39.6725271Z Uploaded bytes 5184159744
+2026-12-31T22:16:39.7303754Z Uploaded bytes 5192548352
+2026-12-31T22:16:39.7800974Z Uploaded bytes 5200936960
+2026-12-31T22:16:39.7892297Z Uploaded bytes 5209325568
+2026-12-31T22:16:39.8823011Z Uploaded bytes 5217714176
+2026-12-31T22:16:39.8922091Z Uploaded bytes 5226102784
+2026-12-31T22:16:39.8923046Z Uploaded bytes 5234491392
+2026-12-31T22:16:39.9165322Z Uploaded bytes 5242880000
+2026-12-31T22:16:40.0592520Z Uploaded bytes 5251268608
+2026-12-31T22:16:40.0664044Z Uploaded bytes 5259657216
+2026-12-31T22:16:40.0795657Z Uploaded bytes 5268045824
+2026-12-31T22:16:40.0829164Z Uploaded bytes 5276434432
+2026-12-31T22:16:40.2148890Z Uploaded bytes 5284823040
+2026-12-31T22:16:40.2221194Z Uploaded bytes 5293211648
+2026-12-31T22:16:40.2291246Z Uploaded bytes 5301600256
+2026-12-31T22:16:40.2374096Z Uploaded bytes 5309988864
+2026-12-31T22:16:40.3613517Z Uploaded bytes 5318377472
+2026-12-31T22:16:40.3739703Z Uploaded bytes 5326766080
+2026-12-31T22:16:40.3761434Z Uploaded bytes 5335154688
+2026-12-31T22:16:40.3828915Z Uploaded bytes 5343543296
+2026-12-31T22:16:40.5274891Z Uploaded bytes 5351931904
+2026-12-31T22:16:40.5383134Z Uploaded bytes 5360320512
+2026-12-31T22:16:40.5454036Z Uploaded bytes 5368709120
+2026-12-31T22:16:40.5766779Z Uploaded bytes 5377097728
+2026-12-31T22:16:40.6726954Z Uploaded bytes 5385486336
+2026-12-31T22:16:40.7044512Z Uploaded bytes 5393874944
+2026-12-31T22:16:40.7382412Z Uploaded bytes 5402263552
+2026-12-31T22:16:40.8026072Z Uploaded bytes 5410652160
+2026-12-31T22:16:40.8220713Z Uploaded bytes 5419040768
+2026-12-31T22:16:40.8361607Z Uploaded bytes 5427429376
+2026-12-31T22:16:40.9115395Z Uploaded bytes 5435817984
+2026-12-31T22:16:40.9221595Z Uploaded bytes 5444206592
+2026-12-31T22:16:40.9431311Z Uploaded bytes 5452595200
+2026-12-31T22:16:40.9684728Z Uploaded bytes 5460983808
+2026-12-31T22:16:41.0212524Z Uploaded bytes 5469372416
+2026-12-31T22:16:41.0708338Z Uploaded bytes 5477761024
+2026-12-31T22:16:41.0917690Z Uploaded bytes 5486149632
+2026-12-31T22:16:41.1927747Z Uploaded bytes 5494538240
+2026-12-31T22:16:41.2081833Z Uploaded bytes 5502926848
+2026-12-31T22:16:41.2245926Z Uploaded bytes 5511315456
+2026-12-31T22:16:41.2358164Z Uploaded bytes 5519704064
+2026-12-31T22:16:41.3220624Z Uploaded bytes 5528092672
+2026-12-31T22:16:41.3292162Z Uploaded bytes 5536481280
+2026-12-31T22:16:41.3860601Z Uploaded bytes 5544869888
+2026-12-31T22:16:41.4349972Z Uploaded bytes 5553258496
+2026-12-31T22:16:41.4672038Z Uploaded bytes 5561647104
+2026-12-31T22:16:41.4945207Z Uploaded bytes 5570035712
+2026-12-31T22:16:41.5017737Z Uploaded bytes 5578424320
+2026-12-31T22:16:41.5757204Z Uploaded bytes 5586812928
+2026-12-31T22:16:41.6025756Z Uploaded bytes 5595201536
+2026-12-31T22:16:41.6098999Z Uploaded bytes 5603590144
+2026-12-31T22:16:41.6244750Z Uploaded bytes 5611978752
+2026-12-31T22:16:41.7136350Z Uploaded bytes 5620367360
+2026-12-31T22:16:41.7388350Z Uploaded bytes 5628755968
+2026-12-31T22:16:41.7899634Z Uploaded bytes 5637144576
+2026-12-31T22:16:41.8055847Z Uploaded bytes 5645533184
+2026-12-31T22:16:41.8744317Z Uploaded bytes 5653921792
+2026-12-31T22:16:41.8891911Z Uploaded bytes 5662310400
+2026-12-31T22:16:41.9096542Z Uploaded bytes 5670699008
+2026-12-31T22:16:41.9145787Z Uploaded bytes 5679087616
+2026-12-31T22:16:41.9954856Z Uploaded bytes 5687476224
+2026-12-31T22:16:42.0067460Z Uploaded bytes 5695864832
+2026-12-31T22:16:42.0313964Z Uploaded bytes 5704253440
+2026-12-31T22:16:42.0956969Z Uploaded bytes 5712642048
+2026-12-31T22:16:42.0995783Z Uploaded bytes 5721030656
+2026-12-31T22:16:42.1333155Z Uploaded bytes 5729419264
+2026-12-31T22:16:42.1967714Z Uploaded bytes 5737807872
+2026-12-31T22:16:42.2110420Z Uploaded bytes 5746196480
+2026-12-31T22:16:42.2187256Z Uploaded bytes 5754585088
+2026-12-31T22:16:42.2327359Z Uploaded bytes 5762973696
+2026-12-31T22:16:42.3557848Z Uploaded bytes 5771362304
+2026-12-31T22:16:42.3600208Z Uploaded bytes 5779750912
+2026-12-31T22:16:42.3998536Z Uploaded bytes 5788139520
+2026-12-31T22:16:42.4367983Z Uploaded bytes 5796528128
+2026-12-31T22:16:42.4847533Z Uploaded bytes 5804916736
+2026-12-31T22:16:42.5129470Z Uploaded bytes 5813305344
+2026-12-31T22:16:42.5436326Z Uploaded bytes 5821693952
+2026-12-31T22:16:42.5579533Z Uploaded bytes 5830082560
+2026-12-31T22:16:42.5856822Z Uploaded bytes 5838471168
+2026-12-31T22:16:42.6072950Z Uploaded bytes 5846859776
+2026-12-31T22:16:42.6800046Z Uploaded bytes 5855248384
+2026-12-31T22:16:42.6963904Z Uploaded bytes 5863636992
+2026-12-31T22:16:42.7101598Z Uploaded bytes 5872025600
+2026-12-31T22:16:42.7420315Z Uploaded bytes 5880414208
+2026-12-31T22:16:42.8271423Z Uploaded bytes 5888802816
+2026-12-31T22:16:42.8334262Z Uploaded bytes 5897191424
+2026-12-31T22:16:42.8492712Z Uploaded bytes 5905580032
+2026-12-31T22:16:42.8796540Z Uploaded bytes 5913968640
+2026-12-31T22:16:42.9572913Z Uploaded bytes 5922357248
+2026-12-31T22:16:42.9625425Z Uploaded bytes 5930745856
+2026-12-31T22:16:42.9910090Z Uploaded bytes 5939134464
+2026-12-31T22:16:43.0245680Z Uploaded bytes 5947523072
+2026-12-31T22:16:43.1177641Z Uploaded bytes 5953704311
+2026-12-31T22:16:43.1523940Z Finished uploading artifact content to blob storage!
+2026-12-31T22:16:43.1527083Z SHA256 digest of uploaded artifact zip is c85cb6dd45cb336de0952344f4cd8eedba3d40c9a2b37f920996dad0d9b93e64
+2026-12-31T22:16:43.1529503Z Finalizing artifact upload
+2026-12-31T22:16:43.4684231Z Artifact zwrt-build-state-ae810f2.zip successfully finalized. Artifact ID 18362154325
+2026-12-31T22:16:43.4686132Z Artifact zwrt-build-state-ae810f2 has been successfully uploaded! Final size is 5953704311 bytes. Artifact ID is 18362154325
+2026-12-31T22:16:43.4693973Z Artifact download URL: https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions/runs/53035811369/artifacts/18362154325
+2026-12-31T22:16:43.5085800Z Post job cleanup.
+2026-12-31T22:16:43.5986758Z [command]/usr/bin/git version
+2026-12-31T22:16:43.6032355Z git version 2.56.1
+2026-12-31T22:16:43.6075273Z Temporarily overriding HOME='/home/runner/work/_temp/bb6461b7-6b2b-4997-a942-99254094d200' before making global git config changes
+2026-12-31T22:16:43.6076994Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T22:16:43.6081407Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
+2026-12-31T22:16:43.6126287Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T22:16:43.6164684Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T22:16:43.6497081Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T22:16:43.6529677Z http.https://github.com/.extraheader
+2026-12-31T22:16:43.6541624Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T22:16:43.6591358Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T22:16:43.6865882Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T22:16:43.6916094Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T22:16:43.7353571Z Cleaning up orphan processes
+2026-12-31T22:16:43.7993605Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

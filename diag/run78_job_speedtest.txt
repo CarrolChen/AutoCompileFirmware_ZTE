@@ -1,152 +1,444 @@
-speedtest_refs=14
-REF line 5442: 2026-12-31T18:47:41.0449859Z Collecting package info: feeds/small/luci-app-speedtest-web
-REF line 5636: 2026-12-31T18:47:42.8674722Z Collecting package info: feeds/small/speedtest-web
-REF line 8187: 2026-12-31T18:48:09.6557493Z Installing package 'luci-app-speedtest-web' from small
-REF line 8188: 2026-12-31T18:48:09.6587547Z Installing package 'speedtest-web' from small
-REF line 8357: 2026-12-31T18:48:10.0279670Z if [ ! -d "feeds/small/speedtest-web" ] || [ ! -f "../patches/speedtest-web/Makefile" ]; then
-REF line 8358: 2026-12-31T18:48:10.0280198Z   echo "::error::缺少 speedtest-web 包目录或仓库内 patches/speedtest-web/Makefile"
-REF line 8361: 2026-12-31T18:48:10.0281131Z install -m 0644 "../patches/speedtest-web/Makefile" "feeds/small/speedtest-web/Makefile"
-REF line 8383: 2026-12-31T18:48:10.0290113Z echo "已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool / netatop / oaf 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 与 speedtestcli 固定 tar 源"
-REF line 8390: 2026-12-31T18:48:10.0517907Z 已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool / netatop / oaf 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 与 speedtestcli 固定 tar 源
-REF line 9119: 2026-12-31T18:50:20.7759889Z  make[2] -C feeds/small/luci-app-speedtest-web download
-REF line 9138: 2026-12-31T18:50:21.7799465Z  make[2] -C feeds/small/speedtest-web download
-REF line 9934: 2026-12-31T20:35:37.4202638Z  make[2] -C feeds/small/speedtest-web compile
-REF line 9941: 2026-12-31T20:35:48.1023137Z     ERROR: package/feeds/small/speedtest-web failed to build.
-REF line 9950: 2026-12-31T20:37:45.8747228Z ##[error][编译进度] ██████████░░░░░░░░░░  52.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:47:11 | 预计剩余 01:37:35 | 已编译 146/1682 包 | 失败于 package/feeds/small/speedtest-web
-WINDOW 9870..10006
-2026-12-31T20:25:38.0143697Z [编译进度] █████████░░░░░░░░░░░  46.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:35:03 | 预计剩余 01:50:20 | 已编译 113/1682 包 | 当前 feeds/luci/libs/luci-lib-nixio
-2026-12-31T20:25:38.7762876Z  make[2] -C package/libs/libxml2 compile
-2026-12-31T20:25:57.8168713Z  make[2] -C feeds/packages/utils/jq compile
-2026-12-31T20:25:58.3434063Z [编译进度] █████████░░░░░░░░░░░  46.4% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:35:23 | 预计剩余 01:49:59 | 已编译 115/1682 包 | 当前 feeds/packages/utils/jq
-2026-12-31T20:26:11.1268473Z  make[2] -C feeds/packages/utils/acl compile
-2026-12-31T20:26:18.6483882Z [编译进度] █████████░░░░░░░░░░░  46.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:35:44 | 预计剩余 01:49:37 | 已编译 116/1682 包 | 当前 feeds/packages/utils/acl
-2026-12-31T20:26:26.8983003Z  make[2] -C feeds/packages/lang/golang/golang1.27 host-compile
-2026-12-31T20:26:30.0424883Z  make[2] -C package/libs/elfutils compile
-2026-12-31T20:26:36.5762669Z  make[2] -C feeds/packages/libs/libgcrypt compile
-2026-12-31T20:26:39.0965075Z [编译进度] █████████░░░░░░░░░░░  46.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:36:04 | 预计剩余 01:49:15 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
-2026-12-31T20:26:59.1424829Z [编译进度] █████████░░░░░░░░░░░  47.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:36:24 | 预计剩余 01:48:54 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
-2026-12-31T20:27:19.2118982Z [编译进度] █████████░░░░░░░░░░░  47.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:36:44 | 预计剩余 01:48:33 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
-2026-12-31T20:27:39.2703766Z [编译进度] █████████░░░░░░░░░░░  47.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:37:04 | 预计剩余 01:48:12 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
-2026-12-31T20:27:59.3533553Z [编译进度] █████████░░░░░░░░░░░  47.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:37:24 | 预计剩余 01:47:51 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
-2026-12-31T20:28:19.4183732Z [编译进度] ██████████░░░░░░░░░░  47.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:37:45 | 预计剩余 01:47:30 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
-2026-12-31T20:28:39.4827401Z [编译进度] ██████████░░░░░░░░░░  47.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:38:05 | 预计剩余 01:47:08 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
-2026-12-31T20:28:59.5553625Z [编译进度] ██████████░░░░░░░░░░  48.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:38:25 | 预计剩余 01:46:47 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
-2026-12-31T20:29:19.6063717Z [编译进度] ██████████░░░░░░░░░░  48.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:38:45 | 预计剩余 01:46:26 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
-2026-12-31T20:29:39.6395242Z [编译进度] ██████████░░░░░░░░░░  48.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:39:05 | 预计剩余 01:46:05 | 已编译 118/1682 包 | 当前 feeds/packages/libs/libgcrypt
-2026-12-31T20:29:50.6674694Z  make[2] -C package/network/utils/iw compile
-2026-12-31T20:29:59.7355527Z [编译进度] ██████████░░░░░░░░░░  48.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:39:25 | 预计剩余 01:45:44 | 已编译 119/1682 包 | 当前 package/network/utils/iw
-2026-12-31T20:30:05.5032555Z  make[2] -C feeds/packages/lang/golang/golang host-compile
-2026-12-31T20:30:06.2753070Z  make[2] -C package/libs/nettle compile
-2026-12-31T20:30:19.8287799Z [编译进度] ██████████░░░░░░░░░░  48.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:39:45 | 预计剩余 01:45:23 | 已编译 120/1682 包 | 当前 package/libs/nettle
-2026-12-31T20:30:38.7652700Z  make[2] -C feeds/packages/utils/runc compile
-2026-12-31T20:30:40.2804069Z [编译进度] ██████████░░░░░░░░░░  48.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:40:05 | 预计剩余 01:45:01 | 已编译 121/1682 包 | 当前 feeds/packages/utils/runc
-2026-12-31T20:30:57.8132898Z  make[2] -C feeds/packages/net/frp compile
-2026-12-31T20:31:00.3844377Z [编译进度] ██████████░░░░░░░░░░  49.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:40:25 | 预计剩余 01:44:40 | 已编译 122/1682 包 | 当前 feeds/packages/net/frp
-2026-12-31T20:31:20.4664604Z [编译进度] ██████████░░░░░░░░░░  49.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:40:46 | 预计剩余 01:44:19 | 已编译 122/1682 包 | 当前 feeds/packages/net/frp
-2026-12-31T20:31:30.9452616Z  make[2] -C feeds/packages/libs/file compile
-2026-12-31T20:31:40.5214260Z [编译进度] ██████████░░░░░░░░░░  49.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:41:06 | 预计剩余 01:43:58 | 已编译 123/1682 包 | 当前 feeds/packages/libs/file
-2026-12-31T20:31:51.6686922Z  make[2] -C feeds/packages/utils/kmod compile
-2026-12-31T20:31:56.7815957Z  make[2] -C feeds/packages/utils/dbus compile
-2026-12-31T20:31:58.0062789Z  make[2] -C feeds/packages/libs/glib2 compile
-2026-12-31T20:32:00.5399278Z [编译进度] ██████████░░░░░░░░░░  49.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:41:26 | 预计剩余 01:43:37 | 已编译 126/1682 包 | 当前 feeds/packages/libs/glib2
-2026-12-31T20:32:16.6992966Z  make[2] -C feeds/packages/lang/python/python-installer host-compile
-2026-12-31T20:32:17.6211888Z  make[2] -C feeds/packages/libs/sqlite3 compile
-2026-12-31T20:32:20.6493683Z [编译进度] ██████████░░░░░░░░░░  49.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:41:46 | 预计剩余 01:43:16 | 已编译 127/1682 包 | 当前 feeds/packages/libs/sqlite3
-2026-12-31T20:32:40.6985801Z [编译进度] ██████████░░░░░░░░░░  49.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:42:06 | 预计剩余 01:42:54 | 已编译 127/1682 包 | 当前 feeds/packages/libs/sqlite3
-2026-12-31T20:32:55.7052652Z  make[2] -C feeds/packages/net/rpcbind compile
-2026-12-31T20:33:00.7443555Z [编译进度] ██████████░░░░░░░░░░  50.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:42:26 | 预计剩余 01:42:33 | 已编译 128/1682 包 | 当前 feeds/packages/net/rpcbind
-2026-12-31T20:33:12.6726095Z  make[2] -C feeds/luci/applications/luci-app-rtp2httpd compile
-2026-12-31T20:33:13.3119367Z  make[2] -C feeds/packages/libs/rpcsvc-proto host-compile
-2026-12-31T20:33:15.9492915Z  make[2] -C feeds/packages/libs/avahi compile
-2026-12-31T20:33:20.9843425Z [编译进度] ██████████░░░░░░░░░░  50.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:42:46 | 预计剩余 01:42:12 | 已编译 130/1682 包 | 当前 feeds/packages/libs/avahi
-2026-12-31T20:33:41.0253606Z [编译进度] ██████████░░░░░░░░░░  50.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:43:06 | 预计剩余 01:41:51 | 已编译 130/1682 包 | 当前 feeds/packages/libs/avahi
-2026-12-31T20:33:45.0537462Z  make[2] -C feeds/packages/utils/rrdtool1 compile
-2026-12-31T20:34:01.1173553Z [编译进度] ██████████░░░░░░░░░░  50.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:43:26 | 预计剩余 01:41:30 | 已编译 131/1682 包 | 当前 feeds/packages/utils/rrdtool1
-2026-12-31T20:34:09.9574172Z  make[2] -C feeds/packages/net/xray-core compile
-2026-12-31T20:34:21.5353942Z [编译进度] ██████████░░░░░░░░░░  50.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:43:47 | 预计剩余 01:41:09 | 已编译 132/1682 包 | 当前 feeds/packages/net/xray-core
-2026-12-31T20:34:41.6057535Z [编译进度] ██████████░░░░░░░░░░  50.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:44:07 | 预计剩余 01:40:48 | 已编译 132/1682 包 | 当前 feeds/packages/net/xray-core
-2026-12-31T20:34:52.2713012Z  make[2] -C feeds/packages/libs/avahi compile
-2026-12-31T20:34:59.2914043Z  make[2] -C feeds/packages/libs/avahi compile
-2026-12-31T20:35:01.8643549Z [编译进度] ██████████░░░░░░░░░░  51.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:44:27 | 预计剩余 01:40:26 | 已编译 132/1682 包 | 当前 feeds/packages/libs/avahi
-2026-12-31T20:35:06.6528744Z  make[2] -C feeds/luci/applications/luci-app-vlmcsd compile
-2026-12-31T20:35:08.8441836Z  make[2] -C feeds/packages/net/cdnspeedtest compile
-2026-12-31T20:35:17.5572838Z  make[2] -C feeds/packages/lang/lua/lua-bit32 compile
-2026-12-31T20:35:18.4552521Z  make[2] -C feeds/packages/admin/netatop compile
-2026-12-31T20:35:19.0359186Z  make[2] -C feeds/packages/net/nps compile
-2026-12-31T20:35:21.2815731Z  make[2] -C package/libs/libunwind compile
-2026-12-31T20:35:22.3679125Z [编译进度] ██████████░░░░░░░░░░  51.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:44:47 | 预计剩余 01:40:05 | 已编译 138/1682 包 | 当前 package/libs/libunwind
-2026-12-31T20:35:24.3591947Z  make[2] -C feeds/routing/batctl compile
-2026-12-31T20:35:29.3112701Z  make[2] -C feeds/small/UnblockNeteaseMusic-Go compile
-2026-12-31T20:35:29.3202878Z DEPRECATION NOTICE: The use of AUTORELEASE has been deprecated. Fix your Makefile.
-2026-12-31T20:35:37.4202638Z  make[2] -C feeds/small/speedtest-web compile
-2026-12-31T20:35:37.8782560Z  make[2] -C feeds/small/lua-ipops compile
-2026-12-31T20:35:38.0569492Z  make[2] -C package/zte/zte-wlan-caldata compile
-2026-12-31T20:35:38.9432905Z  make[2] -C package/libs/libubox compile
-2026-12-31T20:35:40.0122673Z  make[2] -C package/kernel/linux compile
-2026-12-31T20:35:42.5823469Z [编译进度] ██████████░░░░░░░░░░  51.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:45:08 | 预计剩余 01:39:44 | 已编译 145/1682 包 | 当前 package/kernel/linux
-2026-12-31T20:35:47.6512988Z  make[2] -C package/utils/util-linux compile
-2026-12-31T20:35:48.1023137Z     ERROR: package/feeds/small/speedtest-web failed to build.
-2026-12-31T20:36:02.6730863Z [编译进度] ██████████░░░░░░░░░░  51.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:45:28 | 预计剩余 01:39:23 | 已编译 146/1682 包 | 当前 package/utils/util-linux
-2026-12-31T20:36:22.7529021Z [编译进度] ██████████░░░░░░░░░░  51.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:45:48 | 预计剩余 01:39:02 | 已编译 146/1682 包 | 当前 package/utils/util-linux
-2026-12-31T20:36:42.8073814Z [编译进度] ██████████░░░░░░░░░░  51.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:46:08 | 预计剩余 01:38:41 | 已编译 146/1682 包 | 当前 package/utils/util-linux
-2026-12-31T20:37:02.8244846Z [编译进度] ██████████░░░░░░░░░░  52.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:46:28 | 预计剩余 01:38:20 | 已编译 146/1682 包 | 当前 package/utils/util-linux
-2026-12-31T20:37:22.8444123Z [编译进度] ██████████░░░░░░░░░░  52.2% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:46:48 | 预计剩余 01:37:59 | 已编译 146/1682 包 | 当前 package/utils/util-linux
-2026-12-31T20:37:42.8617181Z [编译进度] ██████████░░░░░░░░░░  52.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:47:08 | 预计剩余 01:37:38 | 已编译 146/1682 包 | 当前 package/utils/util-linux
-2026-12-31T20:37:45.8574111Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
-2026-12-31T20:37:45.8575107Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
-2026-12-31T20:37:45.8747228Z ##[error][编译进度] ██████████░░░░░░░░░░  52.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:47:11 | 预计剩余 01:37:35 | 已编译 146/1682 包 | 失败于 package/feeds/small/speedtest-web
-2026-12-31T20:37:45.8762341Z [编译进度] 构建失败：阶段 3/4 软件包与全量 kmods (package/compile) 退出码 2，总耗时 01:47:11
-2026-12-31T20:37:45.8787664Z ##[error]Process completed with exit code 2.
-2026-12-31T20:37:45.8880412Z ##[group]Run actions/cache/save@v4
-2026-12-31T20:37:45.8880692Z with:
-2026-12-31T20:37:45.8880897Z   path: zwrt/.ccache
-2026-12-31T20:37:45.8881361Z   key: zwrt-ccache-v6-shared-ae810f2-7d3cc0f91c9861ebe210e3eead3ab951bb6921dd14041a6a327951fa34f6b35b
-2026-12-31T20:37:45.8882195Z   enableCrossOsArchive: false
-2026-12-31T20:37:45.8882434Z env:
-2026-12-31T20:37:45.8882643Z   CCACHE_COMPILERCHECK: content
-2026-12-31T20:37:45.8882932Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
-2026-12-31T20:37:45.8883224Z   CCACHE_MAXSIZE: 4G
-2026-12-31T20:37:45.8883446Z ##[endgroup]
-2026-12-31T20:37:46.0016751Z (node:1389793) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-2026-12-31T20:37:46.0017896Z (Use `node --trace-deprecation ...` to show where the warning was created)
-2026-12-31T20:37:46.0242865Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE --files-from manifest.txt --use-compress-program zstdmt
-2026-12-31T20:38:25.3015387Z (node:1389793) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
-2026-12-31T20:38:26.2856210Z Sent 469762048 of 710279369 (66.1%), 448.0 MBs/sec
-2026-12-31T20:38:26.9695768Z Sent 710279369 of 710279369 (100.0%), 402.2 MBs/sec
-2026-12-31T20:38:27.1064739Z Cache saved with key: zwrt-ccache-v6-shared-ae810f2-7d3cc0f91c9861ebe210e3eead3ab951bb6921dd14041a6a327951fa34f6b35b
-2026-12-31T20:38:27.1223960Z ##[group]Run actions/cache/save@v4
-2026-12-31T20:38:27.1224409Z with:
-2026-12-31T20:38:27.1224715Z   path: zwrt/dl
-2026-12-31T20:38:27.1225057Z   key: zwrt-dl-v6-ae810f2
-2026-12-31T20:38:27.1225439Z   enableCrossOsArchive: false
-2026-12-31T20:38:27.1225847Z env:
-2026-12-31T20:38:27.1226148Z   CCACHE_COMPILERCHECK: content
-2026-12-31T20:38:27.1226590Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
-2026-12-31T20:38:27.1227017Z   CCACHE_MAXSIZE: 4G
-2026-12-31T20:38:27.1227374Z ##[endgroup]
-2026-12-31T20:38:27.2317717Z (node:1389813) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-2026-12-31T20:38:27.2318927Z (Use `node --trace-deprecation ...` to show where the warning was created)
-2026-12-31T20:38:27.2533261Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE --files-from manifest.txt --use-compress-program zstdmt
-2026-12-31T20:38:39.8898095Z (node:1389813) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
-2026-12-31T20:38:40.8772961Z Sent 268435456 of 2151779173 (12.5%), 256.0 MBs/sec
-2026-12-31T20:38:41.8740526Z Sent 1006632960 of 2151779173 (46.8%), 480.0 MBs/sec
-2026-12-31T20:38:42.8739966Z Sent 1409286144 of 2151779173 (65.5%), 448.0 MBs/sec
-2026-12-31T20:38:43.8772882Z Sent 2017561445 of 2151779173 (93.8%), 480.9 MBs/sec
-2026-12-31T20:38:44.3042576Z Sent 2151779173 of 2151779173 (100.0%), 463.1 MBs/sec
-2026-12-31T20:38:44.4994754Z Cache saved with key: zwrt-dl-v6-ae810f2
-2026-12-31T20:38:44.5198858Z Post job cleanup.
-2026-12-31T20:38:44.6075685Z [command]/usr/bin/git version
-2026-12-31T20:38:44.6123786Z git version 2.56.1
-2026-12-31T20:38:44.6165588Z Temporarily overriding HOME='/home/runner/work/_temp/1fab29a2-f8c9-4b4e-afd8-b73f37c76cdb' before making global git config changes
-2026-12-31T20:38:44.6166383Z Adding repository directory to the temporary git global config as a safe directory
-2026-12-31T20:38:44.6173136Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
-2026-12-31T20:38:44.6215733Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-2026-12-31T20:38:44.6248691Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-2026-12-31T20:38:44.6478144Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-2026-12-31T20:38:44.6509424Z http.https://github.com/.extraheader
-2026-12-31T20:38:44.6520054Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-2026-12-31T20:38:44.6552434Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-2026-12-31T20:38:44.6786410Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-2026-12-31T20:38:44.6815482Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-2026-12-31T20:38:44.7216373Z Cleaning up orphan processes
-2026-12-31T20:38:44.7797049Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+speedtest_refs=12
+REF line 5445: 2026-12-31T20:52:07.1099035Z Collecting package info: feeds/small/luci-app-speedtest-web
+REF line 5639: 2026-12-31T20:52:09.4273441Z Collecting package info: feeds/small/speedtest-web
+REF line 8190: 2026-12-31T20:52:42.5195876Z Installing package 'luci-app-speedtest-web' from small
+REF line 8191: 2026-12-31T20:52:42.5244997Z Installing package 'speedtest-web' from small
+REF line 8360: 2026-12-31T20:52:43.0938251Z if [ ! -d "feeds/small/speedtest-web" ] || [ ! -f "../patches/speedtest-web/Makefile" ]; then
+REF line 8361: 2026-12-31T20:52:43.0938819Z   echo "::error::缺少 speedtest-web 包目录或仓库内 patches/speedtest-web/Makefile"
+REF line 8364: 2026-12-31T20:52:43.0939786Z install -m 0644 "../patches/speedtest-web/Makefile" "feeds/small/speedtest-web/Makefile"
+REF line 8386: 2026-12-31T20:52:43.0949264Z echo "已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool / netatop / oaf 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 与 speedtestcli 固定 tar 源"
+REF line 8393: 2026-12-31T20:52:43.1249778Z 已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool / netatop / oaf 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 与 speedtestcli 固定 tar 源
+REF line 9150: 2026-12-31T20:55:02.6742416Z  make[2] -C feeds/small/luci-app-speedtest-web download
+REF line 9169: 2026-12-31T20:55:03.8530290Z  make[2] -C feeds/small/speedtest-web download
+REF line 9928: 2026-12-31T22:10:21.4062958Z  make[2] -C feeds/small/speedtest-web compile
+WINDOW 9848..10278
+2026-12-31T21:59:46.7889887Z  make[2] -C package/utils/jsonfilter compile
+2026-12-31T21:59:48.4321698Z  make[2] -C package/libs/pcre2 compile
+2026-12-31T21:59:51.4662152Z [编译进度] ██████████░░░░░░░░░░  48.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:04:33 | 预计剩余 01:09:35 | 已编译 148/1682 包 | 当前 package/libs/pcre2
+2026-12-31T21:59:51.6964396Z  make[2] -C package/system/usign compile
+2026-12-31T21:59:52.7672262Z  make[2] -C package/libs/ustream-ssl compile
+2026-12-31T21:59:54.4011778Z  make[2] -C feeds/packages/net/curl compile
+2026-12-31T21:59:54.5101934Z  make[2] -C package/libs/readline compile
+2026-12-31T22:00:11.5482361Z [编译进度] ██████████░░░░░░░░░░  48.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:04:53 | 预计剩余 01:09:29 | 已编译 152/1682 包 | 当前 package/libs/readline
+2026-12-31T22:00:26.0873954Z  make[2] -C feeds/packages/libs/db compile
+2026-12-31T22:00:31.6331736Z [编译进度] ██████████░░░░░░░░░░  48.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:05:13 | 预计剩余 01:09:23 | 已编译 153/1682 包 | 当前 feeds/packages/libs/db
+2026-12-31T22:00:51.6943418Z [编译进度] ██████████░░░░░░░░░░  48.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:05:33 | 预计剩余 01:09:16 | 已编译 153/1682 包 | 当前 feeds/packages/libs/db
+2026-12-31T22:01:08.1128961Z  make[2] -C feeds/packages/utils/pv compile
+2026-12-31T22:01:12.1530331Z [编译进度] ██████████░░░░░░░░░░  48.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:05:53 | 预计剩余 01:09:09 | 已编译 154/1682 包 | 当前 feeds/packages/utils/pv
+2026-12-31T22:01:21.0538464Z  make[2] -C feeds/packages/net/wget compile
+2026-12-31T22:01:32.5898749Z [编译进度] ██████████░░░░░░░░░░  49.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:06:14 | 预计剩余 01:09:02 | 已编译 155/1682 包 | 当前 feeds/packages/net/wget
+2026-12-31T22:01:52.6373020Z [编译进度] ██████████░░░░░░░░░░  49.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:06:34 | 预计剩余 01:08:55 | 已编译 155/1682 包 | 当前 feeds/packages/net/wget
+2026-12-31T22:01:56.6069474Z  make[2] -C feeds/packages/utils/bc compile
+2026-12-31T22:02:05.2956546Z  make[2] -C feeds/packages/utils/coreutils compile
+2026-12-31T22:02:12.8271941Z [编译进度] ██████████░░░░░░░░░░  49.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:06:54 | 预计剩余 01:08:49 | 已编译 157/1682 包 | 当前 feeds/packages/utils/coreutils
+2026-12-31T22:02:32.8690402Z [编译进度] ██████████░░░░░░░░░░  49.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:07:14 | 预计剩余 01:08:41 | 已编译 157/1682 包 | 当前 feeds/packages/utils/coreutils
+2026-12-31T22:02:39.2403371Z  make[2] -C feeds/packages/net/adguardhome compile
+2026-12-31T22:02:53.3404435Z [编译进度] ██████████░░░░░░░░░░  49.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:07:34 | 预计剩余 01:08:34 | 已编译 158/1682 包 | 当前 feeds/packages/net/adguardhome
+2026-12-31T22:03:01.1682177Z  make[2] -C package/libs/libbpf compile
+2026-12-31T22:03:13.7612721Z [编译进度] ██████████░░░░░░░░░░  49.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:07:55 | 预计剩余 01:08:27 | 已编译 159/1682 包 | 当前 package/libs/libbpf
+2026-12-31T22:03:25.6657088Z  make[2] -C feeds/luci/applications/luci-app-cifs-mount compile
+2026-12-31T22:03:27.8581950Z  make[2] -C feeds/packages/net/cloudflared compile
+2026-12-31T22:03:33.9282894Z [编译进度] ██████████░░░░░░░░░░  50.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:08:15 | 预计剩余 01:08:20 | 已编译 161/1682 包 | 当前 feeds/packages/net/cloudflared
+2026-12-31T22:03:41.0039823Z  make[2] -C feeds/packages/lang/golang/golang host-compile
+2026-12-31T22:03:41.7663734Z  make[2] -C feeds/packages/libs/gnutls compile
+2026-12-31T22:03:54.4302888Z [编译进度] ██████████░░░░░░░░░░  50.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:08:36 | 预计剩余 01:08:12 | 已编译 162/1682 包 | 当前 feeds/packages/libs/gnutls
+2026-12-31T22:04:14.4962687Z [编译进度] ██████████░░░░░░░░░░  50.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:08:56 | 预计剩余 01:08:05 | 已编译 162/1682 包 | 当前 feeds/packages/libs/gnutls
+2026-12-31T22:04:18.8163782Z  make[2] -C feeds/packages/utils/runc compile
+2026-12-31T22:04:34.9341636Z [编译进度] ██████████░░░░░░░░░░  50.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:09:16 | 预计剩余 01:07:57 | 已编译 163/1682 包 | 当前 feeds/packages/utils/runc
+2026-12-31T22:04:55.0393212Z [编译进度] ██████████░░░░░░░░░░  50.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:09:36 | 预计剩余 01:07:49 | 已编译 163/1682 包 | 当前 feeds/packages/utils/runc
+2026-12-31T22:05:02.8476504Z  make[2] -C feeds/packages/net/frp compile
+2026-12-31T22:05:09.2141840Z  make[2] -C feeds/packages/libs/glib2 compile
+2026-12-31T22:05:15.3253068Z [编译进度] ██████████░░░░░░░░░░  50.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:09:56 | 预计剩余 01:07:41 | 已编译 165/1682 包 | 当前 feeds/packages/libs/glib2
+2026-12-31T22:05:35.3830988Z [编译进度] ██████████░░░░░░░░░░  51.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:10:17 | 预计剩余 01:07:34 | 已编译 165/1682 包 | 当前 feeds/packages/libs/glib2
+2026-12-31T22:05:55.4927381Z [编译进度] ██████████░░░░░░░░░░  51.2% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:10:37 | 预计剩余 01:07:26 | 已编译 165/1682 包 | 当前 feeds/packages/libs/glib2
+2026-12-31T22:06:02.5218444Z  make[2] -C feeds/packages/lang/python/python-packaging host-compile
+2026-12-31T22:06:07.9372973Z  make[2] -C feeds/packages/lang/python/python-pyproject-hooks host-compile
+2026-12-31T22:06:09.6441985Z  make[2] -C package/network/utils/ipset compile
+2026-12-31T22:06:15.7381194Z [编译进度] ██████████░░░░░░░░░░  51.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:10:57 | 预计剩余 01:07:18 | 已编译 166/1682 包 | 当前 package/network/utils/ipset
+2026-12-31T22:06:29.6411957Z  make[2] -C feeds/packages/lang/lua/lua-lsqlite3 compile
+2026-12-31T22:06:35.7049788Z [编译进度] ██████████░░░░░░░░░░  51.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:11:17 | 预计剩余 01:07:10 | 已编译 167/1682 包 | 当前 feeds/packages/lang/lua/lua-lsqlite3
+2026-12-31T22:06:35.9866797Z  make[2] -C feeds/packages/net/nlbwmon compile
+2026-12-31T22:06:38.0501937Z  make[2] -C package/network/services/shellsync compile
+2026-12-31T22:06:39.7072163Z  make[2] -C feeds/packages/net/samba4 host-compile
+2026-12-31T22:06:55.7636494Z [编译进度] ██████████░░░░░░░░░░  51.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:11:37 | 预计剩余 01:07:02 | 已编译 169/1682 包 | 当前 feeds/packages/net/samba4
+2026-12-31T22:07:02.4672386Z  make[2] -C feeds/luci/applications/luci-app-smartdns compile
+2026-12-31T22:07:05.3952365Z  make[2] -C feeds/packages/libs/libwebsockets compile
+2026-12-31T22:07:16.0152808Z [编译进度] ██████████░░░░░░░░░░  51.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:11:57 | 预计剩余 01:06:53 | 已编译 171/1682 包 | 当前 feeds/packages/libs/libwebsockets
+2026-12-31T22:07:36.1102814Z [编译进度] ██████████░░░░░░░░░░  52.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:12:17 | 预计剩余 01:06:45 | 已编译 171/1682 包 | 当前 feeds/packages/libs/libwebsockets
+2026-12-31T22:07:56.2173261Z [编译进度] ██████████░░░░░░░░░░  52.2% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:12:37 | 预计剩余 01:06:37 | 已编译 171/1682 包 | 当前 feeds/packages/libs/libwebsockets
+2026-12-31T22:08:06.3702159Z  make[2] -C package/libs/libnetfilter-conntrack compile
+2026-12-31T22:08:13.7421362Z  make[2] -C feeds/packages/net/v2raya compile
+2026-12-31T22:08:16.3034143Z [编译进度] ██████████░░░░░░░░░░  52.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:12:57 | 预计剩余 01:06:28 | 已编译 173/1682 包 | 当前 feeds/packages/net/v2raya
+2026-12-31T22:08:36.4462919Z [编译进度] ██████████░░░░░░░░░░  52.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:13:18 | 预计剩余 01:06:20 | 已编译 173/1682 包 | 当前 feeds/packages/net/v2raya
+2026-12-31T22:08:46.0731910Z  make[2] -C feeds/packages/net/iputils compile
+2026-12-31T22:08:56.6129410Z [编译进度] ███████████░░░░░░░░░  52.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:13:38 | 预计剩余 01:06:11 | 已编译 174/1682 包 | 当前 feeds/packages/net/iputils
+2026-12-31T22:08:57.1950740Z  make[2] -C package/network/config/gre compile
+2026-12-31T22:08:58.1571152Z  make[2] -C package/network/config/xfrm compile
+2026-12-31T22:08:59.0312126Z  make[2] -C feeds/packages/net/cdnspeedtest compile
+2026-12-31T22:09:02.8226637Z  make[2] -C feeds/packages/libs/dmx_usb_module compile
+2026-12-31T22:09:06.4735497Z  make[2] -C feeds/packages/kernel/fibocom-qmi-wwan compile
+2026-12-31T22:09:07.0248670Z  make[2] -C feeds/packages/net/jool compile
+2026-12-31T22:09:12.1466118Z  make[2] -C feeds/packages/lang/lua/luaposix compile
+2026-12-31T22:09:16.7073332Z [编译进度] ███████████░░░░░░░░░  52.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:13:58 | 预计剩余 01:06:03 | 已编译 181/1682 包 | 当前 feeds/packages/lang/lua/luaposix
+2026-12-31T22:09:30.1820558Z  make[2] -C feeds/packages/net/nps compile
+2026-12-31T22:09:30.2851937Z  make[2] -C feeds/small/oaf compile
+2026-12-31T22:09:36.8862757Z [编译进度] ███████████░░░░░░░░░  53.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:14:18 | 预计剩余 01:05:54 | 已编译 183/1682 包 | 当前 feeds/small/oaf
+2026-12-31T22:09:48.8704479Z  make[2] -C feeds/packages/kernel/ovpn-dco compile
+2026-12-31T22:09:56.9332989Z [编译进度] ███████████░░░░░░░░░  53.2% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:14:38 | 预计剩余 01:05:45 | 已编译 184/1682 包 | 当前 feeds/packages/kernel/ovpn-dco
+2026-12-31T22:10:05.0603541Z  make[2] -C feeds/packages/kernel/quectel-qmi-wwan compile
+2026-12-31T22:10:14.0422394Z  make[2] -C feeds/packages/kernel/v4l2loopback compile
+2026-12-31T22:10:17.1093499Z [编译进度] ███████████░░░░░░░░░  53.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:14:58 | 预计剩余 01:05:36 | 已编译 186/1682 包 | 当前 feeds/packages/kernel/v4l2loopback
+2026-12-31T22:10:17.9826348Z  make[2] -C feeds/small/UnblockNeteaseMusic-Go compile
+2026-12-31T22:10:17.9889679Z DEPRECATION NOTICE: The use of AUTORELEASE has been deprecated. Fix your Makefile.
+2026-12-31T22:10:19.4965455Z  make[2] -C feeds/small/luci-app-autoipsetadder compile
+2026-12-31T22:10:20.6642332Z  make[2] -C feeds/small/luci-app-autoshell compile
+2026-12-31T22:10:21.4062958Z  make[2] -C feeds/small/speedtest-web compile
+2026-12-31T22:10:28.5250026Z  make[2] -C feeds/telephony/libs/dahdi-linux compile
+2026-12-31T22:10:31.2253777Z     ERROR: package/feeds/telephony/dahdi-linux failed to build.
+2026-12-31T22:10:37.2632955Z [编译进度] ███████████░░░░░░░░░  53.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:15:18 | 预计剩余 01:05:27 | 已编译 191/1682 包 | 当前 feeds/telephony/libs/dahdi-linux
+2026-12-31T22:10:57.3393274Z [编译进度] ███████████░░░░░░░░░  53.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:15:38 | 预计剩余 01:05:18 | 已编译 191/1682 包 | 当前 feeds/telephony/libs/dahdi-linux
+2026-12-31T22:11:17.3729132Z [编译进度] ███████████░░░░░░░░░  53.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:15:59 | 预计剩余 01:05:09 | 已编译 191/1682 包 | 当前 feeds/telephony/libs/dahdi-linux
+2026-12-31T22:11:37.4200096Z [编译进度] ███████████░░░░░░░░░  54.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:16:19 | 预计剩余 01:05:00 | 已编译 191/1682 包 | 当前 feeds/telephony/libs/dahdi-linux
+2026-12-31T22:11:40.8043533Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+2026-12-31T22:11:40.8045278Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
+2026-12-31T22:11:40.8263360Z ##[error][编译进度] ███████████░░░░░░░░░  54.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 01:16:22 | 预计剩余 01:04:58 | 已编译 191/1682 包 | 失败于 package/feeds/telephony/dahdi-linux
+2026-12-31T22:11:40.8271111Z [编译进度] 构建失败：阶段 3/4 软件包与全量 kmods (package/compile) 退出码 2，总耗时 01:16:22
+2026-12-31T22:11:40.8301521Z ##[error]Process completed with exit code 2.
+2026-12-31T22:11:40.8396808Z ##[group]Run actions/cache/save@v4
+2026-12-31T22:11:40.8397138Z with:
+2026-12-31T22:11:40.8397353Z   path: zwrt/.ccache
+2026-12-31T22:11:40.8397851Z   key: zwrt-ccache-v6-shared-ae810f2-8b47a967e957cd5490591b627076f8ae42644cbddb5f02ae07a72e67256b2f4d
+2026-12-31T22:11:40.8398391Z   enableCrossOsArchive: false
+2026-12-31T22:11:40.8398647Z env:
+2026-12-31T22:11:40.8398861Z   CCACHE_COMPILERCHECK: content
+2026-12-31T22:11:40.8399164Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2026-12-31T22:11:40.8399481Z   CCACHE_MAXSIZE: 4G
+2026-12-31T22:11:40.8399704Z ##[endgroup]
+2026-12-31T22:11:40.9570742Z (node:1463674) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T22:11:40.9572383Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T22:11:40.9838080Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T22:12:23.5137081Z (node:1463674) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T22:12:24.4921747Z Sent 0 of 772689838 (0.0%), 0.0 MBs/sec
+2026-12-31T22:12:25.4916986Z Sent 536870912 of 772689838 (69.5%), 256.0 MBs/sec
+2026-12-31T22:12:26.4327496Z Sent 772689838 of 772689838 (100.0%), 250.6 MBs/sec
+2026-12-31T22:12:26.6058097Z Cache saved with key: zwrt-ccache-v6-shared-ae810f2-8b47a967e957cd5490591b627076f8ae42644cbddb5f02ae07a72e67256b2f4d
+2026-12-31T22:12:26.6264648Z ##[group]Run set -euo pipefail
+2026-12-31T22:12:26.6265357Z set -euo pipefail
+2026-12-31T22:12:26.6265632Z TARGETS=()
+2026-12-31T22:12:26.6265918Z for d in build_dir staging_dir bin; do
+2026-12-31T22:12:26.6266483Z   [ -d "zwrt/$d" ] && TARGETS+=("$d")
+2026-12-31T22:12:26.6266795Z done
+2026-12-31T22:12:26.6267035Z if [ ${#TARGETS[@]} -eq 0 ]; then
+2026-12-31T22:12:26.6267456Z   echo "exists=false" >> "$GITHUB_OUTPUT"
+2026-12-31T22:12:26.6267910Z   exit 0
+2026-12-31T22:12:26.6268130Z fi
+2026-12-31T22:12:26.6268594Z tar -C zwrt --use-compress-program='zstd -T0 -3' -cf /tmp/zwrt-build-state.tar.zst "${TARGETS[@]}"
+2026-12-31T22:12:26.6269145Z ls -lh /tmp/zwrt-build-state.tar.zst
+2026-12-31T22:12:26.6269490Z echo "exists=true" >> "$GITHUB_OUTPUT"
+2026-12-31T22:12:26.6855422Z shell: /usr/bin/bash -e {0}
+2026-12-31T22:12:26.6855717Z env:
+2026-12-31T22:12:26.6855996Z   CCACHE_COMPILERCHECK: content
+2026-12-31T22:12:26.6856328Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2026-12-31T22:12:26.6856662Z   CCACHE_MAXSIZE: 4G
+2026-12-31T22:12:26.6856910Z ##[endgroup]
+2026-12-31T22:16:13.8271222Z -rw-r--r-- 1 runner runner 5.6G Dec 31 22:16 /tmp/zwrt-build-state.tar.zst
+2026-12-31T22:16:13.8342389Z ##[group]Run actions/upload-artifact@v4
+2026-12-31T22:16:13.8342732Z with:
+2026-12-31T22:16:13.8342960Z   name: zwrt-build-state-ae810f2
+2026-12-31T22:16:13.8343261Z   path: /tmp/zwrt-build-state.tar.zst
+2026-12-31T22:16:13.8343576Z   if-no-files-found: error
+2026-12-31T22:16:13.8343846Z   retention-days: 7
+2026-12-31T22:16:13.8344083Z   compression-level: 0
+2026-12-31T22:16:13.8344329Z   overwrite: false
+2026-12-31T22:16:13.8344564Z   include-hidden-files: false
+2026-12-31T22:16:13.8344827Z env:
+2026-12-31T22:16:13.8345041Z   CCACHE_COMPILERCHECK: content
+2026-12-31T22:16:13.8345353Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2026-12-31T22:16:13.8345679Z   CCACHE_MAXSIZE: 4G
+2026-12-31T22:16:13.8345911Z ##[endgroup]
+2026-12-31T22:16:14.0255505Z (node:1463721) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T22:16:14.0256297Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T22:16:14.0351864Z With the provided path, there will be 1 file uploaded
+2026-12-31T22:16:14.0354270Z Artifact name is valid!
+2026-12-31T22:16:14.0354767Z Root directory input is valid!
+2026-12-31T22:16:14.2401216Z Beginning upload of artifact content to blob storage
+2026-12-31T22:16:15.4623567Z (node:1463721) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T22:16:15.5993696Z Uploaded bytes 8388608
+2026-12-31T22:16:16.4518204Z Uploaded bytes 16777216
+2026-12-31T22:16:17.1452909Z Uploaded bytes 25165824
+2026-12-31T22:16:17.2097512Z Uploaded bytes 33554432
+2026-12-31T22:16:17.2802208Z Uploaded bytes 41943040
+2026-12-31T22:16:17.3254730Z Uploaded bytes 50331648
+2026-12-31T22:16:17.3431896Z Uploaded bytes 58720256
+2026-12-31T22:16:17.3807338Z Uploaded bytes 67108864
+2026-12-31T22:16:17.3987245Z Uploaded bytes 75497472
+2026-12-31T22:16:17.4239874Z Uploaded bytes 83886080
+2026-12-31T22:16:17.4470650Z Uploaded bytes 92274688
+2026-12-31T22:16:17.5058152Z Uploaded bytes 100663296
+2026-12-31T22:16:17.5392469Z Uploaded bytes 109051904
+2026-12-31T22:16:17.5499165Z Uploaded bytes 117440512
+2026-12-31T22:16:17.6322147Z Uploaded bytes 125829120
+2026-12-31T22:16:17.6361577Z Uploaded bytes 134217728
+2026-12-31T22:16:17.6870055Z Uploaded bytes 142606336
+2026-12-31T22:16:17.7060073Z Uploaded bytes 150994944
+2026-12-31T22:16:17.7372963Z Uploaded bytes 159383552
+2026-12-31T22:16:17.7676698Z Uploaded bytes 167772160
+2026-12-31T22:16:17.8222384Z Uploaded bytes 176160768
+2026-12-31T22:16:17.8402571Z Uploaded bytes 184549376
+2026-12-31T22:16:17.8795641Z Uploaded bytes 192937984
+2026-12-31T22:16:17.9593817Z Uploaded bytes 201326592
+2026-12-31T22:16:18.0295525Z Uploaded bytes 209715200
+2026-12-31T22:16:18.0403003Z Uploaded bytes 218103808
+2026-12-31T22:16:18.0577514Z Uploaded bytes 226492416
+2026-12-31T22:16:18.1016648Z Uploaded bytes 234881024
+2026-12-31T22:16:18.1682489Z Uploaded bytes 243269632
+2026-12-31T22:16:18.1844975Z Uploaded bytes 251658240
+2026-12-31T22:16:18.1986077Z Uploaded bytes 260046848
+2026-12-31T22:16:18.2753846Z Uploaded bytes 268435456
+2026-12-31T22:16:18.2848187Z Uploaded bytes 276824064
+2026-12-31T22:16:18.3508257Z Uploaded bytes 285212672
+2026-12-31T22:16:18.3650695Z Uploaded bytes 293601280
+2026-12-31T22:16:18.3725924Z Uploaded bytes 301989888
+2026-12-31T22:16:18.4041587Z Uploaded bytes 310378496
+2026-12-31T22:16:18.4859386Z Uploaded bytes 318767104
+2026-12-31T22:16:18.5138761Z Uploaded bytes 327155712
+2026-12-31T22:16:18.5267572Z Uploaded bytes 335544320
+2026-12-31T22:16:18.5767887Z Uploaded bytes 343932928
+2026-12-31T22:16:18.5950762Z Uploaded bytes 352321536
+2026-12-31T22:16:18.6224415Z Uploaded bytes 360710144
+2026-12-31T22:16:18.6321869Z Uploaded bytes 369098752
+2026-12-31T22:16:18.6945162Z Uploaded bytes 377487360
+2026-12-31T22:16:18.6991528Z Uploaded bytes 385875968
+2026-12-31T22:16:18.7694527Z Uploaded bytes 394264576
+2026-12-31T22:16:18.7771235Z Uploaded bytes 402653184
+2026-12-31T22:16:18.8609062Z Uploaded bytes 411041792
+2026-12-31T22:16:18.8674705Z Uploaded bytes 419430400
+2026-12-31T22:16:18.9202512Z Uploaded bytes 427819008
+2026-12-31T22:16:18.9335728Z Uploaded bytes 436207616
+2026-12-31T22:16:18.9541533Z Uploaded bytes 444596224
+2026-12-31T22:16:19.0046015Z Uploaded bytes 452984832
+2026-12-31T22:16:19.0188876Z Uploaded bytes 461373440
+2026-12-31T22:16:19.0952451Z Uploaded bytes 469762048
+2026-12-31T22:16:19.1284872Z Uploaded bytes 478150656
+2026-12-31T22:16:19.1576515Z Uploaded bytes 486539264
+2026-12-31T22:16:19.1826195Z Uploaded bytes 494927872
+2026-12-31T22:16:19.2727803Z Uploaded bytes 503316480
+2026-12-31T22:16:19.2774237Z Uploaded bytes 511705088
+2026-12-31T22:16:19.3011721Z Uploaded bytes 520093696
+2026-12-31T22:16:19.3396474Z Uploaded bytes 528482304
+2026-12-31T22:16:19.3958788Z Uploaded bytes 536870912
+2026-12-31T22:16:19.4612324Z Uploaded bytes 545259520
+2026-12-31T22:16:19.4943523Z Uploaded bytes 553648128
+2026-12-31T22:16:19.5003779Z Uploaded bytes 562036736
+2026-12-31T22:16:19.5554370Z Uploaded bytes 570425344
+2026-12-31T22:16:19.5782666Z Uploaded bytes 578813952
+2026-12-31T22:16:19.6050591Z Uploaded bytes 587202560
+2026-12-31T22:16:19.6377649Z Uploaded bytes 595591168
+2026-12-31T22:16:19.6884317Z Uploaded bytes 603979776
+2026-12-31T22:16:19.7299163Z Uploaded bytes 612368384
+2026-12-31T22:16:19.7302953Z Uploaded bytes 620756992
+2026-12-31T22:16:19.7754980Z Uploaded bytes 629145600
+2026-12-31T22:16:19.7984800Z Uploaded bytes 637534208
+2026-12-31T22:16:19.8638735Z Uploaded bytes 645922816
+2026-12-31T22:16:19.8875239Z Uploaded bytes 654311424
+2026-12-31T22:16:19.9272761Z Uploaded bytes 662700032
+2026-12-31T22:16:19.9638880Z Uploaded bytes 671088640
+2026-12-31T22:16:19.9962454Z Uploaded bytes 679477248
+2026-12-31T22:16:20.0068824Z Uploaded bytes 687865856
+2026-12-31T22:16:20.0668103Z Uploaded bytes 696254464
+2026-12-31T22:16:20.0991391Z Uploaded bytes 704643072
+2026-12-31T22:16:20.1571610Z Uploaded bytes 713031680
+2026-12-31T22:16:20.1855898Z Uploaded bytes 721420288
+2026-12-31T22:16:20.2089107Z Uploaded bytes 729808896
+2026-12-31T22:16:20.2373753Z Uploaded bytes 738197504
+2026-12-31T22:16:20.2750754Z Uploaded bytes 746586112
+2026-12-31T22:16:20.3749749Z Uploaded bytes 754974720
+2026-12-31T22:16:20.3981142Z Uploaded bytes 763363328
+2026-12-31T22:16:20.4017521Z Uploaded bytes 771751936
+2026-12-31T22:16:20.4777278Z Uploaded bytes 780140544
+2026-12-31T22:16:20.4983286Z Uploaded bytes 788529152
+2026-12-31T22:16:20.5057681Z Uploaded bytes 796917760
+2026-12-31T22:16:20.5246427Z Uploaded bytes 805306368
+2026-12-31T22:16:20.6041130Z Uploaded bytes 813694976
+2026-12-31T22:16:20.6266464Z Uploaded bytes 822083584
+2026-12-31T22:16:20.6417836Z Uploaded bytes 830472192
+2026-12-31T22:16:20.6877796Z Uploaded bytes 838860800
+2026-12-31T22:16:20.7371713Z Uploaded bytes 847249408
+2026-12-31T22:16:20.8332283Z Uploaded bytes 855638016
+2026-12-31T22:16:20.8351180Z Uploaded bytes 864026624
+2026-12-31T22:16:20.8703997Z Uploaded bytes 872415232
+2026-12-31T22:16:20.9196603Z Uploaded bytes 880803840
+2026-12-31T22:16:20.9517180Z Uploaded bytes 889192448
+2026-12-31T22:16:20.9644848Z Uploaded bytes 897581056
+2026-12-31T22:16:20.9733813Z Uploaded bytes 905969664
+2026-12-31T22:16:21.0085476Z Uploaded bytes 914358272
+2026-12-31T22:16:21.0831646Z Uploaded bytes 922746880
+2026-12-31T22:16:21.0852706Z Uploaded bytes 931135488
+2026-12-31T22:16:21.1743630Z Uploaded bytes 939524096
+2026-12-31T22:16:21.2518894Z Uploaded bytes 947912704
+2026-12-31T22:16:21.2694859Z Uploaded bytes 956301312
+2026-12-31T22:16:21.3105758Z Uploaded bytes 964689920
+2026-12-31T22:16:21.3274021Z Uploaded bytes 973078528
+2026-12-31T22:16:21.3771483Z Uploaded bytes 981467136
+2026-12-31T22:16:21.4561933Z Uploaded bytes 989855744
+2026-12-31T22:16:21.4717530Z Uploaded bytes 998244352
+2026-12-31T22:16:21.5251951Z Uploaded bytes 1006632960
+2026-12-31T22:16:21.5287548Z Uploaded bytes 1015021568
+2026-12-31T22:16:21.6312021Z Uploaded bytes 1023410176
+2026-12-31T22:16:21.6379077Z Uploaded bytes 1031798784
+2026-12-31T22:16:21.6449350Z Uploaded bytes 1040187392
+2026-12-31T22:16:21.6995964Z Uploaded bytes 1048576000
+2026-12-31T22:16:21.7856528Z Uploaded bytes 1056964608
+2026-12-31T22:16:21.8110363Z Uploaded bytes 1065353216
+2026-12-31T22:16:21.8241659Z Uploaded bytes 1073741824
+2026-12-31T22:16:21.8775677Z Uploaded bytes 1082130432
+2026-12-31T22:16:21.9002337Z Uploaded bytes 1090519040
+2026-12-31T22:16:21.9076035Z Uploaded bytes 1098907648
+2026-12-31T22:16:21.9609432Z Uploaded bytes 1107296256
+2026-12-31T22:16:22.0019219Z Uploaded bytes 1115684864
+2026-12-31T22:16:22.0319699Z Uploaded bytes 1124073472
+2026-12-31T22:16:22.0684515Z Uploaded bytes 1132462080
+2026-12-31T22:16:22.0923969Z Uploaded bytes 1140850688
+2026-12-31T22:16:22.1270592Z Uploaded bytes 1149239296
+2026-12-31T22:16:22.1295779Z Uploaded bytes 1157627904
+2026-12-31T22:16:22.1857284Z Uploaded bytes 1166016512
+2026-12-31T22:16:22.2174061Z Uploaded bytes 1174405120
+2026-12-31T22:16:22.2606348Z Uploaded bytes 1182793728
+2026-12-31T22:16:22.2950294Z Uploaded bytes 1191182336
+2026-12-31T22:16:22.2958329Z Uploaded bytes 1199570944
+2026-12-31T22:16:22.3652008Z Uploaded bytes 1207959552
+2026-12-31T22:16:22.3692069Z Uploaded bytes 1216348160
+2026-12-31T22:16:22.4214215Z Uploaded bytes 1224736768
+2026-12-31T22:16:22.4331496Z Uploaded bytes 1233125376
+2026-12-31T22:16:22.4858658Z Uploaded bytes 1241513984
+2026-12-31T22:16:22.5231496Z Uploaded bytes 1249902592
+2026-12-31T22:16:22.5568441Z Uploaded bytes 1258291200
+2026-12-31T22:16:22.5911421Z Uploaded bytes 1266679808
+2026-12-31T22:16:22.6496333Z Uploaded bytes 1275068416
+2026-12-31T22:16:22.6576888Z Uploaded bytes 1283457024
+2026-12-31T22:16:22.7032846Z Uploaded bytes 1291845632
+2026-12-31T22:16:22.7890022Z Uploaded bytes 1300234240
+2026-12-31T22:16:22.7943355Z Uploaded bytes 1308622848
+2026-12-31T22:16:22.8127301Z Uploaded bytes 1317011456
+2026-12-31T22:16:22.8599041Z Uploaded bytes 1325400064
+2026-12-31T22:16:22.9093228Z Uploaded bytes 1333788672
+2026-12-31T22:16:22.9276074Z Uploaded bytes 1342177280
+2026-12-31T22:16:22.9823385Z Uploaded bytes 1350565888
+2026-12-31T22:16:22.9963536Z Uploaded bytes 1358954496
+2026-12-31T22:16:23.0380439Z Uploaded bytes 1367343104
+2026-12-31T22:16:23.0598493Z Uploaded bytes 1375731712
+2026-12-31T22:16:23.1158546Z Uploaded bytes 1384120320
+2026-12-31T22:16:23.1354392Z Uploaded bytes 1392508928
+2026-12-31T22:16:23.1735353Z Uploaded bytes 1400897536
+2026-12-31T22:16:23.1770972Z Uploaded bytes 1409286144
+2026-12-31T22:16:23.2367668Z Uploaded bytes 1417674752
+2026-12-31T22:16:23.2897959Z Uploaded bytes 1426063360
+2026-12-31T22:16:23.2961639Z Uploaded bytes 1434451968
+2026-12-31T22:16:23.3364482Z Uploaded bytes 1442840576
+2026-12-31T22:16:23.3670005Z Uploaded bytes 1451229184
+2026-12-31T22:16:23.4196723Z Uploaded bytes 1459617792
+2026-12-31T22:16:23.4390189Z Uploaded bytes 1468006400
+2026-12-31T22:16:23.4732885Z Uploaded bytes 1476395008
+2026-12-31T22:16:23.5572056Z Uploaded bytes 1484783616
+2026-12-31T22:16:23.5731791Z Uploaded bytes 1493172224
+2026-12-31T22:16:23.5897778Z Uploaded bytes 1501560832
+2026-12-31T22:16:23.6255816Z Uploaded bytes 1509949440
+2026-12-31T22:16:23.6605255Z Uploaded bytes 1518338048
+2026-12-31T22:16:23.6617595Z Uploaded bytes 1526726656
+2026-12-31T22:16:23.7962102Z Uploaded bytes 1535115264
+2026-12-31T22:16:23.7983718Z Uploaded bytes 1543503872
+2026-12-31T22:16:23.8146631Z Uploaded bytes 1551892480
+2026-12-31T22:16:23.8352153Z Uploaded bytes 1560281088
+2026-12-31T22:16:23.9232177Z Uploaded bytes 1568669696
+2026-12-31T22:16:23.9332520Z Uploaded bytes 1577058304
+2026-12-31T22:16:23.9590550Z Uploaded bytes 1585446912
+2026-12-31T22:16:23.9647715Z Uploaded bytes 1593835520
+2026-12-31T22:16:24.0479837Z Uploaded bytes 1602224128
+2026-12-31T22:16:24.0985972Z Uploaded bytes 1610612736
+2026-12-31T22:16:24.1129506Z Uploaded bytes 1619001344
+2026-12-31T22:16:24.1689983Z Uploaded bytes 1627389952
+2026-12-31T22:16:24.2332513Z Uploaded bytes 1635778560
+2026-12-31T22:16:24.2512464Z Uploaded bytes 1644167168
+2026-12-31T22:16:24.2632739Z Uploaded bytes 1652555776
+2026-12-31T22:16:24.3169161Z Uploaded bytes 1660944384
+2026-12-31T22:16:24.3234379Z Uploaded bytes 1669332992
+2026-12-31T22:16:24.3529755Z Uploaded bytes 1677721600
+2026-12-31T22:16:24.4232289Z Uploaded bytes 1686110208
+2026-12-31T22:16:24.4540140Z Uploaded bytes 1694498816
+2026-12-31T22:16:24.4852244Z Uploaded bytes 1702887424
+2026-12-31T22:16:24.5271341Z Uploaded bytes 1711276032
+2026-12-31T22:16:24.5705509Z Uploaded bytes 1719664640
+2026-12-31T22:16:24.5762812Z Uploaded bytes 1728053248
+2026-12-31T22:16:24.6410775Z Uploaded bytes 1736441856
+2026-12-31T22:16:24.6429551Z Uploaded bytes 1744830464
+2026-12-31T22:16:24.7333234Z Uploaded bytes 1753219072
+2026-12-31T22:16:24.7444982Z Uploaded bytes 1761607680
+2026-12-31T22:16:24.7765174Z Uploaded bytes 1769996288
+2026-12-31T22:16:24.8012627Z Uploaded bytes 1778384896
+2026-12-31T22:16:24.8844103Z Uploaded bytes 1786773504
+2026-12-31T22:16:24.9211783Z Uploaded bytes 1795162112
+2026-12-31T22:16:24.9321946Z Uploaded bytes 1803550720
+2026-12-31T22:16:24.9675055Z Uploaded bytes 1811939328
+2026-12-31T22:16:25.0302093Z Uploaded bytes 1820327936
+2026-12-31T22:16:25.0405327Z Uploaded bytes 1828716544
+2026-12-31T22:16:25.0455788Z Uploaded bytes 1837105152
+2026-12-31T22:16:25.0654468Z Uploaded bytes 1845493760
+2026-12-31T22:16:25.1502787Z Uploaded bytes 1853882368
+2026-12-31T22:16:25.1672723Z Uploaded bytes 1862270976
+2026-12-31T22:16:25.1992033Z Uploaded bytes 1870659584
+2026-12-31T22:16:25.2273412Z Uploaded bytes 1879048192
+2026-12-31T22:16:25.2405335Z Uploaded bytes 1887436800
+2026-12-31T22:16:25.3164210Z Uploaded bytes 1895825408
+2026-12-31T22:16:25.3215647Z Uploaded bytes 1904214016
+2026-12-31T22:16:25.3912124Z Uploaded bytes 1912602624
+2026-12-31T22:16:25.4208109Z Uploaded bytes 1920991232
+2026-12-31T22:16:25.4373299Z Uploaded bytes 1929379840
+2026-12-31T22:16:25.4791992Z Uploaded bytes 1937768448
+2026-12-31T22:16:25.5049061Z Uploaded bytes 1946157056
+2026-12-31T22:16:25.5636577Z Uploaded bytes 1954545664
+2026-12-31T22:16:25.6228603Z Uploaded bytes 1962934272
+2026-12-31T22:16:25.6248856Z Uploaded bytes 1971322880
+2026-12-31T22:16:25.6768020Z Uploaded bytes 1979711488
+2026-12-31T22:16:25.7118804Z Uploaded bytes 1988100096
+2026-12-31T22:16:25.7174652Z Uploaded bytes 1996488704
+2026-12-31T22:16:25.7332571Z Uploaded bytes 2004877312
+2026-12-31T22:16:25.8061961Z Uploaded bytes 2013265920
+2026-12-31T22:16:25.8502524Z Uploaded bytes 2021654528
+2026-12-31T22:16:25.8991891Z Uploaded bytes 2030043136
+2026-12-31T22:16:25.9165949Z Uploaded bytes 2038431744
+2026-12-31T22:16:25.9616788Z Uploaded bytes 2046820352
+2026-12-31T22:16:25.9636592Z Uploaded bytes 2055208960
+2026-12-31T22:16:26.0317172Z Uploaded bytes 2063597568
+2026-12-31T22:16:26.0625921Z Uploaded bytes 2071986176
+2026-12-31T22:16:26.0702160Z Uploaded bytes 2080374784
+2026-12-31T22:16:26.1035944Z Uploaded bytes 2088763392
+2026-12-31T22:16:26.1962400Z Uploaded bytes 2097152000
+2026-12-31T22:16:26.2031394Z Uploaded bytes 2105540608
+2026-12-31T22:16:26.2076891Z Uploaded bytes 2113929216
+2026-12-31T22:16:26.2830212Z Uploaded bytes 2122317824
+2026-12-31T22:16:26.3091530Z Uploaded bytes 2130706432
+2026-12-31T22:16:26.3336377Z Uploaded bytes 2139095040
+2026-12-31T22:16:26.3997207Z Uploaded bytes 2147483648
+2026-12-31T22:16:26.4259987Z Uploaded bytes 2155872256
+2026-12-31T22:16:26.4382384Z Uploaded bytes 2164260864
+2026-12-31T22:16:26.4943595Z Uploaded bytes 2172649472
+2026-12-31T22:16:26.5284116Z Uploaded bytes 2181038080
+2026-12-31T22:16:26.5303031Z Uploaded bytes 2189426688
+2026-12-31T22:16:26.5413512Z Uploaded bytes 2197815296
+2026-12-31T22:16:26.5941206Z Uploaded bytes 2206203904
+2026-12-31T22:16:26.6540056Z Uploaded bytes 2214592512
+2026-12-31T22:16:26.6923649Z Uploaded bytes 2222981120
+2026-12-31T22:16:26.7244596Z Uploaded bytes 2231369728
+2026-12-31T22:16:26.7570577Z Uploaded bytes 2239758336
+2026-12-31T22:16:26.7857712Z Uploaded bytes 2248146944
+2026-12-31T22:16:26.7880670Z Uploaded bytes 2256535552
+2026-12-31T22:16:26.8208100Z Uploaded bytes 2264924160
+2026-12-31T22:16:26.8629801Z Uploaded bytes 2273312768
+2026-12-31T22:16:26.8824688Z Uploaded bytes 2281701376
+2026-12-31T22:16:26.9324423Z Uploaded bytes 2290089984
+2026-12-31T22:16:27.0003777Z Uploaded bytes 2298478592
+2026-12-31T22:16:27.0136415Z Uploaded bytes 2306867200
+2026-12-31T22:16:27.0912362Z Uploaded bytes 2315255808
+2026-12-31T22:16:27.0942017Z Uploaded bytes 2323644416
+2026-12-31T22:16:27.1316741Z Uploaded bytes 2332033024
+2026-12-31T22:16:27.1782418Z Uploaded bytes 2340421632
