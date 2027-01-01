@@ -42,7 +42,7 @@
 | 第四阶段：合并发布 | `publish` 合并 3 组产物与第 2 阶段两个插件包，统一重算 `sha256sums` 并发布到同一个 Release |
 | 三组硬件能力配置 | `my_wifi_fttr.config`（有 WiFi + 下联光口，4 款）、`my_wifi_only.config`（只有 WiFi 无下联光口，1 款）、`my_nowifi.config`（无 WiFi + 无下联光口，2 款）；`my_shared.config`（7 款 profile 全集，供第 2 阶段编译共用插件、内核与 ImageBuilder 封装） |
 | 每组按机型出固件 | 第 3 阶段不是只出 3 个固件，而是 3 个分组 job 各自按组内机型逐个执行 ImageBuilder `make image PROFILE=<机型>`，对应生成 `squashfs-sysupgrade.bin` 与 `initramfs.itb`；7 款实机共 7 套固件合并到同一个 Release |
-| 共用插件与内核只编一次 | 第 2 阶段以 `configs/my_shared.config`（全 7 款 profile + 359 条 `CONFIG_PACKAGE_*=y`（含 2 个编译选项，实际包 357 个）+ `CONFIG_ALL_KMODS=y` + `make defconfig` 后按 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单动态屏蔽非白名单 Wi-Fi 驱动 kmod（白名单见 6.1）+ `CONFIG_IB=y`）执行 `prepare → target/compile → package/compile → target/install`，产出 `carrolchen-imagebuilder.tar.zst`（镜像封装）、`carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`；第 3 阶段只解包封装并装入这些预编译 ipk，**不克隆 ZWRT、不跑 feeds、不执行 `make world`、不重复编包** |
+| 共用插件与内核只编一次 | 第 2 阶段以 `configs/my_shared.config`（全 7 款 profile + 291 条 `CONFIG_PACKAGE_*=y`（含 2 个编译选项，实际包 289 个）+ `CONFIG_ALL_KMODS=y` + `make defconfig` 后按 `tmp/.config-package.in` 的 `Wireless Drivers` 子菜单动态屏蔽非白名单 Wi-Fi 驱动 kmod（白名单见 6.1）+ `CONFIG_IB=y`）执行 `prepare → target/compile → package/compile → target/install`，产出 `carrolchen-imagebuilder.tar.zst`（镜像封装）、`carrolchen-kmods-packages.tar.zst` 与 `carrolchen-plugins-packages.tar.zst`；第 3 阶段只解包封装并装入这些预编译 ipk，**不克隆 ZWRT、不跑 feeds、不执行 `make world`、不重复编包** |
 | ImageBuilder 镜像封装 | 第 2 阶段打开 `CONFIG_IB=y`（关闭 `IB_STANDALONE`）与分离 XZ initramfs，`target/install` 产出含预编译内核/DTB/host 工具的 ImageBuilder；第 3 阶段用 `scripts/build_initramfs_itb.sh` 直接复用预编译内核 + 每机型 rootfs 组装 `initramfs.itb`，不重编内核 |
 | 上游持续跟随 | `sync.yml` 每 4 小时比对 `fxfall/ZWRT@master` 最新提交与最近 Release 内的短 SHA，有更新才触发一次 `build.yml`；手动/修复触发的 `workflow_dispatch` 默认 `force_build=true`，可忽略该比对直接重建；`prepare` job 锁定同一上游 SHA / Tag，四个阶段共用同一提交 |
 | 构建加速 | 把耗时最大的编译集中到第 2 阶段一次完成：`zwrt/dl` 与 `zwrt/.ccache` 拆分为两个独立缓存（v6：稳定 key、构建失败也保存、ccache 上限 4 GB）；第 3 阶段 3 组并发只做镜像组装（解包 IB、opkg 安装预编译 ipk、squashfs、FIT）；第 2 阶段构建由 `.github/scripts/build_progress.py` 包装，每 20 秒向日志输出一行实时进度条（百分比/阶段/包进度/ETA） |
@@ -97,10 +97,10 @@ AutoCompileFirmware_ZTE/
 │       ├── sync.yml           # Sync ZWRT Source：每 4h 检查上游，有更新才调用一次 build.yml；workflow_dispatch 默认 force_build=true 强制重建（V0.0.0.1）
 │       └── pages.yml          # Deploy Pages Portal：生成并部署下载门户
 ├── configs/
-│   ├── my_shared.config       # 第 2 阶段专用：7 款 profile + 359 条 CONFIG_PACKAGE_*=y（含 2 个编译选项，实际包 357 个）+ CONFIG_ALL_KMODS=y + CONFIG_IB=y
-│   ├── my_wifi_fttr.config    # 有 WiFi + 有下联光口组（4 款，357 条 CONFIG_PACKAGE_*=y）
-│   ├── my_wifi_only.config    # 只有 WiFi 无下联光口组（1 款 F7615TV3，355 条选择，剔除 2 个 FTTR 包）
-│   ├── my_nowifi.config       # 无 WiFi + 无下联光口组（2 款，339 条选择，按无 WiFi 规则剔除 18 个 WiFi/FTTR 相关包）
+│   ├── my_shared.config       # 第 2 阶段专用：7 款 profile + 291 条 CONFIG_PACKAGE_*=y（含 2 个编译选项，实际包 289 个）+ CONFIG_ALL_KMODS=y + CONFIG_IB=y
+│   ├── my_wifi_fttr.config    # 有 WiFi + 有下联光口组（4 款，289 条 CONFIG_PACKAGE_*=y）
+│   ├── my_wifi_only.config    # 只有 WiFi 无下联光口组（1 款 F7615TV3，287 条选择，剔除 2 个 FTTR 包）
+│   ├── my_nowifi.config       # 无 WiFi + 无下联光口组（2 款，272 条选择，剔除 17 条 WiFi/FTTR 相关包）
 │   └── devices.json           # 机型注册表：34 款机型元数据 + 7 款实机标记
 ├── patches/
 │   ├── batman-adv/
@@ -328,18 +328,18 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 
 | 配置文件 | 用途 / 分组 | 编译机型（实机 profile） | 数量 | 包选择策略 |
 | --- | --- | --- | --- | --- |
-| `configs/my_shared.config` | **第 2 阶段共用插件与 ImageBuilder 封装专用**（不发布该配置的固件镜像） | 7 款实机 profile 全部纳入（用于目标内核 / 依赖解析） | 7 | 359 条 `CONFIG_PACKAGE_*=y`（含仅第 2 阶段需要的 `dnsmasq_full_ipset`、`luci-app-unblockmusic_INCLUDE_UnblockNeteaseMusic_Go` 2 个编译选项，实际包 357 个）+ **`CONFIG_ALL_KMODS=y`** + `make defconfig` 后按 `Wireless Drivers` 子菜单动态屏蔽非白名单 Wi-Fi 驱动 kmod（白名单见 6.1）+ **`CONFIG_IB=y`** + 分离 XZ initramfs；执行 `prepare → target/compile → package/compile → target/install` 产出封装与插件 ipk |
-| `configs/my_wifi_fttr.config` | 有 WiFi + 有下联光口组（FTTR） | `zte_g7615`（G7615 V1）、`zte_g7615av5`、`zte_g7615v2`、`zte_g7715v5` | 4 | 保留全部基础插件 + WiFi / FTTR 插件（`luci-app-dawn`、`luci-app-autorepeater`、`luci-app-wifihistory`、`luci-app-wifischedule`、`wifischedule`、`luci-app-ledtrig-rssi`、`rssileds`、`wifi-scripts`、`luci-app-vantage-aps`、`luci-app-zmesh`、`luci-app-zte-fttr`、`zte-fttrd` 及对应中文语言包，另含 `wavemon`、`kmod-macremapper`）；共 357 条 `CONFIG_PACKAGE_*=y`，**不设置 ALL_KMODS** |
-| `configs/my_wifi_only.config` | 只有 WiFi 无下联光口组 | `zte_f7615tv3`（F7615TV3） | 1 | 保留 WiFi 相关插件（含 `luci-app-zmesh` 等），剔除下联光口专用的 `luci-app-zte-fttr`、`zte-fttrd`；共 355 条 `CONFIG_PACKAGE_*=y`，**不设置 ALL_KMODS** |
-| `configs/my_nowifi.config` | 无 WiFi + 无下联光口组 | `star_sg350h`、`zte_f7005mv3` | 2 | 共用路由、PON 管理、IPTV、USB、VPN、监控等基础插件；按无 WiFi 规则剔除 18 条（14 个 WiFi / FTTR 相关包 + 4 个中文语言包，明细见下）；共 339 条 `CONFIG_PACKAGE_*=y`，**不设置 ALL_KMODS** |
+| `configs/my_shared.config` | **第 2 阶段共用插件与 ImageBuilder 封装专用**（不发布该配置的固件镜像） | 7 款实机 profile 全部纳入（用于目标内核 / 依赖解析） | 7 | 291 条 `CONFIG_PACKAGE_*=y`（含仅第 2 阶段需要的 `dnsmasq_full_ipset`、`luci-app-unblockmusic_INCLUDE_UnblockNeteaseMusic_Go` 2 个编译选项，实际包 289 个）+ **`CONFIG_ALL_KMODS=y`** + `make defconfig` 后按 `Wireless Drivers` 子菜单动态屏蔽非白名单 Wi-Fi 驱动 kmod（白名单见 6.1）+ **`CONFIG_IB=y`** + 分离 XZ initramfs；执行 `prepare → target/compile → package/compile → target/install` 产出封装与插件 ipk |
+| `configs/my_wifi_fttr.config` | 有 WiFi + 有下联光口组（FTTR） | `zte_g7615`（G7615 V1）、`zte_g7615av5`、`zte_g7615v2`、`zte_g7715v5` | 4 | 保留全部基础插件 + WiFi / FTTR 插件（`luci-app-dawn`、`luci-app-dcwapd`、`luci-app-autorepeater`、`luci-app-wifihistory`、`luci-app-wifischedule`、`wifischedule`、`luci-app-ledtrig-rssi`、`rssileds`、`wifi-scripts`、`luci-app-vantage-aps`、`luci-app-zmesh`、`luci-app-zte-fttr`、`zte-fttrd` 及对应中文语言包）；共 289 条 `CONFIG_PACKAGE_*=y`，**不设置 ALL_KMODS** |
+| `configs/my_wifi_only.config` | 只有 WiFi 无下联光口组 | `zte_f7615tv3`（F7615TV3） | 1 | 保留 WiFi 相关插件（含 `luci-app-zmesh` 等），剔除下联光口专用的 `luci-app-zte-fttr`、`zte-fttrd`；共 287 条 `CONFIG_PACKAGE_*=y`，**不设置 ALL_KMODS** |
+| `configs/my_nowifi.config` | 无 WiFi + 无下联光口组 | `star_sg350h`、`zte_f7005mv3` | 2 | 共用路由、PON 管理、IPTV、USB、VPN、监控等基础插件；剔除 17 条（13 个 WiFi / FTTR 相关包 + 4 个中文语言包，明细见下）；共 272 条 `CONFIG_PACKAGE_*=y`，**不设置 ALL_KMODS** |
 
 - **分组归属依据**： 
   - `zte_g7615`（G7615 V1）按实机硬件具备 **WiFi + 下联光口**，明确归入 `my_wifi_fttr.config`；该组配置层显式保留 `zte-fttrd` / `luci-app-zte-fttr`，不依赖上游 profile 的 `DEVICE_PACKAGES` 是否自动附加；
   - `zte_f7615tv3`（F7615TV3）按上游 profile 含 WiFi 驱动 / wpad / zte-wlan-caldata / zmesh、**不含** `zte-fttrd` / `luci-app-zte-fttr`，归入 `my_wifi_only.config`（只有 WiFi 无下联光口）；
   - `star_sg350h`、`zte_f7005mv3` 无 WiFi、无下联光口，归入 `my_nowifi.config`。
 - **`my_wifi_only.config` 相对 `my_wifi_fttr.config` 移除的包**：`CONFIG_PACKAGE_luci-app-zte-fttr=y`、`CONFIG_PACKAGE_zte-fttrd=y`（共 2 条；WiFi 插件与 `luci-app-zmesh` 保留）。
-- **`my_nowifi.config` 相对 `my_wifi_fttr.config` 移除的包（18 条）**：
-  - WiFi / FTTR 相关包 14 个：`luci-app-dawn`、`luci-app-autorepeater`、`luci-app-wifihistory`、`luci-app-wifischedule`、`wifischedule`、`luci-app-ledtrig-rssi`、`rssileds`、`wifi-scripts`、`luci-app-vantage-aps`、`luci-app-zmesh`、`luci-app-zte-fttr`、`zte-fttrd`，以及 2027-01-01 外部选包中按无 WiFi 规则过滤的 `wavemon`、`kmod-macremapper`；
+- **`my_nowifi.config` 相对 `my_wifi_fttr.config` 移除的包（17 条）**：
+  - WiFi / FTTR 相关包 13 个：`luci-app-dawn`、`luci-app-dcwapd`、`luci-app-autorepeater`、`luci-app-wifihistory`、`luci-app-wifischedule`、`wifischedule`、`luci-app-ledtrig-rssi`、`rssileds`、`wifi-scripts`、`luci-app-vantage-aps`、`luci-app-zmesh`、`luci-app-zte-fttr`、`zte-fttrd`；
   - 对应中文语言包 4 个：`luci-i18n-vantage-aps-zh-cn`、`luci-i18n-wifihistory-zh-cn`、`luci-i18n-wifischedule-zh-cn`、`luci-i18n-zmesh-zh-cn`。
 - **配置要点**：
   - `CONFIG_DEVEL=y` 与 `CONFIG_CCACHE=y` 必须成对出现；工作流在 `enable_ccache=true` 时还会自动追加；
@@ -389,16 +389,7 @@ zwrt-<YYYYMMDD>-<上游短SHA>
 | 9 | 应用过滤保留 `luci-app-oaf`，删除 `luci-app-appfilter`（`appfilter` / `kmod-oaf` 后端仍由 `luci-app-oaf` 拉入） |
 | 10 | 内网穿透保留 `luci-app-npc` 与 `npc`，删除 `luci-app-nps` 及 `luci-i18n-nps-zh-cn` |
 
-- **调整后包行数（`CONFIG_PACKAGE_*=y`，2027-01-01 外部 feeds 选包写入后）**：`my_shared.config` 359 行（其中 `dnsmasq_full_ipset`、`luci-app-unblockmusic_INCLUDE_UnblockNeteaseMusic_Go` 为编译选项，实际包 357 个）、`my_wifi_fttr.config` 357 行、`my_wifi_only.config` 355 行、`my_nowifi.config` 339 行；四份配置均无重复 `CONFIG_PACKAGE_*` 行，且均不含 `luci-app-pppoe-server`。
-
-### 8.2 外部 feeds 选包写入记录（2027-01-01）
-
-- **选包来源**：`immortalwrt/packages@3f37537ae8f410bd300852330a0e540d71c70a95` 的 `net`、`kernel`、`ipv6`、`utils` 四个分类；`libs` 分类按空选处理（共享库由依赖闭包自动带入，不显式写入）。
-- **最终显式选包（88 个实际包）**：`net` 50 目录 / 58 个实际包；`kernel + ipv6` 8 目录 / 8 个实际包（`kmod-usb-net-qmi-wwan-fibocom`、`kmod-macremapper`、`kmod-mdio-netlink`、`kmod-mtd-rw`、`kmod-ovpn-backports`、`kmod-usb-net-qmi-wwan-quectel`、`kmod-v4l2loopback`、`generate-ipv6-address`）；`utils` 19 目录 / 22 个实际包（`fft-eval`、`lm-sensors-detect`、`selinux-python` 已剔除）；`libs` 0 目录 / 0 个实际包。
-- **写入方式**：88 个显式包中 10 个原已存在（`adguardhome`、`cloudflared`、`cpulimit`、`curl`、`ddns-go`、`mwan3`、`rtp2httpd`、`ttyd`、`wget-ssl`、`wifischedule`），其余 78 个按实际包名写入四份配置的 `# 3.2 外部 feeds 选包` 区块；`my_nowifi.config` 因无 WiFi 不写入 `wifischedule`（原已剔除）、`wavemon`、`kmod-macremapper`，实际新增 76 个。
-- **5 组旧配置残留清理（四份配置同步执行）**：删除 `luci-app-smartdns`、`luci-app-v2raya`、`v2raya`、`xray-core`、`luci-app-udpxy`、`udpxy`、`luci-app-ddns`、`luci-app-dcwapd`，以及配套的 `luci-i18n-udpxy-zh-cn`、`luci-i18n-v2raya-zh-cn`；`my_nowifi.config` 原无 `luci-app-dcwapd`，实际删除 9 行。
-- **fwupd 默认选项**：按用户确认保持上游默认，`FWUPD_LIBARCHIVE` 与 `FWUPD_PLUGIN_MODEMMANAGER` 均为默认 `y`，配置中不写 `is not set`；按共享配置默认选项的静态依赖闭包为 271 包。
-- **编译前静态预检**：88 个显式包全部可解析、无缺依赖、无 `CONFLICTS` 命中；`rustdesk-server`、`dae`（含 `v2ray-geodata`）已整体剔除，不再需要 Rust/LLVM-BPF 工具链与内核 BTF 配置。首次全量编译重点观察 `kmod-mdio-netlink`、`kmod-mtd-rw` 及 `fwupd` 2.0.1/meson、`cpupower`、`quota`；运行期所需配置（OpenSSH 与 dropbear 22 端口二选一、AdGuardHome 与 dnsmasq 53 端口协调、mDNS 两个 init 服务启用等）在固件默认配置阶段落实。
+- **调整后包行数（`CONFIG_PACKAGE_*=y`）**：`my_shared.config` 291 行（其中 `dnsmasq_full_ipset`、`luci-app-unblockmusic_INCLUDE_UnblockNeteaseMusic_Go` 为编译选项，实际包 289 个）、`my_wifi_fttr.config` 289 行、`my_wifi_only.config` 287 行、`my_nowifi.config` 272 行；四份配置均无重复 `CONFIG_PACKAGE_*` 行，且均不含 `luci-app-pppoe-server`。
 
 ---
 
