@@ -1,17 +1,17 @@
-bytes=1109207 lines=11586 matches=48
+bytes=1028641 lines=11500 matches=40
 LAST_MATCHES
-2027-01-01T06:23:40.9502410Z   FAILED_REL=$(sed -n 's/.*ERROR: package\/\([^ ]*\) failed to build.*/\1/p' zwrt/logs/package/error.txt | head -n1)
-2027-01-01T06:23:40.9502973Z   if [ -n "${FAILED_REL:-}" ]; then
-2027-01-01T06:23:40.9503539Z     for f in "zwrt/logs/package/${FAILED_REL}/compile.txt" "zwrt/logs/package/${FAILED_REL}/host-compile.txt"; do
-2027-01-01T06:23:40.9504824Z         echo "===== exact failed package log: $f ====="
-2027-01-01T06:23:41.0119624Z ===== failed package logs =====
-2027-01-01T06:23:41.0508666Z    ERROR: package/kernel/r8152 failed to build.
-2027-01-01T06:23:41.0533360Z ===== exact failed package log: zwrt/logs/package/kernel/r8152/compile.txt =====
-2027-01-01T06:23:41.0552124Z r8152.c:2177:15: error: implicit declaration of function 'hex2bin' [-Wimplicit-function-declaration]
-2027-01-01T06:23:41.0555085Z make[6]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:290: r8152.o] Error 1
-2027-01-01T06:23:41.0556430Z make[5]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2230: .] Error 2
-2027-01-01T06:23:41.0557713Z make[4]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
-2027-01-01T06:23:41.0559788Z make[3]: *** [Makefile:248: __sub-make] Error 2
-2027-01-01T06:23:41.0561783Z make[2]: *** [Makefile:45: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/r8152-2.21.4/.built] Error 2
-2027-01-01T06:23:41.4314280Z -- Performing Test HAVE___ATTR__VIS_HIDDEN - Failed
-2027-01-01T06:23:41.5362381Z    ERROR: package/kernel/r8152 failed to build.
+2027-01-01T06:48:23.4571219Z tmp/.config-package.in:142942:error: recursive dependency detected!
+2027-01-01T06:48:23.4898450Z tmp/.config-package.in:113893:error: recursive dependency detected!
+2027-01-01T06:48:23.5030937Z tmp/.config-package.in:22461:error: recursive dependency detected!
+2027-01-01T08:23:54.2924416Z     ERROR: package/feeds/telephony/rtpengine failed to build (build variant: no-transcode).
+2027-01-01T08:27:11.0254189Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+2027-01-01T08:27:11.0254944Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
+2027-01-01T08:27:51.1538911Z echo "===== failed package logs ====="
+2027-01-01T08:27:51.1540276Z   FAILED_REL=$(sed -n 's/.*ERROR: package\/\([^ ]*\) failed to build.*/\1/p' zwrt/logs/package/error.txt | head -n1)
+2027-01-01T08:27:51.1540651Z   if [ -n "${FAILED_REL:-}" ]; then
+2027-01-01T08:27:51.1541037Z     for f in "zwrt/logs/package/${FAILED_REL}/compile.txt" "zwrt/logs/package/${FAILED_REL}/host-compile.txt"; do
+2027-01-01T08:27:51.1541793Z         echo "===== exact failed package log: $f ====="
+2027-01-01T08:27:51.2363603Z ===== failed package logs =====
+2027-01-01T08:27:51.2589890Z    ERROR: package/feeds/telephony/rtpengine failed to build (build variant: no-transcode).
+2027-01-01T08:27:51.5319783Z configure: WARNING: unrecognized options: --disable-nls
+2027-01-01T08:27:51.5378814Z -- Performing Test HAVE___ATTR__VIS_HIDDEN - Failed
