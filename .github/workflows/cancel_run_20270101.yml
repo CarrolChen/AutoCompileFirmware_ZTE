@@ -1,0 +1,24 @@
+name: Cancel Running Build (one-off)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/cancel_run_20270101.yml
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  cancel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Cancel build run 53146823850
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run cancel 53146823850 --repo "${{ github.repository }}" || true
+          sleep 8
+          gh run view 53146823850 --repo "${{ github.repository }}" --json status,conclusion
