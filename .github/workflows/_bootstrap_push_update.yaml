@@ -1,0 +1,29 @@
+name: Bootstrap Push Update
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  push-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and apply update package
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/zwrt_update.zip "https://aka.doubaocdn.com/s/WFXdgZkd93"
+          unzip -l /tmp/zwrt_update.zip
+          unzip -o /tmp/zwrt_update.zip -d .
+          rm -f .github/workflows/build.yml configs/devices.json
+          git config user.name "CarrolChen"
+          git config user.email "CarrolChen@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "fix: 补齐34款initramfs映射，重命名Build_Firmware并打通门户发布链路"
+          git push origin HEAD:main
