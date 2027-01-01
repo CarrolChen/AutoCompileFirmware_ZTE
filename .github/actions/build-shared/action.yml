@@ -425,7 +425,7 @@ runs:
         python3 "${GITHUB_WORKSPACE}/.github/scripts/build_progress.py" \
           --jobs "$(nproc)" \
           --root "$PWD" \
-          --interval 20 \
+          --interval 5 \
           prepare target/compile package/compile target/install
         if [ "${ENABLE_CCACHE}" = "true" ]; then
           echo "===== 第2阶段 ccache 命中率统计 ====="
