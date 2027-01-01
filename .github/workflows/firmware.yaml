@@ -15,7 +15,7 @@
 #   - 第4阶段 publish + deploy-portal：统一合并产物并发布 Release，随后调用 Pages（pages.yaml）更新下载门户。
 #   已不再使用 my_wifi_fttr.config / my_wifi_only.config / my_nowifi.config 三份分组配置。
 # ============================================================
-name: Firmware
+name: "02. Firmware"
 on:
   workflow_call:
     inputs:
