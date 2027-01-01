@@ -1,17 +1,17 @@
-bytes=1068922 lines=11370 matches=62
+bytes=1109207 lines=11586 matches=48
 LAST_MATCHES
-2027-01-01T03:39:43.9567293Z ERROR: modpost: dahdi_echocan_oslec.ko: symbol 'oslec_update' undefined!
-2027-01-01T03:39:43.9568212Z ERROR: modpost: dahdi_echocan_oslec.ko: symbol 'oslec_free' undefined!
-2027-01-01T03:39:43.9569108Z ERROR: modpost: dahdi_echocan_oslec.ko: symbol 'oslec_create' undefined!
-2027-01-01T03:39:43.9570632Z make[7]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.modpost:147: Module.symvers] Error 1
-2027-01-01T03:39:43.9572074Z make[6]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2180: modpost] Error 2
-2027-01-01T03:39:43.9573411Z make[5]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
-2027-01-01T03:39:43.9576125Z make[4]: *** [Makefile:248: __sub-make] Error 2
-2027-01-01T03:39:43.9577703Z make[3]: *** [Makefile:74: modules] Error 2
-2027-01-01T03:39:43.9579773Z make[2]: *** [Makefile:110: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0/.built] Error 2
-2027-01-01T03:39:44.3480775Z -- Performing Test HAVE___ATTR__VIS_HIDDEN - Failed
-2027-01-01T03:39:44.4463389Z    ERROR: package/feeds/telephony/dahdi-linux failed to build.
-2027-01-01T03:39:44.4463833Z    ERROR: package/feeds/telephony/dahdi-linux failed to build.
-2027-01-01T03:39:44.4464257Z    ERROR: package/feeds/telephony/dahdi-linux failed to build.
-2027-01-01T03:39:44.4464644Z    ERROR: package/kernel/r8101 failed to build.
-2027-01-01T03:39:44.4465150Z    ERROR: package/feeds/telephony/dahdi-linux failed to build.
+2027-01-01T06:23:40.9502410Z   FAILED_REL=$(sed -n 's/.*ERROR: package\/\([^ ]*\) failed to build.*/\1/p' zwrt/logs/package/error.txt | head -n1)
+2027-01-01T06:23:40.9502973Z   if [ -n "${FAILED_REL:-}" ]; then
+2027-01-01T06:23:40.9503539Z     for f in "zwrt/logs/package/${FAILED_REL}/compile.txt" "zwrt/logs/package/${FAILED_REL}/host-compile.txt"; do
+2027-01-01T06:23:40.9504824Z         echo "===== exact failed package log: $f ====="
+2027-01-01T06:23:41.0119624Z ===== failed package logs =====
+2027-01-01T06:23:41.0508666Z    ERROR: package/kernel/r8152 failed to build.
+2027-01-01T06:23:41.0533360Z ===== exact failed package log: zwrt/logs/package/kernel/r8152/compile.txt =====
+2027-01-01T06:23:41.0552124Z r8152.c:2177:15: error: implicit declaration of function 'hex2bin' [-Wimplicit-function-declaration]
+2027-01-01T06:23:41.0555085Z make[6]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:290: r8152.o] Error 1
+2027-01-01T06:23:41.0556430Z make[5]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2230: .] Error 2
+2027-01-01T06:23:41.0557713Z make[4]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
+2027-01-01T06:23:41.0559788Z make[3]: *** [Makefile:248: __sub-make] Error 2
+2027-01-01T06:23:41.0561783Z make[2]: *** [Makefile:45: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/r8152-2.21.4/.built] Error 2
+2027-01-01T06:23:41.4314280Z -- Performing Test HAVE___ATTR__VIS_HIDDEN - Failed
+2027-01-01T06:23:41.5362381Z    ERROR: package/kernel/r8152 failed to build.
