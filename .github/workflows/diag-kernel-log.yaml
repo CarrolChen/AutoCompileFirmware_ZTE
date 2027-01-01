@@ -12,33 +12,27 @@ permissions:
 jobs:
   cleanup:
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
-      - name: Cancel and delete old failed Build #1 and old diag runs
+      - name: Force cancel old Build #1 and clean old runs via REST API
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           REPO="$GITHUB_REPOSITORY"
           OLD=53179440962
-          echo "旧失败 Build 状态："
-          gh run view "$OLD" --repo "$REPO" --json status,conclusion,headSha 2>&1 || true
-          ST=$(gh run view "$OLD" --repo "$REPO" --json status -q .status 2>/dev/null || echo unknown)
-          if [ "$ST" != "completed" ]; then
-            echo "取消旧 Build #1..."
-            gh run cancel "$OLD" --repo "$REPO" || true
-            for i in $(seq 1 24); do
-              ST=$(gh run view "$OLD" --repo "$REPO" --json status -q .status 2>/dev/null || echo unknown)
-              [ "$ST" = "completed" ] && break
-              sleep 5
-            done
-          fi
-          echo "旧 Build 最终状态：${ST}"
-          echo "删除旧失败 Build #1..."
-          gh run delete "$OLD" --repo "$REPO" || true
-          for id in 53193664219 53195089070 53196146131; do
-            echo "删除旧诊断 run ${id}..."
-            gh run delete "$id" --repo "$REPO" || echo "删除 ${id} 失败（可能已不存在）"
+          echo "取消旧 Build #1 与卡住的清理 run #4..."
+          timeout 30 gh api -X POST "repos/$REPO/actions/runs/$OLD/cancel" || true
+          timeout 30 gh api -X POST "repos/$REPO/actions/runs/53196321721/cancel" || true
+          for i in $(seq 1 18); do
+            ST=$(timeout 20 gh api "repos/$REPO/actions/runs/$OLD" --jq .status 2>/dev/null || echo unknown)
+            echo "第 ${i} 次检查旧 Build #1 状态：${ST}"
+            [ "$ST" = "completed" ] && break
+            sleep 5
           done
-          sleep 5
-          echo "Build 运行列表："
-          gh run list --repo "$REPO" --workflow build.yaml --limit 5 --json databaseId,runNumber,status,conclusion,headSha,event,url || true
+          for id in $OLD 53193664219 53195089070 53196146131 53196321721; do
+            echo "删除 run ${id}..."
+            timeout 30 gh api -X DELETE "repos/$REPO/actions/runs/$id" >/dev/null 2>&1 || echo "删除 ${id} 失败（可能仍在收尾或已不存在）"
+          done
+          echo "当前 Build 运行列表："
+          timeout 30 gh api "repos/$REPO/actions/workflows/build.yaml/runs?per_page=5" --jq '.workflow_runs[] | "\(.id) #\(.run_number) \(.status) \(.conclusion // "-") \(.head_sha[0:7])"' || true
