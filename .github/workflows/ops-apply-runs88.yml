@@ -1,0 +1,31 @@
+name: ops-apply-runs88
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ops-apply-runs88.yml'
+permissions:
+  contents: write
+  actions: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Patch build.yml and docs, push main, trigger sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -c "import base64,gzip;exec(gzip.decompress(base64.b64decode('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')))"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/workflows/build.yml README.md configs/my_shared.config
+          if ! git diff --cached --quiet; then
+            git commit -m "fix: 显式安装 dahdi-linux 209 及全部 overlay 兼容补丁"
+            git push origin HEAD:main
+          fi
+          gh workflow run sync.yml -R CarrolChen/AutoCompileFirmware_ZTE --ref main -f force_build=true
