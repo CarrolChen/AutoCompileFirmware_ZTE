@@ -14,16 +14,17 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Download and apply update package
+      - name: Download and apply non-workflow update files
         run: |
           set -euo pipefail
           curl -fsSL --retry 3 --connect-timeout 20 --max-time 120 -o /tmp/zwrt_update.zip "https://envs.sh/jmmcc9OD.zip"
-          unzip -l /tmp/zwrt_update.zip
           unzip -o /tmp/zwrt_update.zip -d .
-          rm -f .github/workflows/build.yml configs/devices.json
+          rm -f .github/workflows/build_firmware.yaml .github/workflows/build.yml
+          git checkout -- .github/workflows/pages.yml .github/workflows/sync_source.yaml
+          rm -f configs/devices.json
           git config user.name "CarrolChen"
           git config user.email "CarrolChen@users.noreply.github.com"
           git add -A
           git status --short
-          git commit -m "fix: 补齐34款initramfs映射，重命名Build_Firmware并打通门户发布链路"
+          git commit -m "fix: 补齐34款initramfs映射并同步门户生成器与说明"
           git push origin HEAD:main
