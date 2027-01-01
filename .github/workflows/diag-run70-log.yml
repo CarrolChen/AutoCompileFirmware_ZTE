@@ -5,38 +5,51 @@ on:
     paths:
       - '.github/workflows/diag-run70-log.yml'
 permissions:
-  contents: write
-  actions: read
+  actions: write
+  contents: read
 jobs:
-  diag:
+  cleanup:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: diag/run70-log
-      - name: Extract rtpengine compile log from artifact
+      - name: Delete all workflow runs, artifacts and caches
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
-          mkdir -p diag
-          curl -sSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            -o /tmp/state.zip \
-            https://api.github.com/repos/CarrolChen/AutoCompileFirmware_ZTE/actions/artifacts/18391336406/zip
-          echo "zip_bytes=$(wc -c < /tmp/state.zip)" > diag/run92_extract_status.txt
-          rm -rf /tmp/x && mkdir -p /tmp/x
-          unzip -p /tmp/state.zip | zstd -dc 2>/tmp/zstd.err | tar -x -C /tmp/x --wildcards 'logs/package/feeds/telephony/rtpengine/*' 'logs/package/error.txt' 2>/tmp/tar.err
-          echo "extract_rc=$?" >> diag/run92_extract_status.txt
-          find /tmp/x/logs -type f | head -50 >> diag/run92_extract_status.txt
-          LOG=$(find /tmp/x/logs -path '*rtpengine*' -name compile.txt | head -n1)
-          echo "log_path=$LOG" >> diag/run92_extract_status.txt
-          if [ -n "$LOG" ]; then cp "$LOG" diag/run92_rtpengine_compile.txt; fi
-          [ -s diag/run92_rtpengine_compile.txt ] && tail -400 diag/run92_rtpengine_compile.txt > diag/run92_rtpengine_tail.txt
-          rm -f /tmp/state.zip
-          git config user.name diag-bot
-          git config user.email diag-bot@users.noreply.github.com
-          git add diag/run92_extract_status.txt diag/run92_rtpengine_compile.txt diag/run92_rtpengine_tail.txt 2>/dev/null || true
-          git commit -m 'diag: extract run92 rtpengine compile log from artifact (v2)' || true
-          git fetch origin diag/run70-log
-          git rebase origin diag/run70-log || true
-          git push origin HEAD:diag/run70-log || true
+          REPO="${GITHUB_REPOSITORY}"
+          echo "current_run=${GITHUB_RUN_ID}"
+          echo '--- delete caches ---'
+          gh api --paginate "repos/${REPO}/actions/caches?per_page=100" --jq '.actions_caches[]?.id' > /tmp/caches.txt || true
+          while read -r id; do
+            [ -z "$id" ] && continue
+            echo "delete cache $id"
+            gh api -X DELETE "repos/${REPO}/actions/caches/${id}" >/dev/null 2>&1 || true
+          done < /tmp/caches.txt
+          echo '--- delete artifacts ---'
+          gh api --paginate "repos/${REPO}/actions/artifacts?per_page=100" --jq '.artifacts[]?.id' > /tmp/artifacts.txt || true
+          while read -r id; do
+            [ -z "$id" ] && continue
+            echo "delete artifact $id"
+            gh api -X DELETE "repos/${REPO}/actions/artifacts/${id}" >/dev/null 2>&1 || true
+          done < /tmp/artifacts.txt
+          echo '--- list all workflow runs ---'
+          gh api --paginate "repos/${REPO}/actions/runs?per_page=100" --jq '.workflow_runs[]?.id' > /tmp/runs.txt || true
+          echo "total_runs=$(wc -l < /tmp/runs.txt)"
+          while read -r id; do
+            [ -z "$id" ] && continue
+            if [ "$id" = "${GITHUB_RUN_ID}" ]; then continue; fi
+            echo "delete run ${id}"
+            gh api -X DELETE "repos/${REPO}/actions/runs/${id}" >/dev/null 2>&1 || true
+          done < /tmp/runs.txt
+          echo '--- verify remaining runs (excluding current) ---'
+          gh api --paginate "repos/${REPO}/actions/runs?per_page=100" --jq '.workflow_runs[]?.id' > /tmp/runs_left.txt || true
+          echo "remaining_count=$(wc -l < /tmp/runs_left.txt)"
+          cat /tmp/runs_left.txt
+          echo '--- self delete current cleanup run ---'
+          CODE=$(curl -s -o /tmp/self.out -w '%{http_code}' -X DELETE \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${REPO}/actions/runs/${GITHUB_RUN_ID}")
+          echo "self_delete_http=${CODE}"
+          cat /tmp/self.out || true
