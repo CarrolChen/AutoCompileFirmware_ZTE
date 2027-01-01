@@ -64,3 +64,11 @@ ifeq ($(wildcard $(DAHDI_LINUX_PATCH_209)),)
 $(error 缺少 dahdi-linux 兼容补丁 $(DAHDI_LINUX_PATCH_209))
 endif
 $(shell if [ -d "$(TOPDIR)/feeds/telephony/libs/dahdi-linux" ]; then mkdir -p "$(DAHDI_LINUX_PATCH_DIR)" && install -m 0644 "$(DAHDI_LINUX_PATCH_209)" "$(DAHDI_LINUX_PATCH_DIR)/209-kernel-7.3-kbuild-and-timers.patch"; fi)
+
+R8101_PATCH_REPO := $(TOPDIR)/../patches/r8101
+R8101_PATCH_120 := $(R8101_PATCH_REPO)/120-kernel-7.3-compat.patch
+R8101_PATCH_DIR := $(TOPDIR)/package/kernel/r8101/patches
+ifeq ($(wildcard $(R8101_PATCH_120)),)
+$(error 缺少 r8101 兼容补丁 $(R8101_PATCH_120))
+endif
+$(shell if [ -d "$(TOPDIR)/package/kernel/r8101" ]; then mkdir -p "$(R8101_PATCH_DIR)" && install -m 0644 "$(R8101_PATCH_120)" "$(R8101_PATCH_DIR)/120-kernel-7.3-compat.patch"; fi)

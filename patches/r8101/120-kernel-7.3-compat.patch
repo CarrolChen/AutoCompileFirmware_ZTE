@@ -1,0 +1,87 @@
+--- a/src/Makefile	2024-05-03 14:15:31.000000000 +0800
++++ b/src/Makefile	2027-01-01 11:49:08.556885111 +0800
+@@ -41,28 +41,28 @@
+ ifneq ($(KERNELRELEASE),)
+ 	obj-m := r8101.o
+ 	r8101-objs := r8101_n.o rtl_eeprom.o rtltool.o
+-	EXTRA_CFLAGS += -DCONFIG_R8101_NAPI
+-	EXTRA_CFLAGS += -DCONFIG_R8101_VLAN
++	ccflags-y += -DCONFIG_R8101_NAPI
++	ccflags-y += -DCONFIG_R8101_VLAN
+ 	ifeq ($(CONFIG_SOC_LAN), y)
+-		EXTRA_CFLAGS += -DCONFIG_SOC_LAN
++		ccflags-y += -DCONFIG_SOC_LAN
+ 	endif
+ 	ifeq ($(CONFIG_ASPM), y)
+-		EXTRA_CFLAGS += -DCONFIG_ASPM
++		ccflags-y += -DCONFIG_ASPM
+ 	endif
+ 	ifeq ($(ENABLE_S5WOL), y)
+-		EXTRA_CFLAGS += -DENABLE_S5WOL
++		ccflags-y += -DENABLE_S5WOL
+ 	endif
+ 	ifeq ($(ENABLE_S5_KEEP_CURR_MAC), y)
+-		EXTRA_CFLAGS += -DENABLE_S5_KEEP_CURR_MAC
++		ccflags-y += -DENABLE_S5_KEEP_CURR_MAC
+ 	endif
+ 	ifeq ($(ENABLE_EEE), y)
+-		EXTRA_CFLAGS += -DENABLE_EEE
++		ccflags-y += -DENABLE_EEE
+ 	endif
+ 	ifeq ($(ENABLE_S0_MAGIC_PACKET), y)
+-		EXTRA_CFLAGS += -DENABLE_S0_MAGIC_PACKET
++		ccflags-y += -DENABLE_S0_MAGIC_PACKET
+ 	endif
+ 	ifeq ($(CONFIG_CTAP_SHORT_OFF), y)
+-		EXTRA_CFLAGS += -DCONFIG_CTAP_SHORT_OFF
++		ccflags-y += -DCONFIG_CTAP_SHORT_OFF
+ 	endif
+ else
+ 	BASEDIR := /lib/modules/$(shell uname -r)
+--- a/src/r8101_n.c	2027-01-01 11:49:08.540885094 +0800
++++ b/src/r8101_n.c	2027-01-01 11:49:08.567885123 +0800
+@@ -3858,7 +3858,7 @@
+ 
+         strcpy(info->driver, MODULENAME);
+         strcpy(info->version, RTL8101_VERSION);
+-        strncpy(info->bus_info, pci_name(tp->pci_dev), sizeof(info->bus_info) - 1);
++        strscpy(info->bus_info, pci_name(tp->pci_dev), sizeof(info->bus_info));
+         info->regdump_len = R8101_REGS_DUMP_SIZE;
+ }
+ 
+@@ -10199,7 +10199,7 @@
+ 
+ static inline void rtl8101_delete_link_timer(struct net_device *dev, struct timer_list *timer)
+ {
+-        del_timer_sync(timer);
++        timer_delete_sync(timer);
+ }
+ 
+ static inline void rtl8101_request_link_timer(struct net_device *dev)
+@@ -10217,7 +10217,7 @@
+ 
+ static inline void rtl8101_delete_esd_timer(struct net_device *dev, struct timer_list *timer)
+ {
+-        del_timer_sync(timer);
++        timer_delete_sync(timer);
+ }
+ 
+ static inline void rtl8101_request_esd_timer(struct net_device *dev)
+@@ -11636,7 +11636,7 @@
+         struct rtl8101_private *tp = netdev_priv(dev);
+         struct timer_list *timer = &tp->esd_timer;
+ #else
+-        struct rtl8101_private *tp = from_timer(tp, t, esd_timer);
++        struct rtl8101_private *tp = timer_container_of(tp, t, esd_timer);
+         struct net_device *dev = tp->dev;
+         struct timer_list *timer = t;
+ #endif
+@@ -11812,7 +11812,7 @@
+         struct rtl8101_private *tp = netdev_priv(dev);
+         struct timer_list *timer = &tp->link_timer;
+ #else
+-        struct rtl8101_private *tp = from_timer(tp, t, link_timer);
++        struct rtl8101_private *tp = timer_container_of(tp, t, link_timer);
+         struct net_device *dev = tp->dev;
+         struct timer_list *timer = t;
+ #endif
