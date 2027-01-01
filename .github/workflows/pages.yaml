@@ -6,7 +6,7 @@
 #   - workflow_dispatch：Actions 页面手动触发。
 # 前置条件：仓库 Settings → Pages → Build and deployment → Source 需为 GitHub Actions。
 # ============================================================
-name: Pages
+name: "04. Pages"
 
 on:
   workflow_call:
