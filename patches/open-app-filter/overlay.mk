@@ -80,3 +80,11 @@ ifeq ($(wildcard $(R8152_PATCH_120)),)
 $(error 缺少 r8152 兼容补丁 $(R8152_PATCH_120))
 endif
 $(shell if [ -d "$(TOPDIR)/package/kernel/r8152" ]; then mkdir -p "$(R8152_PATCH_DIR)" && install -m 0644 "$(R8152_PATCH_120)" "$(R8152_PATCH_DIR)/120-kernel-7.3-compat.patch"; fi)
+
+RTPENGINE_PATCH_REPO := $(TOPDIR)/../patches/rtpengine
+RTPENGINE_PATCH_105 := $(RTPENGINE_PATCH_REPO)/105-kernel-7.3-kbuild-ccflags.patch
+RTPENGINE_PATCH_DIR := $(TOPDIR)/feeds/telephony/net/rtpengine/patches
+ifeq ($(wildcard $(RTPENGINE_PATCH_105)),)
+$(error 缺少 rtpengine 兼容补丁 $(RTPENGINE_PATCH_105))
+endif
+$(shell if [ -d "$(TOPDIR)/feeds/telephony/net/rtpengine" ]; then mkdir -p "$(RTPENGINE_PATCH_DIR)" && install -m 0644 "$(RTPENGINE_PATCH_105)" "$(RTPENGINE_PATCH_DIR)/105-kernel-7.3-kbuild-ccflags.patch"; fi)

@@ -1,0 +1,10 @@
+--- a/package/kernel/linux/modules/fs.mk
++++ b/package/kernel/linux/modules/fs.mk
+@@ -524,6 +524,7 @@
+   SUBMENU:=$(FS_MENU)
+   TITLE:=NFS3 filesystem client support
+   DEPENDS:=+kmod-fs-nfs
++  KCONFIG:=CONFIG_NFS_V3=m
+   FILES:= \
+ 	$(LINUX_DIR)/fs/nfs/nfsv3.ko
+   AUTOLOAD:=$(call AutoLoad,41,nfsv3)

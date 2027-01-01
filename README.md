@@ -164,6 +164,8 @@ Actions → `01. Build` → Run workflow：
 | 断点续编未命中 | 断点状态 artifact 与上游短 SHA、target 绑定，保存 7 天；同提交重跑自动尝试恢复，不存在则正常全量/缓存编译 |
 | 第 2 阶段日志出现 `staging_dir/host/bin/ninja: No such file or directory` | 属于 `tools/ninja` 探测 host ninja 时的 stderr 噪声；`build-shared` 在 `make defconfig` 前应用 `patches/tools/100-tools-ninja-suppress-probe-error.patch` 增加 `2>/dev/null`，保留 `--bootstrap` 并消除误导性报错 |
 | 第 2 阶段 `kmod-crypto-chacha20poly1305` 缺 `libpoly1305.ko` | Linux 7.3 下 `crypto/chacha20poly1305.ko` 直接依赖 `libpoly1305.ko`；`build-shared` 在 `make defconfig` 前应用 `patches/kernel-linux/100-kernel-7.3-crypto-chacha20poly1305-libpoly1305-dep.patch`，为该包补充 `+kmod-crypto-lib-poly1305` 依赖 |
+| 第 2 阶段 `kmod-fs-nfs-v3` 报 `fs/nfs/nfsv3.ko is missing` | Linux 7.3 下 `NFS_V3` 为 tristate，`fs-nfs-v3` 未显式声明 `CONFIG_NFS_V3=m` 时会随未启用的 `NFS_FS` 基线被关闭；`build-shared` 在 `make defconfig` 前应用 `patches/kernel-linux/101-kernel-7.3-fs-nfs-v3-enable-module.patch`，为 `fs-nfs-v3` 增加 `KCONFIG:=CONFIG_NFS_V3=m` |
+| 第 2 阶段 `rtpengine` 报 `linux/netfilter/xt_RTPENGINE.h: No such file or directory` | Linux 7.3 Kbuild 不再读取 `EXTRA_CFLAGS`，`kernel-module/Makefile` 的 `-D__RE_EXTERNAL` 与 `RTPENGINE_VERSION` 未生效；`overlay.mk` 将 `patches/rtpengine/105-kernel-7.3-kbuild-ccflags.patch` 注入 rtpengine 补丁目录，把两处 `EXTRA_CFLAGS` 改为 `ccflags-y` |
 
 ## 7. 安全说明
 

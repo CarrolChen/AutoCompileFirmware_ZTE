@@ -254,6 +254,27 @@ runs:
           patch -p1 --forward < "${PATCH_SRC}"
           echo "已为 kmod-crypto-chacha20poly1305 补充 kmod-crypto-lib-poly1305 依赖"
         fi
+    - name: Patch kernel fs-nfs-v3 KCONFIG for Linux 7.3
+      working-directory: zwrt
+      shell: bash
+      run: |
+        set -euo pipefail
+        PATCH_SRC="../patches/kernel-linux/101-kernel-7.3-fs-nfs-v3-enable-module.patch"
+        TARGET="package/kernel/linux/modules/fs.mk"
+        if [ ! -f "${PATCH_SRC}" ]; then
+          echo "::error::缺少 kernel fs-nfs-v3 兼容补丁 ${PATCH_SRC}"
+          exit 1
+        fi
+        if [ ! -f "${TARGET}" ]; then
+          echo "::error::未找到内核包定义 ${TARGET}"
+          exit 1
+        fi
+        if grep -q 'KCONFIG:=CONFIG_NFS_V3=m' "${TARGET}"; then
+          echo "fs.mk 已为 kmod-fs-nfs-v3 启用 CONFIG_NFS_V3=m，跳过补丁"
+        else
+          patch -p1 --forward < "${PATCH_SRC}"
+          echo "已为 kmod-fs-nfs-v3 启用 CONFIG_NFS_V3=m，修复 Linux 7.3 nfsv3.ko 缺失"
+        fi
     - name: Patch tools/ninja missing probe message for Linux 7.3
       working-directory: zwrt
       shell: bash
