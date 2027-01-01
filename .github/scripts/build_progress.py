@@ -10,7 +10,8 @@
 特性：
   * 依次执行给定的 make 目标（每个目标一次 make -j<N>），原样转发 make 输出；
   * 每 --interval 秒向日志追加一行总进度条，包含：百分比、阶段、已用时间、
-    预计剩余时间、已完成/总包数、当前正在编译的包；
+    预计剩余时间、当前正在编译的条目（构建工具/工具链/内核/软件包及路径）、
+    已完成/总包数；
   * 阶段按预期耗时加权（prepare 5% → target/compile 30% → package/compile 60%
     → target/install 5%），包进度通过 .config 启用包数与 OpenWrt
     staging_dir/target-*/stamp/.*_installed 产物数实时估算，作为时间进度的
@@ -41,8 +42,18 @@ DEFAULT_PHASE = ("其他构建阶段", 600.0)
 PKG_CONFIG_RE = re.compile(r"^CONFIG_PACKAGE_([A-Za-z0-9_.+\-]+)=[ym]\s*$")
 STAMP_RE = re.compile(r"^\.(.+?)_(?:installed|built)$")
 COMPILE_LINE_RE = re.compile(r"-C\s+(\S*(?:package|feeds)/\S+)\s+compile\b")
-CURRENT_PATH_RE = re.compile(r"-C\s+(\S*(?:package|feeds|target|toolchain)/\S+)")
+CURRENT_PATH_RE = re.compile(
+    r"(?:^|\s)-C\s+['\"]?(\S*(?:tools|toolchain|target|package|feeds)/\S+)"
+)
 ERROR_PKG_RE = re.compile(r"ERROR:\s+(package/\S+)\s+failed to build", re.IGNORECASE)
+
+CURRENT_KIND_BY_TOP = {
+    "tools": "构建工具",
+    "toolchain": "工具链",
+    "target": "内核/镜像",
+    "package": "软件包",
+    "feeds": "软件包",
+}
 
 BAR_WIDTH = 20
 
@@ -150,16 +161,33 @@ class ProgressReporter:
         # 某些包可能不写 stamp（或路径不同），以已在日志中出现的 compile 单元兜底。
         return max(len(stamps), len(self.seen_compile))
 
+    def normalize_path(self, raw: str) -> str:
+        path = raw.strip().strip("'\"").replace("\\", "/")
+        root_text = str(self.root).replace("\\", "/")
+        if path.startswith(root_text + "/"):
+            path = path[len(root_text) + 1 :]
+        while path.startswith("./"):
+            path = path[2:]
+        return path.rstrip("/")
+
+    def describe_current(self, target: str) -> str:
+        if not self.current_path:
+            return f"{target}（阶段启动中）"
+        path = self.current_path
+        top = path.split("/", 1)[0]
+        kind = CURRENT_KIND_BY_TOP.get(top, "构建项")
+        return f"{kind} {path}"
+
     def observe_line(self, line: str) -> None:
         m = COMPILE_LINE_RE.search(line)
         if m:
-            pkg = m.group(1)
+            pkg = self.normalize_path(m.group(1))
             self.seen_compile.add(pkg)
             self.current_path = pkg
             return
         m = CURRENT_PATH_RE.search(line)
         if m:
-            self.current_path = m.group(1)
+            self.current_path = self.normalize_path(m.group(1))
         m = ERROR_PKG_RE.search(line)
         if m:
             self.last_error_pkg = m.group(1)
@@ -210,6 +238,8 @@ class ProgressReporter:
             f"预计剩余 {fmt_duration(eta)}" if not finished else "已完成",
         ]
 
+        if not finished:
+            parts.append(f"当前编译: {self.describe_current(target)}")
         if target == "package/compile" or self.seen_compile:
             done = self.completed_packages()
             total = max(self.total_pkgs, done)
@@ -217,8 +247,6 @@ class ProgressReporter:
         if failed:
             where = self.last_error_pkg or self.current_path
             parts.append(f"失败于 {where or target}")
-        elif not finished and self.current_path:
-            parts.append(f"当前 {self.current_path}")
 
         return " | ".join(parts)
 
@@ -276,6 +304,8 @@ def main() -> int:
 
     for idx, target in enumerate(args.targets):
         phase_start = time.monotonic()
+        reporter.current_path = ""
+        reporter.last_error_pkg = ""
         label = reporter.weights[idx][1]
         reporter.emit(
             f"\n[编译进度] 阶段 {idx + 1}/{len(args.targets)} 开始：{label} "
