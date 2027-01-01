@@ -250,7 +250,7 @@ def main() -> int:
     )
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     parser.add_argument("--root", default=".", help="OpenWrt 源码根目录（含 .config）")
-    parser.add_argument("--interval", type=float, default=20.0, help="进度心跳间隔（秒）")
+    parser.add_argument("--interval", type=float, default=5.0, help="进度心跳间隔（秒）")
     parser.add_argument("--make", dest="make_bin", default="make", help="make 可执行文件")
     parser.add_argument("targets", nargs="+", help="依次执行的 make 目标")
     args = parser.parse_args()
