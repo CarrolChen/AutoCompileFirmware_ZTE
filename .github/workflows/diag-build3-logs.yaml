@@ -11,19 +11,23 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     steps:
-      - name: Print failed package log step window
+      - name: Stream artifact and extract rtpengine compile log tail
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -u
           REPO="${{ github.repository }}"
-          for spec in "zx279133:164741626044:11270:11310" "zx279132:164741626054:11580:11625"; do
-            IFS=: read -r target job from to <<< "$spec"
-            rm -rf /tmp/joblog && mkdir -p /tmp/joblog
-            gh api --allow-escape-sequences "repos/$REPO/actions/jobs/$job/logs" > /tmp/joblog/job.zip 2>/dev/null || true
-            unzip -p /tmp/joblog/job.zip > /tmp/joblog/job.txt 2>/dev/null || cp /tmp/joblog/job.zip /tmp/joblog/job.txt
-            sed -n "${from},${to}p" /tmp/joblog/job.txt | cut -c1-500 > /tmp/joblog/out.txt || true
-            echo "lines=$(wc -l < /tmp/joblog/out.txt) bytes=$(wc -c < /tmp/joblog/out.txt)" >> /tmp/joblog/out.txt
-            excerpt=$(tr '\n' '|' < /tmp/joblog/out.txt | head -c 15000)
+          df -h /tmp || true
+          for spec in "zx279133:18429648281" "zx279132:18432205467"; do
+            IFS=: read -r target aid <<< "$spec"
+            rm -f /tmp/art.zip /tmp/out.txt
+            echo "=== $target artifact $aid ==="
+            gh api --allow-escape-sequences "repos/$REPO/actions/artifacts/$aid/zip" > /tmp/art.zip 2>/tmp/err || { echo "::error::DIAG $target download failed $(head -c 500 /tmp/err)"; continue; }
+            ls -lh /tmp/art.zip
+            unzip -l /tmp/art.zip | head -n 10
+            unzip -p /tmp/art.zip 2>/dev/null | tar --zstd -xOf - logs/package/feeds/telephony/rtpengine/compile.txt 2>/tmp/err | tail -n 120 | cut -c1-1000 > /tmp/out.txt || true
+            echo "lines=$(wc -l < /tmp/out.txt) bytes=$(wc -c < /tmp/out.txt) err=$(tail -c 300 /tmp/err | tr '\n' ' ')" >> /tmp/out.txt
+            excerpt=$(tr '\n' '|' < /tmp/out.txt | head -c 15000)
             echo "::error::DIAG $target $excerpt"
+            rm -f /tmp/art.zip
           done
