@@ -1,0 +1,91 @@
+# ============================================================
+# 同步上游信息数据代码（Sync Source）
+# 职责：只检查上游 fxfall/ZWRT@master 是否有新提交；
+#       发现上游已更新后，通过 repository_dispatch（upstream-updated）
+#       自动触发后续的编译工作流。
+#       本工作流本身不克隆源码、不执行编译、不发布任何产物。
+# 版本：V0.0.0.1
+# 作者：CarrolChen
+# ============================================================
+name: Sync Source
+
+# 每 4 小时检查一次上游 fxfall/ZWRT 的 master 分支（cron 为 UTC，+8 为北京时间）
+# 0 */4 * * * => 北京时间 00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00
+on:
+  schedule:
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      force_build:
+        description: "忽略已发布版本比对，强制触发一次编译"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: sync-source
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: 同步上游信息数据代码
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: 读取上游 fxfall/ZWRT@master 最新提交
+        id: upstream
+        run: |
+          set -euo pipefail
+          SHA=$(git ls-remote https://github.com/fxfall/ZWRT.git refs/heads/master | cut -f1)
+          if [ -z "${SHA}" ]; then
+            echo "::error::读不到上游 fxfall/ZWRT@master"
+            exit 1
+          fi
+          SHORT=${SHA:0:7}
+          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
+          echo "short=${SHORT}" >> "$GITHUB_OUTPUT"
+          echo "上游最新：${SHA}（${SHORT}）"
+
+      - name: 比对已发布版本，判断上游是否更新
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UP_SHORT: ${{ steps.upstream.outputs.short }}
+          FORCE_BUILD: ${{ inputs.force_build }}
+        run: |
+          set -euo pipefail
+          if [ "${FORCE_BUILD:-false}" = "true" ]; then
+            echo "force_build=true：跳过 Release tag 比对，直接触发编译"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          TAG=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.tag_name' 2>/dev/null || true)
+          echo "最新 Release：${TAG:-（暂无）}"
+          if [ -z "${TAG}" ]; then
+            echo "尚无 Release：判定上游已更新"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif printf '%s' "${TAG}" | grep -q -- "-${UP_SHORT}$"; then
+            echo "最新 Release 已包含上游提交 ${UP_SHORT}：无需触发编译"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "最新 Release（${TAG}）不包含上游提交 ${UP_SHORT}：判定上游已更新"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 上游有更新时触发编译工作流
+        if: steps.compare.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UP_SHA: ${{ steps.upstream.outputs.sha }}
+          UP_SHORT: ${{ steps.upstream.outputs.short }}
+        run: |
+          set -euo pipefail
+          jq -n \
+            --arg sha "${UP_SHA}" \
+            --arg short "${UP_SHORT}" \
+            '{event_type: "upstream-updated", client_payload: {upstream_sha: $sha, upstream_short: $short}}' \
+            | gh api -X POST "repos/${GITHUB_REPOSITORY}/dispatches" --input -
+          echo "已发送 repository_dispatch（upstream-updated）：${UP_SHA}（${UP_SHORT}）"
