@@ -4,7 +4,7 @@
 # 更新日期：2027-01-02
 # 触发方式：
 #   - schedule：每 4 小时检查上游 fxfall/ZWRT@master 是否有推送，有更新才继续编译；
-#   - workflow_dispatch：手动触发，默认 force_build=true 强制执行编译；
+#   - workflow_dispatch：手动触发，默认 force_build=false，仅在 Sync 检测到上游更新时编译；
 #   - repository_dispatch（upstream-updated）：上游主动推送/外部事件带入提交，触发构建链路。
 # 流程：
 #   1. job sync 调用 sync.yaml（Sync）检查上游代码是否有更新；
@@ -20,9 +20,9 @@ on:
   workflow_dispatch:
     inputs:
       force_build:
-        description: "手动触发时忽略已发布版本比对，强制编译（默认 true）"
+        description: "手动触发时忽略已发布版本比对，强制执行编译（默认 false，按上游变更检测）"
         type: boolean
-        default: true
+        default: false
       enable_ccache:
         description: "启用 ccache + dl 缓存加速（第2阶段共用基础底座编译；第3阶段只用 ImageBuilder 封装）"
         type: boolean
