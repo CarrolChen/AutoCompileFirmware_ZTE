@@ -1,0 +1,109 @@
+# ============================================================
+# 上游代码检测工作流（Sync）
+# 职责：由 Build 工作流第一步调用（workflow_call），检查上游 fxfall/ZWRT@master 是否有新提交；
+#       输出 changed / sha / short / tag，不克隆源码、不执行编译、不发布产物、不直接触发编译。
+# 版本：V0.0.0.1
+# 更新日期：2027-01-02
+# ============================================================
+name: Sync
+
+on:
+  workflow_call:
+    inputs:
+      force_build:
+        description: "忽略已发布版本比对，强制判定为需要编译（手动触发 Build 时默认 true）"
+        required: false
+        type: boolean
+        default: false
+      upstream_sha:
+        description: "由 Build 传入的上游提交 SHA（如 repository_dispatch 事件携带）；为空则查询上游 master"
+        required: false
+        type: string
+        default: ""
+    outputs:
+      changed:
+        description: "上游是否有新提交（true 则 Build 继续调用 Firmware 编译）"
+        value: ${{ jobs.sync.outputs.changed }}
+      sha:
+        description: "上游完整提交 SHA"
+        value: ${{ jobs.sync.outputs.sha }}
+      short:
+        description: "上游短提交 SHA"
+        value: ${{ jobs.sync.outputs.short }}
+      tag:
+        description: "本次构建对应的 Release tag"
+        value: ${{ jobs.sync.outputs.tag }}
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: 检测上游代码更新
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+      sha: ${{ steps.upstream.outputs.sha }}
+      short: ${{ steps.upstream.outputs.short }}
+      tag: ${{ steps.upstream.outputs.tag }}
+    steps:
+      - name: 读取上游 fxfall/ZWRT@master 最新提交
+        id: upstream
+        env:
+          INPUT_SHA: ${{ inputs.upstream_sha }}
+        run: |
+          set -euo pipefail
+          SHA=""
+          if [ -n "${INPUT_SHA:-}" ]; then
+            if printf '%s' "${INPUT_SHA}" | grep -Eq '^[0-9a-f]{40}$'; then
+              SHA="${INPUT_SHA}"
+              echo "使用 Build 传入的上游提交：${SHA}"
+            else
+              echo "::warning::传入的 upstream_sha 无效，改为查询上游 master：${INPUT_SHA}"
+            fi
+          fi
+          if [ -z "${SHA}" ]; then
+            SHA=$(git ls-remote https://github.com/fxfall/ZWRT.git refs/heads/master | cut -f1)
+          fi
+          if [ -z "${SHA}" ]; then
+            echo "::error::读不到上游 fxfall/ZWRT@master"
+            exit 1
+          fi
+          SHORT=${SHA:0:7}
+          DATE=$(TZ='Asia/Shanghai' date +'%Y%m%d')
+          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
+          echo "short=${SHORT}" >> "$GITHUB_OUTPUT"
+          echo "tag=zwrt-${DATE}-${SHORT}" >> "$GITHUB_OUTPUT"
+          echo "上游最新：${SHA}（${SHORT}）"
+          echo "发布标签：zwrt-${DATE}-${SHORT}"
+
+      - name: 比对已发布版本，判断上游是否更新
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UP_SHORT: ${{ steps.upstream.outputs.short }}
+          FORCE_BUILD: ${{ inputs.force_build }}
+        run: |
+          set -euo pipefail
+          if [ "${FORCE_BUILD:-false}" = "true" ]; then
+            echo "force_build=true：跳过 Release tag 比对，判定需要编译"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          TAG=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.tag_name' 2>/dev/null || true)
+          echo "最新 Release：${TAG:-（暂无）}"
+          if [ -z "${TAG}" ]; then
+            echo "尚无 Release：判定上游已更新"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif printf '%s' "${TAG}" | grep -q -- "-${UP_SHORT}$"; then
+            echo "最新 Release 已包含上游提交 ${UP_SHORT}：无需编译"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "最新 Release（${TAG}）不包含上游提交 ${UP_SHORT}：判定上游已更新"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 输出上游检测结论
+        run: |
+          echo "上游检测结论：changed=${{ steps.compare.outputs.changed }}，SHA=${{ steps.upstream.outputs.sha }}，Tag=${{ steps.upstream.outputs.tag }}"
