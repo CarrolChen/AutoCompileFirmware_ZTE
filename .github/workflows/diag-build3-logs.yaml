@@ -11,22 +11,19 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     steps:
-      - name: Find rtpengine errors in failure log section
+      - name: Print failed package log step window
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -u
           REPO="${{ github.repository }}"
-          dump_job() {
-            local target=$1 job=$2 start=$3
+          for spec in "zx279133:164741626044:11270:11310" "zx279132:164741626054:11580:11625"; do
+            IFS=: read -r target job from to <<< "$spec"
             rm -rf /tmp/joblog && mkdir -p /tmp/joblog
             gh api --allow-escape-sequences "repos/$REPO/actions/jobs/$job/logs" > /tmp/joblog/job.zip 2>/dev/null || true
             unzip -p /tmp/joblog/job.zip > /tmp/joblog/job.txt 2>/dev/null || cp /tmp/joblog/job.zip /tmp/joblog/job.txt
-            grep -nE 'exact failed package|rtpengine.*(error|Error|failed)|error:|Error [0-9]|No such file|not found|undefined reference|collect2|cannot find|make\[1\]' /tmp/joblog/job.txt | awk -F: -v s="$start" '$1>=s' | tail -n 80 | cut -c1-1000 > /tmp/joblog/out.txt || true
+            sed -n "${from},${to}p" /tmp/joblog/job.txt | cut -c1-500 > /tmp/joblog/out.txt || true
             echo "lines=$(wc -l < /tmp/joblog/out.txt) bytes=$(wc -c < /tmp/joblog/out.txt)" >> /tmp/joblog/out.txt
-            local excerpt
             excerpt=$(tr '\n' '|' < /tmp/joblog/out.txt | head -c 15000)
             echo "::error::DIAG $target $excerpt"
-          }
-          dump_job zx279133 164741626044 11200
-          dump_job zx279132 164741626054 11500
+          done
