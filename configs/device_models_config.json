@@ -1,49 +1,358 @@
 {
   "schema": 1,
-  "description": "固件编译机型配置：本次参与编译的 7 款实机机型，profile / 厂商 / 型号名称与上游 fxfall/ZWRT master 保持一致",
+  "description": "固件编译机型总配置：全部 34 款机型（7 款已持有实机 + 27 款未持有、未实机验证）。通过 owned 字段区分：owned=true 为已持有实机，第一批优先编译；owned=false 为未持有、未实机验证机型，第二批编译。wifi / downlink_optical / voice 分别标注是否具备 Wi-Fi、下联光（FTTR 下行光口）、语音（POTS/FXS/SLIC）硬件，仅表示硬件存在性，不代表当前固件已适配对应功能。profile / 厂商 / 型号名称与上游 fxfall/ZWRT master 保持一致。",
   "source": "https://github.com/fxfall/ZWRT (master: target/linux/zte/image)",
+  "compile_order": "第一批：owned == true（已持有实机，7 款）；第二批：owned == false（未持有、未实机验证，27 款）",
+  "owned_count": 7,
+  "unowned_count": 27,
   "devices": [
     {
       "profile": "star_sg350h",
       "vendor": "STAR",
       "model": "SG350H",
-      "subtarget": "zx279133"
+      "subtarget": "zx279133",
+      "owned": true,
+      "wifi": false,
+      "downlink_optical": false,
+      "voice": false
     },
     {
       "profile": "zte_f7005mv3",
       "vendor": "ZTE",
       "model": "ZXHN F7005MV3",
-      "subtarget": "zx279133"
+      "subtarget": "zx279133",
+      "owned": true,
+      "wifi": false,
+      "downlink_optical": false,
+      "voice": false
     },
     {
       "profile": "zte_g7615av5",
       "vendor": "ZTE",
       "model": "ZXHN G7615AV5",
-      "subtarget": "zx279133"
+      "subtarget": "zx279133",
+      "owned": true,
+      "wifi": true,
+      "downlink_optical": true,
+      "voice": true
     },
     {
       "profile": "zte_f7615tv3",
       "vendor": "ZTE",
       "model": "ZXHN F7615TV3",
-      "subtarget": "zx279133"
+      "subtarget": "zx279133",
+      "owned": true,
+      "wifi": true,
+      "downlink_optical": false,
+      "voice": true
     },
     {
       "profile": "zte_g7715v5",
       "vendor": "ZTE",
       "model": "ZXHN G7715V5",
-      "subtarget": "zx279133"
+      "subtarget": "zx279133",
+      "owned": true,
+      "wifi": true,
+      "downlink_optical": true,
+      "voice": true
     },
     {
       "profile": "zte_g7615",
       "vendor": "ZTE",
       "model": "ZXHN G7615",
-      "subtarget": "zx279132"
+      "subtarget": "zx279132",
+      "owned": true,
+      "wifi": true,
+      "downlink_optical": true,
+      "voice": true
     },
     {
       "profile": "zte_g7615v2",
       "vendor": "ZTE",
       "model": "ZXHN G7615V2",
-      "subtarget": "zx279133"
+      "subtarget": "zx279133",
+      "owned": true,
+      "wifi": true,
+      "downlink_optical": true,
+      "voice": true
+    },
+    {
+      "profile": "zte_zxslc-sr1010",
+      "vendor": "ZTE",
+      "model": "ZXSLC SR1010",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": false,
+      "downlink_optical": false,
+      "voice": false
+    },
+    {
+      "profile": "zte_zxslc-sr1010-max",
+      "vendor": "ZTE",
+      "model": "ZXSLC SR1010 Max",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": false,
+      "downlink_optical": false,
+      "voice": false
+    },
+    {
+      "profile": "zte_zxslc-sr7420",
+      "vendor": "ZTE",
+      "model": "问天 BE7200 MAX",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": false,
+      "voice": false
+    },
+    {
+      "profile": "zte_zxhn-z500",
+      "vendor": "ZTE",
+      "model": "ZXHN Z500（电信定制版）",
+      "subtarget": "zx279128",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": false,
+      "voice": false
+    },
+    {
+      "profile": "cmdc_hx5-9salite",
+      "vendor": "CMDC",
+      "model": "HX5-9saLite",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": false,
+      "downlink_optical": false,
+      "voice": false
+    },
+    {
+      "profile": "skyworth_sk-d840n",
+      "vendor": "Skyworth",
+      "model": "SK-D840N",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": false,
+      "downlink_optical": false,
+      "voice": false
+    },
+    {
+      "profile": "skyworth_sk-d840l",
+      "vendor": "Skyworth",
+      "model": "SK-D840L",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": false,
+      "downlink_optical": false,
+      "voice": true
+    },
+    {
+      "profile": "zte_f7005tv3",
+      "vendor": "ZTE",
+      "model": "ZXHN F7005TV3",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": false,
+      "downlink_optical": false,
+      "voice": false
+    },
+    {
+      "profile": "zte_f7015tv3",
+      "vendor": "ZTE",
+      "model": "ZXHN F7015TV3",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": false,
+      "downlink_optical": false,
+      "voice": true
+    },
+    {
+      "profile": "skyworth_sk-d841n",
+      "vendor": "Skyworth",
+      "model": "SK-D841N",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": false,
+      "downlink_optical": false,
+      "voice": true
+    },
+    {
+      "profile": "zte_f7015mv3",
+      "vendor": "ZTE",
+      "model": "ZXHN F7015MV3",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": false,
+      "downlink_optical": false,
+      "voice": true
+    },
+    {
+      "profile": "zte_f7015uv3b",
+      "vendor": "ZTE",
+      "model": "ZXHN F7015UV3b",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": false,
+      "downlink_optical": false,
+      "voice": true
+    },
+    {
+      "profile": "star_sg651h",
+      "vendor": "STAR",
+      "model": "SG651H",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": false,
+      "downlink_optical": false,
+      "voice": true
+    },
+    {
+      "profile": "zte_f7615mv3",
+      "vendor": "ZTE",
+      "model": "ZXHN F7615MV3",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": false,
+      "voice": true
+    },
+    {
+      "profile": "skyworth_sk-d847n",
+      "vendor": "Skyworth",
+      "model": "SK-D847N",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": false,
+      "voice": true
+    },
+    {
+      "profile": "skyworth_sk-d849l",
+      "vendor": "Skyworth",
+      "model": "SK-D849L",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": false,
+      "voice": true
+    },
+    {
+      "profile": "zte_g7615a",
+      "vendor": "ZTE",
+      "model": "ZXHN G7615A",
+      "subtarget": "zx279132",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": true,
+      "voice": true
+    },
+    {
+      "profile": "zte_f7615mv30",
+      "vendor": "ZTE",
+      "model": "ZXHN F7615MV30",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": false,
+      "voice": false
+    },
+    {
+      "profile": "zte_hx5_fm1pro",
+      "vendor": "ZTE",
+      "model": "ZXHN HX5-FM1Pro",
+      "subtarget": "zx279132",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": true,
+      "voice": true
+    },
+    {
+      "profile": "cmdc_hx5-fm1pro",
+      "vendor": "CMDC",
+      "model": "HX5-FM1Pro",
+      "subtarget": "zx279132",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": true,
+      "voice": true
+    },
+    {
+      "profile": "zte_f7615uv3b",
+      "vendor": "ZTE",
+      "model": "ZXHN F7615UV3b",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": true,
+      "voice": false
+    },
+    {
+      "profile": "skyworth_sk-d849n-cu",
+      "vendor": "Skyworth",
+      "model": "SK-D849N CU",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": false,
+      "voice": true
+    },
+    {
+      "profile": "cmdc_dcmg150",
+      "vendor": "CMDC",
+      "model": "DCMG150",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": true,
+      "voice": true
+    },
+    {
+      "profile": "cmcc_fxm6000",
+      "vendor": "CMCC",
+      "model": "FXM6000",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": true,
+      "voice": true
+    },
+    {
+      "profile": "zte_g7611v2",
+      "vendor": "ZTE",
+      "model": "ZXHN G7611V2",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": true,
+      "voice": true
+    },
+    {
+      "profile": "star_sg659hz",
+      "vendor": "STAR",
+      "model": "SG659HZ",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": false,
+      "voice": true
+    },
+    {
+      "profile": "zte_g100s-17n3",
+      "vendor": "ZTE",
+      "model": "ZXEN G100S/G100P-17N3",
+      "subtarget": "zx279133",
+      "owned": false,
+      "wifi": true,
+      "downlink_optical": true,
+      "voice": false
     }
-  ]
+  ],
+  "capability_fields_note": "wifi=是否有 Wi-Fi；downlink_optical=是否有下联光（FTTR 下行光口）；voice=是否有语音（POTS/FXS/SLIC 硬件）；均为布尔值，按上游机型资料标注",
+  "capability_counts": {
+    "owned": 7,
+    "unowned": 27,
+    "wifi_true": 21,
+    "downlink_optical_true": 12,
+    "voice_true": 22
+  }
 }
