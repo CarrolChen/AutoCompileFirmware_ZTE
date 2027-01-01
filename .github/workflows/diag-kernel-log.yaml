@@ -14,25 +14,28 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Force cancel old Build #1 and clean old runs via REST API
+      - name: Force-cancel and delete old Build #1 via curl
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           REPO="$GITHUB_REPOSITORY"
           OLD=53179440962
-          echo "取消旧 Build #1 与卡住的清理 run #4..."
-          timeout 30 gh api -X POST "repos/$REPO/actions/runs/$OLD/cancel" || true
-          timeout 30 gh api -X POST "repos/$REPO/actions/runs/53196321721/cancel" || true
-          for i in $(seq 1 18); do
-            ST=$(timeout 20 gh api "repos/$REPO/actions/runs/$OLD" --jq .status 2>/dev/null || echo unknown)
-            echo "第 ${i} 次检查旧 Build #1 状态：${ST}"
+          API="https://api.github.com/repos/${REPO}/actions/runs"
+          AUTH="Authorization: Bearer ${GH_TOKEN}"
+          RESP=$(curl -sS --max-time 30 -w '\n%{http_code}' -X POST -H "${AUTH}" -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' "${API}/${OLD}/force-cancel" || true)
+          echo "FORCE_CANCEL=${RESP}"
+          code=$(printf '%s' "${RESP}" | tail -n1)
+          msg=$(printf '%s' "${RESP}" | head -n1 | cut -c1-200)
+          echo "::notice::force-cancel HTTP ${code} ${msg}"
+          for i in $(seq 1 12); do
+            ST=$(curl -sS --max-time 20 -H "${AUTH}" -H 'Accept: application/vnd.github+json' "${API}/${OLD}" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("status","unknown"))' 2>/dev/null || echo unknown)
+            echo "第 ${i} 次旧 Build #1 状态：${ST}"
             [ "$ST" = "completed" ] && break
             sleep 5
           done
-          for id in $OLD 53193664219 53195089070 53196146131 53196321721; do
-            echo "删除 run ${id}..."
-            timeout 30 gh api -X DELETE "repos/$REPO/actions/runs/$id" >/dev/null 2>&1 || echo "删除 ${id} 失败（可能仍在收尾或已不存在）"
+          for id in $OLD 53194300000 53196662280; do
+            DEL=$(curl -sS --max-time 30 -w '\n%{http_code}' -X DELETE -H "${AUTH}" -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' "${API}/${id}" || true)
+            echo "DELETE ${id} => HTTP $(printf '%s' "${DEL}" | tail -n1)"
           done
-          echo "当前 Build 运行列表："
-          timeout 30 gh api "repos/$REPO/actions/workflows/build.yaml/runs?per_page=5" --jq '.workflow_runs[] | "\(.id) #\(.run_number) \(.status) \(.conclusion // "-") \(.head_sha[0:7])"' || true
+          curl -sS --max-time 30 -H "${AUTH}" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/${REPO}/actions/workflows/build.yaml/runs?per_page=5" | python3 -c 'import sys,json; d=json.load(sys.stdin); [print(r["id"],"#",r["run_number"],r["status"],r["conclusion"],r["head_sha"][:7]) for r in d.get("workflow_runs",[])]' || true
