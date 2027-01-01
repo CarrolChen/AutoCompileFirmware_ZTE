@@ -2,24 +2,24 @@
 # ZWRT 固件云编译（build 工作流）
 # 版本：V0.0.0.1
 # 更新日期：2027-01-01
-# V5.20 变更：上游 fxfall/ZWRT 默认分支由已删除的 next 切换为 master；
-#           配套 overlay 注入 quectel-qmi-wwan 011 兼容补丁（见仓库 README）。
-# 2027-01-01 缓存策略优化：dl 与 ccache 拆分为两个独立缓存（v6 稳定 key，构建失败也保存），
-#           CCACHE_MAXSIZE 提升到 4G；去掉失败后 make -j1 V=s 整阶段串行重跑，改为单次并行编译快速失败。
-# 2027-01-01 编译进度可视化：第 2 阶段 4 条 make 改由 .github/scripts/build_progress.py 包装，
-#           日志每 20 秒输出一行进度条（百分比/阶段/已用/预计剩余/包进度/当前包），原始日志不变。
-# 2027-01-01 断点续编：第 2 阶段失败时上传 build_dir/staging_dir/bin/logs 断点状态 artifact，
-#           下一次同上游提交运行自动恢复并跳过已编译包；同时开启 BUILD_LOG 输出失败包日志。
-#           Run 86 复盘：恢复后需刷新 stamp mtime（新 checkout 源码更新会触发展开重编）；失败日志需按 error.txt 精确定位包日志。
+# V6.0 重构：按 configs/device_models_config.json 统一驱动全部 34 款机型：
+#   - 第一批（owned=true）7 款已持有实机优先并行封装；
+#   - 第二批（owned=false）27 款未持有、未实机验证机型在第一批全部成功后并行封装；
+#   - 第2阶段按目标平台 zte/zx279133、zte/zx279132、zx279128/generic 三目标并行编译共用插件 +
+#     全量 kmods + ImageBuilder 封装（all_kmods=true），第3阶段只做 ImageBuilder 镜像组装；
+#   - 保留最大线程数 -j$(nproc)、实时进度百分比、ccache/dl 缓存加速与断点续编状态 artifact；
+#   - 支持 repository_dispatch（upstream-updated）由 Sync_Source 检测上游更新后自动触发。
 # ============================================================
 name: Build ZWRT Firmware
 on:
   workflow_dispatch:
     inputs:
       enable_ccache:
-        description: "启用 ccache + dl 缓存加速（仅第 2 阶段共用构建使用；第 3 阶段只做 ImageBuilder 镜像组装）"
+        description: "启用 ccache + dl 缓存加速（第2阶段共用构建；第3阶段只用 ImageBuilder 组装）"
         type: boolean
         default: true
+  repository_dispatch:
+    types: [upstream-updated]
   workflow_call:
     inputs:
       enable_ccache:
@@ -36,21 +36,34 @@ env:
   CCACHE_SLOPPINESS: file_macro,locale,time_macros
 jobs:
   prepare:
-    name: 第1阶段 · 锁定上游提交与发布标签
+    name: 第1阶段 · 锁定上游提交、发布标签与编译计划
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       sha: ${{ steps.up.outputs.sha }}
       short: ${{ steps.up.outputs.short }}
       tag: ${{ steps.up.outputs.tag }}
+      owned_matrix: ${{ steps.plan.outputs.owned_matrix }}
+      unowned_matrix: ${{ steps.plan.outputs.unowned_matrix }}
+      owned_count: ${{ steps.plan.outputs.owned_count }}
+      unowned_count: ${{ steps.plan.outputs.unowned_count }}
     steps:
+      - name: Checkout config repo
+        uses: actions/checkout@v4
       - name: Read upstream head
         id: up
+        env:
+          UPSTREAM_PAYLOAD_SHA: ${{ github.event.client_payload.upstream_sha }}
         run: |
           set -euo pipefail
-          SHA=$(git ls-remote https://github.com/fxfall/ZWRT.git refs/heads/master | cut -f1)
-          if [ -z "${SHA}" ]; then
-            echo "::error::读不到上游 fxfall/ZWRT@master"
+          if [ -n "${UPSTREAM_PAYLOAD_SHA:-}" ]; then
+            SHA="${UPSTREAM_PAYLOAD_SHA}"
+            echo "使用 upstream-updated 事件携带的上游提交：${SHA}"
+          else
+            SHA=$(git ls-remote https://github.com/fxfall/ZWRT.git refs/heads/master | cut -f1)
+          fi
+          if ! printf '%s' "${SHA}" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::error::上游提交 SHA 无效：${SHA:-（空）}"
             exit 1
           fi
           SHORT=${SHA:0:7}
@@ -60,708 +73,212 @@ jobs:
           echo "tag=zwrt-${DATE}-${SHORT}" >> "$GITHUB_OUTPUT"
           echo "上游提交：${SHA}（${SHORT}）"
           echo "发布标签：zwrt-${DATE}-${SHORT}"
+      - name: Build compile plans from configs/device_models_config.json
+        id: plan
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          cfg = json.loads(Path("configs/device_models_config.json").read_text(encoding="utf-8"))
+          devices = cfg.get("devices", [])
+          owned = [d for d in devices if d.get("owned") is True]
+          unowned = [d for d in devices if d.get("owned") is False]
+          if len(owned) != 7 or len(unowned) != 27 or len(devices) != 34:
+              raise SystemExit(f"机型配置数量异常：owned={len(owned)} unowned={len(unowned)} total={len(devices)}")
+          def config_for(d):
+              if d.get("wifi") and d.get("downlink_optical"):
+                  return "configs/my_wifi_fttr.config", "wifi-fttr"
+              if d.get("wifi"):
+                  return "configs/my_wifi_only.config", "wifi-only"
+              return "configs/my_nowifi.config", "nowifi"
+          def entries(rows, batch):
+              result = []
+              total = len(rows)
+              for idx, d in enumerate(rows, 1):
+                  subtarget = d.get("subtarget")
+                  if subtarget == "zx279128":
+                      board, owrt_subtarget, target_id = "zx279128", "generic", "zx279128"
+                  elif subtarget in ("zx279133", "zx279132"):
+                      board, owrt_subtarget, target_id = "zte", subtarget, subtarget
+                  else:
+                      raise SystemExit(f"未知 subtarget：{subtarget}（{d.get('profile')}）")
+                  config, config_id = config_for(d)
+                  result.append({
+                      "batch": batch,
+                      "index": idx,
+                      "total": total,
+                      "slug": d["profile"],
+                      "config": config,
+                      "config_id": config_id,
+                      "target_id": target_id,
+                      "board": board,
+                      "subtarget": owrt_subtarget,
+                      "wifi": bool(d.get("wifi")),
+                      "downlink_optical": bool(d.get("downlink_optical")),
+                      "voice": bool(d.get("voice")),
+                  })
+              return {"include": result}
+          o = entries(owned, "owned")
+          u = entries(unowned, "unowned")
+          print("owned_count=" + str(len(o["include"])))
+          print("unowned_count=" + str(len(u["include"])))
+          print("owned_matrix=" + json.dumps(o, ensure_ascii=False, separators=(",", ":")))
+          print("unowned_matrix=" + json.dumps(u, ensure_ascii=False, separators=(",", ":")))
+          for row in o["include"] + u["include"]:
+              print(f"计划 {row['batch']} {row['index']}/{row['total']}: {row['slug']} -> {row['config_id']} @ {row['board']}/{row['subtarget']}", file=__import__("sys").stderr)
+          PY
   shared-plugins:
-    name: 第2阶段 · 编译共用插件 + 全量 kmods + ImageBuilder 封装（all_kmods=true）
+    name: 第2阶段 · 编译共用插件 + 全量 kmods + ImageBuilder 封装（${{ matrix.target_id }}）
     needs: prepare
     runs-on: ubuntu-24.04
-    timeout-minutes: 360
+    timeout-minutes: 420
     env:
       CCACHE_MAXSIZE: 4G
+      TARGET_ID: ${{ matrix.target_id }}
+      TARGET_BOARD: ${{ matrix.board }}
+      TARGET_SUBTARGET: ${{ matrix.subtarget }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target_id: zx279133
+            board: zte
+            subtarget: zx279133
+          - target_id: zx279132
+            board: zte
+            subtarget: zx279132
+          - target_id: zx279128
+            board: zx279128
+            subtarget: generic
     steps:
       - name: Checkout config repo
         uses: actions/checkout@v4
-      - name: Free disk space
-        run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost
-          df -h
-      - name: Install build dependencies
-        run: |
-          sudo apt-get update -y
-          sudo apt-get install -y \
-            ack antlr3 asciidoc autoconf automake autopoint binutils bison build-essential \
-            bzip2 ccache clang cmake cpio curl device-tree-compiler file flex gawk gettext \
-            gcc-multilib g++-multilib git gperf haveged help2man intltool \
-            lib32gcc-s1 libc6-dev-i386 libelf-dev libglib2.0-dev libgmp3-dev libltdl-dev \
-            libmpc-dev libmpfr-dev libncurses-dev libpython3-dev libreadline-dev \
-            libssl-dev libtool libyaml-dev lld llvm ninja-build p7zip p7zip-full patch \
-            pkgconf python3 python3-pip python3-ply python3-docutils python3-pyelftools \
-            qemu-utils re2c rsync scons squashfs-tools subversion swig texinfo time \
-            uglifyjs upx-ucl unzip wget xmlto xsltproc xxd xz-utils zlib1g-dev zstd
-      - name: Clone fxfall/ZWRT (master @ pinned commit)
-        run: |
-          set -euo pipefail
-          WANT="${{ needs.prepare.outputs.sha }}"
-          mkdir -p zwrt
-          git -C zwrt init -q
-          git -C zwrt remote add origin https://github.com/fxfall/ZWRT.git
-          if git -C zwrt fetch --depth=1 origin "${WANT}"; then
-            git -C zwrt checkout -q --detach FETCH_HEAD
-          else
-            echo "::warning::按指定 SHA 浅抓取失败，回退为浅克隆 master 分支"
-            rm -rf zwrt
-            git clone --depth=1 -b master https://github.com/fxfall/ZWRT.git zwrt
-          fi
-          ACTUAL="$(git -C zwrt rev-parse HEAD)"
-          echo "checked out ${ACTUAL}"
-          if [ "${ACTUAL}" != "${WANT}" ]; then
-            echo "::error::实际检出的上游提交 ${ACTUAL} 与 prepare 阶段锁定的 ${WANT} 不一致"
-            exit 1
-          fi
-      - name: Restore dl cache (v6, keyed by upstream commit)
-        id: dlcache
-        if: ${{ inputs.enable_ccache }}
-        uses: actions/cache/restore@v4
+      - name: 第2阶段共用构建与打包（本地 Composite Action）
+        uses: ./.github/actions/build-shared
         with:
-          path: zwrt/dl
-          key: zwrt-dl-v6-${{ needs.prepare.outputs.short }}
-          restore-keys: |
-            zwrt-dl-v6-
-            zwrt-dl-v5-
-      - name: Restore ccache (v6, keyed by upstream commit + config/patches hash)
-        id: ccache
-        if: ${{ inputs.enable_ccache }}
-        uses: actions/cache/restore@v4
-        with:
-          path: zwrt/.ccache
-          key: zwrt-ccache-v6-shared-${{ needs.prepare.outputs.short }}-${{ hashFiles('configs/my_shared.config', 'patches/**') }}
-          restore-keys: |
-            zwrt-ccache-v6-shared-${{ needs.prepare.outputs.short }}-
-            zwrt-ccache-v6-shared-
-            zwrt-ccache-v5-shared-
-      - name: Cache diagnostics (before build)
-        if: ${{ inputs.enable_ccache }}
-        run: |
-          echo "dl 缓存精确命中: ${{ steps.dlcache.outputs.cache-hit }}"
-          echo "ccache 缓存精确命中: ${{ steps.ccache.outputs.cache-hit }}"
-          du -sh zwrt/dl zwrt/.ccache 2>/dev/null || true
-          CCACHE_DIR="$PWD/zwrt/.ccache" ccache -s || true
-      - name: Add custom feeds / plugins (optional)
-        working-directory: zwrt
-        run: |
-          echo "src-git vantage https://github.com/anothaDev/luci-theme-vantage.git;main" >> feeds.conf.default
-          echo "src-git maofan https://github.com/huladabang/luci-theme-maofan.git;main" >> feeds.conf.default
-          echo "src-git kenzok8 https://github.com/kenzok8/openwrt-packages.git;master" >> feeds.conf.default
-          echo "src-git small https://github.com/kenzok8/small-package.git;main" >> feeds.conf.default
-          mkdir -p package/custom
-          rm -rf package/custom/luci-theme-smartisan package/custom/luci-theme-lusion
-          git clone --depth=1 -b main https://github.com/AndroidDeals/luci-theme-smartisan.git package/custom/luci-theme-smartisan
-          git clone --depth=1 -b main https://github.com/cheneylaw/luci-theme-lusion.git package/custom/luci-theme-lusion
-          true
-      - name: Update & install feeds
-        working-directory: zwrt
-        run: |
-          ./scripts/feeds update -a
-          git clone --depth=1 https://github.com/stackia/rtp2httpd.git /tmp/rtp2httpd-upstream
-          rm -rf feeds/packages/net/rtp2httpd
-          mkdir -p feeds/packages/net/rtp2httpd
-          cp -a /tmp/rtp2httpd-upstream/openwrt-support/rtp2httpd/. feeds/packages/net/rtp2httpd/
-          mv feeds/packages/net/rtp2httpd/Makefile.versioned feeds/packages/net/rtp2httpd/Makefile
-          rm -rf feeds/luci/applications/luci-app-rtp2httpd
-          mkdir -p feeds/luci/applications/luci-app-rtp2httpd
-          cp -a /tmp/rtp2httpd-upstream/openwrt-support/luci-app-rtp2httpd/. feeds/luci/applications/luci-app-rtp2httpd/
-          mv feeds/luci/applications/luci-app-rtp2httpd/Makefile.versioned feeds/luci/applications/luci-app-rtp2httpd/Makefile
-          ./scripts/feeds install -a
-          rm -rf package/feeds/small/openwrt-natmap package/feeds/small/luci-app-natmap
-      - name: Patch macremapper for Linux 7.3 (strncpy -> strscpy)
-        working-directory: zwrt
-        run: |
-          set -euo pipefail
-          PATCH_SRC="../patches/macremapper/03-kernel-7.x-strscpy.patch"
-          PATCH_DIR="feeds/packages/kernel/macremapper/patches"
-          if [ ! -f "${PATCH_SRC}" ]; then
-            echo "::error::缺少 macremapper 兼容补丁 ${PATCH_SRC}"
-            exit 1
-          fi
-          if [ ! -d "${PATCH_DIR}" ]; then
-            echo "::error::未找到 macremapper 包目录 ${PATCH_DIR}"
-            exit 1
-          fi
-          install -m 0644 "${PATCH_SRC}" "${PATCH_DIR}/03-kernel-7.x-strscpy.patch"
-          echo "已注入 macremapper Linux 7.3 兼容补丁（strncpy -> strscpy/strscpy_pad）"
-      - name: Apply Linux 7.3 package compatibility overlays (fibocom / jool / libpfring / speedtest-web / netatop / oaf / speedtestcli)
-        working-directory: zwrt
-        run: |
-          set -euo pipefail
-          FB_PATCH_SRC="../patches/fibocom-qmi-wwan/012-kernel-7.x-hrtimer-setup.patch"
-          FB_PATCH_DIR="feeds/packages/kernel/fibocom-qmi-wwan/patches"
-          if [ ! -f "${FB_PATCH_SRC}" ]; then
-            echo "::error::缺少 fibocom-qmi-wwan 兼容补丁 ${FB_PATCH_SRC}"
-            exit 1
-          fi
-          if [ ! -d "${FB_PATCH_DIR}" ]; then
-            echo "::error::未找到 fibocom-qmi-wwan 包目录 ${FB_PATCH_DIR}"
-            exit 1
-          fi
-          install -m 0644 "${FB_PATCH_SRC}" "${FB_PATCH_DIR}/012-kernel-7.x-hrtimer-setup.patch"
-          JOOL_PATCH_SRC="../patches/jool/110-kernel-7.3-percpu-stats.patch"
-          JOOL_PATCH_DIR="feeds/packages/net/jool/patches"
-          if [ ! -f "${JOOL_PATCH_SRC}" ]; then
-            echo "::error::缺少 jool 兼容补丁 ${JOOL_PATCH_SRC}"
-            exit 1
-          fi
-          if [ ! -d "feeds/packages/net/jool" ]; then
-            echo "::error::未找到 jool 包目录 feeds/packages/net/jool"
-            exit 1
-          fi
-          mkdir -p "${JOOL_PATCH_DIR}"
-          install -m 0644 "${JOOL_PATCH_SRC}" "${JOOL_PATCH_DIR}/110-kernel-7.3-percpu-stats.patch"
-          LIBPFRING_DIR="feeds/packages/libs/libpfring"
-          LIBPFRING_PATCH_DIR="${LIBPFRING_DIR}/patches"
-          if [ ! -d "${LIBPFRING_DIR}" ] \
-             || [ ! -f "../patches/libpfring/Makefile" ] \
-             || [ ! -f "../patches/libpfring/patches/001-fix-cross-compiling.patch" ] \
-             || [ ! -f "../patches/libpfring/patches/100-fix-compilation-warning.patch" ]; then
-            echo "::error::缺少 libpfring 包目录或仓库内 Makefile / 9.4.0 配套补丁"
-            exit 1
-          fi
-          install -m 0644 "../patches/libpfring/Makefile" "${LIBPFRING_DIR}/Makefile"
-          rm -rf "${LIBPFRING_PATCH_DIR}"
-          mkdir -p "${LIBPFRING_PATCH_DIR}"
-          install -m 0644 "../patches/libpfring/patches/001-fix-cross-compiling.patch" "${LIBPFRING_PATCH_DIR}/001-fix-cross-compiling.patch"
-          install -m 0644 "../patches/libpfring/patches/100-fix-compilation-warning.patch" "${LIBPFRING_PATCH_DIR}/100-fix-compilation-warning.patch"
-          if [ ! -d "feeds/small/speedtest-web" ] || [ ! -f "../patches/speedtest-web/Makefile" ]; then
-            echo "::error::缺少 speedtest-web 包目录或仓库内 patches/speedtest-web/Makefile"
-            exit 1
-          fi
-          install -m 0644 "../patches/speedtest-web/Makefile" "feeds/small/speedtest-web/Makefile"
-          NETATOP_DIR="feeds/packages/admin/netatop"
-          NETATOP_PATCH_SRC="../patches/netatop/001-kernel-7.3-strscpy.patch"
-          if [ ! -d "${NETATOP_DIR}" ] || [ ! -f "${NETATOP_PATCH_SRC}" ]; then
-            echo "::error::缺少 netatop 包目录或仓库内兼容补丁 ${NETATOP_PATCH_SRC}"
-            exit 1
-          fi
-          mkdir -p "${NETATOP_DIR}/patches"
-          install -m 0644 "${NETATOP_PATCH_SRC}" "${NETATOP_DIR}/patches/001-kernel-7.3-strscpy.patch"
-          OAF_DIR="feeds/small/oaf"
-          OAF_PATCH_SRC="../patches/oaf/001-kernel-7.3-strncpy-compat.patch"
-          if [ ! -d "${OAF_DIR}" ] || [ ! -f "${OAF_PATCH_SRC}" ]; then
-            echo "::error::缺少 oaf 包目录或仓库内兼容补丁 ${OAF_PATCH_SRC}"
-            exit 1
-          fi
-          mkdir -p "${OAF_DIR}/patches"
-          install -m 0644 "${OAF_PATCH_SRC}" "${OAF_DIR}/patches/001-kernel-7.3-strncpy-compat.patch"
-          if [ ! -d "feeds/small/speedtestcli" ] || [ ! -f "../patches/speedtestcli/Makefile" ]; then
-            echo "::error::缺少 speedtestcli 包目录或仓库内 patches/speedtestcli/Makefile"
-            exit 1
-          fi
-          install -m 0644 "../patches/speedtestcli/Makefile" "feeds/small/speedtestcli/Makefile"
-          echo "已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool / netatop / oaf 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 与 speedtestcli 固定 tar 源"
-      - name: Patch LuCI menu conflict (Vantage dashboard vs Maofan home)
-        working-directory: zwrt
-        run: |
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          targets = list(Path("feeds/vantage").rglob("zz-luci-app-vantage.json"))
-          if not targets:
-              raise SystemExit("zz-luci-app-vantage.json not found")
-          for p in targets:
-              data = json.loads(p.read_text())
-              if "admin/dashboard" in data:
-                  data["admin/status/vantage"] = data.pop("admin/dashboard")
-                  data["admin/status/vantage"]["title"] = "Vantage Dashboard"
-                  data["admin/status/vantage"]["order"] = 3
-              p.write_text(json.dumps(data, ensure_ascii=False, indent="\t") + "\n")
-              print(f"patched Vantage menu: {p}")
-          maofan = list(Path("feeds/maofan").rglob("zzz-luci-app-maofan.json"))
-          if not maofan:
-              raise SystemExit("zzz-luci-app-maofan.json not found")
-          print(f"Maofan dashboard kept at admin/dashboard: {maofan[0]}")
-          PY
-      - name: Apply shared .config (all_kmods=true + ImageBuilder, 第2阶段)
-        env:
-          ENABLE_CCACHE: ${{ inputs.enable_ccache }}
-        run: |
-          set -euo pipefail
-          cp configs/my_shared.config zwrt/.config
-          if [ "${ENABLE_CCACHE}" = "true" ]; then
-            printf '\nCONFIG_DEVEL=y\nCONFIG_CCACHE=y\n' >> zwrt/.config
-          fi
-          echo "CONFIG_ALL_KMODS=y" >> zwrt/.config
-          cd zwrt
-          make defconfig
-          KEEP_WIFI_KMODS="kmod-cfg80211 kmod-mac80211 kmod-mt76-core kmod-mt76-connac kmod-mt7915e kmod-mt7915-firmware kmod-mt7916-firmware kmod-ath kmod-qcom-qmi-helpers kmod-ath12k"
-          if [ ! -f tmp/.config-package.in ]; then
-            echo "::error::缺少 tmp/.config-package.in，无法枚举 Wireless Drivers 子菜单"
-            exit 1
-          fi
-          MASKED_WIFI_KMODS=$(KEEP_WIFI_KMODS="${KEEP_WIFI_KMODS}" python3 - <<'PY'
-          import os
-          import sys
-          keep = set(os.environ["KEEP_WIFI_KMODS"].split())
-          masked = set()
-          inside = []
-          with open("tmp/.config-package.in", encoding="utf-8") as f:
-              for raw in f:
-                  line = raw.strip()
-                  if line.startswith("menu "):
-                      inside.append(any(inside) or line == 'menu "Wireless Drivers"')
-                  elif line == "endmenu":
-                      if inside:
-                          inside.pop()
-                  elif any(inside) and (line.startswith("config PACKAGE_kmod-") or line.startswith("menuconfig PACKAGE_kmod-")):
-                      pkg = line.split("PACKAGE_", 1)[1].strip()
-                      if pkg not in keep:
-                          masked.add(pkg)
-          probe_missing = sorted(p for p in ("kmod-ath9k", "kmod-b43", "kmod-iwlwifi") if p not in masked)
-          if probe_missing:
-              sys.stderr.write("Wireless Drivers 子菜单解析异常，未发现预期屏蔽包: " + " ".join(probe_missing) + "\n")
-              raise SystemExit(1)
-          if len(masked) < 50:
-              sys.stderr.write(f"Wireless Drivers 子菜单解析数量异常: {len(masked)}\n")
-              raise SystemExit(1)
-          print(" ".join(sorted(masked)))
-          PY
-          )
-          MASKED_KMODS="kmod-ath9k kmod-ath9k-common kmod-ath9k-htc kmod-carl9170 kmod-b43"
-          ALL_MASKED_KMODS=$(printf '%s\n' ${MASKED_KMODS} ${MASKED_WIFI_KMODS} | sort -u | tr '\n' ' ')
-          echo "将在 defconfig 后屏蔽 $(printf '%s\n' ${ALL_MASKED_KMODS} | wc -w) 个无线驱动 kmod（含历史已知问题包）："
-          printf '%s\n' ${MASKED_WIFI_KMODS} | tr ' ' '\n' | sort
-          for pkg in ${ALL_MASKED_KMODS}; do
-            sed -i -e "/^CONFIG_PACKAGE_${pkg}=/d" -e "/^# CONFIG_PACKAGE_${pkg} is not set$/d" .config
-            printf '# CONFIG_PACKAGE_%s is not set\n' "${pkg}" >> .config
-          done
-          if ! grep -q '^CONFIG_ALL_KMODS=y$' .config; then
-            echo "::error::第 2 阶段 make defconfig 后 CONFIG_ALL_KMODS 未生效"
-            exit 1
-          fi
-          if ! grep -q '^CONFIG_IB=y$' .config; then
-            echo "::error::第 2 阶段 make defconfig 后 CONFIG_IB 未生效（无法产出 ImageBuilder 封装）"
-            exit 1
-          fi
-          if grep -q '^CONFIG_IB_STANDALONE=y$' .config; then
-            echo "::error::CONFIG_IB_STANDALONE 不应开启（ipk 由 kmods/plugins 归档单独提供）"
-            exit 1
-          fi
-          if ! grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y$' .config; then
-            echo "::error::第 2 阶段未开启分离 initramfs，无法在第 3 阶段用预编译内核组装 initramfs.itb"
-            exit 1
-          fi
-          if grep -q '^CONFIG_PACKAGE_firewall=y$' .config && grep -q '^CONFIG_PACKAGE_firewall4=y$' .config; then
-            echo "::error::firewall 与 firewall4 同时被选中，请检查 uci-firewall 虚拟包提供者"
-            exit 1
-          fi
-          CRITICAL_PKGS="luci-app-package-manager luci-app-rtp2httpd luci-app-vantage luci-app-vantage-tailscale luci-app-vantage-traffic luci-app-maofan luci-theme-smartisan luci-theme-lusion luci-app-zmesh luci-app-zte-fttr"
-          for pkg in ${CRITICAL_PKGS}; do
-            if ! grep -q "^CONFIG_PACKAGE_${pkg}=y$" .config; then
-              echo "::error::共用插件编译配置缺少关键包 ${pkg}，请检查 configs/my_shared.config 与 feeds"
-              exit 1
-            fi
-          done
-          for pkg in ${KEEP_WIFI_KMODS}; do
-            if ! grep -qE "^CONFIG_PACKAGE_${pkg}=(y|m)$" .config; then
-              echo "::error::白名单无线驱动 ${pkg} 在 defconfig 后未被选中，请检查 .config 或 Wireless Drivers 屏蔽逻辑是否误伤"
-              exit 1
-            fi
-          done
-          for pkg in ${ALL_MASKED_KMODS}; do
-            if grep -qE "^CONFIG_PACKAGE_${pkg}=(y|m)$" .config; then
-              echo "::error::第 2 阶段已屏蔽的 ${pkg} 仍处于选中状态（defconfig 后直接改写 .config 未生效），请检查 build.yml"
-              exit 1
-            fi
-          done
-      - name: Restore incremental build state (断点续编)
-        id: buildstate
-        if: ${{ inputs.enable_ccache }}
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          ARTIFACT="zwrt-build-state-${{ needs.prepare.outputs.short }}"
-          RUN_ID=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=${ARTIFACT}&per_page=50" \
-            --jq ".artifacts[] | select(.expired == false) | select(.workflow_run.id != ${GITHUB_RUN_ID}) | [.created_at, (.workflow_run.id|tostring)] | @tsv" \
-            | sort -r | head -1 | cut -f2 || true)
-          if [ -z "${RUN_ID:-}" ]; then
-            echo "未找到可恢复的断点构建状态 artifact：${ARTIFACT}"
-            exit 0
-          fi
-          rm -rf /tmp/zwrt-state && mkdir -p /tmp/zwrt-state
-          gh run download "${RUN_ID}" --repo "${GITHUB_REPOSITORY}" -n "${ARTIFACT}" -D /tmp/zwrt-state
-          STATE_TAR="$(find /tmp/zwrt-state -type f -name '*.tar.zst' | head -n1)"
-          if [ -z "${STATE_TAR}" ]; then
-            echo "artifact 内未找到 tar.zst，跳过恢复"
-            exit 0
-          fi
-          echo "恢复断点构建状态：run ${RUN_ID} artifact ${ARTIFACT}"
-          tar --zstd -xf "${STATE_TAR}" -C zwrt
-          # 新 checkout 的源码 mtime 晚于 artifact 内 stamp 文件，直接 make 会被判定过期而重编。
-          # 恢复后统一把已生成的 stamp 刷新到当前时间，确保真正跳过已编译包与 host 工具。
-          find zwrt/staging_dir -type f -path '*/stamp/*' -exec touch {} + 2>/dev/null || true
-          find zwrt/build_dir -type f \( \
-            -name '.built' -o -name '.built_check' -o \
-            -name '.configured' -o -name '.configured_check' -o \
-            -name '.prepared' -o -name '.prepared_check' \
-          \) -exec touch {} + 2>/dev/null || true
-          du -sh zwrt/build_dir zwrt/staging_dir zwrt/bin 2>/dev/null || true
-      - name: Download sources
-        working-directory: zwrt
-        run: |
-          make download -j$(nproc)
-          find dl -maxdepth 1 -type f -size -1024c -exec rm -f {} \;
-      - name: Build shared packages + ImageBuilder kit (第2阶段，只编译一次)
-        id: build
-        working-directory: zwrt
-        env:
-          ENABLE_CCACHE: ${{ inputs.enable_ccache }}
-          BUILD_LOG: "1"
-        run: |
-          set -euo pipefail
-          if [ "${ENABLE_CCACHE}" = "true" ]; then
-            CCACHE_DIR="$PWD/.ccache" ccache -z || true
-          fi
-          python3 "${GITHUB_WORKSPACE}/.github/scripts/build_progress.py" \
-            --jobs "$(nproc)" \
-            --root "$PWD" \
-            --interval 20 \
-            prepare target/compile package/compile target/install
-          if [ "${ENABLE_CCACHE}" = "true" ]; then
-            echo "===== 第2阶段 ccache 命中率统计 ====="
-            CCACHE_DIR="$PWD/.ccache" ccache -s || true
-          fi
-      - name: Save ccache (also on build failure)
-        if: always() && inputs.enable_ccache && steps.build.outcome != 'skipped' && steps.ccache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: zwrt/.ccache
-          key: ${{ steps.ccache.outputs.cache-primary-key }}
-      - name: Save dl cache (also on build failure)
-        if: always() && inputs.enable_ccache && steps.build.outcome != 'skipped' && steps.dlcache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: zwrt/dl
-          key: ${{ steps.dlcache.outputs.cache-primary-key }}
-      - name: Show failed package build logs
-        if: failure()
-        run: |
-          set +e
-          echo "===== failed package logs ====="
-          find zwrt/logs -type f 2>/dev/null | tail -30
-          if [ -s zwrt/logs/package/error.txt ]; then
-            echo "----- error.txt -----"
-            cat zwrt/logs/package/error.txt
-            FAILED_REL=$(sed -n 's/.*ERROR: package\/\([^ ]*\) failed to build.*/\1/p' zwrt/logs/package/error.txt | head -n1)
-            if [ -n "${FAILED_REL:-}" ]; then
-              for f in "zwrt/logs/package/${FAILED_REL}/compile.txt" "zwrt/logs/package/${FAILED_REL}/host-compile.txt"; do
-                if [ -s "$f" ]; then
-                  echo "===== exact failed package log: $f ====="
-                  cat "$f"
-                fi
-              done
-            fi
-          fi
-          for f in $(find zwrt/logs/package -type f 2>/dev/null); do
-            if [ -s "$f" ]; then
-              echo "----- $f -----"
-              tail -120 "$f"
-            fi
-          done | tail -500
-      - name: Prepare incremental build state archive (also on build failure)
-        id: save_state
-        if: always() && inputs.enable_ccache && steps.build.outcome != 'skipped'
-        run: |
-          set -euo pipefail
-          TARGETS=()
-          for d in build_dir staging_dir bin logs; do
-            [ -d "zwrt/$d" ] && TARGETS+=("$d")
-          done
-          if [ ${#TARGETS[@]} -eq 0 ]; then
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          tar -C zwrt --use-compress-program='zstd -T0 -3' -cf /tmp/zwrt-build-state.tar.zst "${TARGETS[@]}"
-          ls -lh /tmp/zwrt-build-state.tar.zst
-          echo "exists=true" >> "$GITHUB_OUTPUT"
-      - name: Upload incremental build state
-        if: always() && steps.save_state.outputs.exists == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: zwrt-build-state-${{ needs.prepare.outputs.short }}
-          path: /tmp/zwrt-build-state.tar.zst
-          if-no-files-found: error
-          retention-days: 7
-          compression-level: 0
-      - name: Collect shared plugin + ImageBuilder artifacts
-        run: |
-          set -euo pipefail
-          mkdir -p release
-          KMOD_DIR="zwrt/bin/targets/zte/zx279133/packages"
-          PLUGIN_ROOT="zwrt/bin/packages"
-          PLUGIN_ARCH="aarch64_cortex-a53"
-          if [ ! -d "${KMOD_DIR}" ]; then
-            echo "::error::第 2 阶段产物缺少 ${KMOD_DIR}"
-            exit 1
-          fi
-          if [ ! -d "${PLUGIN_ROOT}/${PLUGIN_ARCH}" ]; then
-            echo "::error::第 2 阶段产物缺少 ${PLUGIN_ROOT}/${PLUGIN_ARCH}"
-            exit 1
-          fi
-          IB_TAR="$(find zwrt/bin/targets/zte/zx279133 -maxdepth 1 -type f -name '*imagebuilder*.tar.zst' | head -n1 || true)"
-          if [ -z "${IB_TAR}" ] || [ ! -s "${IB_TAR}" ]; then
-            echo "::error::第 2 阶段未产出 ImageBuilder 封装 tar.zst（请检查 CONFIG_IB=y 与 target/install 日志）"
-            exit 1
-          fi
-          KMOD_COUNT=$(find "${KMOD_DIR}" -type f -name '*.ipk' | wc -l)
-          PLUGIN_COUNT=$(find "${PLUGIN_ROOT}/${PLUGIN_ARCH}" -type f -name '*.ipk' | wc -l)
-          echo "第 2 阶段产出：kmod ipk=${KMOD_COUNT} 个，插件 ipk=${PLUGIN_COUNT} 个"
-          echo "ImageBuilder 封装：${IB_TAR}（$(stat -c%s "${IB_TAR}") 字节）"
-          if [ "${KMOD_COUNT}" -lt 1 ] || [ "${PLUGIN_COUNT}" -lt 1 ]; then
-            echo "::error::第 2 阶段插件包数量为 0，打包中止"
-            exit 1
-          fi
-          cp -v "${IB_TAR}" release/carrolchen-imagebuilder.tar.zst
-          tar -C zwrt/bin/targets/zte/zx279133 -cf - packages \
-            | zstd -T0 -9 -o release/carrolchen-kmods-packages.tar.zst
-          tar -C "${PLUGIN_ROOT}" -cf - "${PLUGIN_ARCH}" \
-            | zstd -T0 -9 -o release/carrolchen-plugins-packages.tar.zst
-          for b in version.buildinfo feeds.buildinfo; do
-            if [ -f "zwrt/bin/targets/zte/zx279133/${b}" ]; then
-              cp -v "zwrt/bin/targets/zte/zx279133/${b}" "release/carrolchen-${b}"
-            fi
-          done
-          for f in release/carrolchen-imagebuilder.tar.zst release/carrolchen-kmods-packages.tar.zst release/carrolchen-plugins-packages.tar.zst; do
-            SIZE=$(stat -c%s "$f")
-            echo "$f：$((SIZE / 1024 / 1024)) MB"
-            if [ "${SIZE}" -lt 1048576 ]; then
-              echo "::error::$f 小于 1MB，打包可能失败"
-              exit 1
-            fi
-          done
-          ls -lh release/
-      - name: Upload shared plugin + ImageBuilder artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: shared-plugins
-          path: release/*
-          if-no-files-found: error
-          retention-days: 3
-  build:
-    name: 第3阶段 · 并发组装 · ${{ matrix.label }}
+          sha: ${{ needs.prepare.outputs.sha }}
+          short: ${{ needs.prepare.outputs.short }}
+          target_id: ${{ matrix.target_id }}
+          target_board: ${{ matrix.board }}
+          target_subtarget: ${{ matrix.subtarget }}
+          enable_ccache: ${{ inputs.enable_ccache }}
+
+  build-owned:
+    name: 第3阶段 · 第一批（已持有实机）· ${{ matrix.index }}/${{ matrix.total }} · ${{ matrix.slug }}
     needs: [prepare, shared-plugins]
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - id: wifi-fttr
-            label: "有 WiFi + 下联光口组（4 款）"
-            config: configs/my_wifi_fttr.config
-            devices: "zte_g7615 zte_g7615av5 zte_g7615v2 zte_g7715v5"
-          - id: wifi-only
-            label: "只有 WiFi 无下联光口组（1 款）"
-            config: configs/my_wifi_only.config
-            devices: "zte_f7615tv3"
-          - id: nowifi
-            label: "无 WiFi + 无下联光口组（2 款）"
-            config: configs/my_nowifi.config
-            devices: "star_sg350h zte_f7005mv3"
+      matrix: ${{ fromJson(needs.prepare.outputs.owned_matrix) }}
     steps:
       - name: Checkout config repo
         uses: actions/checkout@v4
-      - name: Download shared ImageBuilder + ipk artifacts
-        uses: actions/download-artifact@v4
+      - name: 第3阶段单机型并发组装（第一批）
+        uses: ./.github/actions/assemble-device
         with:
-          name: shared-plugins
-          path: artifacts/shared
-      - name: Free disk space
-        run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost
-          df -h
-      - name: Install ImageBuilder host dependencies
-        run: |
-          sudo apt-get update -y
-          sudo apt-get install -y \
-            build-essential bc bison bzip2 cpio curl diffutils file flex gawk gettext git \
-            libelf-dev libncurses-dev libssl-dev patch perl pkgconf python3 python3-pyelftools \
-            rsync squashfs-tools tar unzip wget xz-utils zlib1g-dev zstd
-      - name: Unpack ImageBuilder kit + load prebuilt ipk（不编译）
-        run: |
-          set -euo pipefail
-          mkdir -p imagebuilder
-          tar --use-compress-program=unzstd -xf artifacts/shared/carrolchen-imagebuilder.tar.zst \
-            -C imagebuilder --strip-components=1
-          test -f imagebuilder/rules.mk
-          test -f imagebuilder/scripts/mkits.sh
-          if ! grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y$' imagebuilder/.config; then
-            echo "::error::ImageBuilder 封装 .config 未开启分离 initramfs，无法组装 initramfs.itb"
-            exit 1
-          fi
-          grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS=y$' imagebuilder/.config
-          rm -rf /tmp/zwrt-ipk
-          mkdir -p /tmp/zwrt-ipk/kmods /tmp/zwrt-ipk/plugins imagebuilder/packages
-          tar --use-compress-program=unzstd -xf artifacts/shared/carrolchen-kmods-packages.tar.zst -C /tmp/zwrt-ipk/kmods
-          tar --use-compress-program=unzstd -xf artifacts/shared/carrolchen-plugins-packages.tar.zst -C /tmp/zwrt-ipk/plugins
-          find /tmp/zwrt-ipk \( -type f -o -type l \) -name '*.ipk' -exec cp -L {} imagebuilder/packages/ +
-          IPK_COUNT=$(find imagebuilder/packages -maxdepth 1 -type f -name '*.ipk' | wc -l)
-          echo "装载到 ImageBuilder packages/ 的 ipk 数量：${IPK_COUNT}"
-          if [ "${IPK_COUNT}" -lt 1 ]; then
-            echo "::error::ImageBuilder packages/ 中没有任何 ipk"
-            exit 1
-          fi
-          ls imagebuilder/packages/libc_*.ipk >/dev/null
-          ls imagebuilder/packages/kernel_*.ipk >/dev/null
-          cat > imagebuilder/repositories.conf <<'EOF'
-          src imagebuilder file:packages
-          EOF
-          ls -lh artifacts/shared/
-      - name: Assemble per-device firmware (ImageBuilder only, no recompilation)
-        env:
-          CONFIG_ID: ${{ matrix.id }}
-          CONFIG_FILE: ${{ matrix.config }}
-          DEVICES: ${{ matrix.devices }}
-        run: |
-          set -euo pipefail
-          mkdir -p out release
-          if grep -q '^CONFIG_ALL_KMODS=y$' "${CONFIG_FILE}"; then
-            echo "::error::分组配置 ${CONFIG_FILE} 不应包含 CONFIG_ALL_KMODS=y（all_kmods 只允许在第 2 阶段）"
-            exit 1
-          fi
-          PKGS="$(sed -n 's/^CONFIG_PACKAGE_\([^=]*\)=y$/\1/p' "${CONFIG_FILE}" | LC_ALL=C sort -u | tr '\n' ' ')"
-          PKG_COUNT=$(echo ${PKGS} | wc -w)
-          echo "分组 ${CONFIG_ID}：${CONFIG_FILE} 选择包 ${PKG_COUNT} 个；机型：${DEVICES}"
-          cd imagebuilder
-          for slug in ${DEVICES}; do
-            echo "===== 组装 ${slug}（${CONFIG_ID}）====="
-            rm -rf "../out/${slug}"
-            mkdir -p "../out/${slug}"
-            make image PROFILE="${slug}" PACKAGES="${PKGS}" \
-              BIN_DIR="$PWD/../out/${slug}" -j"$(nproc)"
-            ls "../out/${slug}"/*-"${slug}"-squashfs-sysupgrade.bin >/dev/null
-            bash ../scripts/build_initramfs_itb.sh \
-              --imagebuilder "$PWD" \
-              --outdir "$PWD/../out/${slug}" \
-              --slug "${slug}"
-          done
-      - name: Collect artifacts
-        env:
-          CONFIG_ID: ${{ matrix.id }}
-          CONFIG_FILE: ${{ matrix.config }}
-          DEVICES: ${{ matrix.devices }}
-        run: |
-          set -euo pipefail
-          shopt -s nullglob
-          for slug in ${DEVICES}; do
-            for f in out/${slug}/*; do
-              b="$(basename "$f")"
-              case "$b" in
-                profiles.json|sha256sums) continue ;;
-                rootfs.cpio.gz|rootfs.tar.gz)
-                  nb="carrolchen-${CONFIG_ID}-${slug}-${b}" ;;
-                zwrt-*)
-                  nb="carrolchen-${b#zwrt-}" ;;
-                *)
-                  nb="carrolchen-${CONFIG_ID}-${slug}-${b}" ;;
-              esac
-              cp -v "$f" "release/${nb}"
-            done
-          done
-          shopt -u nullglob
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          merged = None
-          files = sorted(Path("out").glob("*/profiles.json"))
-          if not files:
-              raise SystemExit("missing per-device profiles.json")
-          for p in files:
-              doc = json.loads(p.read_text(encoding="utf-8").replace("zwrt-zte-", "carrolchen-zte-"))
-              if merged is None:
-                  merged = doc
-              else:
-                  merged.setdefault("profiles", {}).update(doc.get("profiles", {}))
-                  merged["default_packages"] = sorted(
-                      set(merged.get("default_packages", [])) | set(doc.get("default_packages", []))
-                  )
-                  merged["source_date_epoch"] = max(
-                      int(merged.get("source_date_epoch", 0)),
-                      int(doc.get("source_date_epoch", 0)),
-                  )
-          Path("release/profiles.json").write_text(
-              json.dumps(merged, ensure_ascii=False, separators=(",", ":")) + "\n",
-              encoding="utf-8",
-          )
-          print("group profiles:", ", ".join(sorted(merged.get("profiles", {}).keys())))
-          PY
-          cp -v "${CONFIG_FILE}" "release/carrolchen-${CONFIG_ID}-config.buildinfo"
-          for b in version.buildinfo feeds.buildinfo; do
-            if [ -f "artifacts/shared/carrolchen-${b}" ]; then
-              cp -v "artifacts/shared/carrolchen-${b}" "release/carrolchen-${CONFIG_ID}-${b}"
-            fi
-          done
-          rm -f release/sha256sums
-          ls -lh release/
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+          target_id: ${{ matrix.target_id }}
+          slug: ${{ matrix.slug }}
+          config_id: ${{ matrix.config_id }}
+          config_file: ${{ matrix.config }}
+          index: ${{ matrix.index }}
+          total: ${{ matrix.total }}
+          batch: ${{ matrix.batch }}
+
+  build-unowned:
+    name: 第3阶段 · 第二批（未持有、未实机验证）· ${{ matrix.index }}/${{ matrix.total }} · ${{ matrix.slug }}
+    needs: [prepare, shared-plugins, build-owned]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.unowned_matrix) }}
+    steps:
+      - name: Checkout config repo
+        uses: actions/checkout@v4
+      - name: 第3阶段单机型并发组装（第二批）
+        uses: ./.github/actions/assemble-device
         with:
-          name: build-${{ matrix.id }}
-          path: release/*
-          if-no-files-found: error
-          retention-days: 3
+          target_id: ${{ matrix.target_id }}
+          slug: ${{ matrix.slug }}
+          config_id: ${{ matrix.config_id }}
+          config_file: ${{ matrix.config }}
+          index: ${{ matrix.index }}
+          total: ${{ matrix.total }}
+          batch: ${{ matrix.batch }}
+
   publish:
     name: 第4阶段 · 合并产物并发布 Release
-    needs: [prepare, shared-plugins, build]
+    needs: [prepare, shared-plugins, build-owned, build-unowned]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: write
     steps:
-      - name: Download shared plugin artifacts
+      - name: Checkout config repo
+        uses: actions/checkout@v4
+      - name: Download shared artifacts (zx279133)
         uses: actions/download-artifact@v4
         with:
-          name: shared-plugins
-          path: artifacts/shared
-      - name: Download wifi-fttr artifacts
+          name: shared-zx279133
+          path: artifacts/shared-zx279133
+      - name: Download shared artifacts (zx279132)
         uses: actions/download-artifact@v4
         with:
-          name: build-wifi-fttr
-          path: artifacts/wifi-fttr
-      - name: Download wifi-only artifacts
+          name: shared-zx279132
+          path: artifacts/shared-zx279132
+      - name: Download shared artifacts (zx279128)
         uses: actions/download-artifact@v4
         with:
-          name: build-wifi-only
-          path: artifacts/wifi-only
-      - name: Download nowifi artifacts
+          name: shared-zx279128
+          path: artifacts/shared-zx279128
+      - name: Download all per-device build artifacts
         uses: actions/download-artifact@v4
         with:
-          name: build-nowifi
-          path: artifacts/nowifi
+          pattern: build-*
+          path: artifacts/devices
+          merge-multiple: true
       - name: Merge artifacts (plugins + profiles.json + sha256sums)
         run: |
           set -euo pipefail
-          mkdir -p release
-          shopt -s nullglob
-          for b in carrolchen-kmods-packages.tar.zst carrolchen-plugins-packages.tar.zst; do
-            f="artifacts/shared/${b}"
-            if [ ! -f "${f}" ]; then
-              echo "::error::缺少第 2 阶段产物：${b}"
-              exit 1
-            fi
-            cp -v "${f}" "release/${b}"
-          done
-          for d in wifi-fttr wifi-only nowifi; do
-            for f in artifacts/$d/*; do
-              b="$(basename "$f")"
-              case "$b" in
-                profiles.json|sha256sums) continue ;;
-                carrolchen-imagebuilder.tar.zst) continue ;;
-              esac
-              if [ -e "release/${b}" ]; then
-                echo "::error::并发产物出现重名文件：${b}（请检查 Collect artifacts 的类前缀规则）"
-                exit 1
-              fi
-              cp -v "$f" "release/${b}"
-            done
-          done
-          shopt -u nullglob
           python3 - <<'PY'
-          import json
+          import json, shutil
           from pathlib import Path
+          release = Path("release"); release.mkdir(parents=True, exist_ok=True)
+          for target in ("zx279133", "zx279132", "zx279128"):
+              base = Path("artifacts") / f"shared-{target}"
+              if not base.is_dir():
+                  raise SystemExit(f"missing shared artifact dir {base}")
+              suffix = "" if target == "zx279133" else f"-{target}"
+              for src_name, dst_name in (
+                  ("carrolchen-kmods-packages.tar.zst", f"carrolchen-kmods-packages{suffix}.tar.zst"),
+                  ("carrolchen-plugins-packages.tar.zst", f"carrolchen-plugins-packages{suffix}.tar.zst"),
+              ):
+                  src = base / src_name
+                  if not src.is_file():
+                      raise SystemExit(f"missing shared artifact: {src}")
+                  shutil.copy2(src, release / dst_name)
+              for info in ("version.buildinfo", "feeds.buildinfo"):
+                  src = base / f"carrolchen-{info}"
+                  if src.is_file():
+                      shutil.copy2(src, release / f"carrolchen-{target}-{info}")
+          devroot = Path("artifacts/devices")
+          if not devroot.is_dir():
+              raise SystemExit("missing per-device artifacts dir")
+          for f in sorted(devroot.iterdir()):
+              if not f.is_file():
+                  continue
+              if f.name.startswith("profiles-") and f.name.endswith(".json"):
+                  continue
+              if f.name in ("profiles.json", "sha256sums"):
+                  continue
+              dst = release / f.name
+              if dst.exists():
+                  raise SystemExit(f"duplicate artifact: {f.name}")
+              shutil.copy2(f, dst)
           merged = None
-          for name in ("wifi-fttr", "wifi-only", "nowifi"):
-              p = Path("artifacts") / name / "profiles.json"
-              if not p.is_file():
-                  raise SystemExit(f"missing {p}")
+          for p in sorted(devroot.glob("profiles-*.json")):
               doc = json.loads(p.read_text(encoding="utf-8"))
               if merged is None:
                   merged = doc
@@ -770,15 +287,25 @@ jobs:
                   merged["default_packages"] = sorted(
                       set(merged.get("default_packages", [])) | set(doc.get("default_packages", []))
                   )
-                  merged["source_date_epoch"] = max(
-                      int(merged.get("source_date_epoch", 0)),
-                      int(doc.get("source_date_epoch", 0)),
-                  )
-          Path("release/profiles.json").write_text(
-              json.dumps(merged, ensure_ascii=False, separators=(",", ":")) + "\n",
-              encoding="utf-8",
-          )
+                  if "source_date_epoch" in doc:
+                      merged["source_date_epoch"] = max(
+                          int(merged.get("source_date_epoch", 0)), int(doc["source_date_epoch"])
+                      )
+          if merged is None:
+              raise SystemExit("missing per-device profile docs")
+          (release / "profiles.json").write_text(
+              json.dumps(merged, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+          cfg = json.loads(Path("configs/device_models_config.json").read_text(encoding="utf-8"))
+          names = [p.name for p in release.iterdir() if p.is_file() and p.name != "sha256sums"]
+          missing = []
+          for d in cfg["devices"]:
+              slug = d["profile"]
+              if not any(f"-{slug}-" in name for name in names):
+                  missing.append(slug)
+          if missing:
+              raise SystemExit("以下机型未产出任何固件附件: " + ", ".join(missing))
           print("merged profiles:", ", ".join(sorted(merged.get("profiles", {}).keys())))
+          print("device slugs with artifacts:", len(cfg["devices"]))
           PY
           rm -f release/sha256sums
           (
@@ -786,17 +313,6 @@ jobs:
             find . -maxdepth 1 -type f ! -name sha256sums -printf '%f\n' \
               | LC_ALL=C sort | xargs -r sha256sum > sha256sums
           )
-          for slug in star_sg350h zte_f7005mv3 zte_f7615tv3 zte_g7615 zte_g7615av5 zte_g7615v2 zte_g7715v5; do
-            ls release/*-${slug}-squashfs-sysupgrade.bin >/dev/null
-            ls release/*-${slug}-initramfs.itb >/dev/null
-          done
-          ls release/carrolchen-kmods-packages.tar.zst >/dev/null
-          ls release/carrolchen-plugins-packages.tar.zst >/dev/null
-          if ls release/carrolchen-imagebuilder.tar.zst >/dev/null 2>&1; then
-            echo "::error::ImageBuilder 封装不应作为 Release 附件发布"
-            exit 1
-          fi
-          echo "===== 最终待发布附件 ====="
           ls -lh release/
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -806,8 +322,10 @@ jobs:
           body: |
             - Firmware Version: `V0.0.0.1`
             - Source: `fxfall/ZWRT@master` (`${{ needs.prepare.outputs.sha }}`)
-            - Config: `configs/my_wifi_fttr.config`（有 WiFi + 下联光口组：`zte_g7615` / `zte_g7615av5` / `zte_g7615v2` / `zte_g7715v5`）
-            - Config: `configs/my_wifi_only.config`（只有 WiFi 无下联光口组：`zte_f7615tv3`）
-            - Config: `configs/my_nowifi.config`（无 WiFi + 无下联光口组：`star_sg350h` / `zte_f7005mv3`）
-            - Build: 第 2 阶段 `shared-plugins`（all_kmods=true）一次编译全部共用插件 + 全量 kmods + ImageBuilder 镜像封装 → 第 3 阶段 3 组配置矩阵并发，复用第 2 阶段 ipk 逐机型组装 7 款固件（不重复编包）→ 第 4 阶段 `publish` 合并为同一个 Release
+            - Devices: 34 款机型（第一批 `owned=true` 7 款已持有实机优先并行封装；第二批 `owned=false` 27 款未持有、未实机验证机型随后并行封装）
+            - Targets: `zte/zx279133`、`zte/zx279132`、`zx279128/generic`
+            - Config: `configs/my_wifi_fttr.config`（有 WiFi + 有下联光口组）
+            - Config: `configs/my_wifi_only.config`（只有 WiFi 无下联光口组）
+            - Config: `configs/my_nowifi.config`（无 WiFi 无下联光口组）
+            - Build: 第2阶段 `shared-plugins` 按目标并行编译共用插件 + 全量 kmods + ImageBuilder 封装（all_kmods=true）→ 第3阶段按 `owned` 分两批逐机型并行组装全部 34 款固件（不重复编包）→ 第4阶段 `publish` 合并为同一个 Release
           files: release/*
