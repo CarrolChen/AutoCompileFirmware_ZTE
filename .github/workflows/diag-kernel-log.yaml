@@ -39,9 +39,7 @@ jobs:
             echo "回退下载断点状态 artifact 提取日志..."
             mkdir -p /tmp/state /tmp/statex
             gh run download --repo "${REPO}" 53179440962 -n zwrt-build-state-zx279128-9e4208a -D /tmp/state
-            ls -lh /tmp/state
             TAR="$(find /tmp/state -type f -name '*.tar.zst' | head -n1)"
-            echo "TAR=${TAR} $(ls -lh "${TAR}")"
             tar --zstd -xf "${TAR}" -C /tmp/statex logs/package/error.txt logs/package/kernel/linux/compile.txt || true
             {
               echo '----- logs/package/error.txt -----'
@@ -49,32 +47,35 @@ jobs:
               echo '----- logs/package/kernel/linux/compile.txt -----'
               cat /tmp/statex/logs/package/kernel/linux/compile.txt 2>/dev/null || true
             } > /tmp/job.log
-            echo "artifact 提取日志字节数：$(wc -c < /tmp/job.log)"
           fi
           echo "最终日志大小：$(wc -c < /tmp/job.log) 字节"
           python3 - <<'PY'
           import re, pathlib
           p = pathlib.Path('/tmp/job.log')
-          text = p.read_text(errors='replace') if p.exists() else ''
-          lines = text.splitlines()
-          print('总行数', len(lines))
-          pats = re.compile(r'(ERROR:|error:|fatal error|No such file|undefined reference|undefined symbol|implicit declaration|missing\.|failed to build|make\[\d+\].*(Error|\*\*\*)|modpost|ld: cannot|unrecognized)', re.I)
-          cleaned = []
-          for l in lines:
-              s = re.sub(r'^\d{4}-\d\d-\d\dT\S+\s*', '', l).replace('\r', '').strip()
-              if s:
-                  cleaned.append(s)
-          hits = [l for l in cleaned if pats.search(l)]
-          seen = set()
-          uniq = []
-          for h in hits:
-              if h not in seen:
-                  seen.add(h); uniq.append(h)
-          if not uniq:
-              uniq = cleaned[-20:]
-          for h in uniq[-20:]:
-              print('::error::' + h[:900])
-          print('===== LAST 120 LINES =====')
-          for l in cleaned[-120:]:
-              print(l)
+          raw = p.read_text(errors='replace') if p.exists() else ''
+          lines = []
+          for l in raw.splitlines():
+              s = re.sub(r'^\d{4}-\d\d-\d\dT\S+\s*', '', l).replace('\r', '').rstrip()
+              if s.strip():
+                  lines.append(s)
+          idx = next((i for i, l in enumerate(lines) if 'crypto.mk' in l and ('Error 1' in l or 'kmod-crypto-chacha20poly1305' in l)), None)
+          print('总行数', len(lines), '命中索引', idx)
+          if idx is not None:
+              ctx = lines[max(0, idx-25):min(len(lines), idx+5)]
+          else:
+              pat = re.compile(r'(kmod-crypto-chacha20poly1305|crypto\.mk|missing|No such file|cannot|undefined|ERROR|error|apk)', re.I)
+              ctx = [l for l in lines[-60:] if pat.search(l)][-30:]
+          chunk = ''
+          n = 0
+          for l in ctx:
+              add = l[:300] + '\n'
+              if chunk and len(chunk) + len(add) > 850:
+                  n += 1
+                  print(f'::error::CONTEXT{n}: ' + chunk.replace('\n', ' || ')[:880])
+                  chunk = ''
+              chunk += add
+          if chunk:
+              n += 1
+              print(f'::error::CONTEXT{n}: ' + chunk.replace('\n', ' || ')[:880])
+          print('已输出注释块数', n)
           PY
