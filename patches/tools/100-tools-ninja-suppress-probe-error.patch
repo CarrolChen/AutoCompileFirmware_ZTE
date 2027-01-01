@@ -1,0 +1,11 @@
+--- a/tools/ninja/Makefile
++++ b/tools/ninja/Makefile
+@@ -16,7 +16,7 @@
+ 		$(HOST_MAKE_VARS) \
+ 		CXX="$(HOSTCXX_NOCACHE)" \
+ 		$(STAGING_DIR_HOST)/bin/$(PYTHON) configure.py \
+-			$(if $(shell $(STAGING_DIR_HOST)/bin/ninja --version),,--bootstrap) \
++			$(if $(shell $(STAGING_DIR_HOST)/bin/ninja --version 2>/dev/null),,--bootstrap) \
+ 			--no-rebuild \
+ 			--verbose
+ 	-$(Host/Install)

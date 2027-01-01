@@ -254,6 +254,27 @@ runs:
           patch -p1 --forward < "${PATCH_SRC}"
           echo "已为 kmod-crypto-chacha20poly1305 补充 kmod-crypto-lib-poly1305 依赖"
         fi
+    - name: Patch tools/ninja missing probe message for Linux 7.3
+      working-directory: zwrt
+      shell: bash
+      run: |
+        set -euo pipefail
+        PATCH_SRC="../patches/tools/100-tools-ninja-suppress-probe-error.patch"
+        TARGET="tools/ninja/Makefile"
+        if [ ! -f "${PATCH_SRC}" ]; then
+          echo "::error::缺少 tools/ninja 兼容补丁 ${PATCH_SRC}"
+          exit 1
+        fi
+        if [ ! -f "${TARGET}" ]; then
+          echo "::error::未找到 tools/ninja/Makefile"
+          exit 1
+        fi
+        if grep -q 'ninja --version 2>/dev/null' "${TARGET}"; then
+          echo "tools/ninja/Makefile 已屏蔽缺失探测报错，跳过补丁"
+        else
+          patch -p1 --forward < "${PATCH_SRC}"
+          echo "已屏蔽 tools/ninja 缺失 host ninja 时的探测报错输出"
+        fi
     - name: Apply target .config (device_models_config.json + all_kmods=true + ImageBuilder, 第2阶段)
       env:
         ENABLE_CCACHE: ${{ inputs.enable_ccache }}

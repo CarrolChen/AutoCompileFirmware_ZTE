@@ -162,6 +162,7 @@ Actions → `01. Build` → Run workflow：
 | 某机型未产出 | `publish` 合并前按 `device_models_config.json` 检查 34 款机型是否都有 `-<slug>-` 附件，缺失则明确报错 |
 | 门户未更新 | 检查 `03. Firmware` 的 `deploy-portal` job 及 `04. Pages`；也可手动触发 `pages.yaml` |
 | 断点续编未命中 | 断点状态 artifact 与上游短 SHA、target 绑定，保存 7 天；同提交重跑自动尝试恢复，不存在则正常全量/缓存编译 |
+| 第 2 阶段日志出现 `staging_dir/host/bin/ninja: No such file or directory` | 属于 `tools/ninja` 探测 host ninja 时的 stderr 噪声；`build-shared` 在 `make defconfig` 前应用 `patches/tools/100-tools-ninja-suppress-probe-error.patch` 增加 `2>/dev/null`，保留 `--bootstrap` 并消除误导性报错 |
 | 第 2 阶段 `kmod-crypto-chacha20poly1305` 缺 `libpoly1305.ko` | Linux 7.3 下 `crypto/chacha20poly1305.ko` 直接依赖 `libpoly1305.ko`；`build-shared` 在 `make defconfig` 前应用 `patches/kernel-linux/100-kernel-7.3-crypto-chacha20poly1305-libpoly1305-dep.patch`，为该包补充 `+kmod-crypto-lib-poly1305` 依赖 |
 
 ## 7. 安全说明
