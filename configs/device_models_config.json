@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "description": "固件编译机型配置：本次参与编译的 7 款实机机型，profile / 厂商 / 型号名称与上游 fxfall/ZWRT master 保持一致",
+  "source": "https://github.com/fxfall/ZWRT (master: target/linux/zte/image)",
+  "devices": [
+    {
+      "profile": "star_sg350h",
+      "vendor": "STAR",
+      "model": "SG350H",
+      "subtarget": "zx279133"
+    },
+    {
+      "profile": "zte_f7005mv3",
+      "vendor": "ZTE",
+      "model": "ZXHN F7005MV3",
+      "subtarget": "zx279133"
+    },
+    {
+      "profile": "zte_g7615av5",
+      "vendor": "ZTE",
+      "model": "ZXHN G7615AV5",
+      "subtarget": "zx279133"
+    },
+    {
+      "profile": "zte_f7615tv3",
+      "vendor": "ZTE",
+      "model": "ZXHN F7615TV3",
+      "subtarget": "zx279133"
+    },
+    {
+      "profile": "zte_g7715v5",
+      "vendor": "ZTE",
+      "model": "ZXHN G7715V5",
+      "subtarget": "zx279133"
+    },
+    {
+      "profile": "zte_g7615",
+      "vendor": "ZTE",
+      "model": "ZXHN G7615",
+      "subtarget": "zx279132"
+    },
+    {
+      "profile": "zte_g7615v2",
+      "vendor": "ZTE",
+      "model": "ZXHN G7615V2",
+      "subtarget": "zx279133"
+    }
+  ]
+}
