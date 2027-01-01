@@ -1,0 +1,54 @@
+name: diag-build3-logs
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect run 3 artifacts and failed logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO="${{ github.repository }}"
+          RUN=53198978773
+          echo '=== artifacts ==='
+          gh api "repos/$REPO/actions/runs/$RUN/artifacts?per_page=100" --jq '.artifacts[] | [.name, (.size_in_bytes|tostring), .expired] | @tsv'
+          rm -rf /tmp/art && mkdir -p /tmp/art
+          gh api "repos/$REPO/actions/runs/$RUN/artifacts?per_page=100" --jq '.artifacts[].name' | while IFS= read -r name; do
+            [ -n "$name" ] || continue
+            echo "=== downloading $name ==="
+            gh run download "$RUN" --repo "$REPO" -n "$name" -D "/tmp/art/$name" || true
+          done
+          echo '=== downloaded files ==='
+          find /tmp/art -maxdepth 3 -type f -printf '%p %s bytes\n' | sort
+          for a in /tmp/art/*; do
+            [ -d "$a" ] || continue
+            echo "===== ARTIFACT: $(basename "$a") ====="
+            f=$(find "$a" -maxdepth 2 -type f | head -n 1 || true)
+            if [ -n "$f" ] && file "$f" | grep -q 'Zstandard'; then
+              mkdir -p "$a/ext"
+              tar --zstd -xf "$f" -C "$a/ext" || true
+              root="$a/ext"
+            else
+              root="$a"
+            fi
+            echo '--- key files ---'
+            find "$root" -type f \( -name 'error.txt' -o -name 'compile.txt' -o -name '*.log' \) | head -n 40 || true
+            while IFS= read -r err; do
+              echo "--- ERROR FILE: $err ---"
+              tail -n 120 "$err"
+            done < <(find "$root" -type f -name 'error.txt' | sort | head -n 20)
+            for rel in logs/package/kernel/linux/compile.txt logs/package/feeds/telephony/rtpengine/compile.txt logs/package/feeds/telephony/rtpengine/error.txt; do
+              p="$root/$rel"
+              if [ -f "$p" ]; then
+                echo "--- TAIL $rel ---"
+                tail -n 160 "$p"
+              fi
+            done
+            echo '--- grep failures ---'
+            grep -RInE 'missing dependencies|Error [0-9]|ERROR:|failed to|fatal error|No such file|not found|undefined reference|Package .* is missing' "$root/logs" 2>/dev/null | tail -n 120 || true
+          done
