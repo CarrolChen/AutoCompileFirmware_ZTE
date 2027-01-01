@@ -1,17 +1,17 @@
-bytes=1057932 lines=11223 matches=36
+bytes=1058144 lines=11223 matches=50
 LAST_MATCHES
-2026-12-31T22:29:49.2525172Z tmp/.config-package.in:145359:error: recursive dependency detected!
-2026-12-31T22:29:49.2543741Z tmp/.config-package.in:37075:error: recursive dependency detected!
-2026-12-31T22:29:49.2587805Z tmp/.config-package.in:131664:error: recursive dependency detected!
-2026-12-31T22:29:49.2717487Z tmp/.config-package.in:121238:error: recursive dependency detected!
-2026-12-31T22:29:49.2731062Z tmp/.config-package.in:142944:error: recursive dependency detected!
-2026-12-31T22:29:49.3020216Z tmp/.config-package.in:121360:error: recursive dependency detected!
-2026-12-31T22:29:49.3071815Z tmp/.config-package.in:113895:error: recursive dependency detected!
-2026-12-31T22:29:49.3210296Z tmp/.config-package.in:22461:error: recursive dependency detected!
-2026-12-31T23:25:24.2728825Z     ERROR: package/feeds/telephony/dahdi-linux failed to build.
-2026-12-31T23:26:41.6175626Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
-2026-12-31T23:26:41.6177254Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
-2026-12-31T23:27:30.4741235Z echo "===== failed package logs ====="
-2026-12-31T23:27:30.5036244Z ===== failed package logs =====
-2026-12-31T23:27:30.9027299Z -- Performing Test HAVE___ATTR__VIS_HIDDEN - Failed
-2026-12-31T23:27:31.0026992Z    ERROR: package/feeds/telephony/dahdi-linux failed to build.
+2027-01-01T00:29:07.9985468Z     for f in "zwrt/logs/package/${FAILED_REL}/compile.txt" "zwrt/logs/package/${FAILED_REL}/host-compile.txt"; do
+2027-01-01T00:29:07.9986383Z         echo "===== exact failed package log: $f ====="
+2027-01-01T00:29:08.0233485Z ===== failed package logs =====
+2027-01-01T00:29:08.0380989Z    ERROR: package/feeds/telephony/dahdi-linux failed to build.
+2027-01-01T00:29:08.0402410Z ===== exact failed package log: zwrt/logs/package/feeds/telephony/dahdi-linux/compile.txt =====
+2027-01-01T00:29:08.0443081Z oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_adpcm_chan.c:34:10: fatal error: octdef.h: No such file or directory
+2027-01-01T00:29:08.0444730Z make[8]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:290: oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_adpcm_chan.o] Error 1
+2027-01-01T00:29:08.0446044Z make[7]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:551: oct612x] Error 2
+2027-01-01T00:29:08.0447035Z make[6]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2230: .] Error 2
+2027-01-01T00:29:08.0447975Z make[5]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
+2027-01-01T00:29:08.0449604Z make[4]: *** [Makefile:248: __sub-make] Error 2
+2027-01-01T00:29:08.0451203Z make[3]: *** [Makefile:74: modules] Error 2
+2027-01-01T00:29:08.0453088Z make[2]: *** [Makefile:110: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0/.built] Error 2
+2027-01-01T00:29:08.5506608Z -- Performing Test HAVE___ATTR__VIS_HIDDEN - Failed
+2027-01-01T00:29:08.6239289Z    ERROR: package/feeds/telephony/dahdi-linux failed to build.
