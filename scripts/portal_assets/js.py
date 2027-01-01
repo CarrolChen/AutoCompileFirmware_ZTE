@@ -70,7 +70,7 @@ JS = r"""
   var SOC_CLS = { zx279133: 'b-info', zx279132: 'b-purple', zx279128: 'b-tag' };
   var UP_CLS = { verified: 'b-ok', partial: 'b-warn', testing: 'b-info', ram_only: 'b-purple' };
   var UP_ICON = { verified: '🟢', partial: '🟡', testing: '🔵', ram_only: '🧪' };
-  var FILTER_FIELDS = ['model', 'name', 'capability', 'profile', 'vendor', 'subtarget', 'release'];
+  var FILTER_FIELDS = ['model', 'name', 'capability', 'profile', 'vendor', 'subtarget'];
   var SHARED_INFO = {
     sha256: { label: 'SHA256 校验清单', hint: '在同目录执行 <code>sha256sum -c sha256sums --ignore-missing</code> 即可校验下载的固件是否完整。' },
     manifest: { label: '软件包清单（.manifest）', hint: '该目标平台本次构建安装的全部软件包与版本号。' },
@@ -216,7 +216,6 @@ JS = r"""
 
   /* ---------------- 双清单机型表 ---------------- */
   function filterOptionLabel(field, value) {
-    if (field === 'release') return value === 'true' ? 'release（已发布）' : '未发布';
     if (field === 'capability') {
       var labels = {
         'wifi:true': 'Wi-Fi：有',
@@ -232,11 +231,6 @@ JS = r"""
   }
 
   function filterValuesFor(devices, field) {
-    if (field === 'release') {
-      return ['true', 'false'].filter(function (v) {
-        return devices.some(function (d) { return String(!!d.built) === v; });
-      });
-    }
     if (field === 'capability') {
       var values = [];
       [['wifi', 'wifi'], ['downlink_optical', 'downlink'], ['voice', 'voice']].forEach(function (pair) {
@@ -257,7 +251,6 @@ JS = r"""
 
   function matchesFilter(d, field, selected) {
     if (!selected) return true;
-    if (field === 'release') return String(!!d.built) === selected;
     if (field === 'capability') {
       var parts = selected.split(':');
       var key = parts[0];
@@ -502,8 +495,8 @@ JS = r"""
       '数据源：<a href="' + esc(m.builder_releases_url) + '" target="_blank" rel="noopener">GitHub Releases</a> · 统一机型配置 <a href="' + esc(m.devices_file_url) + '" target="_blank" rel="noopener">configs/device_models_config.json</a></p>' +
       '<p>上游固件：<a href="' + esc(m.upstream_url) + '" target="_blank" rel="noopener">' + esc(m.upstream_repo) + '</a>（' + esc(m.upstream_branch) + ' 分支）· ' +
       '上游刷机文档：<a href="' + esc(m.upstream_flashing_doc) + '" target="_blank" rel="noopener">docs/flashing/README.md</a> · ' +
-      '姊妹站：<a href="' + esc(m.sibling_site) + '" target="_blank" rel="noopener">U-Boot 引导中心</a>（<a href="' + esc(m.sibling_repo_url) + '" target="_blank" rel="noopener">' + esc(m.sibling_repo) + '</a>）</p>' +
-      '<p>页面风格致谢 <a href="https://github.com/Nattsu39/ZWRT-builder" target="_blank" rel="noopener">Nattsu39/ZWRT-builder</a> 与 <a href="https://github.com/Nattsu39/ZWRT-uboot-builder" target="_blank" rel="noopener">Nattsu39/ZWRT-uboot-builder</a> · 本页为自用二次开发，固件与刷机风险请自行评估。</p>';
+      '姊妹站：<a href="' + esc(m.sibling_site) + '" target="_blank" rel="noopener">U-Boot 引导中心</a>（<a href="' + esc(m.sibling_repo_url) + '" target="_blank" rel="noopener">' + esc(m.sibling_repo) + '</a>）· ' +
+      '固件与刷机风险请自行评估。</p>';
   }
 
   /* ---------------- 复制链接（事件委托） ---------------- */
