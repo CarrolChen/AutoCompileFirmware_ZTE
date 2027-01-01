@@ -17,7 +17,7 @@ jobs:
       - name: Download and apply update package
         run: |
           set -euo pipefail
-          curl -fsSL -o /tmp/zwrt_update.zip "https://aka.doubaocdn.com/s/WFXdgZkd93"
+          curl -fsSL --retry 3 --connect-timeout 20 --max-time 120 -o /tmp/zwrt_update.zip "https://envs.sh/jmmcc9OD.zip"
           unzip -l /tmp/zwrt_update.zip
           unzip -o /tmp/zwrt_update.zip -d .
           rm -f .github/workflows/build.yml configs/devices.json
