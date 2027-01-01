@@ -1,0 +1,62 @@
+# ============================================================
+# ZWRT 固件云编译总入口（Build）
+# 版本：V0.0.0.1
+# 更新日期：2027-01-02
+# 触发方式：
+#   - schedule：每 4 小时检查上游 fxfall/ZWRT@master 是否有推送，有更新才继续编译；
+#   - workflow_dispatch：手动触发，默认 force_build=true 强制执行编译；
+#   - repository_dispatch（upstream-updated）：上游主动推送/外部事件带入提交，触发构建链路。
+# 流程：
+#   1. job sync 调用 sync.yaml（Sync）检查上游代码是否有更新；
+#   2. 仅当 Sync 输出 changed=true 时，job firmware 调用 firmware.yaml（Firmware）执行四阶段编译、
+#      发布 Release，并在发布成功后调用 pages.yaml（Pages）更新下载门户；
+#   3. changed=false 时不调用 Firmware，直接跳过编译。
+# ============================================================
+name: Build
+
+on:
+  schedule:
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      force_build:
+        description: "手动触发时忽略已发布版本比对，强制编译（默认 true）"
+        type: boolean
+        default: true
+      enable_ccache:
+        description: "启用 ccache + dl 缓存加速（第2阶段共用基础底座编译；第3阶段只用 ImageBuilder 封装）"
+        type: boolean
+        default: true
+  repository_dispatch:
+    types: [upstream-updated]
+
+concurrency:
+  group: zwrt-firmware-build
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: 调度 · 上游检测（Sync）
+    uses: ./.github/workflows/sync.yaml
+    with:
+      force_build: ${{ github.event_name == 'workflow_dispatch' && inputs.force_build || false }}
+      upstream_sha: ${{ github.event.client_payload.upstream_sha || '' }}
+    permissions:
+      contents: read
+
+  firmware:
+    name: 调度 · 固件编译与发布（Firmware）
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/firmware.yaml
+    with:
+      enable_ccache: ${{ github.event_name != 'workflow_dispatch' || inputs.enable_ccache }}
+      upstream_sha: ${{ needs.sync.outputs.sha }}
+      upstream_short: ${{ needs.sync.outputs.short }}
+      tag: ${{ needs.sync.outputs.tag }}
+    permissions:
+      contents: write
+      actions: read
+      pages: write
+      id-token: write
+    secrets: inherit
