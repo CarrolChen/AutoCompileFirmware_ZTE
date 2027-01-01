@@ -1,21 +1,24 @@
 # ============================================================
 # ZWRT 固件云编译（build 工作流）
 # 版本：V0.0.0.1
-# 更新日期：2027-01-01
-# V6.0 重构：按 configs/device_models_config.json 统一驱动全部 34 款机型：
-#   - 第一批（owned=true）7 款已持有实机优先并行封装；
-#   - 第二批（owned=false）27 款未持有、未实机验证机型在第一批全部成功后并行封装；
-#   - 第2阶段按目标平台 zte/zx279133、zte/zx279132、zx279128/generic 三目标并行编译共用插件 +
-#     全量 kmods + ImageBuilder 封装（all_kmods=true），第3阶段只做 ImageBuilder 镜像组装；
-#   - 保留最大线程数 -j$(nproc)、实时进度百分比、ccache/dl 缓存加速与断点续编状态 artifact；
-#   - 支持 repository_dispatch（upstream-updated）由 Sync_Source 检测上游更新后自动触发。
+# 更新日期：2027-01-02
+# 四阶段流程：
+#   - 第1阶段 prepare：锁定上游提交、生成 Release tag 与 34 款机型两批并行矩阵；
+#   - 第2阶段 shared-plugins：按 3 个 target 底座并行编译共用基础（统一 configs/my_shared.config）：
+#       内核/kmod/ImageBuilder 底座 + 插件/主题/net/libs，保留最大线程数、实时进度百分比、
+#       ccache/dl 缓存加速与断点续编状态 artifact；
+#   - 第3阶段 build-owned / build-unowned：第一批 owned=true 7 款已持有实机并行封装，
+#       全部成功后第二批 owned=false 27 款未持有、未实机验证机型并行封装；封装阶段只依据
+#       device_models_config.json 的 wifi 布尔字段过滤 WiFi 驱动/依赖/LuCI；
+#   - 第4阶段 publish：统一合并产物并发布 Release。
+#   已不再使用 my_wifi_fttr.config / my_wifi_only.config / my_nowifi.config 三份分组配置。
 # ============================================================
 name: Build ZWRT Firmware
 on:
   workflow_dispatch:
     inputs:
       enable_ccache:
-        description: "启用 ccache + dl 缓存加速（第2阶段共用构建；第3阶段只用 ImageBuilder 组装）"
+        description: "启用 ccache + dl 缓存加速（第2阶段共用基础底座编译；第3阶段只用 ImageBuilder 封装）"
         type: boolean
         default: true
   repository_dispatch:
@@ -86,12 +89,6 @@ jobs:
           unowned = [d for d in devices if d.get("owned") is False]
           if len(owned) != 7 or len(unowned) != 27 or len(devices) != 34:
               raise SystemExit(f"机型配置数量异常：owned={len(owned)} unowned={len(unowned)} total={len(devices)}")
-          def config_for(d):
-              if d.get("wifi") and d.get("downlink_optical"):
-                  return "configs/my_wifi_fttr.config", "wifi-fttr"
-              if d.get("wifi"):
-                  return "configs/my_wifi_only.config", "wifi-only"
-              return "configs/my_nowifi.config", "nowifi"
           def entries(rows, batch):
               result = []
               total = len(rows)
@@ -103,20 +100,18 @@ jobs:
                       board, owrt_subtarget, target_id = "zte", subtarget, subtarget
                   else:
                       raise SystemExit(f"未知 subtarget：{subtarget}（{d.get('profile')}）")
-                  config, config_id = config_for(d)
+                  wifi = bool(d.get("wifi"))
                   result.append({
                       "batch": batch,
                       "index": idx,
                       "total": total,
+                      "percent": int(idx * 100 / total),
                       "slug": d["profile"],
-                      "config": config,
-                      "config_id": config_id,
+                      "config_id": "wifi" if wifi else "nowifi",
                       "target_id": target_id,
                       "board": board,
                       "subtarget": owrt_subtarget,
-                      "wifi": bool(d.get("wifi")),
-                      "downlink_optical": bool(d.get("downlink_optical")),
-                      "voice": bool(d.get("voice")),
+                      "wifi_flag": "true" if wifi else "false",
                   })
               return {"include": result}
           o = entries(owned, "owned")
@@ -126,10 +121,10 @@ jobs:
           print("owned_matrix=" + json.dumps(o, ensure_ascii=False, separators=(",", ":")))
           print("unowned_matrix=" + json.dumps(u, ensure_ascii=False, separators=(",", ":")))
           for row in o["include"] + u["include"]:
-              print(f"计划 {row['batch']} {row['index']}/{row['total']}: {row['slug']} -> {row['config_id']} @ {row['board']}/{row['subtarget']}", file=__import__("sys").stderr)
+              print(f"计划 {row['batch']} {row['index']}/{row['total']}（{row['percent']}%）: {row['slug']} -> {'含WiFi' if row['wifi_flag'] == 'true' else '无WiFi'} @ {row['board']}/{row['subtarget']}", file=__import__("sys").stderr)
           PY
   shared-plugins:
-    name: 第2阶段 · 编译共用插件 + 全量 kmods + ImageBuilder 封装（${{ matrix.target_id }}）
+    name: 第2阶段 · 共用基础底座编译（${{ matrix.target_id }}）
     needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 420
@@ -154,7 +149,7 @@ jobs:
     steps:
       - name: Checkout config repo
         uses: actions/checkout@v4
-      - name: 第2阶段共用构建与打包（本地 Composite Action）
+      - name: 第2阶段共用基础编译与打包（本地 Composite Action）
         uses: ./.github/actions/build-shared
         with:
           sha: ${{ needs.prepare.outputs.sha }}
@@ -165,7 +160,7 @@ jobs:
           enable_ccache: ${{ inputs.enable_ccache }}
 
   build-owned:
-    name: 第3阶段 · 第一批（已持有实机）· ${{ matrix.index }}/${{ matrix.total }} · ${{ matrix.slug }}
+    name: 第3阶段 · 第一批（已持有实机）· ${{ matrix.index }}/${{ matrix.total }}（${{ matrix.percent }}%）· ${{ matrix.slug }}
     needs: [prepare, shared-plugins]
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -175,19 +170,20 @@ jobs:
     steps:
       - name: Checkout config repo
         uses: actions/checkout@v4
-      - name: 第3阶段单机型并发组装（第一批）
+      - name: 第3阶段单机型并发封装（第一批）
         uses: ./.github/actions/assemble-device
         with:
           target_id: ${{ matrix.target_id }}
           slug: ${{ matrix.slug }}
           config_id: ${{ matrix.config_id }}
-          config_file: ${{ matrix.config }}
+          wifi: ${{ matrix.wifi_flag }}
           index: ${{ matrix.index }}
           total: ${{ matrix.total }}
+          percent: ${{ matrix.percent }}
           batch: ${{ matrix.batch }}
 
   build-unowned:
-    name: 第3阶段 · 第二批（未持有、未实机验证）· ${{ matrix.index }}/${{ matrix.total }} · ${{ matrix.slug }}
+    name: 第3阶段 · 第二批（未持有、未实机验证）· ${{ matrix.index }}/${{ matrix.total }}（${{ matrix.percent }}%）· ${{ matrix.slug }}
     needs: [prepare, shared-plugins, build-owned]
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -197,15 +193,16 @@ jobs:
     steps:
       - name: Checkout config repo
         uses: actions/checkout@v4
-      - name: 第3阶段单机型并发组装（第二批）
+      - name: 第3阶段单机型并发封装（第二批）
         uses: ./.github/actions/assemble-device
         with:
           target_id: ${{ matrix.target_id }}
           slug: ${{ matrix.slug }}
           config_id: ${{ matrix.config_id }}
-          config_file: ${{ matrix.config }}
+          wifi: ${{ matrix.wifi_flag }}
           index: ${{ matrix.index }}
           total: ${{ matrix.total }}
+          percent: ${{ matrix.percent }}
           batch: ${{ matrix.batch }}
 
   publish:
@@ -322,10 +319,9 @@ jobs:
           body: |
             - Firmware Version: `V0.0.0.1`
             - Source: `fxfall/ZWRT@master` (`${{ needs.prepare.outputs.sha }}`)
-            - Devices: 34 款机型（第一批 `owned=true` 7 款已持有实机优先并行封装；第二批 `owned=false` 27 款未持有、未实机验证机型随后并行封装）
+            - Devices: 34 款机型（第一批 `owned=true` 7 款已持有实机优先并行封装；第二批 `owned=false` 27 款未持有、未实机验证机型在第一阶段全部成功后并行封装）
             - Targets: `zte/zx279133`、`zte/zx279132`、`zx279128/generic`
-            - Config: `configs/my_wifi_fttr.config`（有 WiFi + 有下联光口组）
-            - Config: `configs/my_wifi_only.config`（只有 WiFi 无下联光口组）
-            - Config: `configs/my_nowifi.config`（无 WiFi 无下联光口组）
-            - Build: 第2阶段 `shared-plugins` 按目标并行编译共用插件 + 全量 kmods + ImageBuilder 封装（all_kmods=true）→ 第3阶段按 `owned` 分两批逐机型并行组装全部 34 款固件（不重复编包）→ 第4阶段 `publish` 合并为同一个 Release
+            - Common base config: `configs/my_shared.config`（统一插件 / 主题 / net / libs；第2阶段同时生成各目标内核 + kmod + ImageBuilder 底座）
+            - Device packaging: 第3阶段仅依据 `configs/device_models_config.json` 的 `wifi` 字段过滤包集合：`wifi=true` 纳入 WiFi 驱动、依赖与 LuCI；`wifi=false` 剔除 WiFi 相关包；不再使用 `my_wifi_fttr.config` / `my_wifi_only.config` / `my_nowifi.config`
+            - Build: `prepare`（上游锁定 + 两批矩阵）→ `shared-plugins`（3 个目标底座并行共用基础编译，保留最大线程数 / 实时进度 / 缓存 / 断点续编）→ `build-owned`（7 款并行封装）→ `build-unowned`（27 款并行封装）→ `publish`（合并发布）
           files: release/*
