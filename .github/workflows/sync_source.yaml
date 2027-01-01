@@ -2,7 +2,7 @@
 # 同步上游信息数据代码（Sync_Source）
 # 职责：只检查上游 fxfall/ZWRT@master 是否有新提交；
 #       发现上游已更新后，通过 repository_dispatch（upstream-updated）
-#       自动触发 Build ZWRT Firmware（build.yml）；无更新则直接跳过，不触发编译。
+#       自动触发 Build_Firmware（build_firmware.yaml）；无更新则直接跳过，不触发编译。
 #       本工作流本身不克隆源码、不执行编译、不发布任何产物。
 # 版本：V0.0.0.1
 # 作者：CarrolChen
