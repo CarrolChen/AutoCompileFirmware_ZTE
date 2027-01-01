@@ -6,12 +6,15 @@ on:
       - '.github/workflows/diag-run70-log.yml'
 permissions:
   actions: write
-  contents: read
+  contents: write
 jobs:
   cleanup:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: diag/run70-log
       - name: Delete all workflow runs, artifacts and caches
         env:
           GH_TOKEN: ${{ github.token }}
@@ -19,21 +22,10 @@ jobs:
           set -uo pipefail
           REPO="${GITHUB_REPOSITORY}"
           echo "current_run=${GITHUB_RUN_ID}"
-          echo '--- delete caches ---'
           gh api --paginate "repos/${REPO}/actions/caches?per_page=100" --jq '.actions_caches[]?.id' > /tmp/caches.txt || true
-          while read -r id; do
-            [ -z "$id" ] && continue
-            echo "delete cache $id"
-            gh api -X DELETE "repos/${REPO}/actions/caches/${id}" >/dev/null 2>&1 || true
-          done < /tmp/caches.txt
-          echo '--- delete artifacts ---'
+          while read -r id; do [ -z "$id" ] && continue; gh api -X DELETE "repos/${REPO}/actions/caches/${id}" >/dev/null 2>&1 || true; done < /tmp/caches.txt
           gh api --paginate "repos/${REPO}/actions/artifacts?per_page=100" --jq '.artifacts[]?.id' > /tmp/artifacts.txt || true
-          while read -r id; do
-            [ -z "$id" ] && continue
-            echo "delete artifact $id"
-            gh api -X DELETE "repos/${REPO}/actions/artifacts/${id}" >/dev/null 2>&1 || true
-          done < /tmp/artifacts.txt
-          echo '--- list all workflow runs ---'
+          while read -r id; do [ -z "$id" ] && continue; gh api -X DELETE "repos/${REPO}/actions/artifacts/${id}" >/dev/null 2>&1 || true; done < /tmp/artifacts.txt
           gh api --paginate "repos/${REPO}/actions/runs?per_page=100" --jq '.workflow_runs[]?.id' > /tmp/runs.txt || true
           echo "total_runs=$(wc -l < /tmp/runs.txt)"
           while read -r id; do
@@ -42,14 +34,14 @@ jobs:
             echo "delete run ${id}"
             gh api -X DELETE "repos/${REPO}/actions/runs/${id}" >/dev/null 2>&1 || true
           done < /tmp/runs.txt
-          echo '--- verify remaining runs (excluding current) ---'
           gh api --paginate "repos/${REPO}/actions/runs?per_page=100" --jq '.workflow_runs[]?.id' > /tmp/runs_left.txt || true
-          echo "remaining_count=$(wc -l < /tmp/runs_left.txt)"
-          cat /tmp/runs_left.txt
-          echo '--- self delete current cleanup run ---'
-          CODE=$(curl -s -o /tmp/self.out -w '%{http_code}' -X DELETE \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${REPO}/actions/runs/${GITHUB_RUN_ID}")
+          echo "remaining_before_self=$(cat /tmp/runs_left.txt | tr '\n' ' ')"
+          CODE=$(curl -s -o /tmp/self.out -w '%{http_code}' -X DELETE -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${REPO}/actions/runs/${GITHUB_RUN_ID}")
           echo "self_delete_http=${CODE}"
-          cat /tmp/self.out || true
+          printf 'run_id=%s\nself_delete_http=%s\nbody=%s\nremaining_before_self=%s\n' "${GITHUB_RUN_ID}" "${CODE}" "$(cat /tmp/self.out)" "$(cat /tmp/runs_left.txt | tr '\n' ',')" > diag/cleanup_result.txt
+          git config user.name diag-bot
+          git config user.email diag-bot@users.noreply.github.com
+          git add diag/cleanup_result.txt
+          git commit -m 'diag: record cleanup result' || true
+          git pull --rebase origin diag/run70-log || true
+          git push origin HEAD:diag/run70-log || true
