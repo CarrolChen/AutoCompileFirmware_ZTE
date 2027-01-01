@@ -3,14 +3,20 @@
 # 版本：V0.0.0.1
 # 更新日期：2027-01-02
 # 触发方式：
-#   - schedule：每 4 小时检查上游 fxfall/ZWRT@master 是否有推送，有更新才继续编译；
+#   - schedule：每 4 小时检查上游 fxfall/ZWRT@master；若已有其他未完成的 Build 运行（编译中/排队中），
+#       本次定时触发失效并跳过；无进行中编译时再检测上游，有更新才继续编译；
 #   - workflow_dispatch：手动触发，默认 force_build=false，仅在 Sync 检测到上游更新时编译；
 #   - repository_dispatch（upstream-updated）：上游主动推送/外部事件带入提交，触发构建链路。
 # 流程：
+#   0. job guard：仅 schedule 事件先查询本工作流是否存在其他未完成运行；有则输出 proceed=false，
+#      后续 Sync/Firmware/Pages 全部跳过；非 schedule 事件直接放行；
 #   1. job sync 调用 sync.yaml（Sync）检查上游代码是否有更新；
 #   2. 仅当 Sync 输出 changed=true 时，job firmware 调用 firmware.yaml（Firmware）执行四阶段编译、
 #      发布 Release，并在发布成功后调用 pages.yaml（Pages）更新下载门户；
 #   3. changed=false 时不调用 Firmware，直接跳过编译。
+# 并发控制：
+#   - 定时触发由 guard 判断，存在进行中编译时直接失效（不排队、不覆盖运行中的编译）；
+#   - sync/firmware job 使用 job 级 concurrency 串行化，避免手动/事件触发并发写同一 Release。
 # ============================================================
 name: "01. Build"
 
@@ -30,19 +36,55 @@ on:
   repository_dispatch:
     types: [upstream-updated]
 
-concurrency:
-  group: zwrt-firmware-build
-  cancel-in-progress: false
-
 jobs:
+  guard:
+    name: 调度 · 并发检查
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      proceed: ${{ steps.check.outputs.proceed }}
+    permissions:
+      actions: read
+    steps:
+      - name: 检查是否已有进行中的 Build 编译
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [ "${EVENT_NAME}" != "schedule" ]; then
+            echo "非定时触发（${EVENT_NAME}），继续执行构建链路。"
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          ACTIVE=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/build.yaml/runs?per_page=100" \
+            --paginate \
+            --jq ".workflow_runs[] | select(.id != ${RUN_ID}) | select(.status == \"in_progress\" or .status == \"queued\" or .status == \"waiting\" or .status == \"requested\" or .status == \"pending\") | .id" \
+            | wc -l | tr -d ' ')
+          echo "检测到其他未完成的 Build 运行数：${ACTIVE}"
+          if [ "${ACTIVE}" -gt 0 ]; then
+            echo "已有正在进行的编译工作，本次每 4 小时定时触发失效，跳过 Sync/Firmware/Pages。"
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "无其他进行中的编译，继续执行上游检测。"
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+          fi
+
   sync:
     name: 调度 · 上游检测（Sync）
+    needs: guard
+    if: needs.guard.outputs.proceed == 'true'
     uses: ./.github/workflows/sync.yaml
     with:
       force_build: ${{ github.event_name == 'workflow_dispatch' && inputs.force_build || false }}
       upstream_sha: ${{ github.event.client_payload.upstream_sha || '' }}
     permissions:
       contents: read
+    concurrency:
+      group: zwrt-firmware-build-serial
+      cancel-in-progress: false
 
   firmware:
     name: 调度 · 固件编译与发布（Firmware）
@@ -60,3 +102,6 @@ jobs:
       pages: write
       id-token: write
     secrets: inherit
+    concurrency:
+      group: zwrt-firmware-build-serial
+      cancel-in-progress: false
