@@ -1,19 +1,17 @@
 name: Deploy Pages Portal
 
 # 固件下载门户（GitHub Pages）构建与部署：
-#   * 每次 "Build ZWRT Firmware" 工作流成功结束后自动重建（新 Release 发布后页面立即更新）
+#   * 由 build_firmware.yaml 的最终 deploy-portal job（workflow_call）在 Release 发布成功后自动调用
 #   * 修改门户数据 / 脚本 / 本工作流时自动重建
 #   * 也可以在 Actions 页面手动触发（workflow_dispatch）
 # 前置条件：仓库 Settings → Pages → Build and deployment → Source 需为 GitHub Actions（首次需人工开启）
 # 附件命名：2026-12-26 起为 carrolchen-<target>-<slug>-<kind>，历史 Release 的 zwrt- 前缀由 ASSET_RE 兼容
 on:
-  workflow_run:
-    workflows: ["Build ZWRT Firmware"]
-    types: [completed]
+  workflow_call:
   push:
     branches: [main]
     paths:
-      - "configs/devices.json"
+      - "configs/device_models_config.json"
       - "scripts/build_pages_site.py"
       - "scripts/portal_assets/**"
       - ".github/workflows/pages.yml"
@@ -30,7 +28,6 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -53,7 +50,7 @@ jobs:
         run: |
           python scripts/build_pages_site.py \
             --site-dir site \
-            --devices configs/devices.json \
+            --devices configs/device_models_config.json \
             --builder-repo "${GITHUB_REPOSITORY}" \
             --upstream-repo fxfall/ZWRT \
             --upstream-branch master \
