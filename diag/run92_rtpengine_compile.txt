@@ -1,0 +1,36 @@
+
+Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/net/rtpengine/patches/100-prevent-systemd-detection.patch using plaintext: 
+patching file lib/lib.Makefile
+
+Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/net/rtpengine/patches/101-use-spandsp3.patch using plaintext: 
+patching file daemon/Makefile
+
+Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/net/rtpengine/patches/102-always-dynamically-allocate-buffer-for-kernel-mod.patch using plaintext: 
+patching file kernel-module/xt_RTPENGINE.c
+
+Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/net/rtpengine/patches/103-no-docs.patch using plaintext: 
+patching file lib/common.Makefile
+patching file daemon/Makefile
+patching file recording-daemon/Makefile
+
+Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/net/rtpengine/patches/104-daemon-poller-fix-compilation-error-for-pthread-tid.patch using plaintext: 
+patching file lib/poller.c
+make[3]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/kernel-module'
+make -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10 M=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/kernel-module O=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10 modules
+make[4]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10'
+make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/kernel-module'
+  CC [M]  xt_RTPENGINE.o
+xt_RTPENGINE.c:39:10: fatal error: linux/netfilter/xt_RTPENGINE.h: No such file or directory
+   39 | #include <linux/netfilter/xt_RTPENGINE.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[7]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:290: xt_RTPENGINE.o] Error 1
+make[6]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2230: .] Error 2
+make[5]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
+make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/kernel-module'
+make[4]: *** [Makefile:248: __sub-make] Error 2
+make[4]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10'
+make[3]: *** [Makefile:34: modules] Error 2
+make[3]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/kernel-module'
+make[2]: *** [Makefile:289: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/.built] Error 2
+time: package/feeds/telephony/rtpengine/no-transcode/compile#1.74#0.34#4.51
