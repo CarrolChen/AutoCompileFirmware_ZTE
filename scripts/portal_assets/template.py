@@ -31,6 +31,11 @@ INDEX_TEMPLATE = r"""<!DOCTYPE html>
     .back-to-top.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
     .back-to-top:hover { border-color: var(--brand); background: var(--brand-soft); transform: translateY(-2px); }
     .back-to-top:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+    .badge.purple { color: var(--purple-fg); border-color: rgba(126,34,206,.24); background: var(--purple-bg); }
+    .badge.cyan { color: #0e7490; border-color: rgba(14,165,183,.28); background: rgba(14,165,183,.12); }
+    [data-theme="dark"] .badge.cyan { color: #7ee7f5; border-color: rgba(53,199,216,.35); background: rgba(53,199,216,.14); }
+    .badge-link { font-weight: 700; letter-spacing: .1px; box-shadow: 0 2px 8px rgba(18, 38, 86, 0.06); transition: .18s ease; }
+    a.badge-link:hover { transform: translateY(-1px); text-decoration: none; box-shadow: 0 4px 12px rgba(31, 94, 255, 0.16); }
     @media (max-width: 560px) {
       .back-to-top { right: 12px; bottom: 12px; width: 40px; height: 40px; }
     }
@@ -64,6 +69,31 @@ __BODY__
     });
     update();
   }
+  function initHeaderBadges() {
+    var badges = document.querySelector('header .badges');
+    var toolbar = document.querySelector('header .header-toolbar');
+    if (!badges || !toolbar) return;
+    var cloud = badges.querySelector('.badge.green');
+    if (cloud) cloud.classList.add('badge-link');
+    var version = null;
+    Array.prototype.forEach.call(badges.children, function (el) {
+      if (String(el.textContent || '').indexOf('版本标识') !== -1) version = el;
+    });
+    [
+      ['lnkRepo', 'GitHub 仓库', 'badge purple badge-link'],
+      ['lnkActions', 'Actions 构建记录', 'badge amber badge-link'],
+      ['lnkReleases', '全部 Release', 'badge blue badge-link'],
+      ['lnkSibling', 'U-Boot 引导中心', 'badge cyan badge-link']
+    ].forEach(function (spec) {
+      var el = document.getElementById(spec[0]);
+      if (!el) return;
+      el.className = spec[2];
+      el.textContent = spec[1];
+      if (version) badges.insertBefore(el, version);
+      else badges.appendChild(el);
+    });
+  }
+  initHeaderBadges();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBackToTop);
   else initBackToTop();
 })();
