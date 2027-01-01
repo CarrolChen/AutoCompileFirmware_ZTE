@@ -1,0 +1,75 @@
+# ============================================================
+# 下载门户（GitHub Pages）构建与部署工作流（Pages）
+# 触发方式：
+#   - workflow_call：由 firmware.yaml 的 deploy-portal job 在 Release 发布成功后自动调用；
+#   - push：修改门户数据 / 脚本 / 本工作流时自动重建；
+#   - workflow_dispatch：Actions 页面手动触发。
+# 前置条件：仓库 Settings → Pages → Build and deployment → Source 需为 GitHub Actions。
+# ============================================================
+name: Pages
+
+on:
+  workflow_call:
+  push:
+    branches: [main]
+    paths:
+      - "configs/device_models_config.json"
+      - "scripts/build_pages_site.py"
+      - "scripts/portal_assets/**"
+      - ".github/workflows/pages.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          # 首次运行时自动把仓库 Pages 的 Source 设为 GitHub Actions
+          enablement: true
+
+      - name: Build portal site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/build_pages_site.py \
+            --site-dir site \
+            --devices configs/device_models_config.json \
+            --builder-repo "${GITHUB_REPOSITORY}" \
+            --upstream-repo fxfall/ZWRT \
+            --upstream-branch master \
+            --sibling-repo CarrolChen/AutoCompileUboot_ZTE
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
