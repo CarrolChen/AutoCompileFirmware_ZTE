@@ -1,0 +1,51 @@
+name: diag-build2-logs
+
+on:
+  push:
+    paths:
+      - .github/workflows/diag-kernel-log.yaml
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Download Build #2 state artifacts and print error context
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          REPO="$GITHUB_REPOSITORY"
+          RUN=53196158404
+          SHORT=88db977
+          for T in zx279133 zx279132 zx279128; do
+            echo "========== ${T} =========="
+            rm -rf /tmp/st_${T} /tmp/x_${T}
+            mkdir -p /tmp/st_${T} /tmp/x_${T}
+            if timeout 180 gh run download "$RUN" --repo "$REPO" -n "zwrt-build-state-${T}-${SHORT}" -D /tmp/st_${T}; then
+              TAR=$(find /tmp/st_${T} -type f -name '*.tar.zst' | head -n1)
+              echo "artifact tar size: $(stat -c%s "$TAR" 2>/dev/null || echo 0)"
+              timeout 180 tar --zstd -xf "$TAR" -C /tmp/x_${T} logs 2>/dev/null || true
+              echo "log files:"; find /tmp/x_${T}/logs -type f -printf '%s %p\n' 2>/dev/null | sort -n | tail -15
+              if [ -s /tmp/x_${T}/logs/package/error.txt ]; then
+                ERR=$(tr '\n' ' ' < /tmp/x_${T}/logs/package/error.txt | head -c 750)
+                echo "::error::${T} error.txt: ${ERR}"
+              else
+                echo "::notice::${T} 无 logs/package/error.txt"
+              fi
+              ERRLINES=$(grep -rInE 'missing dependencies|Error [0-9]+|ERROR:|fatal error:|undefined reference|No such file|cannot find' /tmp/x_${T}/logs 2>/dev/null | tail -n 8 | head -c 750)
+              if [ -n "$ERRLINES" ]; then
+                echo "::error::${T} error lines: ${ERRLINES}"
+              fi
+              for LF in $(find /tmp/x_${T}/logs/package -type f -size +0c 2>/dev/null | head -n 3); do
+                TAIL=$(tail -n 25 "$LF" | tr '\n' ' ' | head -c 700)
+                echo "::notice::${T} tail $(basename "$LF"): ${TAIL}"
+              done
+            else
+              echo "::error::${T} artifact 下载失败"
+            fi
+          done
