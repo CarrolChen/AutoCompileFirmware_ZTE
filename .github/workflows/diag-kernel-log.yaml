@@ -1,0 +1,80 @@
+name: diag-kernel-log
+
+on:
+  push:
+    paths:
+      - .github/workflows/diag-kernel-log.yaml
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  read-log:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost
+          df -h
+      - name: Fetch failed job log
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          rm -f /tmp/job.log
+          if gh api "repos/${REPO}/actions/jobs/164679676314/logs" > /tmp/job.log 2>/tmp/gh.err; then
+            echo "API 日志获取成功：$(wc -c < /tmp/job.log) 字节"
+          else
+            echo "API 日志获取失败：$(cat /tmp/gh.err)"
+          fi
+          if [ ! -s /tmp/job.log ] || [ "$(wc -c < /tmp/job.log)" -lt 1000 ]; then
+            echo "尝试 gh run view --job --log..."
+            gh run view --repo "${REPO}" --job 164679676314 --log > /tmp/job.log 2>>/tmp/gh.err || true
+            echo "gh run view 后日志字节数：$(wc -c < /tmp/job.log)"
+          fi
+          if [ ! -s /tmp/job.log ] || [ "$(wc -c < /tmp/job.log)" -lt 1000 ]; then
+            echo "回退下载断点状态 artifact 提取日志..."
+            mkdir -p /tmp/state /tmp/statex
+            gh run download --repo "${REPO}" 53179440962 -n zwrt-build-state-zx279128-9e4208a -D /tmp/state
+            ls -lh /tmp/state
+            TAR="$(find /tmp/state -type f -name '*.tar.zst' | head -n1)"
+            echo "TAR=${TAR} $(ls -lh "${TAR}")"
+            tar --zstd -xf "${TAR}" -C /tmp/statex logs/package/error.txt logs/package/kernel/linux/compile.txt || true
+            {
+              echo '----- logs/package/error.txt -----'
+              cat /tmp/statex/logs/package/error.txt 2>/dev/null || true
+              echo '----- logs/package/kernel/linux/compile.txt -----'
+              cat /tmp/statex/logs/package/kernel/linux/compile.txt 2>/dev/null || true
+            } > /tmp/job.log
+            echo "artifact 提取日志字节数：$(wc -c < /tmp/job.log)"
+          fi
+          echo "最终日志大小：$(wc -c < /tmp/job.log) 字节"
+          python3 - <<'PY'
+          import re, pathlib
+          p = pathlib.Path('/tmp/job.log')
+          text = p.read_text(errors='replace') if p.exists() else ''
+          lines = text.splitlines()
+          print('总行数', len(lines))
+          pats = re.compile(r'(ERROR:|error:|fatal error|No such file|undefined reference|undefined symbol|implicit declaration|missing\.|failed to build|make\[\d+\].*(Error|\*\*\*)|modpost|ld: cannot|unrecognized)', re.I)
+          cleaned = []
+          for l in lines:
+              s = re.sub(r'^\d{4}-\d\d-\d\dT\S+\s*', '', l).replace('\r', '').strip()
+              if s:
+                  cleaned.append(s)
+          hits = [l for l in cleaned if pats.search(l)]
+          seen = set()
+          uniq = []
+          for h in hits:
+              if h not in seen:
+                  seen.add(h); uniq.append(h)
+          if not uniq:
+              uniq = cleaned[-20:]
+          for h in uniq[-20:]:
+              print('::error::' + h[:900])
+          print('===== LAST 120 LINES =====')
+          for l in cleaned[-120:]:
+              print(l)
+          PY
