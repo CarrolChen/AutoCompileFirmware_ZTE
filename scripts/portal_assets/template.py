@@ -33,7 +33,9 @@ INDEX_TEMPLATE = r"""<!DOCTYPE html>
     .back-to-top:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
     .badge.purple { color: var(--purple-fg); border-color: rgba(126,34,206,.24); background: var(--purple-bg); }
     .badge.cyan { color: #0e7490; border-color: rgba(14,165,183,.28); background: rgba(14,165,183,.12); }
+    .badge.yellow { color: #854d0e; border-color: rgba(234,179,8,.55); background: #fef3c7; }
     [data-theme="dark"] .badge.cyan { color: #7ee7f5; border-color: rgba(53,199,216,.35); background: rgba(53,199,216,.14); }
+    [data-theme="dark"] .badge.yellow { color: #fde68a; border-color: rgba(250,204,21,.45); background: rgba(250,204,21,.20); }
     .badge-link { font-weight: 700; letter-spacing: .1px; box-shadow: 0 2px 8px rgba(18, 38, 86, 0.06); transition: .18s ease; }
     a.badge-link:hover { transform: translateY(-1px); text-decoration: none; box-shadow: 0 4px 12px rgba(31, 94, 255, 0.16); }
     @media (max-width: 560px) {
@@ -79,6 +81,7 @@ __BODY__
     Array.prototype.forEach.call(badges.children, function (el) {
       if (String(el.textContent || '').indexOf('版本标识') !== -1) version = el;
     });
+    if (version) version.classList.add('badge-link', 'yellow');
     [
       ['lnkRepo', 'GitHub 仓库', 'badge purple badge-link'],
       ['lnkActions', 'Actions 构建记录', 'badge amber badge-link'],
