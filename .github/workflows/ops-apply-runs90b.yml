@@ -1,0 +1,55 @@
+name: ops-apply-runs90b
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ops-apply-runs90b.yml'
+permissions:
+  contents: write
+  actions: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply Run 90 fixes, push main, trigger sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin ops/v520-fix
+          mkdir -p patches/r8101
+          python3 - <<'PY'
+          import re, base64, pathlib, subprocess
+          yml = subprocess.check_output(['git','show','FETCH_HEAD:.github/workflows/ops-apply-runs90.yml']).decode()
+          vals = re.findall(r"base64\.b64decode\('([^']+)'\)", yml)
+          assert len(vals) == 4, len(vals)
+          pathlib.Path('patches/dahdi-linux/209-kernel-7.3-kbuild-and-timers.patch').write_bytes(base64.b64decode(vals[0]))
+          pathlib.Path('patches/r8101/120-kernel-7.3-compat.patch').write_bytes(base64.b64decode(vals[1]))
+          pathlib.Path('/tmp/apply_docs.py').write_bytes(base64.b64decode(vals[3]))
+          p = pathlib.Path('patches/open-app-filter/overlay.mk')
+          s = p.read_text()
+          if 'R8101_PATCH_REPO' not in s:
+              block = '''
+          R8101_PATCH_REPO := $(TOPDIR)/../patches/r8101
+          R8101_PATCH_120 := $(R8101_PATCH_REPO)/120-kernel-7.3-compat.patch
+          R8101_PATCH_DIR := $(TOPDIR)/package/kernel/r8101/patches
+          ifeq ($(wildcard $(R8101_PATCH_120)),)
+          $(error 缺少 r8101 兼容补丁 $(R8101_PATCH_120))
+          endif
+          $(shell if [ -d "$(TOPDIR)/package/kernel/r8101" ]; then mkdir -p "$(R8101_PATCH_DIR)" && install -m 0644 "$(R8101_PATCH_120)" "$(R8101_PATCH_DIR)/120-kernel-7.3-compat.patch"; fi)
+          '''
+              if not s.endswith('\n'):
+                  s += '\n'
+              p.write_text(s + block)
+          PY
+          python3 /tmp/apply_docs.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add patches/dahdi-linux/209-kernel-7.3-kbuild-and-timers.patch patches/r8101/120-kernel-7.3-compat.patch patches/open-app-filter/overlay.mk README.md configs/my_shared.config
+          git commit -m "fix: 修复 Run 90 r8101 与 dahdi OSLEC Linux 7.3 兼容问题"
+          git push origin HEAD:main
+          gh workflow run sync.yml -R CarrolChen/AutoCompileFirmware_ZTE --ref main -f force_build=true
