@@ -11,7 +11,7 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch failed job logs and surface errors
+      - name: Fetch failed job logs and surface root errors
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -25,23 +25,15 @@ jobs:
           for target in zx279133 zx279132 zx279128; do
             job=${JOBS[$target]}
             rm -rf /tmp/joblog && mkdir -p /tmp/joblog
-            echo "=== $target job $job ==="
-            if ! gh api --allow-escape-sequences "repos/$REPO/actions/jobs/$job/logs" > /tmp/joblog/job.zip 2>/tmp/joblog/err; then
-              msg=$(cat /tmp/joblog/err | tr '\n' ' ' | head -c 500)
-              echo "::error::DIAG $target joblog fetch failed: $msg"
-              continue
-            fi
-            file /tmp/joblog/job.zip || true
-            ls -lh /tmp/joblog/job.zip
+            gh api --allow-escape-sequences "repos/$REPO/actions/jobs/$job/logs" > /tmp/joblog/job.zip 2>/tmp/joblog/err || true
             unzip -p /tmp/joblog/job.zip > /tmp/joblog/job.txt 2>/dev/null || cp /tmp/joblog/job.zip /tmp/joblog/job.txt
-            wc -l /tmp/joblog/job.txt
-            line=$(grep -n '===== failed package logs =====' /tmp/joblog/job.txt | tail -n 1 | cut -d: -f1 || true)
-            if [ -n "${line:-}" ]; then
-              sed -n "${line},$((line+320))p" /tmp/joblog/job.txt > /tmp/joblog/excerpt.txt
-            else
-              grep -n -E 'ERROR: package|missing dependencies|Error [0-9]|error:|fatal error|undefined reference' /tmp/joblog/job.txt | tail -n 120 > /tmp/joblog/excerpt.txt || true
-            fi
+            {
+              echo "[error.txt]";
+              awk '/----- error.txt -----/{f=1;next} f{print; c++} c>=25{exit}' /tmp/joblog/job.txt | head -n 25
+              echo "[key error lines]";
+              grep -nE 'ERROR: package|is missing dependencies|missing dependencies for the following|Error [0-9]+$|collect2: error|ld: cannot find|undefined reference|fatal error:|error: ' /tmp/joblog/job.txt | tail -n 40 | cut -c1-700
+            } > /tmp/joblog/excerpt.txt 2>&1 || true
             wc -c /tmp/joblog/excerpt.txt
-            excerpt=$(tail -n 120 /tmp/joblog/excerpt.txt | tr '\n' '|' | head -c 15000)
+            excerpt=$(tr '\n' '|' < /tmp/joblog/excerpt.txt | head -c 15000)
             echo "::error::DIAG $target ${excerpt}"
           done
