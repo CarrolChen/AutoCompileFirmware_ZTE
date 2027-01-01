@@ -1,120 +1,120 @@
-2027-01-01T02:30:47.5402136Z Temporarily overriding HOME='/home/runner/work/_temp/92bcf991-da43-401d-aa14-cf988ba9b870' before making global git config changes
-2027-01-01T02:30:47.5403516Z Adding repository directory to the temporary git global config as a safe directory
-2027-01-01T02:30:47.5404973Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
-2027-01-01T02:30:47.5459584Z Deleting the contents of '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE'
-2027-01-01T02:30:47.5461412Z ##[group]Initializing the repository
-2027-01-01T02:30:47.5464986Z [command]/usr/bin/git init /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
-2027-01-01T02:30:47.5571155Z hint: Using 'master' as the name for the initial branch. This default branch name
-2027-01-01T02:30:47.5572737Z hint: will change to "main" in Git 3.0. To configure the initial branch name
-2027-01-01T02:30:47.5573782Z hint: to use in all of your new repositories, which will suppress this warning,
-2027-01-01T02:30:47.5574578Z hint: call:
-2027-01-01T02:30:47.5575092Z hint:
-2027-01-01T02:30:47.5575666Z hint: 	git config --global init.defaultBranch <name>
-2027-01-01T02:30:47.5576358Z hint:
-2027-01-01T02:30:47.5576969Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
-2027-01-01T02:30:47.5577788Z hint: 'development'. The just-created branch can be renamed via this command:
-2027-01-01T02:30:47.5578415Z hint:
-2027-01-01T02:30:47.5578760Z hint: 	git branch -m <name>
-2027-01-01T02:30:47.5579193Z hint:
-2027-01-01T02:30:47.5579721Z hint: Disable this message with "git config set advice.defaultBranchName false"
-2027-01-01T02:30:47.5591664Z Initialized empty Git repository in /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/.git/
-2027-01-01T02:30:47.5602752Z [command]/usr/bin/git remote add origin https://github.com/CarrolChen/AutoCompileFirmware_ZTE
-2027-01-01T02:30:47.5638478Z ##[endgroup]
-2027-01-01T02:30:47.5639153Z ##[group]Disabling automatic garbage collection
-2027-01-01T02:30:47.5640703Z [command]/usr/bin/git config --local gc.auto 0
-2027-01-01T02:30:47.5667023Z ##[endgroup]
-2027-01-01T02:30:47.5667662Z ##[group]Setting up auth
-2027-01-01T02:30:47.5671103Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-2027-01-01T02:30:47.5702430Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-2027-01-01T02:30:47.6045923Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-2027-01-01T02:30:47.6073568Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-2027-01-01T02:30:47.6271807Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-2027-01-01T02:30:47.6296626Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-2027-01-01T02:30:47.6492624Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
-2027-01-01T02:30:47.6522857Z ##[endgroup]
-2027-01-01T02:30:47.6523459Z ##[group]Fetching the repository
-2027-01-01T02:30:47.6528769Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
-2027-01-01T02:30:48.4553556Z From https://github.com/CarrolChen/AutoCompileFirmware_ZTE
-2027-01-01T02:30:48.4555075Z  * [new branch]      diag/run64-log        -> origin/diag/run64-log
-2027-01-01T02:30:48.4556208Z  * [new branch]      diag/run66-log        -> origin/diag/run66-log
-2027-01-01T02:30:48.4557310Z  * [new branch]      diag/run67-log        -> origin/diag/run67-log
-2027-01-01T02:30:48.4558427Z  * [new branch]      diag/run69-log        -> origin/diag/run69-log
-2027-01-01T02:30:48.4559561Z  * [new branch]      diag/run70-log        -> origin/diag/run70-log
-2027-01-01T02:30:48.4560661Z  * [new branch]      main                  -> origin/main
-2027-01-01T02:30:48.4561777Z  * [new branch]      ops/v516-fix          -> origin/ops/v516-fix
-2027-01-01T02:30:48.4563017Z  * [new branch]      ops/v517-fix          -> origin/ops/v517-fix
-2027-01-01T02:30:48.4564319Z  * [new branch]      ops/v518-fix          -> origin/ops/v518-fix
-2027-01-01T02:30:48.4565377Z  * [new branch]      ops/v519-fix          -> origin/ops/v519-fix
-2027-01-01T02:30:48.4566320Z  * [new branch]      ops/v520-fix          -> origin/ops/v520-fix
-2027-01-01T02:30:48.4567275Z  * [new tag]         zwrt-20261219-0ef0edd -> zwrt-20261219-0ef0edd
-2027-01-01T02:30:48.4568209Z  * [new tag]         zwrt-20261219-18b484b -> zwrt-20261219-18b484b
-2027-01-01T02:30:48.4569332Z  * [new tag]         zwrt-20261219-60bf50b -> zwrt-20261219-60bf50b
-2027-01-01T02:30:48.4570381Z  * [new tag]         zwrt-20261219-f833a5f -> zwrt-20261219-f833a5f
-2027-01-01T02:30:48.4571329Z  * [new tag]         zwrt-20261220-c2ed583 -> zwrt-20261220-c2ed583
-2027-01-01T02:30:48.4572237Z  * [new tag]         zwrt-20261220-e8e63f4 -> zwrt-20261220-e8e63f4
-2027-01-01T02:30:48.4573370Z  * [new tag]         zwrt-20261221-53d6c1f -> zwrt-20261221-53d6c1f
-2027-01-01T02:30:48.4574312Z  * [new tag]         zwrt-20261221-7899e8c -> zwrt-20261221-7899e8c
-2027-01-01T02:30:48.4575255Z  * [new tag]         zwrt-20261221-c0cdf5d -> zwrt-20261221-c0cdf5d
-2027-01-01T02:30:48.4576262Z  * [new tag]         zwrt-20261222-9db8370 -> zwrt-20261222-9db8370
-2027-01-01T02:30:48.4577415Z  * [new tag]         zwrt-20261222-aa179e0 -> zwrt-20261222-aa179e0
-2027-01-01T02:30:48.4578596Z  * [new tag]         zwrt-20261222-dcf957a -> zwrt-20261222-dcf957a
-2027-01-01T02:30:48.4579739Z  * [new tag]         zwrt-20261223-6129f64 -> zwrt-20261223-6129f64
-2027-01-01T02:30:48.4580915Z  * [new tag]         zwrt-20261223-e715f82 -> zwrt-20261223-e715f82
-2027-01-01T02:30:48.4582148Z  * [new tag]         zwrt-20261224-7ca22bf -> zwrt-20261224-7ca22bf
-2027-01-01T02:30:48.4583513Z  * [new tag]         zwrt-20261225-d202d87 -> zwrt-20261225-d202d87
-2027-01-01T02:30:48.4584763Z  * [new tag]         zwrt-20261225-d8a3519 -> zwrt-20261225-d8a3519
-2027-01-01T02:30:48.4586081Z  * [new tag]         zwrt-20261225-f12059a -> zwrt-20261225-f12059a
-2027-01-01T02:30:48.4589802Z ##[endgroup]
-2027-01-01T02:30:48.4591562Z ##[group]Determining the checkout info
-2027-01-01T02:30:48.4593239Z [command]/usr/bin/git branch --list --remote origin/main
-2027-01-01T02:30:48.4594685Z   origin/main
-2027-01-01T02:30:48.4596947Z ##[endgroup]
-2027-01-01T02:30:48.4597859Z [command]/usr/bin/git sparse-checkout disable
-2027-01-01T02:30:48.4667501Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
-2027-01-01T02:30:48.4691953Z ##[group]Checking out the ref
-2027-01-01T02:30:48.4693655Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
-2027-01-01T02:30:48.4768141Z Switched to a new branch 'main'
-2027-01-01T02:30:48.4772348Z branch 'main' set up to track 'origin/main'.
-2027-01-01T02:30:48.4776917Z ##[endgroup]
-2027-01-01T02:30:48.4807978Z [command]/usr/bin/git log -1 --format=%H
-2027-01-01T02:30:48.4826934Z 1c72e0806eb9a9a723eeeede1b349fbc33031940
-2027-01-01T02:30:48.5016907Z ##[group]Run set -euo pipefail
-2027-01-01T02:30:48.5017688Z set -euo pipefail
-KEThJl8cnD9ibl0P7/6osJj6Yf5lRtgcGXWAPTBhd5u8JFipZhEnHF3rDKf2HN+P5mjUwuRRca9WQZm4DpJZsoJB0aLFTaZqpqAvKuKFeHiwbV9M5kiGZuGTOHx99Z3KwcPM3C6INGG+kdHPrrwh2Df0FDw4+HRgYu9MzbKl6z1B/nMfv6bPXMlZaZu5/a/tRbtKsBcvkOVIE7+YAHmQNutNm2ftgtdwsNVEmFLC/u5Ispu2vFkRQL2w1mRjOtcfCaox3gNCywZ+b9Kkh+gUqopHq+5gC/Qxfj8jB3wRSptQox+paTollOlpAgHEvBwKCvCIybFbSNKdhNmrMxuJeJvIMWB3GImQvb9dvOFI9OVj6qkiXKdWcoDyKEd+wZRkQWgEIT1RM0N68Frc+OBdedHt0rdTdonu3ywXfpw+blGqYoqyRjwv4qqF61r2+T80CcKzkOJNB3qPVSkAveTEvZ/X60SCiyyxIZ17xlcyPJ7aWvtZm73FZx6+xqy+tpceGKvvLmMJuOKgKy5tQpCOJIEbNg1QgGef4No8pbITV5uaFLhSgkiCM8LqOT1dlQqnttRHcb4N6WSmo+RIQAA')))"
-2027-01-01T02:30:48.5095045Z git config user.name "github-actions[bot]"
-2027-01-01T02:30:48.5096124Z git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-2027-01-01T02:30:48.5097423Z git add .github/workflows/build.yml README.md configs/my_shared.config
-2027-01-01T02:30:48.5098572Z if ! git diff --cached --quiet; then
-2027-01-01T02:30:48.5099455Z   git commit -m "fix: 显式安装 dahdi-linux 209 及全部 overlay 兼容补丁"
-2027-01-01T02:30:48.5100337Z   git push origin HEAD:main
-2027-01-01T02:30:48.5101101Z fi
-2027-01-01T02:30:48.5102071Z gh workflow run sync.yml -R CarrolChen/AutoCompileFirmware_ZTE --ref main -f force_build=true
-2027-01-01T02:30:48.5160223Z shell: /usr/bin/bash -e {0}
-2027-01-01T02:30:48.5160848Z env:
-2027-01-01T02:30:48.5165738Z   GH_TOKEN: ***
-2027-01-01T02:30:48.5166279Z ##[endgroup]
-2027-01-01T02:30:48.5827216Z Traceback (most recent call last):
-2027-01-01T02:30:48.5831176Z   File "<string>", line 1, in <module>
-VKEThJl8cnD9ibl0P7/6osJj6Yf5lRtgcGXWAPTBhd5u8JFipZhEnHF3rDKf2HN+P5mjUwuRRca9WQZm4DpJZsoJB0aLFTaZqpqAvKuKFeHiwbV9M5kiGZuGTOHx99Z3KwcPM3C6INGG+kdHPrrwh2Df0FDw4+HRgYu9MzbKl6z1B/nMfv6bPXMlZaZu5/a/tRbtKsBcvkOVIE7+YAHmQNutNm2ftgtdwsNVEmFLC/u5Ispu2vFkRQL2w1mRjOtcfCaox3gNCywZ+b9Kkh+gUqopHq+5gC/Qxfj8jB3wRSptQox+paTollOlpAgHEvBwKCvCIybFbSNKdhNmrMxuJeJvIMWB3GImQvb9dvOFI9OVj6qkiXKdWcoDyKEd+wZRkQWgEIT1RM0N68Frc+OBdedHt0rdTdonu3ywXfpw+blGqYoqyRjwv4qqF61r2+T80CcKzkOJNB3qPVSkAveTEvZ/X60SCiyyxIZ17xlcyPJ7aWvtZm73FZx6+xqy+tpceGKvvLmMJuOKgKy5tQpCOJIEbNg1QgGef4No8pbITV5uaFLhSgkiCM8LqOT1dlQqnttRHcb4N6WSmo+RIQAA')))
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-2027-01-01T02:30:48.5930042Z   File "/usr/lib/python3.14/base64.py", line 85, in b64decode
-2027-01-01T02:30:48.5930962Z     return binascii.a2b_base64(s, strict_mode=validate)
-2027-01-01T02:30:48.5932045Z            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-2027-01-01T02:30:48.5933160Z binascii.Error: Incorrect padding
-2027-01-01T02:30:48.5949851Z ##[error]Process completed with exit code 1.
-2027-01-01T02:30:48.6247597Z Post job cleanup.
-2027-01-01T02:30:48.6812284Z [command]/usr/bin/git version
-2027-01-01T02:30:48.6845916Z git version 2.56.1
-2027-01-01T02:30:48.6868235Z Temporarily overriding HOME='/home/runner/work/_temp/8c789e92-34ef-425c-b833-7881faa0723d' before making global git config changes
-2027-01-01T02:30:48.6870863Z Adding repository directory to the temporary git global config as a safe directory
-2027-01-01T02:30:48.6873527Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
-2027-01-01T02:30:48.6903346Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-2027-01-01T02:30:48.6932459Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-2027-01-01T02:30:48.7184441Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-2027-01-01T02:30:48.7211286Z http.https://github.com/.extraheader
-2027-01-01T02:30:48.7223900Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-2027-01-01T02:30:48.7251336Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-2027-01-01T02:30:48.7539223Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-2027-01-01T02:30:48.7544334Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-2027-01-01T02:30:48.7847691Z Cleaning up orphan processes
-2027-01-01T02:30:48.8166246Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2027-01-01T03:44:05.1366172Z Uploaded bytes 5259657216
+2027-01-01T03:44:05.2242057Z Uploaded bytes 5268045824
+2027-01-01T03:44:05.2313750Z Uploaded bytes 5276434432
+2027-01-01T03:44:05.2608524Z Uploaded bytes 5284823040
+2027-01-01T03:44:05.2682232Z Uploaded bytes 5293211648
+2027-01-01T03:44:05.4028260Z Uploaded bytes 5301600256
+2027-01-01T03:44:05.4606795Z Uploaded bytes 5309988864
+2027-01-01T03:44:05.5045988Z Uploaded bytes 5318377472
+2027-01-01T03:44:05.5279993Z Uploaded bytes 5326766080
+2027-01-01T03:44:05.5352788Z Uploaded bytes 5335154688
+2027-01-01T03:44:05.5910339Z Uploaded bytes 5343543296
+2027-01-01T03:44:05.6670049Z Uploaded bytes 5351931904
+2027-01-01T03:44:05.6895030Z Uploaded bytes 5360320512
+2027-01-01T03:44:05.7420674Z Uploaded bytes 5368709120
+2027-01-01T03:44:05.7970400Z Uploaded bytes 5377097728
+2027-01-01T03:44:05.8205646Z Uploaded bytes 5385486336
+2027-01-01T03:44:05.8832437Z Uploaded bytes 5393874944
+2027-01-01T03:44:05.9232870Z Uploaded bytes 5402263552
+2027-01-01T03:44:05.9937086Z Uploaded bytes 5410652160
+2027-01-01T03:44:06.0011033Z Uploaded bytes 5419040768
+2027-01-01T03:44:06.0882755Z Uploaded bytes 5427429376
+2027-01-01T03:44:06.1017133Z Uploaded bytes 5435817984
+2027-01-01T03:44:06.1533996Z Uploaded bytes 5444206592
+2027-01-01T03:44:06.1968896Z Uploaded bytes 5452595200
+2027-01-01T03:44:06.2379955Z Uploaded bytes 5460983808
+2027-01-01T03:44:06.2971013Z Uploaded bytes 5469372416
+2027-01-01T03:44:06.3403174Z Uploaded bytes 5477761024
+2027-01-01T03:44:06.3742887Z Uploaded bytes 5486149632
+2027-01-01T03:44:06.3975803Z Uploaded bytes 5494538240
+2027-01-01T03:44:06.4234239Z Uploaded bytes 5502926848
+2027-01-01T03:44:06.4707058Z Uploaded bytes 5511315456
+2027-01-01T03:44:06.4909128Z Uploaded bytes 5519704064
+2027-01-01T03:44:06.5301674Z Uploaded bytes 5528092672
+2027-01-01T03:44:06.6045733Z Uploaded bytes 5536481280
+2027-01-01T03:44:06.6372346Z Uploaded bytes 5544869888
+2027-01-01T03:44:06.6444539Z Uploaded bytes 5553258496
+2027-01-01T03:44:06.6926043Z Uploaded bytes 5561647104
+2027-01-01T03:44:06.7704920Z Uploaded bytes 5570035712
+2027-01-01T03:44:06.8086250Z Uploaded bytes 5578424320
+2027-01-01T03:44:06.8544223Z Uploaded bytes 5586812928
+2027-01-01T03:44:06.8954521Z Uploaded bytes 5595201536
+2027-01-01T03:44:06.9475329Z Uploaded bytes 5603590144
+2027-01-01T03:44:06.9636893Z Uploaded bytes 5611978752
+2027-01-01T03:44:07.0458861Z Uploaded bytes 5620367360
+2027-01-01T03:44:07.0743354Z Uploaded bytes 5628755968
+2027-01-01T03:44:07.1160864Z Uploaded bytes 5637144576
+2027-01-01T03:44:07.1680310Z Uploaded bytes 5645533184
+2027-01-01T03:44:07.2598239Z Uploaded bytes 5653921792
+2027-01-01T03:44:07.2696166Z Uploaded bytes 5662310400
+2027-01-01T03:44:07.3090602Z Uploaded bytes 5670699008
+2027-01-01T03:44:07.3241897Z Uploaded bytes 5679087616
+2027-01-01T03:44:07.3949341Z Uploaded bytes 5687476224
+2027-01-01T03:44:07.4270851Z Uploaded bytes 5695864832
+2027-01-01T03:44:07.4499993Z Uploaded bytes 5704253440
+2027-01-01T03:44:07.4708356Z Uploaded bytes 5712642048
+2027-01-01T03:44:07.5658627Z Uploaded bytes 5721030656
+2027-01-01T03:44:07.6280256Z Uploaded bytes 5729419264
+2027-01-01T03:44:07.6548285Z Uploaded bytes 5737807872
+2027-01-01T03:44:07.6691249Z Uploaded bytes 5746196480
+2027-01-01T03:44:07.7272162Z Uploaded bytes 5754585088
+2027-01-01T03:44:07.7753165Z Uploaded bytes 5762973696
+2027-01-01T03:44:07.7886211Z Uploaded bytes 5771362304
+2027-01-01T03:44:07.8168347Z Uploaded bytes 5779750912
+2027-01-01T03:44:07.9247405Z Uploaded bytes 5788139520
+2027-01-01T03:44:07.9526038Z Uploaded bytes 5796528128
+2027-01-01T03:44:07.9967855Z Uploaded bytes 5804916736
+2027-01-01T03:44:08.0506941Z Uploaded bytes 5813305344
+2027-01-01T03:44:08.0960603Z Uploaded bytes 5821693952
+2027-01-01T03:44:08.1227526Z Uploaded bytes 5830082560
+2027-01-01T03:44:08.1928901Z Uploaded bytes 5838471168
+2027-01-01T03:44:08.2300268Z Uploaded bytes 5846859776
+2027-01-01T03:44:08.2810212Z Uploaded bytes 5855248384
+2027-01-01T03:44:08.3458337Z Uploaded bytes 5863636992
+2027-01-01T03:44:08.3819118Z Uploaded bytes 5872025600
+2027-01-01T03:44:08.4386794Z Uploaded bytes 5880414208
+2027-01-01T03:44:08.4479893Z Uploaded bytes 5888802816
+2027-01-01T03:44:08.5191507Z Uploaded bytes 5897191424
+2027-01-01T03:44:08.6111787Z Uploaded bytes 5905580032
+2027-01-01T03:44:08.6185055Z Uploaded bytes 5913968640
+2027-01-01T03:44:08.6769802Z Uploaded bytes 5922357248
+2027-01-01T03:44:08.7663381Z Uploaded bytes 5930745856
+2027-01-01T03:44:08.7786392Z Uploaded bytes 5939134464
+2027-01-01T03:44:08.7828538Z Uploaded bytes 5947523072
+2027-01-01T03:44:08.8714340Z Uploaded bytes 5955911680
+2027-01-01T03:44:08.9365046Z Uploaded bytes 5964300288
+2027-01-01T03:44:08.9672790Z Uploaded bytes 5972688896
+2027-01-01T03:44:08.9976721Z Uploaded bytes 5981077504
+2027-01-01T03:44:09.0190029Z Uploaded bytes 5989466112
+2027-01-01T03:44:09.1100831Z Uploaded bytes 5997854720
+2027-01-01T03:44:09.1328350Z Uploaded bytes 6006243328
+2027-01-01T03:44:09.1580181Z Uploaded bytes 6014631936
+2027-01-01T03:44:09.1650611Z Uploaded bytes 6023020544
+2027-01-01T03:44:09.2764815Z Uploaded bytes 6031409152
+2027-01-01T03:44:09.3033204Z Uploaded bytes 6039797760
+2027-01-01T03:44:09.3135615Z Uploaded bytes 6048186368
+2027-01-01T03:44:09.3261326Z Uploaded bytes 6056574976
+2027-01-01T03:44:09.4411176Z Uploaded bytes 6064963584
+2027-01-01T03:44:09.6046677Z Uploaded bytes 6070268913
+2027-01-01T03:44:09.6380938Z Finished uploading artifact content to blob storage!
+2027-01-01T03:44:09.6384315Z SHA256 digest of uploaded artifact zip is 016673d56c9e3e1773866b3c3f6cf435d0e33e2608207c08eaa492c5a48b7d96
+2027-01-01T03:44:09.6386411Z Finalizing artifact upload
+2027-01-01T03:44:10.1230197Z Artifact zwrt-build-state-ae810f2.zip successfully finalized. Artifact ID 18377769689
+2027-01-01T03:44:10.1231733Z Artifact zwrt-build-state-ae810f2 has been successfully uploaded! Final size is 6070268913 bytes. Artifact ID is 18377769689
+2027-01-01T03:44:10.1240737Z Artifact download URL: https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions/runs/53076720680/artifacts/18377769689
+2027-01-01T03:44:10.1646840Z Post job cleanup.
+2027-01-01T03:44:10.2549420Z [command]/usr/bin/git version
+2027-01-01T03:44:10.2595008Z git version 2.56.1
+2027-01-01T03:44:10.2640129Z Temporarily overriding HOME='/home/runner/work/_temp/933f991d-8f63-4c8b-8cb7-c6a3c35222af' before making global git config changes
+2027-01-01T03:44:10.2641586Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-01T03:44:10.2647588Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
+2027-01-01T03:44:10.2691590Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T03:44:10.2737549Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T03:44:10.3025919Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T03:44:10.3087783Z http.https://github.com/.extraheader
+2027-01-01T03:44:10.3101244Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-01T03:44:10.3173900Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T03:44:10.3429456Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T03:44:10.3478804Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T03:44:10.3927843Z Cleaning up orphan processes
+2027-01-01T03:44:10.4572237Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
