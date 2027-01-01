@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: diag/run70-log
-      - name: Delete all workflow runs, artifacts and caches
+      - name: Delete all other runs then cancel+self-delete
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -34,14 +34,11 @@ jobs:
             echo "delete run ${id}"
             gh api -X DELETE "repos/${REPO}/actions/runs/${id}" >/dev/null 2>&1 || true
           done < /tmp/runs.txt
-          gh api --paginate "repos/${REPO}/actions/runs?per_page=100" --jq '.workflow_runs[]?.id' > /tmp/runs_left.txt || true
-          echo "remaining_before_self=$(cat /tmp/runs_left.txt | tr '\n' ' ')"
-          CODE=$(curl -s -o /tmp/self.out -w '%{http_code}' -X DELETE -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${REPO}/actions/runs/${GITHUB_RUN_ID}")
-          echo "self_delete_http=${CODE}"
-          printf 'run_id=%s\nself_delete_http=%s\nbody=%s\nremaining_before_self=%s\n' "${GITHUB_RUN_ID}" "${CODE}" "$(cat /tmp/self.out)" "$(cat /tmp/runs_left.txt | tr '\n' ',')" > diag/cleanup_result.txt
-          git config user.name diag-bot
-          git config user.email diag-bot@users.noreply.github.com
-          git add diag/cleanup_result.txt
-          git commit -m 'diag: record cleanup result' || true
-          git pull --rebase origin diag/run70-log || true
-          git push origin HEAD:diag/run70-log || true
+          echo '--- cancel self then self-delete ---'
+          curl -s -o /tmp/cancel.out -w 'cancel_http=%{http_code}\n' -X POST -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${REPO}/actions/runs/${GITHUB_RUN_ID}/cancel" || true
+          for i in $(seq 1 25); do
+            CODE=$(curl -s -o /tmp/self.out -w '%{http_code}' -X DELETE -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${REPO}/actions/runs/${GITHUB_RUN_ID}" || true)
+            echo "try${i}_http=${CODE}"
+            if [ "${CODE}" = "204" ]; then break; fi
+            sleep 0.2
+          done
