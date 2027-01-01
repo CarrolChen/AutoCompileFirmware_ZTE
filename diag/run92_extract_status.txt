@@ -1,0 +1,58 @@
+zip_bytes=6695992487
+Archive:  /tmp/state.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+6695992213  2027-01-01 08:29   zwrt-build-state.tar.zst
+---------                     -------
+6695992213                     1 file
+extract_rc=0
+/tmp/x/logs/package/feeds/telephony/rtpengine/no-transcode/compile.txt
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/tests/simulator-tcp.sh
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/tests/.gitignore
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/tests/simulator-udp.pl
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/tests/simulator-ng.pl
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/tests/kernel-module-test.c
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/tests/stun-server
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/tests/stun-client
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-recording-daemon.manpages
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-recording-nfs-setup
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-daemon.postrm
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-daemon.links
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-kernel-dkms.prerm
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/changelog
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/.gitignore
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-daemon.manpages
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-iptables-setup.1
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-recording-daemon.links
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-perftest-data.install
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-iptables.install
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/source/lintian-overrides
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/source/options
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/source/format
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-recording-daemon.postinst
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-daemon.init
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-recording-daemon.init
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-kernel-dkms.postinst
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine.docs
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-utils.install
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/copyright
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-iptables-setup
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-recording-daemon.install
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-recording-nfs-setup.1
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-recording-daemon.default
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/clean
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-daemon.service
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-recording-daemon.dirs
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-kernel-dkms.dkms
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-dev.install
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-perftest.install
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/control
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-daemon.postinst
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-iptables.dirs
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-daemon.default
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-utils.manpages
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-daemon.install
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/generate-systemd-templates.sh
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/rules
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-daemon.dirs
+/tmp/x/build_dir/target-aarch64_cortex-a53_musl/rtpengine-no-transcode/rtpengine-mr11.5.1.49/debian/ngcp-rtpengine-kernel-dkms.install
