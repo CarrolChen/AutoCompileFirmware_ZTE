@@ -11,25 +11,26 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     steps:
-      - name: Print immediate error lines
+      - name: Extract rtpengine compile error tail
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -u
           REPO="${{ github.repository }}"
           dump_job() {
-            local target=$1 job=$2; shift 2
+            local target=$1 job=$2
             rm -rf /tmp/joblog && mkdir -p /tmp/joblog
             gh api --allow-escape-sequences "repos/$REPO/actions/jobs/$job/logs" > /tmp/joblog/job.zip 2>/dev/null || true
             unzip -p /tmp/joblog/job.zip > /tmp/joblog/job.txt 2>/dev/null || cp /tmp/joblog/job.zip /tmp/joblog/job.txt
-            for range in "$@"; do
-              echo "--- range $range ---"
-              sed -n "${range}p" /tmp/joblog/job.txt | cut -c1-600
-            done > /tmp/joblog/out.txt 2>&1 || true
+            awk '
+              /===== exact failed package log: .*rtpengine\/compile.txt =====/ {f=1; next}
+              f && (/----- zwrt\/logs\// || /===== / || /Post Checkout/ || /##\[group\]/) {exit}
+              f {print}
+            ' /tmp/joblog/job.txt | tail -n 65 | cut -c1-800 > /tmp/joblog/out.txt || true
+            echo "lines=$(wc -l < /tmp/joblog/out.txt) bytes=$(wc -c < /tmp/joblog/out.txt)" >> /tmp/joblog/out.txt
             local excerpt
             excerpt=$(tr '\n' '|' < /tmp/joblog/out.txt | head -c 15000)
             echo "::error::DIAG $target $excerpt"
           }
-          dump_job zx279133 164741626044 11130,11144
-          dump_job zx279132 164741626054 11444,11458
-          dump_job zx279128 164741626138 11084,11100
+          dump_job zx279133 164741626044
+          dump_job zx279132 164741626054
