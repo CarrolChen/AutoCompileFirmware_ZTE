@@ -1,23 +1,25 @@
 """页面 HTML 骨架（由 JS 注入 INITIAL_DATA 后渲染）。"""
 
 BODY_HTML = r"""
+<div class="wrap">
 <header>
-  <div>
-    <h1>📦 <span id="heroTitle">ZWRT 固件云编译中心</span>
-      <span class="badge b-info">fxfall/ZWRT@master</span>
-      <span class="badge b-ok">GitHub Actions 云编译</span>
-    </h1>
-    <p class="muted" id="heroSub" style="margin:.45rem 0 0">CarrolChen 的自用固件下载门户 · 基于 fxfall/ZWRT 云编译 · 发布到 GitHub Releases</p>
+  <div class="hero-main">
+    <h1 class="hero-title">📦 <span id="heroTitle">ZWRT 固件云编译中心</span></h1>
+    <p class="hero-sub" id="heroSub">CarrolChen 的自用固件下载门户 · 基于 fxfall/ZWRT 云编译 · 发布到 GitHub Releases</p>
+    <div class="badges">
+      <span class="badge blue">上游源 fxfall/ZWRT@master</span>
+      <span class="badge green">GitHub Actions 云编译</span>
+      <span class="badge">版本标识 V0.0.0.1</span>
+    </div>
   </div>
-  <div class="toolbar" style="margin:0">
-    <a class="btn btn-sm" id="lnkRepo" target="_blank" rel="noopener">GitHub 仓库</a>
-    <a class="btn btn-sm" id="lnkReleases" target="_blank" rel="noopener">全部 Releases</a>
-    <a class="btn btn-sm" id="lnkActions" target="_blank" rel="noopener">Actions 构建记录</a>
-    <a class="btn btn-sm" id="lnkSibling" target="_blank" rel="noopener">姊妹站 · U-Boot 引导中心</a>
+  <div class="toolbar header-toolbar">
+    <button class="btn" id="themeToggle" type="button" title="切换浅色 / 深色">🌙 深色</button>
+    <a class="btn" id="lnkRepo" target="_blank" rel="noopener">GitHub 仓库</a>
+    <a class="btn primary" id="lnkReleases" target="_blank" rel="noopener">全部 Releases</a>
+    <a class="btn" id="lnkActions" target="_blank" rel="noopener">Actions 构建记录</a>
+    <a class="btn" id="lnkSibling" target="_blank" rel="noopener">姊妹站 · U-Boot 引导中心</a>
   </div>
 </header>
-
-<button type="button" class="theme-fab" id="themeToggle" title="切换浅色 / 深色主题" aria-label="切换浅色 / 深色主题">🌙 深色</button>
 
 <noscript>
   <div class="notice">本站点是数据内嵌的单页应用，需要启用 JavaScript 才能渲染机型表与下载按钮。你也可以直接打开 <a href="releases.json">releases.json</a> 或前往 GitHub Releases 下载。</div>
@@ -26,31 +28,109 @@ BODY_HTML = r"""
 
 <div class="notice" id="topNotice"></div>
 
-<h2>构建状态 <span class="muted small" id="generatedAt"></span></h2>
-<div class="cards" id="statusCards"></div>
+<section aria-labelledby="overview-title">
+  <div class="section-head">
+    <div>
+      <h2 id="overview-title">基础信息与构建状态 <span class="muted small" id="generatedAt"></span></h2>
+      <p>上游实时比对、当前发布概况与编译策略</p>
+    </div>
+  </div>
+  <div class="cards" id="statusCards"></div>
+</section>
 
-<h2>固件下载 <span class="muted small" id="deviceSummary"></span></h2>
-<div class="toolbar">
-  <div class="toolbar" id="deviceFilters" style="margin:0"></div>
-</div>
-<div class="toolbar">
-  <input type="search" id="deviceSearch" placeholder="搜索机型 / slug / 芯片 / Wi-Fi（例：g7615、mt7916、zx279132、skyworth）" autocomplete="off">
-  <span class="muted small" id="deviceCount"></span>
-</div>
-<div class="table-wrap">
-  <table id="deviceTable">
-    <thead>
-      <tr>
-        <th>机型 / Profile</th>
-        <th>芯片与状态</th>
-        <th>固件下载（最新产物）</th>
-        <th>上游文档 / 来源</th>
-      </tr>
-    </thead>
-    <tbody id="deviceTbody"></tbody>
-  </table>
-</div>
-<p class="muted small hidden" id="deviceEmpty">没有匹配的机型，换个关键词或筛选条件试试。</p>
+<!-- ===== 已持有机型编译清单（优先展示） ===== -->
+<section aria-labelledby="devices-title">
+  <div class="section-head">
+    <div>
+      <h2 id="devices-title">已持有机型编译清单</h2>
+      <p id="ownedSub">优先展示本次参与编译的已持有实机；profile / vendor / model / subtarget 与上游 fxfall/ZWRT 保持一致，WiFi / 下联光 / 语音按上游硬件规格标注</p>
+    </div>
+    <span class="muted small" id="deviceSummary"></span>
+  </div>
+  <div class="notice">
+    <span>ℹ️</span>
+    <div>本表优先展示维护者<strong>已持有实机</strong>，最后一列为<strong>固件链接</strong>：已发布 Release 的机型显示可点击的下载按钮与 <strong>release</strong> 链接，尚未发布的机型显示“未发布”。<strong>WiFi / 下联光 / 语音</strong> 列依据上游 fxfall/ZWRT 机型硬件规格标注，反映机器本体是否具备对应硬件；其中“语音”仅表示硬件存在性，不代表当前固件已适配语音功能。</div>
+  </div>
+  <div class="toolbar-row">
+    <span class="muted small" id="deviceCount">共 0 款机型</span>
+    <div class="toolbar-actions">
+      <button class="btn small-btn" id="resetFilters" type="button" disabled>↺ 重置筛选</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table id="deviceTable">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Name</th>
+          <th>WiFi / 下联光 / 语音</th>
+          <th>Profile</th>
+          <th>Vendor</th>
+          <th>Subtarget</th>
+          <th>固件链接</th>
+        </tr>
+        <tr class="filter-row">
+          <th><select class="field-filter" data-group="owned" data-field="model" aria-label="按 Model 筛选"></select></th>
+          <th><select class="field-filter" data-group="owned" data-field="name" aria-label="按 Name 筛选"></select></th>
+          <th><select class="field-filter" data-group="owned" data-field="capability" aria-label="按 WiFi、下联光与语音筛选"></select></th>
+          <th><select class="field-filter" data-group="owned" data-field="profile" aria-label="按 Profile 筛选"></select></th>
+          <th><select class="field-filter" data-group="owned" data-field="vendor" aria-label="按 Vendor 筛选"></select></th>
+          <th><select class="field-filter" data-group="owned" data-field="subtarget" aria-label="按 Subtarget 筛选"></select></th>
+          <th><select class="field-filter" data-group="owned" data-field="release" aria-label="按发布状态筛选"></select></th>
+        </tr>
+      </thead>
+      <tbody id="deviceTbody"></tbody>
+    </table>
+  </div>
+  <p class="muted small hidden" id="deviceEmpty">没有符合当前筛选条件的机型</p>
+</section>
+
+<!-- ===== 未持有机型编译清单 ===== -->
+<section aria-labelledby="unowned-title">
+  <div class="section-head">
+    <div>
+      <h2 id="unowned-title">未持有机型编译清单</h2>
+      <p id="unownedSub">上游其余未持有、未实机验证机型；不参与当前已持有机型编译批次，WiFi / 下联光 / 语音同样按上游硬件规格标注</p>
+    </div>
+    <span class="muted small" id="unownedSummary"></span>
+  </div>
+  <div class="notice">
+    <span>ℹ️</span>
+    <div>以下机型目前<strong>未持有、未实机验证</strong>，仅作为上游适配机型参考完整列出，不参与当前已持有机型的编译与发布流程；后续如补充实机可再纳入编译清单。</div>
+  </div>
+  <div class="toolbar-row">
+    <span class="muted small" id="unownedCount">共 0 款机型</span>
+    <div class="toolbar-actions">
+      <button class="btn small-btn" id="resetUnownedFilters" type="button" disabled>↺ 重置筛选</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table id="unownedTable">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Name</th>
+          <th>WiFi / 下联光 / 语音</th>
+          <th>Profile</th>
+          <th>Vendor</th>
+          <th>Subtarget</th>
+          <th>固件链接</th>
+        </tr>
+        <tr class="filter-row">
+          <th><select class="field-filter" data-group="unowned" data-field="model" aria-label="按 Model 筛选"></select></th>
+          <th><select class="field-filter" data-group="unowned" data-field="name" aria-label="按 Name 筛选"></select></th>
+          <th><select class="field-filter" data-group="unowned" data-field="capability" aria-label="按 WiFi、下联光与语音筛选"></select></th>
+          <th><select class="field-filter" data-group="unowned" data-field="profile" aria-label="按 Profile 筛选"></select></th>
+          <th><select class="field-filter" data-group="unowned" data-field="vendor" aria-label="按 Vendor 筛选"></select></th>
+          <th><select class="field-filter" data-group="unowned" data-field="subtarget" aria-label="按 Subtarget 筛选"></select></th>
+          <th><select class="field-filter" data-group="unowned" data-field="release" aria-label="按发布状态筛选"></select></th>
+        </tr>
+      </thead>
+      <tbody id="unownedTbody"></tbody>
+    </table>
+  </div>
+  <p class="muted small hidden" id="unownedEmpty">没有符合当前筛选条件的机型</p>
+</section>
 
 <h2>共享附件（校验 / 元数据 / 共用插件与内核模块） <span class="muted small" id="sharedSummary"></span></h2>
 <div class="cards" id="sharedCards"></div>
@@ -125,7 +205,7 @@ sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgra
       <li>该命名格式后续可能会调整；本页与 <code>scripts/build_pages_site.py</code> 顶部把解析规则集中在 <code>TAG_RE</code> / <code>ASSET_RE</code> / <code>SOURCE_RE</code> 三个正则里，改命名只需改这里。</li>
     </ul>
     <h4>构建流程与 34 款机型</h4>
-    <p>本仓库由 <code>.github/workflows/build.yaml</code>（<code>Build</code>）作为总入口统一调度：先调用 <code>.github/workflows/sync.yaml</code>（<code>Sync</code>）检查 <code>fxfall/ZWRT@master</code> 是否有新提交；只有上游有新提交、上游主动推送或手动强制触发时才继续，调用 <code>.github/workflows/firmware.yaml</code>（<code>Firmware</code>）按严格四阶段执行，无更新则跳过编译。Firmware 四阶段：<strong>第 1 阶段</strong><code>prepare</code> 使用 Sync 输出的上游完整 SHA / 短 SHA / Tag 并生成两批并行矩阵；<strong>第 2 阶段</strong><code>shared-plugins</code> 按 <code>zte/zx279133</code>、<code>zte/zx279132</code>、<code>zx279128/generic</code> 三个 target 底座并行编译共用基础，统一使用 <code>configs/my_shared.config</code>，保留最大线程数、实时进度百分比、ccache/dl 缓存加速与断点续编 artifact；<strong>第 3 阶段</strong>只做 ImageBuilder 封装（不再编译软件包），先并行封装 <code>owned=true</code> 的 7 款已持有实机，全部成功后并行封装 <code>owned=false</code> 的 27 款未持有、未实机验证机型，<code>scripts/build_initramfs_itb.sh</code> 为全部 34 款机型映射并组装内存引导镜像；封装阶段仅依据 <code>configs/device_models_config.json</code> 的 <code>wifi</code> 字段过滤 WiFi 驱动/依赖/LuCI（<code>wifi=false</code> 剔除 WiFi 相关包，不再使用三份分组配置），两批均输出并发封装进度百分比；<strong>第 4 阶段</strong><code>publish</code> 合并全部 34 款产物并发布同一个 Release，随后由 <code>deploy-portal</code> 调用 <code>Pages</code>（<code>pages.yaml</code>）自动重建并部署本下载门户。当前全部 34 款机型均已纳入编译配置（7 款已持有实机 + 27 款未持有、未实机验证），是否产出 sysupgrade 以各机型上游 profile 限制为准。</p>
+    <p>本仓库由 <code>.github/workflows/build.yaml</code>（<code>01. Build</code>）作为总入口统一调度：先调用 <code>.github/workflows/sync.yaml</code>（<code>02. Sync</code>）检查 <code>fxfall/ZWRT@master</code> 是否有新提交；只有上游有新提交、上游主动推送或手动强制触发时才继续，调用 <code>.github/workflows/firmware.yaml</code>（<code>03. Firmware</code>）按严格四阶段执行，无更新则跳过编译。Firmware 四阶段：<strong>第 1 阶段</strong><code>prepare</code> 使用 Sync 输出的上游完整 SHA / 短 SHA / Tag 并生成两批并行矩阵；<strong>第 2 阶段</strong><code>shared-plugins</code> 按 <code>zte/zx279133</code>、<code>zte/zx279132</code>、<code>zx279128/generic</code> 三个 target 底座并行编译共用基础，统一使用 <code>configs/my_shared.config</code>，保留最大线程数、实时进度百分比、ccache/dl 缓存加速与断点续编 artifact；<strong>第 3 阶段</strong>只做 ImageBuilder 封装（不再编译软件包），先并行封装 <code>owned=true</code> 的 7 款已持有实机，全部成功后并行封装 <code>owned=false</code> 的 27 款未持有、未实机验证机型，<code>scripts/build_initramfs_itb.sh</code> 为全部 34 款机型映射并组装内存引导镜像；封装阶段仅依据 <code>configs/device_models_config.json</code> 的 <code>wifi</code> 字段过滤 WiFi 驱动/依赖/LuCI（<code>wifi=false</code> 剔除 WiFi 相关包，不再使用三份分组配置），两批均输出并发封装进度百分比；<strong>第 4 阶段</strong><code>publish</code> 合并全部 34 款产物并发布同一个 Release，随后由 <code>deploy-portal</code> 调用 <code>04. Pages</code>（<code>pages.yaml</code>）自动重建并部署本下载门户。当前全部 34 款机型均已纳入编译配置（7 款已持有实机 + 27 款未持有、未实机验证），是否产出 sysupgrade 以各机型上游 profile 限制为准。</p>
   </div>
 </div>
 
@@ -155,4 +235,5 @@ sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgra
 <div id="assetGroups"></div>
 
 <footer id="siteFooter"></footer>
+</div>
 """
