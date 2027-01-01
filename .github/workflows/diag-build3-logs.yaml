@@ -11,23 +11,24 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     steps:
-      - name: Stream artifact and extract rtpengine compile log tail
+      - name: Extract logs only from zx279133 artifact
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -u
           REPO="${{ github.repository }}"
-          df -h /tmp || true
-          for spec in "zx279133:18429648281" "zx279132:18432205467"; do
-            IFS=: read -r target aid <<< "$spec"
-            rm -f /tmp/art.zip /tmp/out.txt
-            echo "=== $target artifact $aid ==="
-            gh api --allow-escape-sequences "repos/$REPO/actions/artifacts/$aid/zip" > /tmp/art.zip 2>/tmp/err || { echo "::error::DIAG $target download failed $(head -c 500 /tmp/err)"; continue; }
-            ls -lh /tmp/art.zip
-            unzip -l /tmp/art.zip | head -n 10
-            unzip -p /tmp/art.zip 2>/dev/null | tar --zstd -xOf - logs/package/feeds/telephony/rtpengine/compile.txt 2>/tmp/err | tail -n 120 | cut -c1-1000 > /tmp/out.txt || true
-            echo "lines=$(wc -l < /tmp/out.txt) bytes=$(wc -c < /tmp/out.txt) err=$(tail -c 300 /tmp/err | tr '\n' ' ')" >> /tmp/out.txt
-            excerpt=$(tr '\n' '|' < /tmp/out.txt | head -c 15000)
-            echo "::error::DIAG $target $excerpt"
-            rm -f /tmp/art.zip
-          done
+          rm -rf /tmp/art.zip /tmp/ext && mkdir -p /tmp/ext
+          gh api --allow-escape-sequences "repos/$REPO/actions/artifacts/18429648281/zip" > /tmp/art.zip 2>/tmp/err || true
+          ls -lh /tmp/art.zip
+          unzip -p /tmp/art.zip 2>/dev/null | tar --zstd -xf - -C /tmp/ext logs 2>/tmp/err || true
+          {
+            echo "[rtpengine log files]";
+            find /tmp/ext -type f | grep -i rtpengine | head -n 30;
+            while IFS= read -r f; do
+              echo "--- $f ---";
+              tail -n 100 "$f" | cut -c1-900;
+            done < <(find /tmp/ext -type f | grep -i rtpengine | head -n 3);
+          } > /tmp/out.txt 2>&1 || true
+          echo "lines=$(wc -l < /tmp/out.txt) bytes=$(wc -c < /tmp/out.txt)" >> /tmp/out.txt
+          excerpt=$(tr '\n' '|' < /tmp/out.txt | head -c 15000)
+          echo "::error::DIAG zx279133 $excerpt"
