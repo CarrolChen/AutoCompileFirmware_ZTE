@@ -1,0 +1,352 @@
+# ============================================================
+# ZWRT 固件云编译执行工作流（Firmware）
+# 版本：V0.0.0.1
+# 更新日期：2027-01-02
+# 触发方式：仅 workflow_call；由 build.yaml（Build）在 Sync 判定上游有更新（或手动强制构建）后调用，
+#           本工作流不再声明 schedule / workflow_dispatch / repository_dispatch。
+# 四阶段流程：
+#   - 第1阶段 prepare：使用 Sync 输出的上游提交 / Tag，生成 34 款机型两批并行矩阵；
+#   - 第2阶段 shared-plugins：按 3 个 target 底座并行编译共用基础（统一 configs/my_shared.config）：
+#       内核/kmod/ImageBuilder 底座 + 插件/主题/net/libs，保留最大线程数、实时进度百分比、
+#       ccache/dl 缓存加速与断点续编状态 artifact；
+#   - 第3阶段 build-owned / build-unowned：第一批 owned=true 7 款已持有实机并行封装，
+#       全部成功后第二批 owned=false 27 款未持有、未实机验证机型并行封装；封装阶段只依据
+#       device_models_config.json 的 wifi 布尔字段过滤 WiFi 驱动/依赖/LuCI；
+#   - 第4阶段 publish + deploy-portal：统一合并产物并发布 Release，随后调用 Pages（pages.yaml）更新下载门户。
+#   已不再使用 my_wifi_fttr.config / my_wifi_only.config / my_nowifi.config 三份分组配置。
+# ============================================================
+name: Firmware
+on:
+  workflow_call:
+    inputs:
+      enable_ccache:
+        description: "启用 ccache + dl 缓存加速（第2阶段共用基础底座编译；第3阶段只用 ImageBuilder 封装）"
+        required: false
+        type: boolean
+        default: true
+      upstream_sha:
+        description: "Sync 传入的上游完整提交 SHA"
+        required: false
+        type: string
+        default: ""
+      upstream_short:
+        description: "Sync 传入的上游短提交 SHA"
+        required: false
+        type: string
+        default: ""
+      tag:
+        description: "Sync 生成的 Release tag"
+        required: false
+        type: string
+        default: ""
+permissions:
+  contents: write
+  actions: read
+env:
+  CCACHE_COMPILERCHECK: content
+  CCACHE_SLOPPINESS: file_macro,locale,time_macros
+jobs:
+  prepare:
+    name: 第1阶段 · 锁定上游提交、发布标签与编译计划
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      sha: ${{ steps.up.outputs.sha }}
+      short: ${{ steps.up.outputs.short }}
+      tag: ${{ steps.up.outputs.tag }}
+      owned_matrix: ${{ steps.plan.outputs.owned_matrix }}
+      unowned_matrix: ${{ steps.plan.outputs.unowned_matrix }}
+      owned_count: ${{ steps.plan.outputs.owned_count }}
+      unowned_count: ${{ steps.plan.outputs.unowned_count }}
+    steps:
+      - name: Checkout config repo
+        uses: actions/checkout@v4
+      - name: Read upstream head
+        id: up
+        env:
+          UPSTREAM_PAYLOAD_SHA: ${{ inputs.upstream_sha }}
+          UPSTREAM_PAYLOAD_SHORT: ${{ inputs.upstream_short }}
+          UPSTREAM_PAYLOAD_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -n "${UPSTREAM_PAYLOAD_SHA:-}" ]; then
+            SHA="${UPSTREAM_PAYLOAD_SHA}"
+            echo "使用 Sync 传入的上游提交：${SHA}"
+          else
+            SHA=$(git ls-remote https://github.com/fxfall/ZWRT.git refs/heads/master | cut -f1)
+          fi
+          if ! printf '%s' "${SHA}" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::error::上游提交 SHA 无效：${SHA:-（空）}"
+            exit 1
+          fi
+          if printf '%s' "${UPSTREAM_PAYLOAD_SHORT:-}" | grep -Eq '^[0-9a-f]{7}$'; then
+            SHORT="${UPSTREAM_PAYLOAD_SHORT}"
+          else
+            SHORT=${SHA:0:7}
+          fi
+          DATE=$(TZ='Asia/Shanghai' date +'%Y%m%d')
+          TAG="${UPSTREAM_PAYLOAD_TAG:-zwrt-${DATE}-${SHORT}}"
+          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
+          echo "short=${SHORT}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "上游提交：${SHA}（${SHORT}）"
+          echo "发布标签：${TAG}"
+      - name: Build compile plans from configs/device_models_config.json
+        id: plan
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          cfg = json.loads(Path("configs/device_models_config.json").read_text(encoding="utf-8"))
+          devices = cfg.get("devices", [])
+          owned = [d for d in devices if d.get("owned") is True]
+          unowned = [d for d in devices if d.get("owned") is False]
+          if len(owned) != 7 or len(unowned) != 27 or len(devices) != 34:
+              raise SystemExit(f"机型配置数量异常：owned={len(owned)} unowned={len(unowned)} total={len(devices)}")
+          def entries(rows, batch):
+              result = []
+              total = len(rows)
+              for idx, d in enumerate(rows, 1):
+                  subtarget = d.get("subtarget")
+                  if subtarget == "zx279128":
+                      board, owrt_subtarget, target_id = "zx279128", "generic", "zx279128"
+                  elif subtarget in ("zx279133", "zx279132"):
+                      board, owrt_subtarget, target_id = "zte", subtarget, subtarget
+                  else:
+                      raise SystemExit(f"未知 subtarget：{subtarget}（{d.get('profile')}）")
+                  wifi = bool(d.get("wifi"))
+                  result.append({
+                      "batch": batch,
+                      "index": idx,
+                      "total": total,
+                      "percent": int(idx * 100 / total),
+                      "slug": d["profile"],
+                      "config_id": "wifi" if wifi else "nowifi",
+                      "target_id": target_id,
+                      "board": board,
+                      "subtarget": owrt_subtarget,
+                      "wifi_flag": "true" if wifi else "false",
+                  })
+              return {"include": result}
+          o = entries(owned, "owned")
+          u = entries(unowned, "unowned")
+          print("owned_count=" + str(len(o["include"])))
+          print("unowned_count=" + str(len(u["include"])))
+          print("owned_matrix=" + json.dumps(o, ensure_ascii=False, separators=(",", ":")))
+          print("unowned_matrix=" + json.dumps(u, ensure_ascii=False, separators=(",", ":")))
+          for row in o["include"] + u["include"]:
+              print(f"计划 {row['batch']} {row['index']}/{row['total']}（{row['percent']}%）: {row['slug']} -> {'含WiFi' if row['wifi_flag'] == 'true' else '无WiFi'} @ {row['board']}/{row['subtarget']}", file=__import__("sys").stderr)
+          PY
+  shared-plugins:
+    name: 第2阶段 · 共用基础底座编译（${{ matrix.target_id }}）
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 420
+    env:
+      CCACHE_MAXSIZE: 4G
+      TARGET_ID: ${{ matrix.target_id }}
+      TARGET_BOARD: ${{ matrix.board }}
+      TARGET_SUBTARGET: ${{ matrix.subtarget }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target_id: zx279133
+            board: zte
+            subtarget: zx279133
+          - target_id: zx279132
+            board: zte
+            subtarget: zx279132
+          - target_id: zx279128
+            board: zx279128
+            subtarget: generic
+    steps:
+      - name: Checkout config repo
+        uses: actions/checkout@v4
+      - name: 第2阶段共用基础编译与打包（本地 Composite Action）
+        uses: ./.github/actions/build-shared
+        with:
+          sha: ${{ needs.prepare.outputs.sha }}
+          short: ${{ needs.prepare.outputs.short }}
+          target_id: ${{ matrix.target_id }}
+          target_board: ${{ matrix.board }}
+          target_subtarget: ${{ matrix.subtarget }}
+          enable_ccache: ${{ inputs.enable_ccache }}
+
+  build-owned:
+    name: 第3阶段 · 第一批（已持有实机）· ${{ matrix.index }}/${{ matrix.total }}（${{ matrix.percent }}%）· ${{ matrix.slug }}
+    needs: [prepare, shared-plugins]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.owned_matrix) }}
+    steps:
+      - name: Checkout config repo
+        uses: actions/checkout@v4
+      - name: 第3阶段单机型并发封装（第一批）
+        uses: ./.github/actions/assemble-device
+        with:
+          target_id: ${{ matrix.target_id }}
+          slug: ${{ matrix.slug }}
+          config_id: ${{ matrix.config_id }}
+          wifi: ${{ matrix.wifi_flag }}
+          index: ${{ matrix.index }}
+          total: ${{ matrix.total }}
+          percent: ${{ matrix.percent }}
+          batch: ${{ matrix.batch }}
+
+  build-unowned:
+    name: 第3阶段 · 第二批（未持有、未实机验证）· ${{ matrix.index }}/${{ matrix.total }}（${{ matrix.percent }}%）· ${{ matrix.slug }}
+    needs: [prepare, shared-plugins, build-owned]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.unowned_matrix) }}
+    steps:
+      - name: Checkout config repo
+        uses: actions/checkout@v4
+      - name: 第3阶段单机型并发封装（第二批）
+        uses: ./.github/actions/assemble-device
+        with:
+          target_id: ${{ matrix.target_id }}
+          slug: ${{ matrix.slug }}
+          config_id: ${{ matrix.config_id }}
+          wifi: ${{ matrix.wifi_flag }}
+          index: ${{ matrix.index }}
+          total: ${{ matrix.total }}
+          percent: ${{ matrix.percent }}
+          batch: ${{ matrix.batch }}
+
+  publish:
+    name: 第4阶段 · 合并产物并发布 Release
+    needs: [prepare, shared-plugins, build-owned, build-unowned]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout config repo
+        uses: actions/checkout@v4
+      - name: Download shared artifacts (zx279133)
+        uses: actions/download-artifact@v4
+        with:
+          name: shared-zx279133
+          path: artifacts/shared-zx279133
+      - name: Download shared artifacts (zx279132)
+        uses: actions/download-artifact@v4
+        with:
+          name: shared-zx279132
+          path: artifacts/shared-zx279132
+      - name: Download shared artifacts (zx279128)
+        uses: actions/download-artifact@v4
+        with:
+          name: shared-zx279128
+          path: artifacts/shared-zx279128
+      - name: Download all per-device build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: build-*
+          path: artifacts/devices
+          merge-multiple: true
+      - name: Merge artifacts (plugins + profiles.json + sha256sums)
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          release = Path("release"); release.mkdir(parents=True, exist_ok=True)
+          for target in ("zx279133", "zx279132", "zx279128"):
+              base = Path("artifacts") / f"shared-{target}"
+              if not base.is_dir():
+                  raise SystemExit(f"missing shared artifact dir {base}")
+              suffix = "" if target == "zx279133" else f"-{target}"
+              for src_name, dst_name in (
+                  ("carrolchen-kmods-packages.tar.zst", f"carrolchen-kmods-packages{suffix}.tar.zst"),
+                  ("carrolchen-plugins-packages.tar.zst", f"carrolchen-plugins-packages{suffix}.tar.zst"),
+              ):
+                  src = base / src_name
+                  if not src.is_file():
+                      raise SystemExit(f"missing shared artifact: {src}")
+                  shutil.copy2(src, release / dst_name)
+              for info in ("version.buildinfo", "feeds.buildinfo"):
+                  src = base / f"carrolchen-{info}"
+                  if src.is_file():
+                      shutil.copy2(src, release / f"carrolchen-{target}-{info}")
+          devroot = Path("artifacts/devices")
+          if not devroot.is_dir():
+              raise SystemExit("missing per-device artifacts dir")
+          for f in sorted(devroot.iterdir()):
+              if not f.is_file():
+                  continue
+              if f.name.startswith("profiles-") and f.name.endswith(".json"):
+                  continue
+              if f.name in ("profiles.json", "sha256sums"):
+                  continue
+              dst = release / f.name
+              if dst.exists():
+                  raise SystemExit(f"duplicate artifact: {f.name}")
+              shutil.copy2(f, dst)
+          merged = None
+          for p in sorted(devroot.glob("profiles-*.json")):
+              doc = json.loads(p.read_text(encoding="utf-8"))
+              if merged is None:
+                  merged = doc
+              else:
+                  merged.setdefault("profiles", {}).update(doc.get("profiles", {}))
+                  merged["default_packages"] = sorted(
+                      set(merged.get("default_packages", [])) | set(doc.get("default_packages", []))
+                  )
+                  if "source_date_epoch" in doc:
+                      merged["source_date_epoch"] = max(
+                          int(merged.get("source_date_epoch", 0)), int(doc["source_date_epoch"])
+                      )
+          if merged is None:
+              raise SystemExit("missing per-device profile docs")
+          (release / "profiles.json").write_text(
+              json.dumps(merged, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+          cfg = json.loads(Path("configs/device_models_config.json").read_text(encoding="utf-8"))
+          names = [p.name for p in release.iterdir() if p.is_file() and p.name != "sha256sums"]
+          missing = []
+          for d in cfg["devices"]:
+              slug = d["profile"]
+              if not any(f"-{slug}-" in name for name in names):
+                  missing.append(slug)
+          if missing:
+              raise SystemExit("以下机型未产出任何固件附件: " + ", ".join(missing))
+          print("merged profiles:", ", ".join(sorted(merged.get("profiles", {}).keys())))
+          print("device slugs with artifacts:", len(cfg["devices"]))
+          PY
+          rm -f release/sha256sums
+          (
+            cd release
+            find . -maxdepth 1 -type f ! -name sha256sums -printf '%f\n' \
+              | LC_ALL=C sort | xargs -r sha256sum > sha256sums
+          )
+          ls -lh release/
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          name: "ZWRT V0.0.0.1 · ${{ needs.prepare.outputs.tag }}"
+          body: |
+            - Firmware Version: `V0.0.0.1`
+            - Source: `fxfall/ZWRT@master` (`${{ needs.prepare.outputs.sha }}`)
+            - Devices: 34 款机型（第一批 `owned=true` 7 款已持有实机优先并行封装；第二批 `owned=false` 27 款未持有、未实机验证机型在第一阶段全部成功后并行封装）
+            - Targets: `zte/zx279133`、`zte/zx279132`、`zx279128/generic`
+            - Common base config: `configs/my_shared.config`（统一插件 / 主题 / net / libs；第2阶段同时生成各目标内核 + kmod + ImageBuilder 底座）
+            - Device packaging: 第3阶段仅依据 `configs/device_models_config.json` 的 `wifi` 字段过滤包集合：`wifi=true` 纳入 WiFi 驱动、依赖与 LuCI；`wifi=false` 剔除 WiFi 相关包；不再使用 `my_wifi_fttr.config` / `my_wifi_only.config` / `my_nowifi.config`
+            - Pipeline: `Build` 调用 `Sync` 检测上游 → 上游有更新或手动强制时调用 `Firmware`：`prepare`（上游锁定 + 两批矩阵）→ `shared-plugins`（3 个目标底座并行共用基础编译，保留最大线程数 / 实时进度 / 缓存 / 断点续编）→ `build-owned`（7 款并行封装）→ `build-unowned`（27 款并行封装）→ `publish`（合并发布）→ `deploy-portal`（调用 Pages 更新下载门户）
+          files: release/*
+
+  deploy-portal:
+    name: 第4阶段 · 发布后置步骤 · 部署门户网站（Pages）
+    needs: publish
+    uses: ./.github/workflows/pages.yaml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    secrets: inherit
