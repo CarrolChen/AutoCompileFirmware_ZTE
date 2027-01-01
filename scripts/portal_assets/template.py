@@ -19,11 +19,55 @@ INDEX_TEMPLATE = r"""<!DOCTYPE html>
   <link rel="preconnect" href="https://miaoda.feishu.cn">
   <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <style>__CSS__</style>
+  <style>
+    .back-to-top {
+      position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--brand);
+      box-shadow: var(--shadow); cursor: pointer; z-index: 50;
+      opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px);
+      transition: opacity .18s ease, transform .18s ease, visibility .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { border-color: var(--brand); background: var(--brand-soft); transform: translateY(-2px); }
+    .back-to-top:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+    @media (max-width: 560px) {
+      .back-to-top { right: 12px; bottom: 12px; width: 40px; height: 40px; }
+    }
+  </style>
 </head>
 <body>
 __BODY__
+<button type="button" id="backToTop" class="back-to-top" aria-label="回到页面顶部" title="回到顶部">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5"></path>
+    <path d="m5 12 7-7 7 7"></path>
+  </svg>
+</button>
 <script>window.INITIAL_DATA = __INITIAL_DATA__;</script>
 <script>__JS__</script>
+<script>
+(function () {
+  'use strict';
+  function initBackToTop() {
+    var btn = document.getElementById('backToTop');
+    if (!btn) return;
+    function update() {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      btn.classList.toggle('show', y > 360);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    btn.addEventListener('click', function () {
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      catch (e) { window.scrollTo(0, 0); }
+    });
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBackToTop);
+  else initBackToTop();
+})();
+</script>
 </body>
 </html>
 """
