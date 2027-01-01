@@ -76,7 +76,7 @@ BODY_HTML = r"""
           <th><select class="field-filter" data-group="owned" data-field="profile" aria-label="按 Profile 筛选"></select></th>
           <th><select class="field-filter" data-group="owned" data-field="vendor" aria-label="按 Vendor 筛选"></select></th>
           <th><select class="field-filter" data-group="owned" data-field="subtarget" aria-label="按 Subtarget 筛选"></select></th>
-          <th><select class="field-filter" data-group="owned" data-field="release" aria-label="按发布状态筛选"></select></th>
+          <th></th>
         </tr>
       </thead>
       <tbody id="deviceTbody"></tbody>
@@ -123,7 +123,7 @@ BODY_HTML = r"""
           <th><select class="field-filter" data-group="unowned" data-field="profile" aria-label="按 Profile 筛选"></select></th>
           <th><select class="field-filter" data-group="unowned" data-field="vendor" aria-label="按 Vendor 筛选"></select></th>
           <th><select class="field-filter" data-group="unowned" data-field="subtarget" aria-label="按 Subtarget 筛选"></select></th>
-          <th><select class="field-filter" data-group="unowned" data-field="release" aria-label="按发布状态筛选"></select></th>
+          <th></th>
         </tr>
       </thead>
       <tbody id="unownedTbody"></tbody>

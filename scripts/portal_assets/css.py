@@ -281,7 +281,7 @@ CSS = r"""
   .callout { border-left: 4px solid var(--warn-bd); background: var(--warn-bg); border-radius: 8px; padding: .65rem .9rem; margin: .6rem 0; font-size: 13px; }
   .callout strong { color: var(--warn-fg); }
   .empty-row td { text-align: center; padding: 30px; color: var(--muted); }
-  footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.75; border-top: 1px solid var(--line); padding-top: 1rem; }
+  footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.75; border-top: 1px solid var(--line); padding-top: 1rem; text-align: center; }
   .hidden { display: none !important; }
   @media (max-width: 1180px) {
     #deviceTable, #unownedTable { table-layout: auto; min-width: 1080px; }
