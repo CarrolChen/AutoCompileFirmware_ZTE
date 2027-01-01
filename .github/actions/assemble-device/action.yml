@@ -1,0 +1,168 @@
+name: Assemble one ZWRT device firmware
+description: 第3阶段：下载共享 ImageBuilder 封装并用预编译 ipk 组装单机型固件
+inputs:
+  target_id:
+    description: target id
+    required: true
+  slug:
+    description: device profile slug
+    required: true
+  config_id:
+    description: config group id
+    required: true
+  config_file:
+    description: config file path
+    required: true
+  index:
+    description: index in batch
+    required: true
+  total:
+    description: total in batch
+    required: true
+  batch:
+    description: owned or unowned
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Download shared ImageBuilder + ipk artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: shared-${{ inputs.target_id }}
+        path: artifacts/shared
+    - name: Free disk space
+      shell: bash
+      run: |
+        sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost
+        df -h
+    - name: Install ImageBuilder host dependencies
+      shell: bash
+      run: |
+        sudo apt-get update -y
+        sudo apt-get install -y \
+          build-essential bc bison bzip2 cpio curl diffutils file flex gawk gettext git \
+          libelf-dev libncurses-dev libssl-dev patch perl pkgconf python3 python3-pyelftools \
+          rsync squashfs-tools tar unzip wget xz-utils zlib1g-dev zstd
+    - name: Unpack ImageBuilder kit + load prebuilt ipk（不编译）
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p imagebuilder
+        tar --use-compress-program=unzstd -xf artifacts/shared/carrolchen-imagebuilder.tar.zst \
+          -C imagebuilder --strip-components=1
+        test -f imagebuilder/rules.mk
+        test -f imagebuilder/scripts/mkits.sh
+        if ! grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y$' imagebuilder/.config; then
+          echo "::error::ImageBuilder 封装 .config 未开启分离 initramfs，无法组装 initramfs.itb"
+          exit 1
+        fi
+        grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS=y$' imagebuilder/.config
+        rm -rf /tmp/zwrt-ipk
+        mkdir -p /tmp/zwrt-ipk/kmods /tmp/zwrt-ipk/plugins imagebuilder/packages
+        tar --use-compress-program=unzstd -xf artifacts/shared/carrolchen-kmods-packages.tar.zst -C /tmp/zwrt-ipk/kmods
+        tar --use-compress-program=unzstd -xf artifacts/shared/carrolchen-plugins-packages.tar.zst -C /tmp/zwrt-ipk/plugins
+        find /tmp/zwrt-ipk \( -type f -o -type l \) -name '*.ipk' -exec cp -L {} imagebuilder/packages/ +
+        IPK_COUNT=$(find imagebuilder/packages -maxdepth 1 -type f -name '*.ipk' | wc -l)
+        echo "装载到 ImageBuilder packages/ 的 ipk 数量：${IPK_COUNT}"
+        if [ "${IPK_COUNT}" -lt 1 ]; then
+          echo "::error::ImageBuilder packages/ 中没有任何 ipk"
+          exit 1
+        fi
+        ls imagebuilder/packages/libc_*.ipk >/dev/null
+        ls imagebuilder/packages/kernel_*.ipk >/dev/null
+        cat > imagebuilder/repositories.conf <<'EOF'
+        src imagebuilder file:packages
+        EOF
+        ls -lh artifacts/shared/
+    - name: Assemble per-device firmware (ImageBuilder only, no recompilation)
+      env:
+        SLUG: ${{ inputs.slug }}
+        CONFIG_ID: ${{ inputs.config_id }}
+        CONFIG_FILE: ${{ inputs.config_file }}
+        INDEX: ${{ inputs.index }}
+        TOTAL: ${{ inputs.total }}
+        BATCH: ${{ inputs.batch }}
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p out release
+        if grep -q '^CONFIG_ALL_KMODS=y$' "${CONFIG_FILE}"; then
+          echo "::error::分组配置 ${CONFIG_FILE} 不应包含 CONFIG_ALL_KMODS=y（all_kmods 只允许在第2阶段）"
+          exit 1
+        fi
+        PKGS="$(sed -n 's/^CONFIG_PACKAGE_\([^=]*\)=y$/\1/p' "${CONFIG_FILE}" | LC_ALL=C sort -u | tr '\n' ' ')"
+        PKG_COUNT=$(echo ${PKGS} | wc -w)
+        PCT=$(( INDEX * 100 / TOTAL ))
+        echo "[封装进度] 批次 ${BATCH} · 第 ${INDEX}/${TOTAL} 款（${PCT}%）· ${SLUG} · ${CONFIG_ID} · ${PKG_COUNT} 个包"
+        cd imagebuilder
+        rm -rf "../out/${SLUG}"
+        mkdir -p "../out/${SLUG}"
+        make image PROFILE="${SLUG}" PACKAGES="${PKGS}" \
+          BIN_DIR="$PWD/../out/${SLUG}" -j"$(nproc)"
+        if grep -q "^  ${SLUG})" ../scripts/build_initramfs_itb.sh; then
+          bash ../scripts/build_initramfs_itb.sh \
+            --imagebuilder "$PWD" \
+            --outdir "$PWD/../out/${SLUG}" \
+            --slug "${SLUG}"
+        else
+          echo "::warning::scripts/build_initramfs_itb.sh 暂未内置 ${SLUG}，本次仅输出 ImageBuilder 标准产物"
+        fi
+        shopt -s nullglob
+        FW=(../out/"${SLUG}"/*-squashfs-sysupgrade.bin ../out/"${SLUG}"/*-initramfs.itb ../out/"${SLUG}"/*-initramfs.uImage)
+        if [ ${#FW[@]} -eq 0 ]; then
+          echo "::error::机型 ${SLUG} 未产出任何固件镜像文件"
+          ls -lh "../out/${SLUG}" || true
+          exit 1
+        fi
+        echo "[封装进度] 批次 ${BATCH} · 第 ${INDEX}/${TOTAL} 款（${PCT}%）· ${SLUG} · 完成：${FW[*]}"
+    - name: Collect artifacts
+      env:
+        SLUG: ${{ inputs.slug }}
+        CONFIG_ID: ${{ inputs.config_id }}
+        CONFIG_FILE: ${{ inputs.config_file }}
+      shell: bash
+      run: |
+        set -euo pipefail
+        shopt -s nullglob
+        for f in out/"${SLUG}"/*; do
+          b="$(basename "$f")"
+          case "$b" in
+            profiles.json|sha256sums) continue ;;
+            rootfs.cpio.gz|rootfs.tar.gz)
+              nb="carrolchen-${CONFIG_ID}-${SLUG}-${b}" ;;
+            zwrt-*)
+              nb="carrolchen-${b#zwrt-}" ;;
+            *)
+              nb="carrolchen-${CONFIG_ID}-${SLUG}-${b}" ;;
+          esac
+          cp -v "$f" "release/${nb}"
+        done
+        shopt -u nullglob
+        python3 - <<'PY'
+        import json
+        from pathlib import Path
+        import os
+        slug = os.environ["SLUG"]
+        src = Path("out") / slug / "profiles.json"
+        if not src.is_file():
+            raise SystemExit(f"missing profiles.json for {slug}")
+        doc = json.loads(src.read_text(encoding="utf-8").replace("zwrt-zte-", "carrolchen-zte-").replace("zwrt-zx279128-", "carrolchen-zx279128-"))
+        (Path("release") / f"profiles-{slug}.json").write_text(
+            json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        print("device profile:", ", ".join(sorted(doc.get("profiles", {}).keys())))
+        PY
+        cp -v "${CONFIG_FILE}" "release/carrolchen-${CONFIG_ID}-${SLUG}-config.buildinfo"
+        for b in version.buildinfo feeds.buildinfo; do
+          if [ -f "artifacts/shared/carrolchen-${b}" ]; then
+            cp -v "artifacts/shared/carrolchen-${b}" "release/carrolchen-${CONFIG_ID}-${SLUG}-${b}"
+          fi
+        done
+        rm -f release/sha256sums
+        ls -lh release/
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-${{ inputs.batch }}-${{ inputs.slug }}
+        path: release/*
+        if-no-files-found: error
+        retention-days: 3
