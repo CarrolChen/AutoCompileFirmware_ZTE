@@ -123,7 +123,7 @@ JS = r"""
     $('#topNotice').innerHTML =
       '<strong>构建说明：</strong>本仓库由维护者 ' + esc(m.maintainer) + ' 云编译，配置覆盖全部 ' + (st.total_devices || 34) + ' 款 ZWRT 支持机型：第一批优先并行编译 <strong>' + (st.owned_devices || 7) + ' 款已持有实机</strong>，随后并行编译 ' + unowned + ' 款未持有、未实机验证机型。' +
       '第 2 阶段保留 3 个 target 底座（zte/zx279133、zte/zx279132、zx279128/generic）并行编译统一 <code>configs/my_shared.config</code>；第 3 阶段按 <code>configs/device_models_config.json</code> 的 <code>wifi</code> 字段过滤 WiFi 驱动、依赖与 LuCI（<code>wifi=false</code> 不编入 WiFi 包）。' +
-      '第 4 阶段统一发布 Release，并在发布完成后自动调用 <code>Deploy Pages Portal</code> 更新本页。' +
+      '第 4 阶段统一发布 Release，并在发布完成后自动调用 <code>Pages</code> 更新本页。' +
       '“上游已验证 / 部分可用 / 测试中 / 仅内存版”是上游社区适配状态（🟢 ' + (upc.verified || 0) + ' · 🟡 ' + (upc.partial || 0) + ' · 🔵 ' + (upc.testing || 0) + ' · 🧪 ' + (upc.ram_only || 0) + '），不代表维护者持有真机；带 <span class="badge b-ok">★ 我的实机</span> 徽章的 ' + (st.owned_devices || 0) + ' 款才是维护者手里的机器。' +
       '刷机有风险：动手前请先读 <a href="' + esc(m.upstream_flashing_doc) + '" target="_blank" rel="noopener">上游刷机安全须知</a>，TTL 严禁接 VCC，严禁擦写原厂校准分区。';
   }
@@ -140,7 +140,7 @@ JS = r"""
       badge = same ? '<span class="badge b-ok">✓ 与上游最新一致</span>' : '<span class="badge b-warn">↑ 上游有新提交</span>';
       sub = esc(ru.message || '（无提交说明）') + '<br>提交时间：' + esc(fmtTime(ru.date)) + '（北京时间）';
       if (!same) {
-        sub += '<br>本页固件基于 <code>' + esc(m.upstream_sha_short || built) + '</code>，上游已前进到 <code>' + esc(ru.short || ru.sha) + '</code>（等待 Sync_Source 定时检测并自动触发 Build_Firmware 重新编译）。';
+        sub += '<br>本页固件基于 <code>' + esc(m.upstream_sha_short || built) + '</code>，上游已前进到 <code>' + esc(ru.short || ru.sha) + '</code>（等待 Sync 定时检测，有更新时由 Build 调用 Firmware 重新编译）。';
       }
       compareUrl = same ? m.upstream_commits_url
         : ('https://github.com/' + m.upstream_repo + '/compare/' + encodeURIComponent(built) + '...' + encodeURIComponent(ru.short || ru.sha));
@@ -397,7 +397,7 @@ JS = r"""
   function renderFooter(data) {
     var m = data.meta;
     $('#siteFooter').innerHTML =
-      '<p>数据生成于 ' + esc(fmtTime(m.generated_at)) + '（北京时间）· 由 <a href="' + esc(m.pages_workflow_url) + '" target="_blank" rel="noopener">GitHub Actions（pages.yml）</a> 自动构建并部署到 GitHub Pages · ' +
+      '<p>数据生成于 ' + esc(fmtTime(m.generated_at)) + '（北京时间）· 由 <a href="' + esc(m.pages_workflow_url) + '" target="_blank" rel="noopener">GitHub Actions（pages.yaml）</a> 自动构建并部署到 GitHub Pages · ' +
       '数据源：<a href="' + esc(m.builder_releases_url) + '" target="_blank" rel="noopener">GitHub Releases</a> · 统一机型配置 <a href="' + esc(m.devices_file_url) + '" target="_blank" rel="noopener">configs/device_models_config.json</a></p>' +
       '<p>上游固件：<a href="' + esc(m.upstream_url) + '" target="_blank" rel="noopener">' + esc(m.upstream_repo) + '</a>（' + esc(m.upstream_branch) + ' 分支）· ' +
       '上游刷机文档：<a href="' + esc(m.upstream_flashing_doc) + '" target="_blank" rel="noopener">docs/flashing/README.md</a> · ' +

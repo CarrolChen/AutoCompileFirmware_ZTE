@@ -1,7 +1,7 @@
 # AutoCompileFirmware_ZTE
 
-[![Build](https://img.shields.io/github/actions/workflow/status/CarrolChen/AutoCompileFirmware_ZTE/build_firmware.yaml?branch=main&label=Build_Firmware)](https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions/workflows/build_firmware.yaml)
-[![Deploy Pages Portal](https://img.shields.io/github/actions/workflow/status/CarrolChen/AutoCompileFirmware_ZTE/pages.yml?branch=main&label=Deploy%20Pages%20Portal)](https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions/workflows/pages.yml)
+[![Build](https://img.shields.io/github/actions/workflow/status/CarrolChen/AutoCompileFirmware_ZTE/build.yaml?branch=main&label=Build)](https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions/workflows/build.yaml)
+[![Pages](https://img.shields.io/github/actions/workflow/status/CarrolChen/AutoCompileFirmware_ZTE/pages.yaml?branch=main&label=Pages)](https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions/workflows/pages.yaml)
 
 ZWRT（`fxfall/ZWRT@master`）光猫/路由器固件云编译仓库：GitHub Actions 自动跟踪上游源码，按「上游检测 → 共用基础编译 → 两批并行封装 → 统一发布 + 门户部署」四阶段产出全部 34 款机型固件，并自动更新 GitHub Pages 下载门户。
 
@@ -11,16 +11,19 @@ ZWRT（`fxfall/ZWRT@master`）光猫/路由器固件云编译仓库：GitHub Act
 
 ```mermaid
 flowchart LR
-  UP["fxfall/ZWRT@master"] -->|"Sync_Source 定时检查<br/>有更新则 repository_dispatch"| P0["第1阶段 prepare<br/>锁定上游 SHA / Tag<br/>生成 owned / unowned 两批矩阵"]
+  UP["fxfall/ZWRT@master"] -->|"Build 定时触发<br/>先调用 Sync 检查上游"| SYNC["Sync<br/>检查上游是否有新提交<br/>changed=true 才继续"]
+  SYNC -->|"有更新 / 手动强制"| P0["Firmware · 第1阶段 prepare<br/>使用 Sync 输出的 SHA / Tag<br/>生成 owned / unowned 两批矩阵"]
+  SYNC -.->|"无更新 changed=false<br/>跳过编译"| SKIP["不构建"]
   P0 --> P2["第2阶段 shared-plugins（3 个 target 底座并行）<br/>zte/zx279133 · zte/zx279132 · zx279128/generic<br/>统一 configs/my_shared.config<br/>最大线程 -j$(nproc) + 实时进度<br/>ccache/dl 缓存 + 断点续编 artifact"]
   P2 --> B1["第3阶段 build-owned（7 款并行封装）<br/>owned == true：已持有实机优先<br/>ImageBuilder 只组装，不重复编包"]
   B1 --> B2["第3阶段 build-unowned（27 款并行封装）<br/>owned == false：未持有、未实机验证<br/>首批全部成功后启动"]
   B2 --> PUB["第4阶段 publish<br/>合并 34 款产物 + profiles.json + sha256sums<br/>发布同一个 Release"]
-  PUB --> PORTAL["第4阶段后置 · deploy-portal<br/>调用 Deploy Pages Portal<br/>Build_Firmware → pages.yml 自动更新下载门户"]
+  PUB --> PORTAL["Firmware 第4阶段后置 · deploy-portal<br/>调用 Pages（pages.yaml）<br/>自动更新下载门户"]
 ```
 
 ### 第 1 阶段：上游检测与准备
-- `sync_source.yaml`（显示名 `Sync_Source`）定时检查上游 `fxfall/ZWRT@master` 最新提交；有更新时通过 `repository_dispatch`（`upstream-updated`）触发一次 `Build_Firmware`。
+- `build.yaml`（显示名 `Build`）是整个构建体系的唯一总入口：按 `schedule`（每 4 小时检查上游）、`workflow_dispatch`（手动触发，默认 `force_build=true`）或 `repository_dispatch`（`upstream-updated`，上游主动推送/外部事件）启动。
+- Build 的第 1 步调用 `sync.yaml`（显示名 `Sync`）检查上游 `fxfall/ZWRT@master` 最新提交与最新 Release；只有 `changed=true`（上游有更新、上游主动推送或手动强制）时，Build 才继续调用 `firmware.yaml`（显示名 `Firmware`）执行编译；`changed=false` 时直接跳过 Firmware，不编译。
 - `prepare` job 读取上游 SHA、生成 `zwrt-<YYYYMMDD>-<短SHA>` Release tag，并从 `configs/device_models_config.json` 生成：
   - `owned_matrix`：`owned == true` 的 7 款已持有机型（第一批）；
   - `unowned_matrix`：`owned == false` 的 27 款未持有、未实机验证机型（第二批）。
@@ -55,17 +58,18 @@ flowchart LR
   - 全部固件与 `.manifest` / `rootfs.cpio.gz` / `*.buildinfo` / `*-packages.txt`；
   - 三个 target 的 `profiles.json` 合并为一份；
   - 校验 34 款机型全部有产物后重算 `sha256sums`，用 `softprops/action-gh-release@v2` 发布 Release。
-- `deploy-portal` job 在 `publish` 成功后通过 `uses: ./.github/workflows/pages.yml` 调用 **Deploy Pages Portal**，重建并部署 GitHub Pages 下载门户；最终发布链路为：Release 成功 → 门户构建 → Pages 部署，无遗漏。
-- `pages.yml` 同时保留 `push`（修改门户/配置路径）与 `workflow_dispatch` 手动触发；不再重复配置 `workflow_run`。
+- `deploy-portal` job 在 `publish` 成功后通过 `uses: ./.github/workflows/pages.yaml` 调用 **Pages**，重建并部署 GitHub Pages 下载门户；最终发布链路为：Release 成功 → 门户构建 → Pages 部署，无遗漏。
+- `pages.yaml` 同时保留 `push`（修改门户/配置路径）与 `workflow_dispatch` 手动触发；不再重复配置 `workflow_run`。
 
 ## 2. 工作流与目录
 
 ```text
 .github/
 ├── workflows/
-│   ├── build_firmware.yaml    # Build_Firmware：四阶段编译 + 发布 + 调用门户部署（原 build.yml 已更名）
-│   ├── sync_source.yaml       # Sync_Source：定时检查上游，有更新时 repository_dispatch 触发编译
-│   └── pages.yml              # Deploy Pages Portal：支持 workflow_call / push / workflow_dispatch
+│   ├── build.yaml             # Build：总入口（schedule / workflow_dispatch / repository_dispatch）
+│   ├── sync.yaml              # Sync：上游检测（由 Build 调用，输出 changed / sha / short / tag）
+│   ├── firmware.yaml          # Firmware：四阶段编译 + 发布 + 调用 Pages 门户部署（仅 workflow_call）
+│   └── pages.yaml             # Pages：支持 workflow_call / push / workflow_dispatch
 ├── actions/
 │   ├── build-shared/          # 第 2 阶段 Composite Action（3 target 共用基础编译/缓存/断点续编）
 │   └── assemble-device/       # 第 3 阶段单机型 ImageBuilder 封装（按 wifi 过滤、进度输出）
@@ -81,7 +85,7 @@ scripts/
 patches/                       # 上游包 Linux 7.3 等兼容补丁
 ```
 
-已废弃并从仓库删除：`configs/my_wifi_fttr.config`、`configs/my_wifi_only.config`、`configs/my_nowifi.config`、`configs/devices.json`（已合并进 `device_models_config.json`）、旧 `.github/workflows/build.yml`。
+已废弃并从仓库删除：`configs/my_wifi_fttr.config`、`configs/my_wifi_only.config`、`configs/my_nowifi.config`、`configs/devices.json`（已合并进 `device_models_config.json`）、旧 `.github/workflows/build.yml`、`build_firmware.yaml`、`sync_source.yaml`、`pages.yml`。
 
 ## 3. 机型配置：`configs/device_models_config.json`
 
@@ -117,14 +121,13 @@ patches/                       # 上游包 Linux 7.3 等兼容补丁
 门户地址：https://carrolchen.github.io/AutoCompileFirmware_ZTE/
 
 - 生成器：`scripts/build_pages_site.py`，默认读取 `configs/device_models_config.json`，支持识别 `zwrt-` 与 `carrolchen-` 新旧前缀、`initramfs.itb` 与 `initramfs.uImage`，以及 `zte-zx279133` / `zte-zx279132` / `zx279128` 三个目标前缀；
-- 自动更新：`Build_Firmware` 的 `deploy-portal` job 在 Release 成功后调用 `pages.yml`；手动或修改门户路径推送也触发；
-- 手动触发：Actions → `Deploy Pages Portal` → Run workflow。
+- 自动更新：`Firmware` 的 `deploy-portal` job 在 Release 成功后调用 `pages.yaml`；手动或修改门户路径推送也触发；
+- 手动触发：Actions → `Pages` → Run workflow。
 
 ## 6. 常见操作
 
 ### 手动触发编译
-Actions → `Build_Firmware` → Run workflow（`enable_ccache=true` 默认开启缓存加速）。
-也可以通过 Actions → `Sync_Source` → Run workflow 触发上游检查（`force_build=true` 可跳过已发布版本比对强制触发）。
+Actions → `Build` → Run workflow（`force_build=true`、`enable_ccache=true` 默认开启，手动触发会强制编译并自动完成 Build → Sync → Firmware 全链路）。
 
 ### 调整包集合
 修改 `configs/my_shared.config` 中 `CONFIG_PACKAGE_*=y`；`wifi=false` 机型会自动剔除 WiFi 相关包。若调整无线驱动白名单，同步修改 `.github/actions/build-shared/action.yml` 中 `KEEP_WIFI_KMODS` 与 `.github/actions/assemble-device/action.yml` 中 `WIFI_ONLY_PACKAGES` / `WIFI_RE`。
@@ -138,10 +141,10 @@ Actions → `Build_Firmware` → Run workflow（`enable_ccache=true` 默认开�
 ### 常见排查
 | 现象 | 说明 |
 | --- | --- |
-| `Sync_Source` 不触发编译 | 上游无新提交或最近 Release tag 已包含该短 SHA；需要强制重建时手动运行并设 `force_build=true` |
+| `Build` 中 `Sync` 判定不编译 | 上游无新提交或最近 Release tag 已包含该短 SHA，此时 `Sync.changed=false`，Firmware 会被跳过；需要强制重建时手动运行 `Build` 并设 `force_build=true` |
 | 第 2 阶段 `zx279128` 配置检查 | `zx279128` 不启用分离 initramfs，只校验 `CONFIG_TARGET_ROOTFS_INITRAMFS=y`；`zte` 两个 target 才要求 `CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y` |
 | 某机型未产出 | `publish` 在合并前会按 `device_models_config.json` 检查 34 款机型是否都有 `-<slug>-` 附件，缺失则明确报错 |
-| 门户未更新 | 检查 `Build_Firmware` 的 `deploy-portal` job 及 `Deploy Pages Portal` 工作流；也可手动触发 pages.yml |
+| 门户未更新 | 检查 `Firmware` 的 `deploy-portal` job 及 `Pages` 工作流；也可手动触发 `pages.yaml` |
 | 断点续编未命中 | 断点状态 artifact 与上游短 SHA、target 绑定，保存 7 天；同提交重跑会自动尝试恢复，不存在则正常全量/缓存编译 |
 
 ## 7. 安全说明

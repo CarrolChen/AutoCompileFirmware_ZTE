@@ -116,7 +116,7 @@ sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgra
         </tbody>
       </table>
     </div>
-    <p class="muted small">附件文件名前缀：2026-12-26 起新构建的固件/元数据附件统一用 <code>carrolchen-</code> 前缀（由 <code>build_firmware.yaml</code> 在「Collect artifacts」步骤把 OpenWrt 原生的 <code>zwrt-</code> 文件名改名而来，固件内部版本标识不变）；此前旧 Release 的附件仍保留 <code>zwrt-</code> 前缀，本页两种前缀都能识别。</p>
+    <p class="muted small">附件文件名前缀：2026-12-26 起新构建的固件/元数据附件统一用 <code>carrolchen-</code> 前缀（由 <code>firmware.yaml</code> 在「Collect artifacts」步骤把 OpenWrt 原生的 <code>zwrt-</code> 文件名改名而来，固件内部版本标识不变）；此前旧 Release 的附件仍保留 <code>zwrt-</code> 前缀，本页两种前缀都能识别。</p>
     <h4>Release / Tag 命名规则</h4>
     <p>当前命名：<code>zwrt-&lt;YYYYMMDD&gt;-&lt;上游短 SHA&gt;</code>，例如 <code>zwrt-20261225-f12059a</code>：</p>
     <ul>
@@ -125,7 +125,7 @@ sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgra
       <li>该命名格式后续可能会调整；本页与 <code>scripts/build_pages_site.py</code> 顶部把解析规则集中在 <code>TAG_RE</code> / <code>ASSET_RE</code> / <code>SOURCE_RE</code> 三个正则里，改命名只需改这里。</li>
     </ul>
     <h4>构建流程与 34 款机型</h4>
-    <p>本仓库由 <code>.github/workflows/build_firmware.yaml</code>（<code>Build_Firmware</code>）按严格四阶段执行：<strong>第 1 阶段</strong>由 <code>sync_source.yaml</code>（<code>Sync_Source</code>）检测上游有推送后通过 repository_dispatch 调用一次编译，<code>prepare</code> job 锁定上游完整 SHA / 短 SHA / Tag 并生成两批并行矩阵；<strong>第 2 阶段</strong><code>shared-plugins</code> 按 <code>zte/zx279133</code>、<code>zte/zx279132</code>、<code>zx279128/generic</code> 三个 target 底座并行编译共用基础，统一使用 <code>configs/my_shared.config</code>，保留最大线程数、实时进度百分比、ccache/dl 缓存加速与断点续编 artifact；<strong>第 3 阶段</strong>只做 ImageBuilder 封装（不再编译软件包），先并行封装 <code>owned=true</code> 的 7 款已持有实机，全部成功后并行封装 <code>owned=false</code> 的 27 款未持有、未实机验证机型，<code>scripts/build_initramfs_itb.sh</code> 为全部 34 款机型映射并组装内存引导镜像；封装阶段仅依据 <code>configs/device_models_config.json</code> 的 <code>wifi</code> 字段过滤 WiFi 驱动/依赖/LuCI（<code>wifi=false</code> 剔除 WiFi 相关包，不再使用三份分组配置），两批均输出并发封装进度百分比；<strong>第 4 阶段</strong><code>publish</code> 合并全部 34 款产物并发布同一个 Release，随后由 <code>deploy-portal</code> 调用 <code>Deploy Pages Portal</code> 自动重建并部署本下载门户。当前全部 34 款机型均已纳入编译配置（7 款已持有实机 + 27 款未持有、未实机验证），是否产出 sysupgrade 以各机型上游 profile 限制为准。</p>
+    <p>本仓库由 <code>.github/workflows/build.yaml</code>（<code>Build</code>）作为总入口统一调度：先调用 <code>.github/workflows/sync.yaml</code>（<code>Sync</code>）检查 <code>fxfall/ZWRT@master</code> 是否有新提交；只有上游有新提交、上游主动推送或手动强制触发时才继续，调用 <code>.github/workflows/firmware.yaml</code>（<code>Firmware</code>）按严格四阶段执行，无更新则跳过编译。Firmware 四阶段：<strong>第 1 阶段</strong><code>prepare</code> 使用 Sync 输出的上游完整 SHA / 短 SHA / Tag 并生成两批并行矩阵；<strong>第 2 阶段</strong><code>shared-plugins</code> 按 <code>zte/zx279133</code>、<code>zte/zx279132</code>、<code>zx279128/generic</code> 三个 target 底座并行编译共用基础，统一使用 <code>configs/my_shared.config</code>，保留最大线程数、实时进度百分比、ccache/dl 缓存加速与断点续编 artifact；<strong>第 3 阶段</strong>只做 ImageBuilder 封装（不再编译软件包），先并行封装 <code>owned=true</code> 的 7 款已持有实机，全部成功后并行封装 <code>owned=false</code> 的 27 款未持有、未实机验证机型，<code>scripts/build_initramfs_itb.sh</code> 为全部 34 款机型映射并组装内存引导镜像；封装阶段仅依据 <code>configs/device_models_config.json</code> 的 <code>wifi</code> 字段过滤 WiFi 驱动/依赖/LuCI（<code>wifi=false</code> 剔除 WiFi 相关包，不再使用三份分组配置），两批均输出并发封装进度百分比；<strong>第 4 阶段</strong><code>publish</code> 合并全部 34 款产物并发布同一个 Release，随后由 <code>deploy-portal</code> 调用 <code>Pages</code>（<code>pages.yaml</code>）自动重建并部署本下载门户。当前全部 34 款机型均已纳入编译配置（7 款已持有实机 + 27 款未持有、未实机验证），是否产出 sysupgrade 以各机型上游 profile 限制为准。</p>
   </div>
 </div>
 

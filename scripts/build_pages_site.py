@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """ZWRT 固件云编译中心 · GitHub Pages 站点生成器（纯标准库，无第三方依赖）
 
-用法（GitHub Actions 中由 .github/workflows/pages.yml 调用）：
+用法（GitHub Actions 中由 .github/workflows/pages.yaml 调用）：
     python scripts/build_pages_site.py --site-dir ./site
 
 数据来源：
@@ -399,9 +399,10 @@ def build_payload(
         "builder_url": f"https://github.com/{repo}",
         "builder_releases_url": f"https://github.com/{repo}/releases",
         "builder_actions_url": f"https://github.com/{repo}/actions",
-        "build_workflow_url": f"https://github.com/{repo}/actions/workflows/build_firmware.yaml",
-        "sync_workflow_url": f"https://github.com/{repo}/actions/workflows/sync_source.yaml",
-        "pages_workflow_url": f"https://github.com/{repo}/actions/workflows/pages.yml",
+        "build_workflow_url": f"https://github.com/{repo}/actions/workflows/build.yaml",
+        "sync_workflow_url": f"https://github.com/{repo}/actions/workflows/sync.yaml",
+        "firmware_workflow_url": f"https://github.com/{repo}/actions/workflows/firmware.yaml",
+        "pages_workflow_url": f"https://github.com/{repo}/actions/workflows/pages.yaml",
         "config_file_url": f"https://github.com/{repo}/tree/main/configs",
         "config_files": [
             "configs/my_shared.config",
