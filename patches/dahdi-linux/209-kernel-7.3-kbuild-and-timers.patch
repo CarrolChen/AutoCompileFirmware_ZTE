@@ -1,0 +1,407 @@
+diff -ruN base-patched/drivers/dahdi/dahdi-base.c new-patched/drivers/dahdi/dahdi-base.c
+--- a/drivers/dahdi/dahdi-base.c	2027-01-01 08:52:14.118473786 +0800
++++ b/drivers/dahdi/dahdi-base.c	2027-01-01 09:07:12.172220668 +0800
+@@ -10129,7 +10129,7 @@
+ static void coretimer_cleanup(void)
+ {
+ 	atomic_set(&core_timer.shutdown, 1);
+-	del_timer_sync(&core_timer.timer);
++	timer_delete_sync(&core_timer.timer);
+ }
+ 
+ #endif /* CONFIG_DAHDI_CORE_TIMER */
+@@ -10421,7 +10421,7 @@
+ 
+ static void __exit watchdog_cleanup(void)
+ {
+-	del_timer(&watchdogtimer);
++	timer_delete(&watchdogtimer);
+ }
+ 
+ #endif
+diff -ruN base-patched/drivers/dahdi/dahdi_dummy.c new-patched/drivers/dahdi/dahdi_dummy.c
+--- a/drivers/dahdi/dahdi_dummy.c	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/dahdi_dummy.c	2027-01-01 09:07:12.171220669 +0800
+@@ -229,11 +229,9 @@
+ 
+ #if defined(USE_HIGHRESTIMER)
+ 	printk(KERN_DEBUG "dahdi_dummy: Trying to load High Resolution Timer\n");
+-	hrtimer_init(&zaptimer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
++	hrtimer_setup(&zaptimer, dahdi_dummy_hr_int, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 	printk(KERN_DEBUG "dahdi_dummy: Initialized High Resolution Timer\n");
+ 
+-	/* Set timer callback function */
+-	zaptimer.function = dahdi_dummy_hr_int;
+ 
+ 	printk(KERN_DEBUG "dahdi_dummy: Starting High Resolution Timer\n");
+ 	hrtimer_start(&zaptimer, ktime_set(0, DAHDI_TIME_NS), HRTIMER_MODE_REL);
+@@ -258,7 +256,7 @@
+ 	hrtimer_cancel(&zaptimer);
+ #else
+ 	atomic_set(&shutdown, 1);
+-	del_timer_sync(&timer);
++	timer_delete_sync(&timer);
+ #endif
+ 	dahdi_unregister_device(ztd->ddev);
+ 	dahdi_free_device(ztd->ddev);
+diff -ruN base-patched/drivers/dahdi/dahdi_dynamic.c new-patched/drivers/dahdi/dahdi_dynamic.c
+--- a/drivers/dahdi/dahdi_dynamic.c	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/dahdi_dynamic.c	2027-01-01 09:07:12.171220669 +0800
+@@ -894,10 +894,10 @@
+ 	tasklet_disable(&dahdi_dynamic_flush_tlet);
+ 	tasklet_kill(&dahdi_dynamic_flush_tlet);
+ #endif
+-	del_timer_sync(&alarmcheck);
++	timer_delete_sync(&alarmcheck);
+ 	/* Must call again in case it was running before and rescheduled
+ 	 * itself. */
+-	del_timer(&alarmcheck);
++	timer_delete(&alarmcheck);
+ 	printk(KERN_INFO "DAHDI Dynamic Span support unloaded\n");
+ }
+ 
+diff -ruN base-patched/drivers/dahdi/dahdi_dynamic_ethmf.c new-patched/drivers/dahdi/dahdi_dynamic_ethmf.c
+--- a/drivers/dahdi/dahdi_dynamic_ethmf.c	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/dahdi_dynamic_ethmf.c	2027-01-01 09:07:12.173220667 +0800
+@@ -779,7 +779,7 @@
+ static void __exit ztdethmf_exit(void)
+ {
+ 	atomic_set(&timer_deleted, 1);
+-	del_timer_sync(&timer);
++	timer_delete_sync(&timer);
+ 
+ 	dev_remove_pack(&ztdethmf_ptype);
+ 	unregister_netdevice_notifier(&ztdethmf_nblock);
+diff -ruN base-patched/drivers/dahdi/datamods/hdlc_cisco.c new-patched/drivers/dahdi/datamods/hdlc_cisco.c
+--- a/drivers/dahdi/datamods/hdlc_cisco.c	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/datamods/hdlc_cisco.c	2027-01-01 09:07:12.174220665 +0800
+@@ -264,7 +264,7 @@
+ static void cisco_stop(struct net_device *dev)
+ {
+ 	hdlc_device *hdlc = dev_to_hdlc(dev);
+-	del_timer_sync(&hdlc->state.cisco.timer);
++	timer_delete_sync(&hdlc->state.cisco.timer);
+ #if 0
+ 	if (netif_carrier_ok(dev))
+ 		netif_carrier_off(dev);
+diff -ruN base-patched/drivers/dahdi/datamods/hdlc_fr.c new-patched/drivers/dahdi/datamods/hdlc_fr.c
+--- a/drivers/dahdi/datamods/hdlc_fr.c	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/datamods/hdlc_fr.c	2027-01-01 09:07:12.174220665 +0800
+@@ -1013,7 +1013,7 @@
+ 	printk(KERN_DEBUG "fr_stop\n");
+ #endif
+ 	if (hdlc->state.fr.settings.lmi != LMI_NONE)
+-		del_timer_sync(&hdlc->state.fr.timer);
++		timer_delete_sync(&hdlc->state.fr.timer);
+ 	fr_set_link_state(0, dev);
+ }
+ 
+diff -ruN base-patched/drivers/dahdi/datamods/syncppp.c new-patched/drivers/dahdi/datamods/syncppp.c
+--- a/drivers/dahdi/datamods/syncppp.c	2027-01-01 08:52:14.043473891 +0800
++++ b/drivers/dahdi/datamods/syncppp.c	2027-01-01 09:07:12.174220665 +0800
+@@ -204,7 +204,7 @@
+ {
+ 	if (p->pp_flags & PP_TIMO) 
+ 	{
+-		del_timer(&p->pp_timer);
++		timer_delete(&p->pp_timer);
+ 		p->pp_flags &= ~PP_TIMO; 
+ 	}
+ }
+@@ -1149,7 +1149,7 @@
+ 
+ 	/* Stop keepalive handler. */
+ 	if (! spppq)
+-		del_timer(&sppp_keepalive_timer);
++		timer_delete(&sppp_keepalive_timer);
+ 	sppp_clear_timeout (sp);
+ 	spin_unlock_irqrestore(&spppq_lock, flags);
+ }
+diff -ruN base-patched/drivers/dahdi/hfcs/Kbuild new-patched/drivers/dahdi/hfcs/Kbuild
+--- a/drivers/dahdi/hfcs/Kbuild	2027-01-01 08:52:14.028473912 +0800
++++ b/drivers/dahdi/hfcs/Kbuild	2027-01-01 09:07:12.167220675 +0800
+@@ -1,6 +1,6 @@
+ obj-m += dahdi_hfcs.o
+ 
+-EXTRA_CFLAGS := -I$(src)/.. -Wno-undef
++ccflags-y := -I$(src)/.. -Wno-undef
+ 
+ dahdi_hfcs-objs := base.o fifo.o
+ 
+diff -ruN base-patched/drivers/dahdi/Kbuild new-patched/drivers/dahdi/Kbuild
+--- a/drivers/dahdi/Kbuild	2027-01-01 08:52:14.026473914 +0800
++++ b/drivers/dahdi/Kbuild	2027-01-01 09:07:12.166220676 +0800
+@@ -83,13 +83,13 @@
+ BAD_KERNELS_VERS := 22 34 34.0.1 34.0.2
+ BAD_KERNELS := $(foreach ver,$(BAD_KERNELS_VERS),2.6.9-$(ver).EL 2.6.9-$(ver).ELsmp)
+ ifneq (,$(filter $(KVERS),$(BAD_KERNELS)))
+-EXTRA_CFLAGS+=-Drw_lock_t=rwlock_t
++ccflags-y+=-Drw_lock_t=rwlock_t
+ endif
+ 
+ # A number of Fedora 10 (9 also?) kernels backported hrtimer to 2.6.27
+ # as part of an ALSA backport. TODO: Any better way to detect that?
+ ifeq (1,$(shell fgrep -q ' hrtimer_set_expires' include/linux/hrtimer.h 2>/dev/null && echo 1))
+-EXTRA_CFLAGS+=-DHAVE_HRTIMER_ACCESSORS=1
++ccflags-y+=-DHAVE_HRTIMER_ACCESSORS=1
+ endif
+ 
+ ifeq (1,$(shell fgrep -q 'wait_for_completion_timeout' include/linux/completion.h 2>/dev/null && echo 1))
+diff -ruN base-patched/drivers/dahdi/oct612x/Kbuild new-patched/drivers/dahdi/oct612x/Kbuild
+--- a/drivers/dahdi/oct612x/Kbuild	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/oct612x/Kbuild	2027-01-01 09:07:12.167220675 +0800
+@@ -27,6 +27,6 @@
+ # TODO: ccflags was added in 2.6.24 in commit f77bf01425b11947eeb3b5b54. This
+ # should be changed to a conditional compilation based on the Kernel Version.
+ # ccflags-y := -I$(src)/.. -Wno-undef -I$(src)/include -I$(src)/octdeviceapi -I$(src)/octdeviceapi/oct6100api
+-EXTRA_CFLAGS = -I$(src)/.. -Wno-undef -I$(src)/include -I$(src)/octdeviceapi -I$(src)/octdeviceapi/oct6100api
++ccflags-y = -I$(src)/.. -Wno-undef -I$(src)/include -I$(src)/octdeviceapi -I$(src)/octdeviceapi/oct6100api
+ obj-$(DAHDI_BUILD_ALL)$(CONFIG_DAHDI_OCT612X) := oct612x.o
+ oct612x-objs := $(octapi_files)
+diff -ruN base-patched/drivers/dahdi/opvxa1200/Kbuild new-patched/drivers/dahdi/opvxa1200/Kbuild
+--- a/drivers/dahdi/opvxa1200/Kbuild	2027-01-01 08:52:14.103473807 +0800
++++ b/drivers/dahdi/opvxa1200/Kbuild	2027-01-01 09:07:12.167220675 +0800
+@@ -1,6 +1,6 @@
+ obj-$(DAHDI_BUILD_ALL)$(CONFIG_DAHDI_OPVXA1200) += opvxa1200.o
+ 
+-EXTRA_CFLAGS += -I$(src)/.. -Wno-undef -Wno-error=unused-variable
++ccflags-y += -I$(src)/.. -Wno-undef -Wno-error=unused-variable
+ 
+ opvxa1200-objs := base.o
+ 
+@@ -10,10 +10,10 @@
+         DAHDI_SPAN_MODULE:=$(shell if grep -C 5 "struct dahdi_span {" $(DAHDI_KERNEL_H_PATH) | grep -q "struct module \*owner"; then echo "yes"; else echo "no"; fi)
+         DAHDI_SPAN_OPS:=$(shell if grep -q "struct dahdi_span_ops {" $(DAHDI_KERNEL_H_PATH); then echo "yes"; else echo "no"; fi)
+         ifeq ($(DAHDI_SPAN_MODULE),yes)
+-                EXTRA_CFLAGS+=-DDAHDI_SPAN_MODULE
++                ccflags-y+=-DDAHDI_SPAN_MODULE
+         else
+                 ifeq ($(DAHDI_SPAN_OPS),yes)
+-                        EXTRA_CFLAGS+=-DDAHDI_SPAN_OPS
++                        ccflags-y+=-DDAHDI_SPAN_OPS
+                 endif
+         endif
+ endif
+diff -ruN base-patched/drivers/dahdi/voicebus/Kbuild new-patched/drivers/dahdi/voicebus/Kbuild
+--- a/drivers/dahdi/voicebus/Kbuild	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/voicebus/Kbuild	2027-01-01 09:07:12.167220675 +0800
+@@ -8,10 +8,10 @@
+ dahdi_voicebus-objs += $(FIRM_DIR)/dahdi-fw-vpmoct032.o
+ $(warning WARNING: You are compiling firmware into voicebus.ko which is not available under the terms of the GPL. It may be a violation of the GPL to distribute the resulting image since it combines both GPL and non-GPL work. You should consult a lawyer of your own before distributing such an image.)
+ else
+-  EXTRA_CFLAGS+=-DHOTPLUG_FIRMWARE
++  ccflags-y+=-DHOTPLUG_FIRMWARE
+ endif
+ 
+-EXTRA_CFLAGS += -I$(src)/.. -Wno-undef
++ccflags-y += -I$(src)/.. -Wno-undef
+ 
+ $(obj)/$(FIRM_DIR)/dahdi-fw-vpmoct032.o: $(obj)/voicebus.o
+ 	$(MAKE) -C $(obj)/$(FIRM_DIR) dahdi-fw-vpmoct032.o
+diff -ruN base-patched/drivers/dahdi/voicebus/voicebus.c new-patched/drivers/dahdi/voicebus/voicebus.c
+--- a/drivers/dahdi/voicebus/voicebus.c	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/voicebus/voicebus.c	2027-01-01 09:07:12.177220661 +0800
+@@ -1155,7 +1155,7 @@
+ 	set_bit(VOICEBUS_STOPPED, &vb->flags);
+ 
+ #if defined(CONFIG_VOICEBUS_TIMER)
+-	del_timer_sync(&vb->timer);
++	timer_delete_sync(&vb->timer);
+ #endif
+ 	vb_disable_interrupts(vb);
+ 	up(&stop);
+diff -ruN base-patched/drivers/dahdi/wcb4xxp/Kbuild new-patched/drivers/dahdi/wcb4xxp/Kbuild
+--- a/drivers/dahdi/wcb4xxp/Kbuild	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/wcb4xxp/Kbuild	2027-01-01 09:07:12.167220675 +0800
+@@ -1,6 +1,6 @@
+ obj-m += wcb4xxp.o
+ 
+-EXTRA_CFLAGS += -I$(src)/.. -Wno-undef
++ccflags-y += -I$(src)/.. -Wno-undef
+ 
+ wcb4xxp-objs := base.o
+ 
+diff -ruN base-patched/drivers/dahdi/wct4xxp/Kbuild new-patched/drivers/dahdi/wct4xxp/Kbuild
+--- a/drivers/dahdi/wct4xxp/Kbuild	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/wct4xxp/Kbuild	2027-01-01 09:07:12.167220675 +0800
+@@ -2,16 +2,16 @@
+ 
+ FIRM_DIR	:= ../firmware
+ 
+-EXTRA_CFLAGS += -I$(src)/.. -I$(src)/../oct612x/ $(shell $(src)/../oct612x/octasic-helper cflags $(src)/../oct612x) -Wno-undef
++ccflags-y += -I$(src)/.. -I$(src)/../oct612x/ $(shell $(src)/../oct612x/octasic-helper cflags $(src)/../oct612x) -Wno-undef
+ 
+ # The OCT612X source files are from a vendor drop and we do not want to edit
+ # them to make this warning go away. Therefore, turn off the
+ # unused-but-set-variable warning for this driver.
+ 
+-EXTRA_CFLAGS += $(call cc-option, -Wno-unused-but-set-variable)
++ccflags-y += $(call cc-option, -Wno-unused-but-set-variable)
+ 
+ ifeq ($(HOTPLUG_FIRMWARE),yes)
+-  EXTRA_CFLAGS+=-DHOTPLUG_FIRMWARE
++  ccflags-y+=-DHOTPLUG_FIRMWARE
+ endif
+ 
+ wct4xxp-objs := base.o vpm450m.o
+diff -ruN base-patched/drivers/dahdi/wctc4xxp/base.c new-patched/drivers/dahdi/wctc4xxp/base.c
+--- a/drivers/dahdi/wctc4xxp/base.c	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/wctc4xxp/base.c	2027-01-01 09:07:12.175220664 +0800
+@@ -4165,8 +4165,8 @@
+ 	wctc4xxp_remove_from_device_list(wc);
+ 
+ 	set_bit(DTE_SHUTDOWN, &wc->flags);
+-	if (del_timer_sync(&wc->watchdog))
+-		del_timer_sync(&wc->watchdog);
++	if (timer_delete_sync(&wc->watchdog))
++		timer_delete_sync(&wc->watchdog);
+ 
+ 	/* This should already be stopped, but it doesn't hurt to make sure. */
+ 	clear_bit(DTE_POLLING, &wc->flags);
+diff -ruN base-patched/drivers/dahdi/wctc4xxp/Kbuild new-patched/drivers/dahdi/wctc4xxp/Kbuild
+--- a/drivers/dahdi/wctc4xxp/Kbuild	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/wctc4xxp/Kbuild	2027-01-01 09:07:12.167220675 +0800
+@@ -2,10 +2,10 @@
+ 
+ FIRM_DIR	:= ../firmware
+ 
+-EXTRA_CFLAGS += -I$(src)/.. -Wno-undef
++ccflags-y += -I$(src)/.. -Wno-undef
+ 
+ ifeq ($(HOTPLUG_FIRMWARE),yes)
+-  EXTRA_CFLAGS+=-DHOTPLUG_FIRMWARE
++  ccflags-y+=-DHOTPLUG_FIRMWARE
+ endif
+ 
+ wctc4xxp-objs := base.o
+diff -ruN base-patched/drivers/dahdi/wctdm24xxp/Kbuild new-patched/drivers/dahdi/wctdm24xxp/Kbuild
+--- a/drivers/dahdi/wctdm24xxp/Kbuild	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/wctdm24xxp/Kbuild	2027-01-01 09:07:12.167220675 +0800
+@@ -1,5 +1,5 @@
+ obj-$(DAHDI_BUILD_ALL)$(CONFIG_DAHDI_WCTDM24XXP) += wctdm24xxp.o
+ 
+-EXTRA_CFLAGS += -I$(src)/.. -Wno-undef
++ccflags-y += -I$(src)/.. -Wno-undef
+ 
+ wctdm24xxp-objs := base.o xhfc.o
+diff -ruN base-patched/drivers/dahdi/wcte12xp/base.c new-patched/drivers/dahdi/wcte12xp/base.c
+--- a/drivers/dahdi/wcte12xp/base.c	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/wcte12xp/base.c	2027-01-01 09:07:12.175220664 +0800
+@@ -2127,7 +2127,7 @@
+ 	clear_bit(INITIALIZED, &wc->bit_flags);
+ 	synchronize_irq(wc->vb.pdev->irq);
+ 	smp_mb__after_atomic();
+-	del_timer_sync(&wc->timer);
++	timer_delete_sync(&wc->timer);
+ 	flush_workqueue(wc->wq);
+ 
+ 	t1_reset_registers(wc);
+@@ -3095,7 +3095,7 @@
+ 	clear_bit(INITIALIZED, &wc->bit_flags);
+ 	smp_mb__after_atomic();
+ 
+-	del_timer_sync(&wc->timer);
++	timer_delete_sync(&wc->timer);
+ 	flush_workqueue(wc->wq);
+ #ifdef VPM_SUPPORT
+ 	if (vpmadt) {
+@@ -3106,7 +3106,7 @@
+ 			schedule();
+ 	}
+ #endif
+-	del_timer_sync(&wc->timer);
++	timer_delete_sync(&wc->timer);
+ 
+ 	voicebus_release(&wc->vb);
+ 
+diff -ruN base-patched/drivers/dahdi/wcte12xp/Kbuild new-patched/drivers/dahdi/wcte12xp/Kbuild
+--- a/drivers/dahdi/wcte12xp/Kbuild	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/wcte12xp/Kbuild	2027-01-01 09:07:12.167220675 +0800
+@@ -1,5 +1,5 @@
+ obj-$(DAHDI_BUILD_ALL)$(CONFIG_DAHDI_WCTE12XP) += wcte12xp.o
+ 
+-EXTRA_CFLAGS += -I$(src)/.. -Wno-undef
++ccflags-y += -I$(src)/.. -Wno-undef
+ 
+ wcte12xp-objs := base.o
+diff -ruN base-patched/drivers/dahdi/wcte13xp-base.c new-patched/drivers/dahdi/wcte13xp-base.c
+--- a/drivers/dahdi/wcte13xp-base.c	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/wcte13xp-base.c	2027-01-01 09:07:12.171220669 +0800
+@@ -1861,7 +1861,7 @@
+ 	disable_irq(wc->xb.pdev->irq);
+ 
+ 	smp_mb__after_atomic();
+-	del_timer_sync(&wc->timer);
++	timer_delete_sync(&wc->timer);
+ 	flush_workqueue(wc->wq);
+ 
+ 	t13x_framer_reset(wc);
+@@ -2736,9 +2736,9 @@
+ 	/* Leave framer in reset so it no longer transmits */
+ 	wcxb_gpio_clear(&wc->xb, FALC_CPU_RESET);
+ 
+-	del_timer_sync(&wc->timer);
++	timer_delete_sync(&wc->timer);
+ 	flush_workqueue(wc->wq);
+-	del_timer_sync(&wc->timer);
++	timer_delete_sync(&wc->timer);
+ 
+ 	/* Turn off status LED */
+ 	t13x_setleds(wc, 0);
+diff -ruN base-patched/drivers/dahdi/wcte43x-base.c new-patched/drivers/dahdi/wcte43x-base.c
+--- a/drivers/dahdi/wcte43x-base.c	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/wcte43x-base.c	2027-01-01 09:07:12.171220669 +0800
+@@ -3567,9 +3567,9 @@
+ 
+ 	cancel_delayed_work_sync(&wc->clksrc_work.work);
+ 
+-	del_timer_sync(&wc->timer);
++	timer_delete_sync(&wc->timer);
+ 	flush_workqueue(wc->wq);
+-	del_timer_sync(&wc->timer);
++	timer_delete_sync(&wc->timer);
+ 
+ 	dahdi_unregister_device(wc->ddev);
+ 
+diff -ruN base-patched/drivers/dahdi/xpp/Kbuild new-patched/drivers/dahdi/xpp/Kbuild
+--- a/drivers/dahdi/xpp/Kbuild	2024-04-16 02:49:44.000000000 +0800
++++ b/drivers/dahdi/xpp/Kbuild	2027-01-01 09:07:12.167220675 +0800
+@@ -1,4 +1,4 @@
+-EXTRA_CFLAGS	=	$(XPP_LOCAL_CFLAGS)	\
++ccflags-y	=	$(XPP_LOCAL_CFLAGS)	\
+ 			-DDEBUG			\
+ 			-DPOLL_DIGITAL_INPUTS	\
+ 			-DDEBUG_PCMTX		\
+@@ -32,7 +32,7 @@
+ xpp_mmap-objs		+= mmapbus.o mmapdrv.o
+ 
+ ifeq	(y,$(PARPORT_DEBUG))
+-EXTRA_CFLAGS	+= -DDEBUG_SYNC_PARPORT
++ccflags-y	+= -DDEBUG_SYNC_PARPORT
+ obj-m		+= parport_debug.o
+ endif
+ 
+diff -ruN base-patched/drivers/dahdi/xpp/xbus-core.c new-patched/drivers/dahdi/xpp/xbus-core.c
+--- a/drivers/dahdi/xpp/xbus-core.c	2027-01-01 08:52:14.059473868 +0800
++++ b/drivers/dahdi/xpp/xbus-core.c	2027-01-01 09:07:12.176220663 +0800
+@@ -1517,7 +1517,7 @@
+ 	xframe_queue_clear(&xbus->send_pool);
+ 	xframe_queue_clear(&xbus->receive_pool);
+ 	xframe_queue_clear(&xbus->pcm_tospan);
+-	del_timer_sync(&xbus->command_timer);
++	timer_delete_sync(&xbus->command_timer);
+ 	transportops_put(xbus);
+ 	transport_destroy(xbus);
+ 	/* worker_reset(xbus) was called in xbus_deactivate(xbus) */
+diff -ruN base-patched/drivers/dahdi/xpp/xbus-pcm.c new-patched/drivers/dahdi/xpp/xbus-pcm.c
+--- a/drivers/dahdi/xpp/xbus-pcm.c	2027-01-01 08:52:14.059473868 +0800
++++ b/drivers/dahdi/xpp/xbus-pcm.c	2027-01-01 09:07:12.176220663 +0800
+@@ -372,7 +372,7 @@
+ 		}
+ 	} else if (timer_pending(&xbus->command_timer)) {
+ 		XBUS_DBG(SYNC, xbus, "del_timer\n");
+-		del_timer(&xbus->command_timer);
++		timer_delete(&xbus->command_timer);
+ 	}
+ 	xbus->self_ticking = !on;
+ }
