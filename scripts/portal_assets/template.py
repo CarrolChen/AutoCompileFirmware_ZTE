@@ -38,7 +38,14 @@ INDEX_TEMPLATE = r"""<!DOCTYPE html>
     [data-theme="dark"] .badge.yellow { color: #fde68a; border-color: rgba(250,204,21,.45); background: rgba(250,204,21,.20); }
     .badge-link { font-weight: 700; letter-spacing: .1px; box-shadow: 0 2px 8px rgba(18, 38, 86, 0.06); transition: .18s ease; }
     a.badge-link:hover { transform: translateY(-1px); text-decoration: none; box-shadow: 0 4px 12px rgba(31, 94, 255, 0.16); }
+    header { display: block; }
+    .hero-main { text-align: center; }
+    .hero-sub { margin: 0 auto; }
+    .badges { justify-content: center; }
+    .header-toolbar { position: absolute; top: 22px; right: 24px; z-index: 2; }
     @media (max-width: 560px) {
+      header { padding-top: 64px; }
+      .header-toolbar { top: 16px; right: 16px; }
       .back-to-top { right: 12px; bottom: 12px; width: 40px; height: 40px; }
     }
   </style>
