@@ -1,6 +1,9 @@
 name: diag-build3-logs
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/diag-build3-logs.yaml
 permissions:
   actions: read
   contents: read
