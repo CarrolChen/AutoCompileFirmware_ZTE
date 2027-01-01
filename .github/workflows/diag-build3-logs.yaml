@@ -11,12 +11,37 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     steps:
-      - name: List run 3 artifacts with sizes
+      - name: Fetch failed job logs and surface errors
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -u
           REPO="${{ github.repository }}"
-          RUN=53198978773
-          OUT=$(gh api "repos/$REPO/actions/runs/$RUN/artifacts?per_page=100" --jq '.artifacts[] | "\(.name) | \(.size_in_bytes) bytes | expired=\(.expired) | id=\(.id)"')
-          echo "$OUT"
-          echo "::error::RUN3_ARTIFACTS $(echo "$OUT" | tr '\n' ';')"
+          declare -A JOBS=(
+            [zx279133]=164741626044
+            [zx279132]=164741626054
+            [zx279128]=164741626138
+          )
+          for target in zx279133 zx279132 zx279128; do
+            job=${JOBS[$target]}
+            rm -rf /tmp/joblog && mkdir -p /tmp/joblog
+            echo "=== $target job $job ==="
+            if ! gh api "repos/$REPO/actions/jobs/$job/logs" > /tmp/joblog/job.zip 2>/tmp/joblog/err; then
+              msg=$(cat /tmp/joblog/err | tr '\n' ' ' | head -c 500)
+              echo "::error::DIAG $target joblog fetch failed: $msg"
+              continue
+            fi
+            file /tmp/joblog/job.zip || true
+            ls -lh /tmp/joblog/job.zip
+            unzip -p /tmp/joblog/job.zip > /tmp/joblog/job.txt 2>/dev/null || cp /tmp/joblog/job.zip /tmp/joblog/job.txt
+            wc -l /tmp/joblog/job.txt
+            line=$(grep -n '===== failed package logs =====' /tmp/joblog/job.txt | tail -n 1 | cut -d: -f1 || true)
+            if [ -n "${line:-}" ]; then
+              sed -n "${line},$((line+320))p" /tmp/joblog/job.txt > /tmp/joblog/excerpt.txt
+            else
+              grep -n -E 'ERROR: package|missing dependencies|Error [0-9]|error:|fatal error|undefined reference' /tmp/joblog/job.txt | tail -n 120 > /tmp/joblog/excerpt.txt || true
+            fi
+            wc -c /tmp/joblog/excerpt.txt
+            excerpt=$(tail -n 120 /tmp/joblog/excerpt.txt | tr '\n' '|' | head -c 15000)
+            echo "::error::DIAG $target ${excerpt}"
+          done
