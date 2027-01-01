@@ -1,6 +1,6 @@
 diff -ruN base-patched/drivers/dahdi/dahdi-base.c new-patched/drivers/dahdi/dahdi-base.c
---- a/drivers/dahdi/dahdi-base.c	2027-01-01 08:52:14.118473786 +0800
-+++ b/drivers/dahdi/dahdi-base.c	2027-01-01 09:07:12.172220668 +0800
+--- a/drivers/dahdi/dahdi-base.c	2027-01-01 10:33:26.960520730 +0800
++++ b/drivers/dahdi/dahdi-base.c	2027-01-01 10:33:27.009521141 +0800
 @@ -10129,7 +10129,7 @@
  static void coretimer_cleanup(void)
  {
@@ -20,8 +20,8 @@ diff -ruN base-patched/drivers/dahdi/dahdi-base.c new-patched/drivers/dahdi/dahd
  
  #endif
 diff -ruN base-patched/drivers/dahdi/dahdi_dummy.c new-patched/drivers/dahdi/dahdi_dummy.c
---- a/drivers/dahdi/dahdi_dummy.c	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/dahdi_dummy.c	2027-01-01 09:07:12.171220669 +0800
+--- a/drivers/dahdi/dahdi_dummy.c	2024-04-17 15:01:20.000000000 +0800
++++ b/drivers/dahdi/dahdi_dummy.c	2027-01-01 10:33:27.010521149 +0800
 @@ -229,11 +229,9 @@
  
  #if defined(USE_HIGHRESTIMER)
@@ -45,8 +45,8 @@ diff -ruN base-patched/drivers/dahdi/dahdi_dummy.c new-patched/drivers/dahdi/dah
  	dahdi_unregister_device(ztd->ddev);
  	dahdi_free_device(ztd->ddev);
 diff -ruN base-patched/drivers/dahdi/dahdi_dynamic.c new-patched/drivers/dahdi/dahdi_dynamic.c
---- a/drivers/dahdi/dahdi_dynamic.c	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/dahdi_dynamic.c	2027-01-01 09:07:12.171220669 +0800
+--- a/drivers/dahdi/dahdi_dynamic.c	2024-04-17 15:01:20.000000000 +0800
++++ b/drivers/dahdi/dahdi_dynamic.c	2027-01-01 10:33:27.010521149 +0800
 @@ -894,10 +894,10 @@
  	tasklet_disable(&dahdi_dynamic_flush_tlet);
  	tasklet_kill(&dahdi_dynamic_flush_tlet);
@@ -61,8 +61,8 @@ diff -ruN base-patched/drivers/dahdi/dahdi_dynamic.c new-patched/drivers/dahdi/d
  }
  
 diff -ruN base-patched/drivers/dahdi/dahdi_dynamic_ethmf.c new-patched/drivers/dahdi/dahdi_dynamic_ethmf.c
---- a/drivers/dahdi/dahdi_dynamic_ethmf.c	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/dahdi_dynamic_ethmf.c	2027-01-01 09:07:12.173220667 +0800
+--- a/drivers/dahdi/dahdi_dynamic_ethmf.c	2024-04-17 15:01:20.000000000 +0800
++++ b/drivers/dahdi/dahdi_dynamic_ethmf.c	2027-01-01 10:33:27.011521158 +0800
 @@ -779,7 +779,7 @@
  static void __exit ztdethmf_exit(void)
  {
@@ -73,8 +73,8 @@ diff -ruN base-patched/drivers/dahdi/dahdi_dynamic_ethmf.c new-patched/drivers/d
  	dev_remove_pack(&ztdethmf_ptype);
  	unregister_netdevice_notifier(&ztdethmf_nblock);
 diff -ruN base-patched/drivers/dahdi/datamods/hdlc_cisco.c new-patched/drivers/dahdi/datamods/hdlc_cisco.c
---- a/drivers/dahdi/datamods/hdlc_cisco.c	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/datamods/hdlc_cisco.c	2027-01-01 09:07:12.174220665 +0800
+--- a/drivers/dahdi/datamods/hdlc_cisco.c	2024-04-17 15:01:20.000000000 +0800
++++ b/drivers/dahdi/datamods/hdlc_cisco.c	2027-01-01 10:33:27.011521158 +0800
 @@ -264,7 +264,7 @@
  static void cisco_stop(struct net_device *dev)
  {
@@ -85,8 +85,8 @@ diff -ruN base-patched/drivers/dahdi/datamods/hdlc_cisco.c new-patched/drivers/d
  	if (netif_carrier_ok(dev))
  		netif_carrier_off(dev);
 diff -ruN base-patched/drivers/dahdi/datamods/hdlc_fr.c new-patched/drivers/dahdi/datamods/hdlc_fr.c
---- a/drivers/dahdi/datamods/hdlc_fr.c	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/datamods/hdlc_fr.c	2027-01-01 09:07:12.174220665 +0800
+--- a/drivers/dahdi/datamods/hdlc_fr.c	2024-04-17 15:01:20.000000000 +0800
++++ b/drivers/dahdi/datamods/hdlc_fr.c	2027-01-01 10:33:27.011521158 +0800
 @@ -1013,7 +1013,7 @@
  	printk(KERN_DEBUG "fr_stop\n");
  #endif
@@ -97,8 +97,8 @@ diff -ruN base-patched/drivers/dahdi/datamods/hdlc_fr.c new-patched/drivers/dahd
  }
  
 diff -ruN base-patched/drivers/dahdi/datamods/syncppp.c new-patched/drivers/dahdi/datamods/syncppp.c
---- a/drivers/dahdi/datamods/syncppp.c	2027-01-01 08:52:14.043473891 +0800
-+++ b/drivers/dahdi/datamods/syncppp.c	2027-01-01 09:07:12.174220665 +0800
+--- a/drivers/dahdi/datamods/syncppp.c	2027-01-01 10:33:26.928520463 +0800
++++ b/drivers/dahdi/datamods/syncppp.c	2027-01-01 10:33:27.012521166 +0800
 @@ -204,7 +204,7 @@
  {
  	if (p->pp_flags & PP_TIMO) 
@@ -118,8 +118,8 @@ diff -ruN base-patched/drivers/dahdi/datamods/syncppp.c new-patched/drivers/dahd
  	spin_unlock_irqrestore(&spppq_lock, flags);
  }
 diff -ruN base-patched/drivers/dahdi/hfcs/Kbuild new-patched/drivers/dahdi/hfcs/Kbuild
---- a/drivers/dahdi/hfcs/Kbuild	2027-01-01 08:52:14.028473912 +0800
-+++ b/drivers/dahdi/hfcs/Kbuild	2027-01-01 09:07:12.167220675 +0800
+--- a/drivers/dahdi/hfcs/Kbuild	2027-01-01 10:33:26.923520421 +0800
++++ b/drivers/dahdi/hfcs/Kbuild	2027-01-01 10:33:27.012521166 +0800
 @@ -1,6 +1,6 @@
  obj-m += dahdi_hfcs.o
  
@@ -129,8 +129,8 @@ diff -ruN base-patched/drivers/dahdi/hfcs/Kbuild new-patched/drivers/dahdi/hfcs/
  dahdi_hfcs-objs := base.o fifo.o
  
 diff -ruN base-patched/drivers/dahdi/Kbuild new-patched/drivers/dahdi/Kbuild
---- a/drivers/dahdi/Kbuild	2027-01-01 08:52:14.026473914 +0800
-+++ b/drivers/dahdi/Kbuild	2027-01-01 09:07:12.166220676 +0800
+--- a/drivers/dahdi/Kbuild	2027-01-01 10:33:26.921520404 +0800
++++ b/drivers/dahdi/Kbuild	2027-01-01 10:33:27.012521166 +0800
 @@ -83,13 +83,13 @@
  BAD_KERNELS_VERS := 22 34 34.0.1 34.0.2
  BAD_KERNELS := $(foreach ver,$(BAD_KERNELS_VERS),2.6.9-$(ver).EL 2.6.9-$(ver).ELsmp)
@@ -148,8 +148,8 @@ diff -ruN base-patched/drivers/dahdi/Kbuild new-patched/drivers/dahdi/Kbuild
  
  ifeq (1,$(shell fgrep -q 'wait_for_completion_timeout' include/linux/completion.h 2>/dev/null && echo 1))
 diff -ruN base-patched/drivers/dahdi/oct612x/Kbuild new-patched/drivers/dahdi/oct612x/Kbuild
---- a/drivers/dahdi/oct612x/Kbuild	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/oct612x/Kbuild	2027-01-01 09:07:12.167220675 +0800
+--- a/drivers/dahdi/oct612x/Kbuild	2024-04-17 15:01:20.000000000 +0800
++++ b/drivers/dahdi/oct612x/Kbuild	2027-01-01 10:33:27.012521166 +0800
 @@ -27,6 +27,6 @@
  # TODO: ccflags was added in 2.6.24 in commit f77bf01425b11947eeb3b5b54. This
  # should be changed to a conditional compilation based on the Kernel Version.
@@ -159,8 +159,8 @@ diff -ruN base-patched/drivers/dahdi/oct612x/Kbuild new-patched/drivers/dahdi/oc
  obj-$(DAHDI_BUILD_ALL)$(CONFIG_DAHDI_OCT612X) := oct612x.o
  oct612x-objs := $(octapi_files)
 diff -ruN base-patched/drivers/dahdi/opvxa1200/Kbuild new-patched/drivers/dahdi/opvxa1200/Kbuild
---- a/drivers/dahdi/opvxa1200/Kbuild	2027-01-01 08:52:14.103473807 +0800
-+++ b/drivers/dahdi/opvxa1200/Kbuild	2027-01-01 09:07:12.167220675 +0800
+--- a/drivers/dahdi/opvxa1200/Kbuild	2027-01-01 10:33:26.953520672 +0800
++++ b/drivers/dahdi/opvxa1200/Kbuild	2027-01-01 10:33:27.013521174 +0800
 @@ -1,6 +1,6 @@
  obj-$(DAHDI_BUILD_ALL)$(CONFIG_DAHDI_OPVXA1200) += opvxa1200.o
  
@@ -183,8 +183,8 @@ diff -ruN base-patched/drivers/dahdi/opvxa1200/Kbuild new-patched/drivers/dahdi/
          endif
  endif
 diff -ruN base-patched/drivers/dahdi/voicebus/Kbuild new-patched/drivers/dahdi/voicebus/Kbuild
---- a/drivers/dahdi/voicebus/Kbuild	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/voicebus/Kbuild	2027-01-01 09:07:12.167220675 +0800
+--- a/drivers/dahdi/voicebus/Kbuild	2024-04-17 15:01:21.000000000 +0800
++++ b/drivers/dahdi/voicebus/Kbuild	2027-01-01 10:33:27.013521174 +0800
 @@ -8,10 +8,10 @@
  dahdi_voicebus-objs += $(FIRM_DIR)/dahdi-fw-vpmoct032.o
  $(warning WARNING: You are compiling firmware into voicebus.ko which is not available under the terms of the GPL. It may be a violation of the GPL to distribute the resulting image since it combines both GPL and non-GPL work. You should consult a lawyer of your own before distributing such an image.)
@@ -199,8 +199,8 @@ diff -ruN base-patched/drivers/dahdi/voicebus/Kbuild new-patched/drivers/dahdi/v
  $(obj)/$(FIRM_DIR)/dahdi-fw-vpmoct032.o: $(obj)/voicebus.o
  	$(MAKE) -C $(obj)/$(FIRM_DIR) dahdi-fw-vpmoct032.o
 diff -ruN base-patched/drivers/dahdi/voicebus/voicebus.c new-patched/drivers/dahdi/voicebus/voicebus.c
---- a/drivers/dahdi/voicebus/voicebus.c	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/voicebus/voicebus.c	2027-01-01 09:07:12.177220661 +0800
+--- a/drivers/dahdi/voicebus/voicebus.c	2024-04-17 15:01:21.000000000 +0800
++++ b/drivers/dahdi/voicebus/voicebus.c	2027-01-01 10:33:27.108521970 +0800
 @@ -1155,7 +1155,7 @@
  	set_bit(VOICEBUS_STOPPED, &vb->flags);
  
@@ -210,9 +210,18 @@ diff -ruN base-patched/drivers/dahdi/voicebus/voicebus.c new-patched/drivers/dah
  #endif
  	vb_disable_interrupts(vb);
  	up(&stop);
+@@ -1733,7 +1733,7 @@
+ vb_timer(TIMER_DATA_TYPE timer)
+ {
+ 	unsigned long start = jiffies;
+-	struct voicebus *vb = from_timer(vb, timer, timer);
++	struct voicebus *vb = timer_container_of(vb, timer, timer);
+ 	vb_isr(0, vb);
+ 	if (!test_bit(VOICEBUS_STOPPED, &vb->flags)) {
+ 		mod_timer(&vb->timer, start + HZ/1000);
 diff -ruN base-patched/drivers/dahdi/wcb4xxp/Kbuild new-patched/drivers/dahdi/wcb4xxp/Kbuild
---- a/drivers/dahdi/wcb4xxp/Kbuild	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/wcb4xxp/Kbuild	2027-01-01 09:07:12.167220675 +0800
+--- a/drivers/dahdi/wcb4xxp/Kbuild	2024-04-17 15:01:21.000000000 +0800
++++ b/drivers/dahdi/wcb4xxp/Kbuild	2027-01-01 10:33:27.014521183 +0800
 @@ -1,6 +1,6 @@
  obj-m += wcb4xxp.o
  
@@ -222,8 +231,8 @@ diff -ruN base-patched/drivers/dahdi/wcb4xxp/Kbuild new-patched/drivers/dahdi/wc
  wcb4xxp-objs := base.o
  
 diff -ruN base-patched/drivers/dahdi/wct4xxp/Kbuild new-patched/drivers/dahdi/wct4xxp/Kbuild
---- a/drivers/dahdi/wct4xxp/Kbuild	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/wct4xxp/Kbuild	2027-01-01 09:07:12.167220675 +0800
+--- a/drivers/dahdi/wct4xxp/Kbuild	2024-04-17 15:01:21.000000000 +0800
++++ b/drivers/dahdi/wct4xxp/Kbuild	2027-01-01 10:33:27.014521183 +0800
 @@ -2,16 +2,16 @@
  
  FIRM_DIR	:= ../firmware
@@ -245,8 +254,17 @@ diff -ruN base-patched/drivers/dahdi/wct4xxp/Kbuild new-patched/drivers/dahdi/wc
  
  wct4xxp-objs := base.o vpm450m.o
 diff -ruN base-patched/drivers/dahdi/wctc4xxp/base.c new-patched/drivers/dahdi/wctc4xxp/base.c
---- a/drivers/dahdi/wctc4xxp/base.c	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/wctc4xxp/base.c	2027-01-01 09:07:12.175220664 +0800
+--- a/drivers/dahdi/wctc4xxp/base.c	2024-04-17 15:01:21.000000000 +0800
++++ b/drivers/dahdi/wctc4xxp/base.c	2027-01-01 10:33:27.105521945 +0800
+@@ -3654,7 +3654,7 @@
+ static void
+ wctc4xxp_watchdog(TIMER_DATA_TYPE timer)
+ {
+-	struct wcdte *wc = from_timer(wc, timer, watchdog);
++	struct wcdte *wc = timer_container_of(wc, timer, watchdog);
+ 	struct tcb *cmd, *temp;
+ 	LIST_HEAD(cmds_to_retry);
+ 	const int MAX_RETRIES = 5;
 @@ -4165,8 +4165,8 @@
  	wctc4xxp_remove_from_device_list(wc);
  
@@ -259,8 +277,8 @@ diff -ruN base-patched/drivers/dahdi/wctc4xxp/base.c new-patched/drivers/dahdi/w
  	/* This should already be stopped, but it doesn't hurt to make sure. */
  	clear_bit(DTE_POLLING, &wc->flags);
 diff -ruN base-patched/drivers/dahdi/wctc4xxp/Kbuild new-patched/drivers/dahdi/wctc4xxp/Kbuild
---- a/drivers/dahdi/wctc4xxp/Kbuild	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/wctc4xxp/Kbuild	2027-01-01 09:07:12.167220675 +0800
+--- a/drivers/dahdi/wctc4xxp/Kbuild	2024-04-17 15:01:21.000000000 +0800
++++ b/drivers/dahdi/wctc4xxp/Kbuild	2027-01-01 10:33:27.015521191 +0800
 @@ -2,10 +2,10 @@
  
  FIRM_DIR	:= ../firmware
@@ -275,8 +293,8 @@ diff -ruN base-patched/drivers/dahdi/wctc4xxp/Kbuild new-patched/drivers/dahdi/w
  
  wctc4xxp-objs := base.o
 diff -ruN base-patched/drivers/dahdi/wctdm24xxp/Kbuild new-patched/drivers/dahdi/wctdm24xxp/Kbuild
---- a/drivers/dahdi/wctdm24xxp/Kbuild	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/wctdm24xxp/Kbuild	2027-01-01 09:07:12.167220675 +0800
+--- a/drivers/dahdi/wctdm24xxp/Kbuild	2024-04-17 15:01:21.000000000 +0800
++++ b/drivers/dahdi/wctdm24xxp/Kbuild	2027-01-01 10:33:27.015521191 +0800
 @@ -1,5 +1,5 @@
  obj-$(DAHDI_BUILD_ALL)$(CONFIG_DAHDI_WCTDM24XXP) += wctdm24xxp.o
  
@@ -285,8 +303,8 @@ diff -ruN base-patched/drivers/dahdi/wctdm24xxp/Kbuild new-patched/drivers/dahdi
  
  wctdm24xxp-objs := base.o xhfc.o
 diff -ruN base-patched/drivers/dahdi/wcte12xp/base.c new-patched/drivers/dahdi/wcte12xp/base.c
---- a/drivers/dahdi/wcte12xp/base.c	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/wcte12xp/base.c	2027-01-01 09:07:12.175220664 +0800
+--- a/drivers/dahdi/wcte12xp/base.c	2024-04-17 15:01:21.000000000 +0800
++++ b/drivers/dahdi/wcte12xp/base.c	2027-01-01 10:33:27.111521995 +0800
 @@ -2127,7 +2127,7 @@
  	clear_bit(INITIALIZED, &wc->bit_flags);
  	synchronize_irq(wc->vb.pdev->irq);
@@ -296,6 +314,15 @@ diff -ruN base-patched/drivers/dahdi/wcte12xp/base.c new-patched/drivers/dahdi/w
  	flush_workqueue(wc->wq);
  
  	t1_reset_registers(wc);
+@@ -2780,7 +2780,7 @@
+ static void te12xp_timer(TIMER_DATA_TYPE timer)
+ {
+ 	unsigned long flags;
+-	struct t1 *wc = from_timer(wc, timer, timer);
++	struct t1 *wc = timer_container_of(wc, timer, timer);
+ 
+ 	if (unlikely(!test_bit(INITIALIZED, &wc->bit_flags)))
+ 		return;
 @@ -3095,7 +3095,7 @@
  	clear_bit(INITIALIZED, &wc->bit_flags);
  	smp_mb__after_atomic();
@@ -315,8 +342,8 @@ diff -ruN base-patched/drivers/dahdi/wcte12xp/base.c new-patched/drivers/dahdi/w
  	voicebus_release(&wc->vb);
  
 diff -ruN base-patched/drivers/dahdi/wcte12xp/Kbuild new-patched/drivers/dahdi/wcte12xp/Kbuild
---- a/drivers/dahdi/wcte12xp/Kbuild	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/wcte12xp/Kbuild	2027-01-01 09:07:12.167220675 +0800
+--- a/drivers/dahdi/wcte12xp/Kbuild	2024-04-17 15:01:21.000000000 +0800
++++ b/drivers/dahdi/wcte12xp/Kbuild	2027-01-01 10:33:27.016521199 +0800
 @@ -1,5 +1,5 @@
  obj-$(DAHDI_BUILD_ALL)$(CONFIG_DAHDI_WCTE12XP) += wcte12xp.o
  
@@ -325,8 +352,8 @@ diff -ruN base-patched/drivers/dahdi/wcte12xp/Kbuild new-patched/drivers/dahdi/w
  
  wcte12xp-objs := base.o
 diff -ruN base-patched/drivers/dahdi/wcte13xp-base.c new-patched/drivers/dahdi/wcte13xp-base.c
---- a/drivers/dahdi/wcte13xp-base.c	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/wcte13xp-base.c	2027-01-01 09:07:12.171220669 +0800
+--- a/drivers/dahdi/wcte13xp-base.c	2024-04-17 15:01:21.000000000 +0800
++++ b/drivers/dahdi/wcte13xp-base.c	2027-01-01 10:33:27.101521911 +0800
 @@ -1861,7 +1861,7 @@
  	disable_irq(wc->xb.pdev->irq);
  
@@ -336,6 +363,15 @@ diff -ruN base-patched/drivers/dahdi/wcte13xp-base.c new-patched/drivers/dahdi/w
  	flush_workqueue(wc->wq);
  
  	t13x_framer_reset(wc);
+@@ -2389,7 +2389,7 @@
+ 
+ static void te13xp_timer(TIMER_DATA_TYPE timer)
+ {
+-	struct t13x *wc = from_timer(wc, timer, timer);
++	struct t13x *wc = timer_container_of(wc, timer, timer);
+ 
+ 	if (unlikely(!test_bit(INITIALIZED, &wc->bit_flags)))
+ 		return;
 @@ -2736,9 +2736,9 @@
  	/* Leave framer in reset so it no longer transmits */
  	wcxb_gpio_clear(&wc->xb, FALC_CPU_RESET);
@@ -349,8 +385,17 @@ diff -ruN base-patched/drivers/dahdi/wcte13xp-base.c new-patched/drivers/dahdi/w
  	/* Turn off status LED */
  	t13x_setleds(wc, 0);
 diff -ruN base-patched/drivers/dahdi/wcte43x-base.c new-patched/drivers/dahdi/wcte43x-base.c
---- a/drivers/dahdi/wcte43x-base.c	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/wcte43x-base.c	2027-01-01 09:07:12.171220669 +0800
+--- a/drivers/dahdi/wcte43x-base.c	2024-04-17 15:01:21.000000000 +0800
++++ b/drivers/dahdi/wcte43x-base.c	2027-01-01 10:33:27.102521919 +0800
+@@ -3178,7 +3178,7 @@
+ 
+ static void t43x_timer(TIMER_DATA_TYPE timer)
+ {
+-	struct t43x *wc = from_timer(wc, timer, timer);
++	struct t43x *wc = timer_container_of(wc, timer, timer);
+ 
+ 	if (!is_initialized(wc))
+ 		return;
 @@ -3567,9 +3567,9 @@
  
  	cancel_delayed_work_sync(&wc->clksrc_work.work);
@@ -364,8 +409,8 @@ diff -ruN base-patched/drivers/dahdi/wcte43x-base.c new-patched/drivers/dahdi/wc
  	dahdi_unregister_device(wc->ddev);
  
 diff -ruN base-patched/drivers/dahdi/xpp/Kbuild new-patched/drivers/dahdi/xpp/Kbuild
---- a/drivers/dahdi/xpp/Kbuild	2024-04-16 02:49:44.000000000 +0800
-+++ b/drivers/dahdi/xpp/Kbuild	2027-01-01 09:07:12.167220675 +0800
+--- a/drivers/dahdi/xpp/Kbuild	2024-04-17 15:01:21.000000000 +0800
++++ b/drivers/dahdi/xpp/Kbuild	2027-01-01 10:33:27.017521208 +0800
 @@ -1,4 +1,4 @@
 -EXTRA_CFLAGS	=	$(XPP_LOCAL_CFLAGS)	\
 +ccflags-y	=	$(XPP_LOCAL_CFLAGS)	\
@@ -382,8 +427,8 @@ diff -ruN base-patched/drivers/dahdi/xpp/Kbuild new-patched/drivers/dahdi/xpp/Kb
  endif
  
 diff -ruN base-patched/drivers/dahdi/xpp/xbus-core.c new-patched/drivers/dahdi/xpp/xbus-core.c
---- a/drivers/dahdi/xpp/xbus-core.c	2027-01-01 08:52:14.059473868 +0800
-+++ b/drivers/dahdi/xpp/xbus-core.c	2027-01-01 09:07:12.176220663 +0800
+--- a/drivers/dahdi/xpp/xbus-core.c	2027-01-01 10:33:26.934520513 +0800
++++ b/drivers/dahdi/xpp/xbus-core.c	2027-01-01 10:33:27.017521208 +0800
 @@ -1517,7 +1517,7 @@
  	xframe_queue_clear(&xbus->send_pool);
  	xframe_queue_clear(&xbus->receive_pool);
@@ -394,8 +439,17 @@ diff -ruN base-patched/drivers/dahdi/xpp/xbus-core.c new-patched/drivers/dahdi/x
  	transport_destroy(xbus);
  	/* worker_reset(xbus) was called in xbus_deactivate(xbus) */
 diff -ruN base-patched/drivers/dahdi/xpp/xbus-pcm.c new-patched/drivers/dahdi/xpp/xbus-pcm.c
---- a/drivers/dahdi/xpp/xbus-pcm.c	2027-01-01 08:52:14.059473868 +0800
-+++ b/drivers/dahdi/xpp/xbus-pcm.c	2027-01-01 09:07:12.176220663 +0800
+--- a/drivers/dahdi/xpp/xbus-pcm.c	2027-01-01 10:33:26.934520513 +0800
++++ b/drivers/dahdi/xpp/xbus-pcm.c	2027-01-01 10:33:27.106521953 +0800
+@@ -352,7 +352,7 @@
+ 
+ static void xbus_command_timer(TIMER_DATA_TYPE timer)
+ {
+-	xbus_t *xbus = from_timer(xbus, timer, command_timer);
++	xbus_t *xbus = timer_container_of(xbus, timer, command_timer);
+ 
+ 	BUG_ON(!xbus);
+ 	xbus_command_queue_tick(xbus);
 @@ -372,7 +372,7 @@
  		}
  	} else if (timer_pending(&xbus->command_timer)) {
