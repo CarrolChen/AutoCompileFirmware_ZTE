@@ -1,5 +1,5 @@
 name: Assemble one ZWRT device firmware
-description: 第3阶段：下载共享 ImageBuilder 封装并用预编译 ipk 组装单机型固件
+description: 第3阶段：下载共享 ImageBuilder 封装并用预编译 ipk 组装单机型固件（仅按 wifi 字段过滤包集合）
 inputs:
   target_id:
     description: target id
@@ -8,16 +8,19 @@ inputs:
     description: device profile slug
     required: true
   config_id:
-    description: config group id
+    description: wifi or nowifi
     required: true
-  config_file:
-    description: config file path
+  wifi:
+    description: whether the device has WiFi (true/false)
     required: true
   index:
     description: index in batch
     required: true
   total:
     description: total in batch
+    required: true
+  percent:
+    description: progress percent in batch
     required: true
   batch:
     description: owned or unowned
@@ -78,22 +81,81 @@ runs:
       env:
         SLUG: ${{ inputs.slug }}
         CONFIG_ID: ${{ inputs.config_id }}
-        CONFIG_FILE: ${{ inputs.config_file }}
+        WIFI: ${{ inputs.wifi }}
         INDEX: ${{ inputs.index }}
         TOTAL: ${{ inputs.total }}
+        PERCENT: ${{ inputs.percent }}
         BATCH: ${{ inputs.batch }}
       shell: bash
       run: |
         set -euo pipefail
         mkdir -p out release
-        if grep -q '^CONFIG_ALL_KMODS=y$' "${CONFIG_FILE}"; then
-          echo "::error::分组配置 ${CONFIG_FILE} 不应包含 CONFIG_ALL_KMODS=y（all_kmods 只允许在第2阶段）"
-          exit 1
+        python3 - <<'PY'
+        import os, re, sys
+        from pathlib import Path
+        wifi = os.environ["WIFI"].strip().lower() == "true"
+        WIFI_ONLY_PACKAGES = {
+            "luci-app-autorepeater",
+            "luci-app-dawn",
+            "luci-app-dcwapd",
+            "luci-app-ledtrig-rssi",
+            "luci-app-vantage-aps",
+            "luci-app-wifihistory",
+            "luci-app-wifischedule",
+            "luci-app-zmesh",
+            "luci-i18n-vantage-aps-zh-cn",
+            "luci-i18n-wifihistory-zh-cn",
+            "luci-i18n-wifischedule-zh-cn",
+            "luci-i18n-zmesh-zh-cn",
+            "rssileds",
+            "wifi-scripts",
+            "wifischedule",
+        }
+        WIFI_RE = re.compile(
+            r"(^|[-_])(wifi|wifischedule|wifihistory|wpad|hostapd|wpa|mac80211|cfg80211|"
+            r"mt76|mt7915|mt7916|mt7603|mt7615|mt7663|ath9k|ath10k|ath11k|ath12k|"
+            r"qcn|carl9170|b43|zmesh|dawn|dcwapd)([-_]|$)"
+        )
+        pkgs = []
+        for line in Path("configs/my_shared.config").read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^CONFIG_PACKAGE_([^=]+)=y$", line.strip())
+            if not m:
+                continue
+            name = m.group(1)
+            # Kconfig sub-options are not real ipk package names
+            if name.startswith("dnsmasq_full_") or "_INCLUDE_" in name:
+                continue
+            if not wifi and (name in WIFI_ONLY_PACKAGES or WIFI_RE.search(name)):
+                continue
+            pkgs.append(name)
+        pkgs = sorted(set(pkgs))
+        if not pkgs:
+            raise SystemExit("my_shared.config 未解析出任何可用包")
+        Path("/tmp/device-pkgs.space").write_text(" ".join(pkgs) + "\n", encoding="utf-8")
+        Path("/tmp/device-pkgs.txt").write_text("\n".join(pkgs) + "\n", encoding="utf-8")
+        print(f"包集合来源 configs/my_shared.config · WiFi={os.environ['WIFI']} · 包数={len(pkgs)}", file=sys.stderr)
+        if not wifi:
+            removed = sorted(set(WIFI_ONLY_PACKAGES))
+            print(f"无 WiFi 机型已剔除 WiFi 相关包：{', '.join(removed)}", file=sys.stderr)
+        PY
+        PKGS="$(cat /tmp/device-pkgs.space)"
+        PKG_COUNT=$(wc -w < /tmp/device-pkgs.space)
+        PCT="${PERCENT:-$((INDEX * 100 / TOTAL))}"
+        BAR_WIDTH=20
+        FILLED=$((PCT * BAR_WIDTH / 100))
+        EMPTY=$((BAR_WIDTH - FILLED))
+        BAR="$(printf '%*s' "${FILLED}" '' | tr ' ' '#')$(printf '%*s' "${EMPTY}" '' | tr ' ' '.')"
+        echo "[封装进度] 批次 ${BATCH} · 第 ${INDEX}/${TOTAL} 款（${PCT}%）· ${SLUG} · 配置=${CONFIG_ID} · WiFi=${WIFI} · ${PKG_COUNT} 个包 [${BAR}]"
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          {
+            echo "### 封装进度 · ${BATCH} · ${INDEX}/${TOTAL}（${PCT}%）"
+            echo ""
+            echo "- 机型：\`${SLUG}\`"
+            echo "- 目标：\`${TARGET_ID}\`"
+            echo "- 配置：\`${CONFIG_ID}\`（WiFi=${WIFI}）"
+            echo "- 进度：\`[${BAR}]\` ${PCT}%"
+          } >> "${GITHUB_STEP_SUMMARY}"
         fi
-        PKGS="$(sed -n 's/^CONFIG_PACKAGE_\([^=]*\)=y$/\1/p' "${CONFIG_FILE}" | LC_ALL=C sort -u | tr '\n' ' ')"
-        PKG_COUNT=$(echo ${PKGS} | wc -w)
-        PCT=$(( INDEX * 100 / TOTAL ))
-        echo "[封装进度] 批次 ${BATCH} · 第 ${INDEX}/${TOTAL} 款（${PCT}%）· ${SLUG} · ${CONFIG_ID} · ${PKG_COUNT} 个包"
         cd imagebuilder
         rm -rf "../out/${SLUG}"
         mkdir -p "../out/${SLUG}"
@@ -114,12 +176,11 @@ runs:
           ls -lh "../out/${SLUG}" || true
           exit 1
         fi
-        echo "[封装进度] 批次 ${BATCH} · 第 ${INDEX}/${TOTAL} 款（${PCT}%）· ${SLUG} · 完成：${FW[*]}"
+        echo "[封装进度] 批次 ${BATCH} · 第 ${INDEX}/${TOTAL} 款（${PCT}%）· ${SLUG} · 完成：${FW[*]} [${BAR}]"
     - name: Collect artifacts
       env:
         SLUG: ${{ inputs.slug }}
         CONFIG_ID: ${{ inputs.config_id }}
-        CONFIG_FILE: ${{ inputs.config_file }}
       shell: bash
       run: |
         set -euo pipefail
@@ -151,7 +212,8 @@ runs:
             json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         print("device profile:", ", ".join(sorted(doc.get("profiles", {}).keys())))
         PY
-        cp -v "${CONFIG_FILE}" "release/carrolchen-${CONFIG_ID}-${SLUG}-config.buildinfo"
+        cp -v "configs/my_shared.config" "release/carrolchen-${CONFIG_ID}-${SLUG}-config.buildinfo"
+        cp -v /tmp/device-pkgs.txt "release/carrolchen-${CONFIG_ID}-${SLUG}-packages.txt"
         for b in version.buildinfo feeds.buildinfo; do
           if [ -f "artifacts/shared/carrolchen-${b}" ]; then
             cp -v "artifacts/shared/carrolchen-${b}" "release/carrolchen-${CONFIG_ID}-${SLUG}-${b}"
