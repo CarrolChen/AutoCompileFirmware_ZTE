@@ -11,7 +11,7 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     steps:
-      - name: Print focused failure context
+      - name: Print immediate error lines
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -24,12 +24,12 @@ jobs:
             unzip -p /tmp/joblog/job.zip > /tmp/joblog/job.txt 2>/dev/null || cp /tmp/joblog/job.zip /tmp/joblog/job.txt
             for range in "$@"; do
               echo "--- range $range ---"
-              sed -n "${range}p" /tmp/joblog/job.txt | cut -c1-420
+              sed -n "${range}p" /tmp/joblog/job.txt | cut -c1-600
             done > /tmp/joblog/out.txt 2>&1 || true
             local excerpt
             excerpt=$(tr '\n' '|' < /tmp/joblog/out.txt | head -c 15000)
             echo "::error::DIAG $target $excerpt"
           }
-          dump_job zx279133 164741626044 11110,11145
-          dump_job zx279132 164741626054 11420,11460
-          dump_job zx279128 164741626138 10750,10782 11050,11100
+          dump_job zx279133 164741626044 11130,11144
+          dump_job zx279132 164741626054 11444,11458
+          dump_job zx279128 164741626138 11084,11100
