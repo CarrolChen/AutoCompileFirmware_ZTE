@@ -1,0 +1,50 @@
+--- a/r8152.c
++++ b/r8152.c
+@@ -2144,6 +2144,38 @@
+ 	return __rtl8152_set_mac_address(netdev, p, false);
+ }
+ 
++static int rtl8152_hex2bin(u8 *dst, const char *src, size_t count)
++{
++	size_t i;
++
++	for (i = 0; i < count; i++) {
++		u8 hi = src[i * 2];
++		u8 lo = src[i * 2 + 1];
++
++		if (hi >= '0' && hi <= '9')
++			hi -= '0';
++		else if (hi >= 'a' && hi <= 'f')
++			hi = hi - 'a' + 10;
++		else if (hi >= 'A' && hi <= 'F')
++			hi = hi - 'A' + 10;
++		else
++			return -EINVAL;
++
++		if (lo >= '0' && lo <= '9')
++			lo -= '0';
++		else if (lo >= 'a' && lo <= 'f')
++			lo = lo - 'a' + 10;
++		else if (lo >= 'A' && lo <= 'F')
++			lo = lo - 'A' + 10;
++		else
++			return -EINVAL;
++
++		dst[i] = (hi << 4) | lo;
++	}
++
++	return 0;
++}
++
+ static int rtl_mapt_read(struct r8152 *tp, char *mac_obj_name,
+ 			 acpi_object_type mac_obj_type, int mac_strlen,
+ 			 struct sockaddr_storage *ss)
+@@ -2173,7 +2205,7 @@
+ 		goto amacout;
+ 	}
+ 
+-	ret = hex2bin(buf, obj->string.pointer + 9, sizeof(buf));
++	ret = rtl8152_hex2bin(buf, obj->string.pointer + 9, sizeof(buf));
+ 	if (!(ret == 0 && is_valid_ether_addr(buf))) {
+ 		netif_warn(tp, probe, tp->netdev,
+ 			   "Invalid MAC for pass-thru MAC addr: %d, %pM\n",

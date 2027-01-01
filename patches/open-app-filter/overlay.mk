@@ -72,3 +72,11 @@ ifeq ($(wildcard $(R8101_PATCH_120)),)
 $(error 缺少 r8101 兼容补丁 $(R8101_PATCH_120))
 endif
 $(shell if [ -d "$(TOPDIR)/package/kernel/r8101" ]; then mkdir -p "$(R8101_PATCH_DIR)" && install -m 0644 "$(R8101_PATCH_120)" "$(R8101_PATCH_DIR)/120-kernel-7.3-compat.patch"; fi)
+
+R8152_PATCH_REPO := $(TOPDIR)/../patches/r8152
+R8152_PATCH_120 := $(R8152_PATCH_REPO)/120-kernel-7.3-compat.patch
+R8152_PATCH_DIR := $(TOPDIR)/package/kernel/r8152/patches
+ifeq ($(wildcard $(R8152_PATCH_120)),)
+$(error 缺少 r8152 兼容补丁 $(R8152_PATCH_120))
+endif
+$(shell if [ -d "$(TOPDIR)/package/kernel/r8152" ]; then mkdir -p "$(R8152_PATCH_DIR)" && install -m 0644 "$(R8152_PATCH_120)" "$(R8152_PATCH_DIR)/120-kernel-7.3-compat.patch"; fi)
