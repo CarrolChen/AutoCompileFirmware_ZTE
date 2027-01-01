@@ -333,9 +333,16 @@ runs:
           echo "::error::CONFIG_IB_STANDALONE 不应开启（ipk 由 kmods/plugins 归档单独提供）"
           exit 1
         fi
-        if ! grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y$' .config; then
-          echo "::error::第 2 阶段未开启分离 initramfs，无法在第 3 阶段用预编译内核组装 initramfs.itb"
-          exit 1
+        if [ "${TARGET_ID}" != "zx279128" ]; then
+          if ! grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y$' .config; then
+            echo "::error::第 2 阶段未开启分离 initramfs，无法在第 3 阶段用预编译内核组装 initramfs.itb"
+            exit 1
+          fi
+        else
+          if ! grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS=y$' .config; then
+            echo "::error::第 2 阶段 zx279128 未开启 initramfs，无法在第 3 阶段组装 initramfs.uImage"
+            exit 1
+          fi
         fi
         if grep -q '^CONFIG_PACKAGE_firewall=y$' .config && grep -q '^CONFIG_PACKAGE_firewall4=y$' .config; then
           echo "::error::firewall 与 firewall4 同时被选中，请检查 uci-firewall 虚拟包提供者"

@@ -48,6 +48,8 @@ runs:
           rsync squashfs-tools tar unzip wget xz-utils zlib1g-dev zstd
     - name: Unpack ImageBuilder kit + load prebuilt ipk（不编译）
       shell: bash
+      env:
+        TARGET_ID: ${{ inputs.target_id }}
       run: |
         set -euo pipefail
         mkdir -p imagebuilder
@@ -55,11 +57,13 @@ runs:
           -C imagebuilder --strip-components=1
         test -f imagebuilder/rules.mk
         test -f imagebuilder/scripts/mkits.sh
-        if ! grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y$' imagebuilder/.config; then
-          echo "::error::ImageBuilder 封装 .config 未开启分离 initramfs，无法组装 initramfs.itb"
-          exit 1
-        fi
         grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS=y$' imagebuilder/.config
+        if [ "${TARGET_ID}" != "zx279128" ]; then
+          if ! grep -q '^CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y$' imagebuilder/.config; then
+            echo "::error::ImageBuilder 封装 .config 未开启分离 initramfs，无法组装 initramfs.itb"
+            exit 1
+          fi
+        fi
         rm -rf /tmp/zwrt-ipk
         mkdir -p /tmp/zwrt-ipk/kmods /tmp/zwrt-ipk/plugins imagebuilder/packages
         tar --use-compress-program=unzstd -xf artifacts/shared/carrolchen-kmods-packages.tar.zst -C /tmp/zwrt-ipk/kmods
@@ -79,6 +83,7 @@ runs:
         ls -lh artifacts/shared/
     - name: Assemble per-device firmware (ImageBuilder only, no recompilation)
       env:
+        TARGET_ID: ${{ inputs.target_id }}
         SLUG: ${{ inputs.slug }}
         CONFIG_ID: ${{ inputs.config_id }}
         WIFI: ${{ inputs.wifi }}

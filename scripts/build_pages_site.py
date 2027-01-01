@@ -6,7 +6,7 @@
     python scripts/build_pages_site.py --site-dir ./site
 
 数据来源：
-  * configs/devices.json  —— 机型注册表（34 款，来自 fxfall/ZWRT README「支持机型与适配状态」）
+  * configs/device_models_config.json —— 统一机型配置（34 款：编译字段 owned/wifi/downlink_optical/voice + 上游适配与门户展示元数据）
   * GitHub Releases API   —— CarrolChen/AutoCompileFirmware_ZTE 的发布记录与附件
   * GitHub Commits API    —— fxfall/ZWRT@<branch> 最新提交（用于「上游是否有新提交」实时比对）
 
@@ -26,7 +26,7 @@
 
 本地离线模拟（不访问 GitHub，用真实抓下来的 API JSON）：
     python scripts/build_pages_site.py \
-        --devices  ./configs/devices.json \
+        --devices  ./configs/device_models_config.json \
         --releases-json  ./sample-releases.json \
         --upstream-commit-json ./sample-upstream-commit.json \
         --site-dir ./site
@@ -53,17 +53,24 @@ DEFAULT_BUILDER_REPO = "CarrolChen/AutoCompileFirmware_ZTE"
 DEFAULT_UPSTREAM_REPO = "fxfall/ZWRT"
 DEFAULT_UPSTREAM_BRANCH = "master"
 DEFAULT_SIBLING_REPO = "CarrolChen/AutoCompileUboot_ZTE"
+DEFAULT_DEVICES_FILE = "configs/device_models_config.json"
 DEFAULT_SITE_URL = "https://carrolchen.github.io/AutoCompileFirmware_ZTE/"
 
 # Release tag：zwrt-20261225-f12059a（保持不变）
 TAG_RE = re.compile(r"^zwrt-(?P<date>\d{8})-(?P<sha>[0-9a-fA-F]{7,40})$")
 # 固件资产（新前缀 carrolchen-；历史 Release 的 zwrt- 前缀仍兼容）：
 #   carrolchen-zte-zx279133-star_sg350h-squashfs-sysupgrade.bin / -initramfs.itb
-#   zwrt-zte-zx279133-star_sg350h-squashfs-sysupgrade.bin / -initramfs.itb（旧）
+#   carrolchen-zte-zx279132-zte_g7615-... / carrolchen-zx279128-zte_zxhn-z500-initramfs.uImage
+#   zwrt-zte-zx279133-star_sg350h-...（旧）
 ASSET_RE = re.compile(
-    r"^(?:zwrt|carrolchen)-(?P<target>zte-zx\d+)-(?P<slug>.+?)-(?P<kind>squashfs-sysupgrade\.bin|initramfs\.itb)$"
+    r"^(?:zwrt|carrolchen)-(?P<target>zte-zx\d+|zx279128)-(?P<slug>.+?)-"
+    r"(?P<kind>squashfs-sysupgrade\.bin|initramfs\.itb|initramfs\.uImage)$"
 )
-KIND_MAP = {"squashfs-sysupgrade.bin": "sysupgrade", "initramfs.itb": "initramfs"}
+KIND_MAP = {
+    "squashfs-sysupgrade.bin": "sysupgrade",
+    "initramfs.itb": "initramfs",
+    "initramfs.uImage": "initramfs",
+}
 # Release 正文：- Source: `fxfall/ZWRT@master` (`f12059a`)
 SOURCE_RE = re.compile(r"fxfall/ZWRT@(?P<branch>[A-Za-z0-9._\-/]+)`?\s*\(`?(?P<sha>[0-9a-fA-F]{7,40})")
 CONFIG_RE = re.compile(r"Config:\s*`?(?P<cfg>[^\s`]+)")
@@ -191,7 +198,8 @@ def parse_release(raw: dict[str, Any], repo: str) -> dict[str, Any]:
         if ma:
             rec["kind"] = KIND_MAP[ma.group("kind")]
             rec["slug"] = ma.group("slug")
-            rec["soc"] = ma.group("target").split("-", 1)[1]
+            target = ma.group("target")
+            rec["soc"] = target.split("-", 1)[1] if "-" in target else target
             rec["target"] = ma.group("target")
         else:
             rec["kind"] = classify_shared(name)
@@ -225,9 +233,33 @@ def build_payload(
     opts: argparse.Namespace,
     now_iso: str,
 ) -> dict[str, Any]:
-    registry = list(devices_doc.get("devices") or [])
-    if not registry:
-        raise SystemExit("configs/devices.json 里没有任何机型（devices 为空）")
+    raw_registry = list(devices_doc.get("devices") or [])
+    if not raw_registry:
+        raise SystemExit("configs/device_models_config.json 里没有任何机型（devices 为空）")
+    # 统一机型配置：profile 为唯一编译标识；门户展示字段可来自同一份 JSON，也可缺省自动补齐
+    registry = []
+    for raw_d in raw_registry:
+        d = dict(raw_d)
+        d["slug"] = d.get("slug") or d.get("profile") or ""
+        if not d["slug"]:
+            raise SystemExit("机型配置缺少 profile/slug")
+        d["soc"] = d.get("soc") or d.get("subtarget") or ""
+        if not d.get("name"):
+            d["name"] = " ".join(x for x in (d.get("vendor"), d.get("model")) if x) or d["slug"]
+        d["owned"] = bool(d.get("owned"))
+        d.setdefault("alias", "")
+        d.setdefault("cores", "")
+        d.setdefault("hw", "")
+        d.setdefault("category", "pon-wifi" if d.get("wifi") else "pon-nowifi")
+        if not d.get("wifi_label"):
+            d["wifi_label"] = "Wi-Fi" if d.get("wifi") else "无 Wi-Fi"
+        d.setdefault("upstream_status", "unknown")
+        d.setdefault("upstream_status_label", "未知")
+        d.setdefault("upstream_note", "")
+        d.setdefault("owned_note", "")
+        d.setdefault("doc_title", "")
+        d.setdefault("doc_path", "docs/flashing/README.md")
+        registry.append(d)
 
     releases = [parse_release(r, opts.builder_repo) for r in raw_releases]
     releases = [r for r in releases if not r["draft"]]
@@ -367,17 +399,15 @@ def build_payload(
         "builder_url": f"https://github.com/{repo}",
         "builder_releases_url": f"https://github.com/{repo}/releases",
         "builder_actions_url": f"https://github.com/{repo}/actions",
-        "build_workflow_url": f"https://github.com/{repo}/actions/workflows/build.yml",
-        "sync_workflow_url": f"https://github.com/{repo}/actions/workflows/sync.yml",
+        "build_workflow_url": f"https://github.com/{repo}/actions/workflows/build_firmware.yaml",
+        "sync_workflow_url": f"https://github.com/{repo}/actions/workflows/sync_source.yaml",
         "pages_workflow_url": f"https://github.com/{repo}/actions/workflows/pages.yml",
         "config_file_url": f"https://github.com/{repo}/tree/main/configs",
         "config_files": [
             "configs/my_shared.config",
-            "configs/my_wifi_fttr.config",
-            "configs/my_wifi_only.config",
-            "configs/my_nowifi.config",
+            "configs/device_models_config.json",
         ],
-        "devices_file_url": f"https://github.com/{repo}/blob/main/configs/devices.json",
+        "devices_file_url": f"https://github.com/{repo}/blob/main/configs/device_models_config.json",
         "upstream_repo": opts.upstream_repo,
         "upstream_branch": opts.upstream_branch,
         "upstream_url": f"https://github.com/{opts.upstream_repo}",
@@ -397,7 +427,7 @@ def build_payload(
         "upstream_sha_short": (latest["upstream_sha"] or "")[:7],
         "upstream_sha_source": latest["upstream_sha_source"],
         "upstream_branch_recorded": latest["upstream_branch"] or opts.upstream_branch,
-        "config_file": "configs/my_wifi_fttr.config / configs/my_wifi_only.config / configs/my_nowifi.config",
+        "config_file": "configs/my_shared.config（统一共用配置）+ configs/device_models_config.json（按 wifi 字段过滤封装）",
         "remote_upstream": remote_upstream,
         "stats": stats,
         "owned_title": devices_doc.get("owned_title") or "我的实机 · 已持有",
@@ -428,7 +458,7 @@ from portal_assets.template import render_index_html  # noqa: E402
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="ZWRT 固件云编译中心 · GitHub Pages 站点生成器", formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--site-dir", default="site", help="输出目录（默认 ./site）")
-    p.add_argument("--devices", default="configs/devices.json", help="机型注册表 JSON（默认 configs/devices.json）")
+    p.add_argument("--devices", default=DEFAULT_DEVICES_FILE, help="统一机型配置 JSON（默认 configs/device_models_config.json）")
     p.add_argument("--builder-repo", default=DEFAULT_BUILDER_REPO, help="固件云编译仓库 owner/repo")
     p.add_argument("--upstream-repo", default=DEFAULT_UPSTREAM_REPO, help="上游固件仓库 owner/repo")
     p.add_argument("--upstream-branch", default=DEFAULT_UPSTREAM_BRANCH, help="上游分支名")

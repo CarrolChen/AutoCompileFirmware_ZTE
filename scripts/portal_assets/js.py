@@ -89,17 +89,17 @@ JS = r"""
     profiles: { label: 'profiles.json', hint: '目标平台 profile / 镜像元数据。' },
     buildinfo: { label: '构建信息（.buildinfo）', hint: '本次实际生效的 CONFIG_* 配置摘要、feeds 或版本标识。' },
     rootfs: { label: 'rootfs 归档（rootfs.cpio.gz）', hint: '各机型共用的根文件系统归档，供研究或手工打包使用。' },
-    kmods: { label: '全量内核模块归档（kmods）', hint: '第 2 阶段 shared-plugins 以 all_kmods=true 一次编译产出，三组固件共用一份。' },
-    plugins: { label: '共用插件包归档（plugins）', hint: '第 2 阶段 shared-plugins 一次编译出的全部通用插件 ipk，三组固件共用一份。' },
+    kmods: { label: '全量内核模块归档（kmods）', hint: '第 2 阶段 shared-plugins 以 all_kmods=true 一次编译产出，同目标架构固件共用一份。' },
+    plugins: { label: '共用插件包归档（plugins）', hint: '第 2 阶段 shared-plugins 一次编译出的全部通用插件 ipk，同目标架构固件共用一份。' },
     other: { label: '其他附件', hint: 'Release 附件。' }
   };
   var ASSET_GROUPS = [
     { id: 'sysupgrade', title: '正式升级包 · squashfs-sysupgrade.bin（写闪存，首次刷入 / 日常升级用）' },
-    { id: 'initramfs', title: '内存引导包 · initramfs.itb（TTL / TFTP 内存启动，不写闪存）' },
+    { id: 'initramfs', title: '内存引导包 · initramfs.itb（ZTE）/ initramfs.uImage（ZX279128 Z500）（TTL / TFTP 内存启动，不写闪存）' },
     { id: 'rootfs', title: 'rootfs 归档' },
     { id: 'meta', title: '构建元数据与校验' },
-    { id: 'plugins', title: '共用插件包归档（第 2 阶段 all_kmods 构建产出，三组共用）' },
-    { id: 'kmods', title: '全量内核模块归档（第 2 阶段产出，三组共用）' },
+    { id: 'plugins', title: '共用插件包归档（第 2 阶段 all_kmods 构建产出，同目标架构共用）' },
+    { id: 'kmods', title: '全量内核模块归档（第 2 阶段产出，同目标架构共用）' },
     { id: 'other', title: '其他附件' }
   ];
 
@@ -121,8 +121,10 @@ JS = r"""
     var upc = st.upstream_status_counts || {};
     var unowned = Math.max(0, (st.total_devices || 0) - (st.owned_devices || 0));
     $('#topNotice').innerHTML =
-      '<strong>个人自用构建说明：</strong>本仓库固件由维护者 ' + esc(m.maintainer) + ' 按硬件能力拆分为 3 组配置（<a href="' + esc(m.config_file_url) + '" target="_blank" rel="noopener"><code>configs/</code></a> 目录下的 <code>my_wifi_fttr / my_wifi_only / my_nowifi</code>）云编译，只为<strong>名下的 ' + (st.owned_devices || 0) + ' 款实机</strong>产出固件；表中其余 ' + unowned + ' 款 ZWRT 支持机型标注为「未持有 · 未实机验证」，仅展示上游 ' + esc(m.upstream_repo) + ' 的适配状态与刷机文档，本仓库暂无它们的构建产物。' +
-      '机型清单与「上游适配状态」取自上游 README（🟢 已验证 ' + (upc.verified || 0) + ' · 🟡 部分可用 ' + (upc.partial || 0) + ' · 🔵 测试中 ' + (upc.testing || 0) + ' · 🧪 仅内存版 ' + (upc.ram_only || 0) + '）——“上游已验证”是上游社区的结论，不代表维护者持有真机；只有带 <span class="badge b-ok">★ 我的实机</span> 徽章的才是维护者手里的机器。' +
+      '<strong>构建说明：</strong>本仓库由维护者 ' + esc(m.maintainer) + ' 云编译，配置覆盖全部 ' + (st.total_devices || 34) + ' 款 ZWRT 支持机型：第一批优先并行编译 <strong>' + (st.owned_devices || 7) + ' 款已持有实机</strong>，随后并行编译 ' + unowned + ' 款未持有、未实机验证机型。' +
+      '第 2 阶段保留 3 个 target 底座（zte/zx279133、zte/zx279132、zx279128/generic）并行编译统一 <code>configs/my_shared.config</code>；第 3 阶段按 <code>configs/device_models_config.json</code> 的 <code>wifi</code> 字段过滤 WiFi 驱动、依赖与 LuCI（<code>wifi=false</code> 不编入 WiFi 包）。' +
+      '第 4 阶段统一发布 Release，并在发布完成后自动调用 <code>Deploy Pages Portal</code> 更新本页。' +
+      '“上游已验证 / 部分可用 / 测试中 / 仅内存版”是上游社区适配状态（🟢 ' + (upc.verified || 0) + ' · 🟡 ' + (upc.partial || 0) + ' · 🔵 ' + (upc.testing || 0) + ' · 🧪 ' + (upc.ram_only || 0) + '），不代表维护者持有真机；带 <span class="badge b-ok">★ 我的实机</span> 徽章的 ' + (st.owned_devices || 0) + ' 款才是维护者手里的机器。' +
       '刷机有风险：动手前请先读 <a href="' + esc(m.upstream_flashing_doc) + '" target="_blank" rel="noopener">上游刷机安全须知</a>，TTL 严禁接 VCC，严禁擦写原厂校准分区。';
   }
 
@@ -138,7 +140,7 @@ JS = r"""
       badge = same ? '<span class="badge b-ok">✓ 与上游最新一致</span>' : '<span class="badge b-warn">↑ 上游有新提交</span>';
       sub = esc(ru.message || '（无提交说明）') + '<br>提交时间：' + esc(fmtTime(ru.date)) + '（北京时间）';
       if (!same) {
-        sub += '<br>本页固件基于 <code>' + esc(m.upstream_sha_short || built) + '</code>，上游已前进到 <code>' + esc(ru.short || ru.sha) + '</code>（等待 sync.yml 定时检测并自动触发重新编译）。';
+        sub += '<br>本页固件基于 <code>' + esc(m.upstream_sha_short || built) + '</code>，上游已前进到 <code>' + esc(ru.short || ru.sha) + '</code>（等待 Sync_Source 定时检测并自动触发 Build_Firmware 重新编译）。';
       }
       compareUrl = same ? m.upstream_commits_url
         : ('https://github.com/' + m.upstream_repo + '/compare/' + encodeURIComponent(built) + '...' + encodeURIComponent(ru.short || ru.sha));
@@ -254,14 +256,14 @@ JS = r"""
         col3 += '<a class="btn btn-dl btn-sm" href="' + esc(b.sysupgrade.url) + '" target="_blank" rel="noopener" download>⬇ sysupgrade.bin · ' + esc(b.sysupgrade.size_human) + '</a>';
       }
       if (b.initramfs) {
-        col3 += '<a class="btn btn-dl btn-sm" href="' + esc(b.initramfs.url) + '" target="_blank" rel="noopener" download>⬇ initramfs.itb · ' + esc(b.initramfs.size_human) + '</a>';
+        col3 += '<a class="btn btn-dl btn-sm" href="' + esc(b.initramfs.url) + '" target="_blank" rel="noopener" download>⬇ initramfs · ' + esc(b.initramfs.size_human) + '</a>';
       }
       col3 += '</div><div class="meta-line"><span class="muted small">来自 <a href="' + esc(b.release_url) + '" target="_blank" rel="noopener">' + esc(b.tag) + '</a></span>';
-      if (!b.sysupgrade) col3 += ' <span class="badge b-warn">该 Release 只含 initramfs.itb</span>';
+      if (!b.sysupgrade) col3 += ' <span class="badge b-warn">该 Release 只含内存引导包</span>';
       if (b.soc_mismatch) col3 += ' <span class="badge b-warn">注意：资产前缀 ' + esc(b.soc_in_asset) + ' 与注册表 SoC ' + esc(d.soc) + ' 不一致</span>';
       col3 += '</div>';
     } else {
-      col3 = '<span class="muted small">本仓库未编译此机型（仅编译维护者名下的实机，暂无构建产物）</span>';
+      col3 = '<span class="muted small">当前最新 Release 未包含此机型产物（可能仅输出内存引导包或本次构建未完成）</span>';
     }
 
     var col4 = '<div><a href="' + esc(d.doc_url) + '" target="_blank" rel="noopener">' + esc(d.doc_title || '上游刷机文档') + ' ↗</a></div>';
@@ -396,7 +398,7 @@ JS = r"""
     var m = data.meta;
     $('#siteFooter').innerHTML =
       '<p>数据生成于 ' + esc(fmtTime(m.generated_at)) + '（北京时间）· 由 <a href="' + esc(m.pages_workflow_url) + '" target="_blank" rel="noopener">GitHub Actions（pages.yml）</a> 自动构建并部署到 GitHub Pages · ' +
-      '数据源：<a href="' + esc(m.builder_releases_url) + '" target="_blank" rel="noopener">GitHub Releases</a> · 机型注册表 <a href="' + esc(m.devices_file_url) + '" target="_blank" rel="noopener">configs/devices.json</a></p>' +
+      '数据源：<a href="' + esc(m.builder_releases_url) + '" target="_blank" rel="noopener">GitHub Releases</a> · 统一机型配置 <a href="' + esc(m.devices_file_url) + '" target="_blank" rel="noopener">configs/device_models_config.json</a></p>' +
       '<p>上游固件：<a href="' + esc(m.upstream_url) + '" target="_blank" rel="noopener">' + esc(m.upstream_repo) + '</a>（' + esc(m.upstream_branch) + ' 分支）· ' +
       '上游刷机文档：<a href="' + esc(m.upstream_flashing_doc) + '" target="_blank" rel="noopener">docs/flashing/README.md</a> · ' +
       '姊妹站：<a href="' + esc(m.sibling_site) + '" target="_blank" rel="noopener">U-Boot 引导中心</a>（<a href="' + esc(m.sibling_repo_url) + '" target="_blank" rel="noopener">' + esc(m.sibling_repo) + '</a>）</p>' +

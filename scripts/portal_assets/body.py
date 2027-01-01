@@ -67,12 +67,12 @@ BODY_HTML = r"""
     <div class="callout"><strong>安全红线：</strong>TTL 只接 GND / TX / RX（3.3V 电平），<strong>严禁接 VCC 电源脚</strong>；动手前务必先备份原厂全部分区，<strong>严禁擦写原厂校准分区</strong>（wlan / parameter tags / usercfg 等，每台机器唯一）。</div>
     <ol>
       <li>先读上游 <a id="lnkFlashingDoc" target="_blank" rel="noopener">docs/flashing/README.md（刷机安全须知与分区方案）</a>，再按你的机型打开对应的上游刷机教程（下方按「我的实机」列出）。</li>
-      <li>在本页下载对应机型的 <code>initramfs.itb</code>（内存引导包）。通过 3.3V USB-TTL 串口 + TFTP 把它引导进内存运行——此时闪存未被改动，断电即恢复原厂系统。</li>
+      <li>在本页下载对应机型的内存引导包（ZTE ZX279133/ZX279132 机型为 <code>initramfs.itb</code>，ZX279128 Z500 为 <code>initramfs.uImage</code>）。通过 3.3V USB-TTL 串口 + TFTP 把它引导进内存运行——此时闪存未被改动，断电即恢复原厂系统。</li>
       <li>进入临时系统后<strong>第一时间做只读备份</strong>（各 mtd 分区 / 原厂参数），按机型归档保存。</li>
       <li>在确认备份无误后，下载对应机型的 <code>sysupgrade.bin</code>（正式升级包），用 WinSCP（SCP 协议，<code>192.168.1.1</code>，用户 <code>root</code>）传到设备 <code>/tmp</code>，再在 SSH 终端执行：</li>
     </ol>
 <pre><code>sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgrade.bin</code></pre>
-    <p class="muted small"><code>-n</code> 表示不保留原厂配置（首次从原厂迁移必须加）。设备会自动写入闪存并重启，等待 2~3 分钟即可。注意各机型的 SoC 前缀不同：G7615（V1，ZX279132 四核）的产物是 <code>carrolchen-zte-zx279132-zte_g7615-…</code>，其余 6 款是 <code>carrolchen-zte-zx279133-…</code>，以本页下载按钮给出的文件名为准（2026-12-26 之前的旧 Release 附件仍是 <code>zwrt-zte-…</code> 前缀，下载后按实际文件名执行即可）。</p>
+    <p class="muted small"><code>-n</code> 表示不保留原厂配置（首次从原厂迁移必须加）。设备会自动写入闪存并重启，等待 2~3 分钟即可。注意各机型的处理器前缀不同：ZX279132 机型（G7615/G7615A/HX5-FM1Pro 等）产物为 <code>carrolchen-zte-zx279132-…</code>，ZX279133 机型为 <code>carrolchen-zte-zx279133-…</code>，ZX279128 Z500 为 <code>carrolchen-zx279128-zte_zxhn-z500-…</code>，以本页下载按钮给出的文件名为准（2026-12-26 之前的旧 Release 附件仍是 <code>zwrt-zte-…</code> 前缀，下载后按实际文件名执行即可）。</p>
     <h4>我的实机 · 上游刷机教程</h4>
     <div class="chips" id="ownedDocs"></div>
   </div>
@@ -92,8 +92,8 @@ sysupgrade /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgrade.
 # 不保留配置（跨版本 / 配置异常时）
 sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgrade.bin</code></pre>
     <p class="muted small">旧 Release（2026-12-26 之前）的附件名仍是 <code>zwrt-zte-…</code> 前缀，把上面命令里的文件名换成你实际下载的文件即可。</p>
-    <h4>4. initramfs.itb 是什么？</h4>
-    <p><code>initramfs.itb</code> 只运行在内存中，断电即恢复原状，不会写闪存。可用于：首次刷入前的临时系统、测试新固件、或闪存系统起不来时救砖。</p>
+    <h4>4. initramfs.itb / initramfs.uImage 是什么？</h4>
+    <p>两者都是内存引导包：ZTE ZX279133/ZX279132 机型使用 FIT 格式 <code>initramfs.itb</code>，ZX279128 Z500 使用 legacy uImage 格式 <code>initramfs.uImage</code>。它们只运行在内存中，断电即恢复原状，不会写闪存，可用于首次刷入前的临时系统、测试新固件、或闪存系统起不来时救砖。</p>
   </div>
 </div>
 
@@ -104,19 +104,19 @@ sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgra
       <table>
         <thead><tr><th>附件</th><th>说明</th></tr></thead>
         <tbody>
-          <tr><td><code>carrolchen-zte-zx27913x-&lt;slug&gt;-squashfs-sysupgrade.bin</code></td><td>写闪存的正式升级包（squashfs rootfs + 内核），首次刷入与日常升级都用它。</td></tr>
-          <tr><td><code>carrolchen-zte-zx27913x-&lt;slug&gt;-initramfs.itb</code></td><td>内存引导包：TTL / TFTP 加载进内存运行，不写闪存，断电即恢复。</td></tr>
-          <tr><td><code>carrolchen-&lt;wifi-fttr|wifi-only|nowifi&gt;-&lt;slug&gt;-rootfs.cpio.gz</code></td><td>第 3 阶段按组内机型用 ImageBuilder 组装的 rootfs 归档（每款机型各一份），供研究或手工打包使用。</td></tr>
+          <tr><td><code>carrolchen-&lt;target&gt;-&lt;slug&gt;-squashfs-sysupgrade.bin</code></td><td>写闪存的正式升级包（squashfs rootfs + 内核）；<code>target</code> 为 <code>zte-zx279133</code> / <code>zte-zx279132</code> / <code>zx279128</code>。首次刷入与日常升级都用它（仅输出内存版的机型除外）。</td></tr>
+          <tr><td><code>carrolchen-zte-zx27913x-&lt;slug&gt;-initramfs.itb</code> / <code>carrolchen-zx279128-zte_zxhn-z500-initramfs.uImage</code></td><td>内存引导包：ZTE ZX279133/ZX279132 为 FIT <code>.itb</code>，ZX279128 Z500 为 uImage <code>.uImage</code>；由 <code>scripts/build_initramfs_itb.sh</code> 逐机型组装，TTL / TFTP 加载进内存运行，不写闪存。</td></tr>
+          <tr><td><code>carrolchen-&lt;wifi|nowifi&gt;-&lt;slug&gt;-rootfs.cpio.gz</code></td><td>第 3 阶段按机型用 ImageBuilder 组装的 rootfs 归档（每款机型各一份，<code>wifi|nowifi</code> 表示该机型是否含 WiFi），供研究或手工打包使用。</td></tr>
           <tr><td><code>carrolchen-zte-zx27913x-&lt;slug&gt;.manifest</code></td><td>对应机型本次构建安装的全部软件包与版本清单。</td></tr>
-          <tr><td><code>profiles.json</code></td><td>目标平台的 profile / 镜像元数据（3 组配置的 7 款机型合并为一份）。</td></tr>
-          <tr><td><code>carrolchen-&lt;wifi-fttr|wifi-only|nowifi&gt;-config.buildinfo</code> / <code>…-feeds.buildinfo</code> / <code>…-version.buildinfo</code></td><td>三组配置各自的 .config 摘要、feeds 版本与版本标识。</td></tr>
+          <tr><td><code>profiles.json</code></td><td>三个目标平台的 profile / 镜像元数据（全部 34 款机型合并为一份）。</td></tr>
+          <tr><td><code>carrolchen-&lt;wifi|nowifi&gt;-&lt;slug&gt;-config.buildinfo</code> / <code>…-feeds.buildinfo</code> / <code>…-version.buildinfo</code></td><td>每款机型的统一配置（<code>my_shared.config</code>）摘要、feeds 版本与版本标识；另含按目标平台的 <code>carrolchen-&lt;target&gt;-feeds.buildinfo</code> / <code>-version.buildinfo</code>。</td></tr>
           <tr><td><code>sha256sums</code></td><td>全部固件、共用插件包与附件的 SHA256 校验清单（该文件没有扩展名，发布前统一重算）。</td></tr>
-          <tr><td><code>carrolchen-kmods-packages.tar.zst</code></td><td>第 2 阶段 <code>shared-plugins</code> 以 <code>all_kmods=true</code> 一次编译出的全量内核模块归档（三组固件共用一份）；解压后为 <code>packages/</code> 目录，内含全部 kmod <code>.ipk</code>，第 3 阶段组装时直接复用、不重新编译。</td></tr>
-          <tr><td><code>carrolchen-plugins-packages.tar.zst</code></td><td>第 2 阶段一次编译出的全部通用插件 ipk 归档（base / packages / luci / routing / telephony 等，三组共用一份）；解压后为 <code>aarch64_cortex-a53/</code> 目录，第 3 阶段组装时直接复用、不重新编译。</td></tr>
+          <tr><td><code>carrolchen-kmods-packages.tar.zst</code> / <code>…-zx279132.tar.zst</code> / <code>…-zx279128.tar.zst</code></td><td>第 2 阶段 <code>shared-plugins</code> 按三个 target 底座并行编译的全量内核模块归档（同目标架构共用一份）；解压后为 <code>packages/</code> 目录，内含全部 kmod <code>.ipk</code>，第 3 阶段组装时直接复用、不重新编译。</td></tr>
+          <tr><td><code>carrolchen-plugins-packages.tar.zst</code> / <code>…-zx279132.tar.zst</code> / <code>…-zx279128.tar.zst</code></td><td>第 2 阶段按三个 target 底座并行编译出的全部通用插件 ipk 归档（base / packages / luci / routing / telephony 等，同目标架构共用一份）；第 3 阶段组装时直接复用、不重新编译。</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="muted small">附件文件名前缀：2026-12-26 起新构建的固件/元数据附件统一用 <code>carrolchen-</code> 前缀（由 build.yml 在「Collect artifacts」步骤把 OpenWrt 原生的 <code>zwrt-</code> 文件名改名而来，固件内部版本标识不变）；此前旧 Release 的附件仍保留 <code>zwrt-</code> 前缀，本页两种前缀都能识别。</p>
+    <p class="muted small">附件文件名前缀：2026-12-26 起新构建的固件/元数据附件统一用 <code>carrolchen-</code> 前缀（由 <code>build_firmware.yaml</code> 在「Collect artifacts」步骤把 OpenWrt 原生的 <code>zwrt-</code> 文件名改名而来，固件内部版本标识不变）；此前旧 Release 的附件仍保留 <code>zwrt-</code> 前缀，本页两种前缀都能识别。</p>
     <h4>Release / Tag 命名规则</h4>
     <p>当前命名：<code>zwrt-&lt;YYYYMMDD&gt;-&lt;上游短 SHA&gt;</code>，例如 <code>zwrt-20261225-f12059a</code>：</p>
     <ul>
@@ -124,8 +124,8 @@ sysupgrade -n /tmp/carrolchen-zte-zx279133-&lt;机型 slug&gt;-squashfs-sysupgra
       <li>短 SHA：当次编译所用的 <code>fxfall/ZWRT@master</code> 提交（如 <code>f12059a</code>），与 Release 正文 <code>- Source: fxfall/ZWRT@master (f12059a)</code> 一致。</li>
       <li>该命名格式后续可能会调整；本页与 <code>scripts/build_pages_site.py</code> 顶部把解析规则集中在 <code>TAG_RE</code> / <code>ASSET_RE</code> / <code>SOURCE_RE</code> 三个正则里，改命名只需改这里。</li>
     </ul>
-    <h4>为什么只有 7 款机型能下载？</h4>
-    <p>本仓库按硬件能力拆分为三份配置，并由 <code>build.yml</code> 按严格四阶段执行：<strong>第 1 阶段</strong>由 <code>sync.yml</code> 检测上游有推送后只调用一次 <code>build.yml</code>，<code>prepare</code> job 锁定上游完整 SHA / 短 SHA / Tag；<strong>第 2 阶段</strong>先用 <code>configs/my_shared.config</code> 以 <code>all_kmods=true</code> + ImageBuilder 一次编译全部共用插件、全量 kmods 与镜像封装（只编译一次，插件产物为 <code>carrolchen-kmods-packages.tar.zst</code> 与 <code>carrolchen-plugins-packages.tar.zst</code>）；<strong>第 3 阶段</strong>等第 2 阶段完成后，三组配置<strong>同时并发</strong>，解包 ImageBuilder 封装并把第 2 阶段已编好的 ipk 放入其中，按组内机型逐个组装各自固件（不再重复编包）：<code>configs/my_wifi_fttr.config</code>（有 WiFi + 下联光口组 4 款：G7615 V1 / G7615AV5 / G7615V2 / G7715V5）、<code>configs/my_wifi_only.config</code>（只有 WiFi 无下联光口组 1 款：F7615TV3）、<code>configs/my_nowifi.config</code>（无 WiFi + 无下联光口组 2 款：SG350H / F7005MV3）；<strong>第 4 阶段</strong>合并发布同一个 Release。只勾选了维护者名下实机对应的 7 个 profile，因此其余机型在表中只展示上游适配状态与文档、没有下载按钮。需要别的机型：fork 本仓库 → 按机型能力在对应的分组配置里加上 <code>CONFIG_TARGET_DEVICE_zte_zx279133_DEVICE_&lt;slug&gt;=y</code> → 在 Actions 页手动触发 <code>Build ZWRT Firmware</code>（<code>workflow_dispatch</code>）。</p>
+    <h4>构建流程与 34 款机型</h4>
+    <p>本仓库由 <code>.github/workflows/build_firmware.yaml</code>（<code>Build_Firmware</code>）按严格四阶段执行：<strong>第 1 阶段</strong>由 <code>sync_source.yaml</code>（<code>Sync_Source</code>）检测上游有推送后通过 repository_dispatch 调用一次编译，<code>prepare</code> job 锁定上游完整 SHA / 短 SHA / Tag 并生成两批并行矩阵；<strong>第 2 阶段</strong><code>shared-plugins</code> 按 <code>zte/zx279133</code>、<code>zte/zx279132</code>、<code>zx279128/generic</code> 三个 target 底座并行编译共用基础，统一使用 <code>configs/my_shared.config</code>，保留最大线程数、实时进度百分比、ccache/dl 缓存加速与断点续编 artifact；<strong>第 3 阶段</strong>只做 ImageBuilder 封装（不再编译软件包），先并行封装 <code>owned=true</code> 的 7 款已持有实机，全部成功后并行封装 <code>owned=false</code> 的 27 款未持有、未实机验证机型，<code>scripts/build_initramfs_itb.sh</code> 为全部 34 款机型映射并组装内存引导镜像；封装阶段仅依据 <code>configs/device_models_config.json</code> 的 <code>wifi</code> 字段过滤 WiFi 驱动/依赖/LuCI（<code>wifi=false</code> 剔除 WiFi 相关包，不再使用三份分组配置），两批均输出并发封装进度百分比；<strong>第 4 阶段</strong><code>publish</code> 合并全部 34 款产物并发布同一个 Release，随后由 <code>deploy-portal</code> 调用 <code>Deploy Pages Portal</code> 自动重建并部署本下载门户。当前全部 34 款机型均已纳入编译配置（7 款已持有实机 + 27 款未持有、未实机验证），是否产出 sysupgrade 以各机型上游 profile 限制为准。</p>
   </div>
 </div>
 
