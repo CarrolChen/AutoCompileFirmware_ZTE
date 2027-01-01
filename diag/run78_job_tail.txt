@@ -1,120 +1,120 @@
-2027-01-01T00:34:09.6958959Z Uploaded bytes 5343543296
-2027-01-01T00:34:09.8004369Z Uploaded bytes 5351931904
-2027-01-01T00:34:09.8074057Z Uploaded bytes 5360320512
-2027-01-01T00:34:09.8481387Z Uploaded bytes 5368709120
-2027-01-01T00:34:10.0343821Z Uploaded bytes 5377097728
-2027-01-01T00:34:10.0616733Z Uploaded bytes 5385486336
-2027-01-01T00:34:10.0805776Z Uploaded bytes 5393874944
-2027-01-01T00:34:10.1191702Z Uploaded bytes 5402263552
-2027-01-01T00:34:10.3238268Z Uploaded bytes 5410652160
-2027-01-01T00:34:10.3686986Z Uploaded bytes 5419040768
-2027-01-01T00:34:10.3752681Z Uploaded bytes 5427429376
-2027-01-01T00:34:10.4225348Z Uploaded bytes 5435817984
-2027-01-01T00:34:10.6298427Z Uploaded bytes 5444206592
-2027-01-01T00:34:10.6702973Z Uploaded bytes 5452595200
-2027-01-01T00:34:10.6789318Z Uploaded bytes 5460983808
-2027-01-01T00:34:10.7189591Z Uploaded bytes 5469372416
-2027-01-01T00:34:10.9149371Z Uploaded bytes 5477761024
-2027-01-01T00:34:10.9373136Z Uploaded bytes 5486149632
-2027-01-01T00:34:10.9656121Z Uploaded bytes 5494538240
-2027-01-01T00:34:10.9724671Z Uploaded bytes 5502926848
-2027-01-01T00:34:11.1892692Z Uploaded bytes 5511315456
-2027-01-01T00:34:11.2112978Z Uploaded bytes 5519704064
-2027-01-01T00:34:11.2281637Z Uploaded bytes 5528092672
-2027-01-01T00:34:11.2480913Z Uploaded bytes 5536481280
-2027-01-01T00:34:11.4335981Z Uploaded bytes 5544869888
-2027-01-01T00:34:11.4669013Z Uploaded bytes 5553258496
-2027-01-01T00:34:11.4946238Z Uploaded bytes 5561647104
-2027-01-01T00:34:11.5436049Z Uploaded bytes 5570035712
-2027-01-01T00:34:11.6856882Z Uploaded bytes 5578424320
-2027-01-01T00:34:11.7449325Z Uploaded bytes 5586812928
-2027-01-01T00:34:11.8023957Z Uploaded bytes 5595201536
-2027-01-01T00:34:11.8170440Z Uploaded bytes 5603590144
-2027-01-01T00:34:11.9812511Z Uploaded bytes 5611978752
-2027-01-01T00:34:12.0004368Z Uploaded bytes 5620367360
-2027-01-01T00:34:12.0348294Z Uploaded bytes 5628755968
-2027-01-01T00:34:12.1035267Z Uploaded bytes 5637144576
-2027-01-01T00:34:12.2496085Z Uploaded bytes 5645533184
-2027-01-01T00:34:12.2753122Z Uploaded bytes 5653921792
-2027-01-01T00:34:12.2824634Z Uploaded bytes 5662310400
-2027-01-01T00:34:12.4070386Z Uploaded bytes 5670699008
-2027-01-01T00:34:12.4865578Z Uploaded bytes 5679087616
-2027-01-01T00:34:12.5368093Z Uploaded bytes 5687476224
-2027-01-01T00:34:12.5694282Z Uploaded bytes 5695864832
-2027-01-01T00:34:12.6715484Z Uploaded bytes 5704253440
-2027-01-01T00:34:12.7405153Z Uploaded bytes 5712642048
-2027-01-01T00:34:12.8061657Z Uploaded bytes 5721030656
-2027-01-01T00:34:12.8784600Z Uploaded bytes 5729419264
-2027-01-01T00:34:12.9082260Z Uploaded bytes 5737807872
-2027-01-01T00:34:12.9845970Z Uploaded bytes 5746196480
-2027-01-01T00:34:13.0554476Z Uploaded bytes 5754585088
-2027-01-01T00:34:13.1227766Z Uploaded bytes 5762973696
-2027-01-01T00:34:13.1745284Z Uploaded bytes 5771362304
-2027-01-01T00:34:13.3076298Z Uploaded bytes 5779750912
-2027-01-01T00:34:13.3216507Z Uploaded bytes 5788139520
-2027-01-01T00:34:13.3670222Z Uploaded bytes 5796528128
-2027-01-01T00:34:13.4531138Z Uploaded bytes 5804916736
-2027-01-01T00:34:13.6228483Z Uploaded bytes 5813305344
-2027-01-01T00:34:13.6374271Z Uploaded bytes 5821693952
-2027-01-01T00:34:13.6520137Z Uploaded bytes 5830082560
-2027-01-01T00:34:13.7517603Z Uploaded bytes 5838471168
-2027-01-01T00:34:13.9097037Z Uploaded bytes 5846859776
-2027-01-01T00:34:13.9198571Z Uploaded bytes 5855248384
-2027-01-01T00:34:13.9473576Z Uploaded bytes 5863636992
-2027-01-01T00:34:14.0010336Z Uploaded bytes 5872025600
-2027-01-01T00:34:14.1949170Z Uploaded bytes 5880414208
-2027-01-01T00:34:14.2395859Z Uploaded bytes 5888802816
-2027-01-01T00:34:14.2413238Z Uploaded bytes 5897191424
-2027-01-01T00:34:14.2670236Z Uploaded bytes 5905580032
-2027-01-01T00:34:14.4754741Z Uploaded bytes 5913968640
-2027-01-01T00:34:14.4932776Z Uploaded bytes 5922357248
-2027-01-01T00:34:14.5298331Z Uploaded bytes 5930745856
-2027-01-01T00:34:14.6083876Z Uploaded bytes 5939134464
-2027-01-01T00:34:14.7373752Z Uploaded bytes 5947523072
-2027-01-01T00:34:14.7613647Z Uploaded bytes 5955911680
-2027-01-01T00:34:14.7824829Z Uploaded bytes 5964300288
-2027-01-01T00:34:14.9888972Z Uploaded bytes 5972688896
-2027-01-01T00:34:15.0878520Z Uploaded bytes 5981077504
-2027-01-01T00:34:15.3475505Z Uploaded bytes 5989466112
-2027-01-01T00:34:15.3686032Z Uploaded bytes 5997854720
-2027-01-01T00:34:15.4027692Z Uploaded bytes 6006243328
-2027-01-01T00:34:15.4813658Z Uploaded bytes 6014631936
-2027-01-01T00:34:15.6237313Z Uploaded bytes 6023020544
-2027-01-01T00:34:15.6366253Z Uploaded bytes 6031409152
-2027-01-01T00:34:15.7019657Z Uploaded bytes 6039797760
-2027-01-01T00:34:15.7544188Z Uploaded bytes 6048186368
-2027-01-01T00:34:15.9129155Z Uploaded bytes 6056574976
-2027-01-01T00:34:15.9345204Z Uploaded bytes 6064963584
-2027-01-01T00:34:15.9561431Z Uploaded bytes 6073352192
-2027-01-01T00:34:15.9962321Z Uploaded bytes 6081740800
-2027-01-01T00:34:16.2060764Z Uploaded bytes 6090129408
-2027-01-01T00:34:16.2127802Z Uploaded bytes 6098518016
-2027-01-01T00:34:16.2403374Z Uploaded bytes 6106906624
-2027-01-01T00:34:16.2443217Z Uploaded bytes 6115295232
-2027-01-01T00:34:16.4805047Z Uploaded bytes 6123683840
-2027-01-01T00:34:16.5112767Z Uploaded bytes 6132072448
-2027-01-01T00:34:16.5209212Z Uploaded bytes 6140461056
-2027-01-01T00:34:16.5356793Z Uploaded bytes 6148849664
-2027-01-01T00:34:16.6080677Z Uploaded bytes 6149078429
-2027-01-01T00:34:16.6937829Z Finished uploading artifact content to blob storage!
-2027-01-01T00:34:16.6939630Z SHA256 digest of uploaded artifact zip is 823a10b7779386bfb36f2a57bda661fcfcfa23a936448c55a6ba43ce9595a630
-2027-01-01T00:34:16.6941289Z Finalizing artifact upload
-2027-01-01T00:34:17.1938745Z Artifact zwrt-build-state-ae810f2.zip successfully finalized. Artifact ID 18369359205
-2027-01-01T00:34:17.1939760Z Artifact zwrt-build-state-ae810f2 has been successfully uploaded! Final size is 6149078429 bytes. Artifact ID is 18369359205
-2027-01-01T00:34:17.1946109Z Artifact download URL: https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions/runs/53056535208/artifacts/18369359205
-2027-01-01T00:34:17.2345305Z Post job cleanup.
-2027-01-01T00:34:17.3671511Z [command]/usr/bin/git version
-2027-01-01T00:34:17.3711886Z git version 2.56.1
-2027-01-01T00:34:17.3750575Z Temporarily overriding HOME='/home/runner/work/_temp/112dee14-7d9e-4072-846c-401236b6a4d6' before making global git config changes
-2027-01-01T00:34:17.3751627Z Adding repository directory to the temporary git global config as a safe directory
-2027-01-01T00:34:17.3754157Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
-2027-01-01T00:34:17.3803039Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-2027-01-01T00:34:17.3843678Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-2027-01-01T00:34:17.4093963Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-2027-01-01T00:34:17.4142951Z http.https://github.com/.extraheader
-2027-01-01T00:34:17.4144250Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-2027-01-01T00:34:17.4402452Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-2027-01-01T00:34:17.4687027Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-2027-01-01T00:34:17.4730355Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-2027-01-01T00:34:17.5161748Z Cleaning up orphan processes
-2027-01-01T00:34:17.6396372Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2027-01-01T02:01:25.3063136Z Uploaded bytes 5259657216
+2027-01-01T02:01:25.3645618Z Uploaded bytes 5268045824
+2027-01-01T02:01:25.5117495Z Uploaded bytes 5276434432
+2027-01-01T02:01:25.5312395Z Uploaded bytes 5284823040
+2027-01-01T02:01:25.5768908Z Uploaded bytes 5293211648
+2027-01-01T02:01:25.6065925Z Uploaded bytes 5301600256
+2027-01-01T02:01:25.7350131Z Uploaded bytes 5309988864
+2027-01-01T02:01:25.7777039Z Uploaded bytes 5318377472
+2027-01-01T02:01:25.8255330Z Uploaded bytes 5326766080
+2027-01-01T02:01:25.8521077Z Uploaded bytes 5335154688
+2027-01-01T02:01:25.9364634Z Uploaded bytes 5343543296
+2027-01-01T02:01:26.0596582Z Uploaded bytes 5351931904
+2027-01-01T02:01:26.0811957Z Uploaded bytes 5360320512
+2027-01-01T02:01:26.1276766Z Uploaded bytes 5368709120
+2027-01-01T02:01:26.1669440Z Uploaded bytes 5377097728
+2027-01-01T02:01:26.3192830Z Uploaded bytes 5385486336
+2027-01-01T02:01:26.3291749Z Uploaded bytes 5393874944
+2027-01-01T02:01:26.3926476Z Uploaded bytes 5402263552
+2027-01-01T02:01:26.4065036Z Uploaded bytes 5410652160
+2027-01-01T02:01:26.5527928Z Uploaded bytes 5419040768
+2027-01-01T02:01:26.5908954Z Uploaded bytes 5427429376
+2027-01-01T02:01:26.6409277Z Uploaded bytes 5435817984
+2027-01-01T02:01:26.6679440Z Uploaded bytes 5444206592
+2027-01-01T02:01:26.7865828Z Uploaded bytes 5452595200
+2027-01-01T02:01:26.8737682Z Uploaded bytes 5460983808
+2027-01-01T02:01:26.8830988Z Uploaded bytes 5469372416
+2027-01-01T02:01:26.9756467Z Uploaded bytes 5477761024
+2027-01-01T02:01:27.0620618Z Uploaded bytes 5486149632
+2027-01-01T02:01:27.1350046Z Uploaded bytes 5494538240
+2027-01-01T02:01:27.1617572Z Uploaded bytes 5502926848
+2027-01-01T02:01:27.1903200Z Uploaded bytes 5511315456
+2027-01-01T02:01:27.3726087Z Uploaded bytes 5519704064
+2027-01-01T02:01:27.3854451Z Uploaded bytes 5528092672
+2027-01-01T02:01:27.3980215Z Uploaded bytes 5536481280
+2027-01-01T02:01:27.4698068Z Uploaded bytes 5544869888
+2027-01-01T02:01:27.6179662Z Uploaded bytes 5553258496
+2027-01-01T02:01:27.6742630Z Uploaded bytes 5561647104
+2027-01-01T02:01:27.7252859Z Uploaded bytes 5570035712
+2027-01-01T02:01:27.7720731Z Uploaded bytes 5578424320
+2027-01-01T02:01:27.8869075Z Uploaded bytes 5586812928
+2027-01-01T02:01:27.9086709Z Uploaded bytes 5595201536
+2027-01-01T02:01:27.9461484Z Uploaded bytes 5603590144
+2027-01-01T02:01:28.0196815Z Uploaded bytes 5611978752
+2027-01-01T02:01:28.1456181Z Uploaded bytes 5620367360
+2027-01-01T02:01:28.2215498Z Uploaded bytes 5628755968
+2027-01-01T02:01:28.2870185Z Uploaded bytes 5637144576
+2027-01-01T02:01:28.3669017Z Uploaded bytes 5645533184
+2027-01-01T02:01:28.4194691Z Uploaded bytes 5653921792
+2027-01-01T02:01:28.4569277Z Uploaded bytes 5662310400
+2027-01-01T02:01:28.5688711Z Uploaded bytes 5670699008
+2027-01-01T02:01:28.6116939Z Uploaded bytes 5679087616
+2027-01-01T02:01:28.6395992Z Uploaded bytes 5687476224
+2027-01-01T02:01:28.7599369Z Uploaded bytes 5695864832
+2027-01-01T02:01:28.7707278Z Uploaded bytes 5704253440
+2027-01-01T02:01:28.8434990Z Uploaded bytes 5712642048
+2027-01-01T02:01:28.9283989Z Uploaded bytes 5721030656
+2027-01-01T02:01:28.9590320Z Uploaded bytes 5729419264
+2027-01-01T02:01:29.0167157Z Uploaded bytes 5737807872
+2027-01-01T02:01:29.1169985Z Uploaded bytes 5746196480
+2027-01-01T02:01:29.1582699Z Uploaded bytes 5754585088
+2027-01-01T02:01:29.1997623Z Uploaded bytes 5762973696
+2027-01-01T02:01:29.2593881Z Uploaded bytes 5771362304
+2027-01-01T02:01:29.4396511Z Uploaded bytes 5779750912
+2027-01-01T02:01:29.4499688Z Uploaded bytes 5788139520
+2027-01-01T02:01:29.4917852Z Uploaded bytes 5796528128
+2027-01-01T02:01:29.5526442Z Uploaded bytes 5804916736
+2027-01-01T02:01:29.7655507Z Uploaded bytes 5813305344
+2027-01-01T02:01:29.7759500Z Uploaded bytes 5821693952
+2027-01-01T02:01:29.7961019Z Uploaded bytes 5830082560
+2027-01-01T02:01:29.8105568Z Uploaded bytes 5838471168
+2027-01-01T02:01:30.0222654Z Uploaded bytes 5846859776
+2027-01-01T02:01:30.0484728Z Uploaded bytes 5855248384
+2027-01-01T02:01:30.0583904Z Uploaded bytes 5863636992
+2027-01-01T02:01:30.1117328Z Uploaded bytes 5872025600
+2027-01-01T02:01:30.2814155Z Uploaded bytes 5880414208
+2027-01-01T02:01:30.3079604Z Uploaded bytes 5888802816
+2027-01-01T02:01:30.3784839Z Uploaded bytes 5897191424
+2027-01-01T02:01:30.3934568Z Uploaded bytes 5905580032
+2027-01-01T02:01:30.5192886Z Uploaded bytes 5913968640
+2027-01-01T02:01:30.5394444Z Uploaded bytes 5922357248
+2027-01-01T02:01:30.6155027Z Uploaded bytes 5930745856
+2027-01-01T02:01:30.6496167Z Uploaded bytes 5939134464
+2027-01-01T02:01:30.8035207Z Uploaded bytes 5947523072
+2027-01-01T02:01:30.8895728Z Uploaded bytes 5955911680
+2027-01-01T02:01:30.9149575Z Uploaded bytes 5964300288
+2027-01-01T02:01:30.9440525Z Uploaded bytes 5972688896
+2027-01-01T02:01:31.0385624Z Uploaded bytes 5981077504
+2027-01-01T02:01:31.1337112Z Uploaded bytes 5989466112
+2027-01-01T02:01:31.1781801Z Uploaded bytes 5997854720
+2027-01-01T02:01:31.2529830Z Uploaded bytes 6006243328
+2027-01-01T02:01:31.2623905Z Uploaded bytes 6014631936
+2027-01-01T02:01:31.3607234Z Uploaded bytes 6023020544
+2027-01-01T02:01:31.4448149Z Uploaded bytes 6031409152
+2027-01-01T02:01:31.4810740Z Uploaded bytes 6039797760
+2027-01-01T02:01:31.5757058Z Uploaded bytes 6048186368
+2027-01-01T02:01:31.5904323Z Uploaded bytes 6056574976
+2027-01-01T02:01:31.7005837Z Uploaded bytes 6064963584
+2027-01-01T02:01:31.8124043Z Uploaded bytes 6066462836
+2027-01-01T02:01:31.8928555Z Finished uploading artifact content to blob storage!
+2027-01-01T02:01:31.8933060Z SHA256 digest of uploaded artifact zip is 9acad7b6546d378106b1b2dfef42faa1542681f17a6ef9a8e53ed2983a5edf69
+2027-01-01T02:01:31.8936418Z Finalizing artifact upload
+2027-01-01T02:01:32.5256474Z Artifact zwrt-build-state-ae810f2.zip successfully finalized. Artifact ID 18373644118
+2027-01-01T02:01:32.5258293Z Artifact zwrt-build-state-ae810f2 has been successfully uploaded! Final size is 6066462836 bytes. Artifact ID is 18373644118
+2027-01-01T02:01:32.5267928Z Artifact download URL: https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions/runs/53067213279/artifacts/18373644118
+2027-01-01T02:01:32.5636029Z Post job cleanup.
+2027-01-01T02:01:32.6585941Z [command]/usr/bin/git version
+2027-01-01T02:01:32.6628448Z git version 2.56.1
+2027-01-01T02:01:32.6665784Z Temporarily overriding HOME='/home/runner/work/_temp/af696a0a-52a0-402b-8931-4c58a2f014cd' before making global git config changes
+2027-01-01T02:01:32.6667199Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-01T02:01:32.6673202Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
+2027-01-01T02:01:32.6718504Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T02:01:32.6757084Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T02:01:32.6997209Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T02:01:32.7023845Z http.https://github.com/.extraheader
+2027-01-01T02:01:32.7035788Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-01T02:01:32.7070927Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T02:01:32.7312668Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T02:01:32.7349134Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T02:01:32.7776127Z Cleaning up orphan processes
+2027-01-01T02:01:32.8320991Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

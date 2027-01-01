@@ -1,445 +1,444 @@
-speedtest_refs=13
-REF line 5443: 2026-12-31T23:45:34.4849433Z Collecting package info: feeds/small/luci-app-speedtest-web
-REF line 5637: 2026-12-31T23:45:36.5291019Z Collecting package info: feeds/small/speedtest-web
-REF line 8188: 2026-12-31T23:46:05.0125180Z Installing package 'luci-app-speedtest-web' from small
-REF line 8189: 2026-12-31T23:46:05.0166913Z Installing package 'speedtest-web' from small
-REF line 8358: 2026-12-31T23:46:05.5005367Z if [ ! -d "feeds/small/speedtest-web" ] || [ ! -f "../patches/speedtest-web/Makefile" ]; then
-REF line 8359: 2026-12-31T23:46:05.5005824Z   echo "::error::缺少 speedtest-web 包目录或仓库内 patches/speedtest-web/Makefile"
-REF line 8362: 2026-12-31T23:46:05.5006871Z install -m 0644 "../patches/speedtest-web/Makefile" "feeds/small/speedtest-web/Makefile"
-REF line 8384: 2026-12-31T23:46:05.5014379Z echo "已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool / netatop / oaf 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 与 speedtestcli 固定 tar 源"
-REF line 8391: 2026-12-31T23:46:05.5297034Z 已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool / netatop / oaf 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 与 speedtestcli 固定 tar 源
-REF line 9171: 2026-12-31T23:55:20.4760308Z  make[2] -C feeds/small/luci-app-speedtest-web download
-REF line 9190: 2026-12-31T23:55:21.4843411Z  make[2] -C feeds/small/speedtest-web download
-REF line 9768: 2027-01-01T00:27:26.6002763Z  make[2] -C feeds/small/speedtest-web compile
-REF line 9769: 2027-01-01T00:27:26.6271786Z [编译进度] ██████████░░░░░░░░░░  49.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:31:52 | 预计剩余 00:32:06 | 已编译 199/1612 包 | 当前 feeds/small/speedtest-web
-WINDOW 9689..10119
-2027-01-01T00:19:56.1513628Z  make[2] -C feeds/packages/libs/avahi compile
-2027-01-01T00:19:56.3784300Z  make[2] -C package/utils/util-linux compile
-2027-01-01T00:20:00.2903465Z  make[2] -C package/utils/jsonfilter compile
-2027-01-01T00:20:01.3533301Z  make[2] -C package/libs/libselinux compile
-2027-01-01T00:20:01.8804530Z [编译进度] █████████░░░░░░░░░░░  46.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:24:27 | 预计剩余 00:28:35 | 已编译 153/1612 包 | 当前 package/libs/libselinux
-2027-01-01T00:20:15.9746285Z  make[2] -C package/system/usign compile
-2027-01-01T00:20:17.4932219Z  make[2] -C package/libs/ustream-ssl compile
-2027-01-01T00:20:18.4555661Z  make[2] -C feeds/packages/net/curl compile
-2027-01-01T00:20:18.8843353Z  make[2] -C feeds/packages/utils/bash compile
-2027-01-01T00:20:21.9094491Z [编译进度] █████████░░░░░░░░░░░  46.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:24:47 | 预计剩余 00:28:47 | 已编译 157/1612 包 | 当前 feeds/packages/utils/bash
-2027-01-01T00:20:21.9343392Z  make[2] -C feeds/packages/utils/parted compile
-2027-01-01T00:20:41.9758469Z [编译进度] █████████░░░░░░░░░░░  46.4% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:25:07 | 预计剩余 00:28:58 | 已编译 158/1612 包 | 当前 feeds/packages/utils/parted
-2027-01-01T00:21:02.0134116Z [编译进度] █████████░░░░░░░░░░░  46.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:25:27 | 预计剩余 00:29:10 | 已编译 158/1612 包 | 当前 feeds/packages/utils/parted
-2027-01-01T00:21:22.0559365Z [编译进度] █████████░░░░░░░░░░░  46.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:25:47 | 预计剩余 00:29:21 | 已编译 158/1612 包 | 当前 feeds/packages/utils/parted
-2027-01-01T00:21:23.6205613Z  make[2] -C feeds/packages/libs/db compile
-2027-01-01T00:21:36.8694473Z  make[2] -C package/utils/e2fsprogs compile
-2027-01-01T00:21:42.3884092Z [编译进度] █████████░░░░░░░░░░░  46.9% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:26:08 | 预计剩余 00:29:32 | 已编译 160/1612 包 | 当前 package/utils/e2fsprogs
-2027-01-01T00:21:54.4354019Z  make[2] -C feeds/packages/net/wget compile
-2027-01-01T00:21:57.6383139Z  make[2] -C package/utils/f2fs-tools compile
-2027-01-01T00:22:02.6657850Z [编译进度] █████████░░░░░░░░░░░  47.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:26:28 | 预计剩余 00:29:42 | 已编译 162/1612 包 | 当前 package/utils/f2fs-tools
-2027-01-01T00:22:19.7043877Z  make[2] -C feeds/packages/utils/coreutils compile
-2027-01-01T00:22:22.7396123Z [编译进度] █████████░░░░░░░░░░░  47.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:26:48 | 预计剩余 00:29:53 | 已编译 163/1612 包 | 当前 feeds/packages/utils/coreutils
-2027-01-01T00:22:35.4424238Z  make[2] -C package/utils/f2fs-tools compile
-2027-01-01T00:22:37.3508086Z  make[2] -C package/utils/f2fs-tools compile
-2027-01-01T00:22:37.4966451Z  make[2] -C feeds/packages/net/adguardhome compile
-2027-01-01T00:22:38.6323687Z  make[2] -C package/utils/f2fs-tools compile
-2027-01-01T00:22:40.2503957Z  make[2] -C package/libs/libbpf compile
-2027-01-01T00:22:42.1229416Z  make[2] -C feeds/luci/applications/luci-app-cifs-mount compile
-2027-01-01T00:22:43.1594448Z [编译进度] █████████░░░░░░░░░░░  47.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:27:08 | 预计剩余 00:30:03 | 已编译 166/1612 包 | 当前 feeds/luci/applications/luci-app-cifs-mount
-2027-01-01T00:22:43.2135838Z  make[2] -C feeds/packages/net/cloudflared compile
-2027-01-01T00:23:03.3330797Z [编译进度] ██████████░░░░░░░░░░  47.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:27:28 | 预计剩余 00:30:13 | 已编译 167/1612 包 | 当前 feeds/packages/net/cloudflared
-2027-01-01T00:23:17.5250256Z  make[2] -C feeds/packages/lang/golang/golang host-compile
-2027-01-01T00:23:18.5273492Z  make[2] -C feeds/packages/libs/gnutls compile
-2027-01-01T00:23:23.5824316Z [编译进度] ██████████░░░░░░░░░░  47.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:27:49 | 预计剩余 00:30:23 | 已编译 168/1612 包 | 当前 feeds/packages/libs/gnutls
-2027-01-01T00:23:33.1754083Z  make[2] -C feeds/packages/utils/runc compile
-2027-01-01T00:23:39.6883738Z  make[2] -C feeds/packages/net/frp compile
-2027-01-01T00:23:43.7554059Z [编译进度] ██████████░░░░░░░░░░  48.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:28:09 | 预计剩余 00:30:33 | 已编译 170/1612 包 | 当前 feeds/packages/net/frp
-2027-01-01T00:23:50.0569329Z  make[2] -C feeds/packages/utils/bluez compile
-2027-01-01T00:24:04.1614233Z [编译进度] ██████████░░░░░░░░░░  48.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:28:29 | 预计剩余 00:30:42 | 已编译 171/1612 包 | 当前 feeds/packages/utils/bluez
-2027-01-01T00:24:24.2574280Z [编译进度] ██████████░░░░░░░░░░  48.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:28:49 | 预计剩余 00:30:52 | 已编译 171/1612 包 | 当前 feeds/packages/utils/bluez
-2027-01-01T00:24:29.3703192Z  make[2] -C feeds/packages/lang/python/python-packaging host-compile
-2027-01-01T00:24:30.9693429Z  make[2] -C feeds/packages/lang/python/python-pyproject-hooks host-compile
-2027-01-01T00:24:31.7883243Z  make[2] -C package/network/utils/ipset compile
-2027-01-01T00:24:41.2047874Z  make[2] -C feeds/packages/lang/lua/lua-lsqlite3 compile
-2027-01-01T00:24:42.1816121Z  make[2] -C feeds/packages/net/nlbwmon compile
-2027-01-01T00:24:43.6002343Z  make[2] -C package/network/services/shellsync compile
-2027-01-01T00:24:44.1173326Z  make[2] -C feeds/packages/net/samba4 host-compile
-2027-01-01T00:24:44.6321258Z [编译进度] ██████████░░░░░░░░░░  48.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:29:10 | 预计剩余 00:31:01 | 已编译 175/1612 包 | 当前 feeds/packages/net/samba4
-2027-01-01T00:24:56.1271738Z  make[2] -C feeds/luci/applications/luci-app-smartdns compile
-2027-01-01T00:24:57.1990630Z  make[2] -C feeds/packages/libs/libwebsockets compile
-2027-01-01T00:25:04.7233688Z [编译进度] ██████████░░░░░░░░░░  48.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:29:30 | 预计剩余 00:31:10 | 已编译 177/1612 包 | 当前 feeds/packages/libs/libwebsockets
-2027-01-01T00:25:09.6005644Z  make[2] -C package/libs/libnetfilter-conntrack compile
-2027-01-01T00:25:16.4243333Z  make[2] -C feeds/packages/net/v2raya compile
-2027-01-01T00:25:25.0126680Z [编译进度] ██████████░░░░░░░░░░  48.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:29:50 | 预计剩余 00:31:18 | 已编译 179/1612 包 | 当前 feeds/packages/net/v2raya
-2027-01-01T00:25:45.1244863Z [编译进度] ██████████░░░░░░░░░░  49.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:30:10 | 预计剩余 00:31:27 | 已编译 179/1612 包 | 当前 feeds/packages/net/v2raya
-2027-01-01T00:25:57.8553755Z  make[2] -C feeds/packages/net/iputils compile
-2027-01-01T00:26:01.4668496Z  make[2] -C package/network/config/gre compile
-2027-01-01T00:26:02.2804994Z  make[2] -C package/network/config/xfrm compile
-2027-01-01T00:26:02.7115005Z  make[2] -C feeds/packages/net/cdnspeedtest compile
-2027-01-01T00:26:03.0097979Z  make[2] -C feeds/packages/libs/dmx_usb_module compile
-2027-01-01T00:26:05.5423887Z [编译进度] ██████████░░░░░░░░░░  49.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:30:31 | 预计剩余 00:31:35 | 已编译 184/1612 包 | 当前 feeds/packages/libs/dmx_usb_module
-2027-01-01T00:26:07.0703264Z  make[2] -C feeds/packages/kernel/fibocom-qmi-wwan compile
-2027-01-01T00:26:08.9034870Z  make[2] -C feeds/packages/net/jool compile
-2027-01-01T00:26:09.7673866Z  make[2] -C feeds/packages/lang/lua/luaposix compile
-2027-01-01T00:26:20.5730502Z  make[2] -C feeds/packages/net/nps compile
-2027-01-01T00:26:25.6644369Z [编译进度] ██████████░░░░░░░░░░  49.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:30:51 | 预计剩余 00:31:43 | 已编译 188/1612 包 | 当前 feeds/packages/net/nps
-2027-01-01T00:26:35.7103224Z  make[2] -C feeds/small/oaf compile
-2027-01-01T00:26:37.9585078Z  make[2] -C feeds/packages/net/openssh compile
-2027-01-01T00:26:46.0032848Z [编译进度] ██████████░░░░░░░░░░  49.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:31:11 | 预计剩余 00:31:51 | 已编译 190/1612 包 | 当前 feeds/packages/net/openssh
-2027-01-01T00:26:56.3633772Z  make[2] -C feeds/packages/net/openvswitch compile
-2027-01-01T00:27:06.3934151Z [编译进度] ██████████░░░░░░░░░░  49.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:31:32 | 预计剩余 00:31:59 | 已编译 191/1612 包 | 当前 feeds/packages/net/openvswitch
-2027-01-01T00:27:09.4304050Z  make[2] -C feeds/packages/kernel/ovpn-dco compile
-2027-01-01T00:27:11.3105909Z  make[2] -C feeds/packages/kernel/quectel-qmi-wwan compile
-2027-01-01T00:27:12.5075600Z  make[2] -C feeds/packages/kernel/v4l2loopback compile
-2027-01-01T00:27:16.6761649Z  make[2] -C feeds/small/UnblockNeteaseMusic-Go compile
-2027-01-01T00:27:16.6828732Z DEPRECATION NOTICE: The use of AUTORELEASE has been deprecated. Fix your Makefile.
-2027-01-01T00:27:23.2953628Z  make[2] -C feeds/small/autoupdate compile
-2027-01-01T00:27:25.0662196Z  make[2] -C feeds/small/luci-app-autoipsetadder compile
-2027-01-01T00:27:25.8173653Z  make[2] -C feeds/small/luci-app-autoshell compile
-2027-01-01T00:27:26.6002763Z  make[2] -C feeds/small/speedtest-web compile
-2027-01-01T00:27:26.6271786Z [编译进度] ██████████░░░░░░░░░░  49.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:31:52 | 预计剩余 00:32:06 | 已编译 199/1612 包 | 当前 feeds/small/speedtest-web
-2027-01-01T00:27:33.1169347Z  make[2] -C feeds/telephony/libs/dahdi-linux compile
-2027-01-01T00:27:34.4791090Z     ERROR: package/feeds/telephony/dahdi-linux failed to build.
-2027-01-01T00:27:47.0294636Z [编译进度] ██████████░░░░░░░░░░  50.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:32:12 | 预计剩余 00:32:13 | 已编译 200/1612 包 | 当前 feeds/telephony/libs/dahdi-linux
-2027-01-01T00:28:07.0733183Z [编译进度] ██████████░░░░░░░░░░  50.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:32:32 | 预计剩余 00:32:21 | 已编译 200/1612 包 | 当前 feeds/telephony/libs/dahdi-linux
-2027-01-01T00:28:27.1308339Z [编译进度] ██████████░░░░░░░░░░  50.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:32:52 | 预计剩余 00:32:27 | 已编译 200/1612 包 | 当前 feeds/telephony/libs/dahdi-linux
-2027-01-01T00:28:47.2184155Z [编译进度] ██████████░░░░░░░░░░  50.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:33:12 | 预计剩余 00:32:34 | 已编译 200/1612 包 | 当前 feeds/telephony/libs/dahdi-linux
-2027-01-01T00:29:07.2485776Z [编译进度] ██████████░░░░░░░░░░  50.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:33:32 | 预计剩余 00:32:41 | 已编译 200/1612 包 | 当前 feeds/telephony/libs/dahdi-linux
-2027-01-01T00:29:07.9679223Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
-2027-01-01T00:29:07.9680285Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
-2027-01-01T00:29:07.9854584Z ##[error][编译进度] ██████████░░░░░░░░░░  50.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:33:33 | 预计剩余 00:32:41 | 已编译 200/1612 包 | 失败于 package/feeds/telephony/dahdi-linux
-2027-01-01T00:29:07.9864202Z [编译进度] 构建失败：阶段 3/4 软件包与全量 kmods (package/compile) 退出码 2，总耗时 00:33:33
-2027-01-01T00:29:07.9903192Z ##[error]Process completed with exit code 2.
-2027-01-01T00:29:07.9982479Z ##[group]Run set +e
-2027-01-01T00:29:07.9982837Z set +e
-2027-01-01T00:29:07.9983060Z echo "===== failed package logs ====="
-2027-01-01T00:29:07.9983369Z find zwrt/logs -type f 2>/dev/null | tail -30
-2027-01-01T00:29:07.9983669Z if [ -s zwrt/logs/package/error.txt ]; then
-2027-01-01T00:29:07.9983940Z   echo "----- error.txt -----"
-2027-01-01T00:29:07.9984187Z   cat zwrt/logs/package/error.txt
-2027-01-01T00:29:07.9984620Z   FAILED_REL=$(sed -n 's/.*ERROR: package\/\([^ ]*\) failed to build.*/\1/p' zwrt/logs/package/error.txt | head -n1)
-2027-01-01T00:29:07.9985034Z   if [ -n "${FAILED_REL:-}" ]; then
-2027-01-01T00:29:07.9985468Z     for f in "zwrt/logs/package/${FAILED_REL}/compile.txt" "zwrt/logs/package/${FAILED_REL}/host-compile.txt"; do
-2027-01-01T00:29:07.9985881Z       if [ -s "$f" ]; then
-2027-01-01T00:29:07.9986383Z         echo "===== exact failed package log: $f ====="
-2027-01-01T00:29:07.9986652Z         cat "$f"
-2027-01-01T00:29:07.9986852Z       fi
-2027-01-01T00:29:07.9987028Z     done
-2027-01-01T00:29:07.9987200Z   fi
-2027-01-01T00:29:07.9987383Z fi
-2027-01-01T00:29:07.9987623Z for f in $(find zwrt/logs/package -type f 2>/dev/null); do
-2027-01-01T00:29:07.9987915Z   if [ -s "$f" ]; then
-2027-01-01T00:29:07.9988137Z     echo "----- $f -----"
-2027-01-01T00:29:07.9988350Z     tail -120 "$f"
-2027-01-01T00:29:07.9988550Z   fi
-2027-01-01T00:29:07.9988725Z done | tail -500
-2027-01-01T00:29:08.0166445Z shell: /usr/bin/bash -e {0}
-2027-01-01T00:29:08.0166725Z env:
-2027-01-01T00:29:08.0166932Z   CCACHE_COMPILERCHECK: content
-2027-01-01T00:29:08.0167199Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
-2027-01-01T00:29:08.0167496Z   CCACHE_MAXSIZE: 4G
-2027-01-01T00:29:08.0167721Z ##[endgroup]
-2027-01-01T00:29:08.0233485Z ===== failed package logs =====
-2027-01-01T00:29:08.0369068Z zwrt/logs/package/libs/libjson-c/host-compile.txt
-2027-01-01T00:29:08.0369491Z zwrt/logs/package/libs/libjson-c/compile.txt
-2027-01-01T00:29:08.0369803Z zwrt/logs/package/libs/libunistring/host-compile.txt
-2027-01-01T00:29:08.0370094Z zwrt/logs/package/libs/libunwind/compile.txt
-2027-01-01T00:29:08.0370385Z zwrt/logs/package/libs/libiconv-full/host-compile.txt
-2027-01-01T00:29:08.0370706Z zwrt/logs/package/libs/libcap/compile.txt
-2027-01-01T00:29:08.0371109Z zwrt/logs/package/libs/mbedtls/compile.txt
-2027-01-01T00:29:08.0371498Z zwrt/logs/package/libs/libpcap/compile.txt
-2027-01-01T00:29:08.0371860Z zwrt/logs/package/libs/popt/compile.txt
-2027-01-01T00:29:08.0372390Z zwrt/logs/package/libs/ustream-ssl/openssl/compile.txt
-2027-01-01T00:29:08.0372757Z zwrt/logs/package/libs/libnftnl/compile.txt
-2027-01-01T00:29:08.0373105Z zwrt/logs/package/libs/readline/compile.txt
-2027-01-01T00:29:08.0373380Z zwrt/logs/package/libs/libselinux/compile.txt
-2027-01-01T00:29:08.0373713Z zwrt/logs/package/libs/libxml2/host-compile.txt
-2027-01-01T00:29:08.0373997Z zwrt/logs/package/libs/libxml2/compile.txt
-2027-01-01T00:29:08.0374250Z zwrt/logs/package/libs/musl-fts/compile.txt
-2027-01-01T00:29:08.0374539Z zwrt/logs/package/libs/libnetfilter-conntrack/compile.txt
-2027-01-01T00:29:08.0374846Z zwrt/logs/package/libs/libubox/host-compile.txt
-2027-01-01T00:29:08.0375104Z zwrt/logs/package/libs/libubox/compile.txt
-2027-01-01T00:29:08.0375354Z zwrt/logs/package/libs/jansson/compile.txt
-2027-01-01T00:29:08.0375601Z zwrt/logs/package/libs/gmp/compile.txt
-2027-01-01T00:29:08.0375838Z zwrt/logs/package/libs/zlib/compile.txt
-2027-01-01T00:29:08.0376091Z zwrt/logs/package/libs/libsepol/compile.txt
-2027-01-01T00:29:08.0376351Z zwrt/logs/package/devel/gperf/host-compile.txt
-2027-01-01T00:29:08.0376608Z zwrt/logs/package/error.txt
-2027-01-01T00:29:08.0376855Z zwrt/logs/package/zte/zte-wlan-caldata/compile.txt
-2027-01-01T00:29:08.0377139Z zwrt/logs/package/zte/zte-iptv-msd/compile.txt
-2027-01-01T00:29:08.0377693Z zwrt/logs/package/zte/zte-iptv-omcproxy/compile.txt
-2027-01-01T00:29:08.0377978Z zwrt/logs/package/zte/zx-sec-ctl/compile.txt
-2027-01-01T00:29:08.0378227Z zwrt/logs/target/linux/compile.txt
-2027-01-01T00:29:08.0378479Z ----- error.txt -----
-2027-01-01T00:29:08.0380989Z    ERROR: package/feeds/telephony/dahdi-linux failed to build.
-2027-01-01T00:29:08.0402410Z ===== exact failed package log: zwrt/logs/package/feeds/telephony/dahdi-linux/compile.txt =====
-2027-01-01T00:29:08.0408981Z 
-2027-01-01T00:29:08.0409700Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/003-fix-oslec-build.patch using plaintext: 
-2027-01-01T00:29:08.0410677Z patching file drivers/dahdi/Kbuild
-2027-01-01T00:29:08.0410915Z 
-2027-01-01T00:29:08.0411914Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/010-eliminate-old-style-declaration.patch using plaintext: 
-2027-01-01T00:29:08.0413797Z patching file drivers/dahdi/wct4xxp/base.c
-2027-01-01T00:29:08.0414073Z 
-2027-01-01T00:29:08.0414790Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/011-rename-max-definition.patch using plaintext: 
-2027-01-01T00:29:08.0415747Z patching file drivers/dahdi/opvxa1200/base.c
-2027-01-01T00:29:08.0416155Z patching file drivers/dahdi/wcaxx-base.c
-2027-01-01T00:29:08.0416539Z patching file drivers/dahdi/wctdm.c
-2027-01-01T00:29:08.0416924Z patching file drivers/dahdi/wctdm24xxp/base.c
-2027-01-01T00:29:08.0417235Z 
-2027-01-01T00:29:08.0417793Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/012-xpp-sysfs-use-const-struct.patch using plaintext: 
-2027-01-01T00:29:08.0418431Z patching file drivers/dahdi/dahdi-sysfs-chan.c
-2027-01-01T00:29:08.0418700Z patching file drivers/dahdi/dahdi-sysfs.c
-2027-01-01T00:29:08.0418981Z patching file drivers/dahdi/xpp/xbus-sysfs.c
-2027-01-01T00:29:08.0419149Z 
-2027-01-01T00:29:08.0419598Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/013-braces-around-empty-stmts.patch using plaintext: 
-2027-01-01T00:29:08.0420202Z patching file drivers/dahdi/xpp/card_fxs.c
-2027-01-01T00:29:08.0420359Z 
-2027-01-01T00:29:08.0420778Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/050-re-enable-ztdummy.patch using plaintext: 
-2027-01-01T00:29:08.0421346Z patching file drivers/dahdi/Kbuild
-2027-01-01T00:29:08.0421498Z 
-2027-01-01T00:29:08.0421940Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/070-no-firmware-blob-download.patch using plaintext: 
-2027-01-01T00:29:08.0422727Z patching file Makefile
-2027-01-01T00:29:08.0422853Z 
-2027-01-01T00:29:08.0423327Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/100-add-support-for-hfc-s-pci.patch using plaintext: 
-2027-01-01T00:29:08.0423953Z patching file drivers/dahdi/Kbuild
-2027-01-01T00:29:08.0424192Z patching file drivers/dahdi/Kconfig
-2027-01-01T00:29:08.0424430Z patching file drivers/dahdi/hfcs/base.c
-2027-01-01T00:29:08.0424688Z patching file drivers/dahdi/hfcs/dahdi_hfcs.h
-2027-01-01T00:29:08.0424949Z patching file drivers/dahdi/hfcs/fifo.c
-2027-01-01T00:29:08.0425180Z patching file drivers/dahdi/hfcs/fifo.h
-2027-01-01T00:29:08.0425407Z patching file drivers/dahdi/hfcs/Kbuild
-2027-01-01T00:29:08.0425553Z 
-2027-01-01T00:29:08.0425992Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/110-fix-uaccess_h-include.patch using plaintext: 
-2027-01-01T00:29:08.0426593Z patching file drivers/dahdi/datamods/syncppp.c
-2027-01-01T00:29:08.0426861Z patching file drivers/dahdi/wcb4xxp/base.c
-2027-01-01T00:29:08.0427124Z patching file drivers/dahdi/xpp/mmapdrv.c
-2027-01-01T00:29:08.0427551Z patching file drivers/dahdi/xpp/xpp_usb.c
-2027-01-01T00:29:08.0427716Z 
-2027-01-01T00:29:08.0428153Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/130-xpp-fix-32-bit-kernel.patch using plaintext: 
-2027-01-01T00:29:08.0428754Z patching file drivers/dahdi/xpp/xbus-core.c
-2027-01-01T00:29:08.0429021Z patching file drivers/dahdi/xpp/xbus-pcm.c
-2027-01-01T00:29:08.0429277Z patching file drivers/dahdi/xpp/xbus-sysfs.c
-2027-01-01T00:29:08.0429557Z patching file drivers/dahdi/xpp/xframe_queue.c
-2027-01-01T00:29:08.0429815Z patching file drivers/dahdi/xpp/xpp_usb.c
-2027-01-01T00:29:08.0429972Z 
-2027-01-01T00:29:08.0430458Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/200-dahdi-use-fallthrough-where-needed.patch using plaintext: 
-2027-01-01T00:29:08.0431117Z patching file drivers/dahdi/dahdi-base.c
-2027-01-01T00:29:08.0431387Z 
-2027-01-01T00:29:08.0431927Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/206-dahdi_echocan_mg2-rename-ABS-define-to-PARA_ABS.patch using plaintext: 
-2027-01-01T00:29:08.0432784Z patching file drivers/dahdi/dahdi_echocan_mg2.c
-2027-01-01T00:29:08.0432965Z 
-2027-01-01T00:29:08.0433413Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/207-opvxa1200-unused-variable.patch using plaintext: 
-2027-01-01T00:29:08.0434025Z patching file drivers/dahdi/opvxa1200/Kbuild
-2027-01-01T00:29:08.0434186Z 
-2027-01-01T00:29:08.0434725Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/208-dahdi-base-fix-potential-underflow-of-unsigned-type.patch using plaintext: 
-2027-01-01T00:29:08.0435416Z patching file drivers/dahdi/dahdi-base.c
-2027-01-01T00:29:08.0436033Z make[3]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0'
-2027-01-01T00:29:08.0438012Z make -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10 M=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0/drivers/dahdi DAHDI_INCLUDE=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0/include DAHDI_MODULES_EXTRA=" " HOTPLUG_FIRMWARE=yes modules DAHDI_BUILD_ALL=m
-2027-01-01T00:29:08.0440225Z make[4]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10'
-2027-01-01T00:29:08.0441223Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0/drivers/dahdi'
-2027-01-01T00:29:08.0441944Z Kbuild:126: CPU Architecture 'arm64' does not support VPMADT032 or HPEC. Skipping.
-2027-01-01T00:29:08.0442561Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_adpcm_chan.o
-2027-01-01T00:29:08.0443081Z oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_adpcm_chan.c:34:10: fatal error: octdef.h: No such file or directory
-2027-01-01T00:29:08.0443534Z    34 | #include "octdef.h"
-2027-01-01T00:29:08.0443742Z       |          ^~~~~~~~~~
-2027-01-01T00:29:08.0443942Z compilation terminated.
-2027-01-01T00:29:08.0444730Z make[8]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:290: oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_adpcm_chan.o] Error 1
-2027-01-01T00:29:08.0446044Z make[7]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:551: oct612x] Error 2
-2027-01-01T00:29:08.0447035Z make[6]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2230: .] Error 2
-2027-01-01T00:29:08.0447975Z make[5]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
-2027-01-01T00:29:08.0448966Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0/drivers/dahdi'
-2027-01-01T00:29:08.0449604Z make[4]: *** [Makefile:248: __sub-make] Error 2
-2027-01-01T00:29:08.0450506Z make[4]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10'
-2027-01-01T00:29:08.0451203Z make[3]: *** [Makefile:74: modules] Error 2
-2027-01-01T00:29:08.0451802Z make[3]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0'
-2027-01-01T00:29:08.0453088Z make[2]: *** [Makefile:110: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0/.built] Error 2
-2027-01-01T00:29:08.0453767Z time: package/feeds/telephony/dahdi-linux/compile#0.51#0.41#1.38
-2027-01-01T00:29:08.5404893Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/libjansson.so
-2027-01-01T00:29:08.5406675Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/include/jansson_config.h
-2027-01-01T00:29:08.5408238Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/include/jansson.h
-2027-01-01T00:29:08.5409626Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/pkgconfig/jansson.pc
-2027-01-01T00:29:08.5411287Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/cmake/jansson/janssonConfig.cmake
-2027-01-01T00:29:08.5413094Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/cmake/jansson/janssonConfigVersion.cmake
-2027-01-01T00:29:08.5414250Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/cmake/jansson/janssonTargets.cmake
-2027-01-01T00:29:08.5415404Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/cmake/jansson/janssonTargets-release.cmake
-2027-01-01T00:29:08.5416356Z removed '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/base/jansson4-2.14.1-r1.apk'
-2027-01-01T00:29:08.5417311Z rstrip.sh: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-aarch64_cortex-a53/jansson/usr/lib/libjansson.so.4.14.0: shared object
-2027-01-01T00:29:08.5418020Z time: package/libs/jansson/compile#7.15#3.80#19.99
-2027-01-01T00:29:08.5418313Z ----- zwrt/logs/package/libs/gmp/compile.txt -----
-2027-01-01T00:29:08.5418597Z make[6]: Nothing to be done for 'install-data-am'.
-2027-01-01T00:29:08.5419370Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpq'
-2027-01-01T00:29:08.5420195Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpq'
-2027-01-01T00:29:08.5420707Z Making install in mpf
-2027-01-01T00:29:08.5421193Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpf'
-2027-01-01T00:29:08.5422125Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpf'
-2027-01-01T00:29:08.5422773Z make[6]: Nothing to be done for 'install-exec-am'.
-2027-01-01T00:29:08.5423051Z make[6]: Nothing to be done for 'install-data-am'.
-2027-01-01T00:29:08.5423596Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpf'
-2027-01-01T00:29:08.5424559Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpf'
-2027-01-01T00:29:08.5425081Z Making install in printf
-2027-01-01T00:29:08.5425592Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/printf'
-2027-01-01T00:29:08.5426415Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/printf'
-2027-01-01T00:29:08.5426954Z make[6]: Nothing to be done for 'install-exec-am'.
-2027-01-01T00:29:08.5427241Z make[6]: Nothing to be done for 'install-data-am'.
-2027-01-01T00:29:08.5427770Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/printf'
-2027-01-01T00:29:08.5428587Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/printf'
-2027-01-01T00:29:08.5429167Z Making install in scanf
-2027-01-01T00:29:08.5429667Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/scanf'
-2027-01-01T00:29:08.5430479Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/scanf'
-2027-01-01T00:29:08.5431023Z make[6]: Nothing to be done for 'install-exec-am'.
-2027-01-01T00:29:08.5431296Z make[6]: Nothing to be done for 'install-data-am'.
-2027-01-01T00:29:08.5431820Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/scanf'
-2027-01-01T00:29:08.5432846Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/scanf'
-2027-01-01T00:29:08.5433366Z Making install in rand
-2027-01-01T00:29:08.5433867Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/rand'
-2027-01-01T00:29:08.5434675Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/rand'
-2027-01-01T00:29:08.5435205Z make[6]: Nothing to be done for 'install-exec-am'.
-2027-01-01T00:29:08.5435477Z make[6]: Nothing to be done for 'install-data-am'.
-2027-01-01T00:29:08.5436006Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/rand'
-2027-01-01T00:29:08.5436927Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/rand'
-2027-01-01T00:29:08.5437453Z Making install in cxx
-2027-01-01T00:29:08.5437945Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/cxx'
-2027-01-01T00:29:08.5438747Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/cxx'
-2027-01-01T00:29:08.5439287Z make[6]: Nothing to be done for 'install-exec-am'.
-2027-01-01T00:29:08.5439563Z make[6]: Nothing to be done for 'install-data-am'.
-2027-01-01T00:29:08.5440087Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/cxx'
-2027-01-01T00:29:08.5440888Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/cxx'
-2027-01-01T00:29:08.5441513Z Making install in demos
-2027-01-01T00:29:08.5442215Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
-2027-01-01T00:29:08.5442776Z Making install in calc
-2027-01-01T00:29:08.5443282Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
-2027-01-01T00:29:08.5443817Z make  install-am
-2027-01-01T00:29:08.5444315Z make[7]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
-2027-01-01T00:29:08.5445163Z make[8]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
-2027-01-01T00:29:08.5445714Z make[8]: Nothing to be done for 'install-exec-am'.
-2027-01-01T00:29:08.5446001Z make[8]: Nothing to be done for 'install-data-am'.
-2027-01-01T00:29:08.5446555Z make[8]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
-2027-01-01T00:29:08.5447378Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
-2027-01-01T00:29:08.5448208Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
-2027-01-01T00:29:08.5448729Z Making install in expr
-2027-01-01T00:29:08.5449234Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/expr'
-2027-01-01T00:29:08.5450071Z make[7]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/expr'
-2027-01-01T00:29:08.5450648Z make[7]: Nothing to be done for 'install-exec-am'.
-2027-01-01T00:29:08.5450931Z make[7]: Nothing to be done for 'install-data-am'.
-2027-01-01T00:29:08.5451479Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/expr'
-2027-01-01T00:29:08.5452489Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/expr'
-2027-01-01T00:29:08.5453315Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
-2027-01-01T00:29:08.5454132Z make[7]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
-2027-01-01T00:29:08.5454676Z make[7]: Nothing to be done for 'install-exec-am'.
-2027-01-01T00:29:08.5455066Z make[7]: Nothing to be done for 'install-data-am'.
-2027-01-01T00:29:08.5455610Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
-2027-01-01T00:29:08.5456413Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
-2027-01-01T00:29:08.5457210Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
-2027-01-01T00:29:08.5457723Z Making install in tune
-2027-01-01T00:29:08.5458213Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/tune'
-2027-01-01T00:29:08.5459019Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/tune'
-2027-01-01T00:29:08.5459672Z make[6]: Nothing to be done for 'install-exec-am'.
-2027-01-01T00:29:08.5459948Z make[6]: Nothing to be done for 'install-data-am'.
-2027-01-01T00:29:08.5460479Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/tune'
-2027-01-01T00:29:08.5461283Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/tune'
-2027-01-01T00:29:08.5461792Z Making install in doc
-2027-01-01T00:29:08.5462535Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/doc'
-2027-01-01T00:29:08.5463343Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/doc'
-2027-01-01T00:29:08.5463900Z make[6]: Nothing to be done for 'install-exec-am'.
-2027-01-01T00:29:08.5464485Z  /usr/bin/mkdir -p '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/info'
-2027-01-01T00:29:08.5465685Z  /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c -m 644 ./gmp.info ./gmp.info-1 ./gmp.info-2 '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/info'
-2027-01-01T00:29:08.5467349Z  install-info --info-dir='/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/info' '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/info/gmp.info'
-2027-01-01T00:29:08.5468638Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/doc'
-2027-01-01T00:29:08.5469447Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/doc'
-2027-01-01T00:29:08.5470240Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
-2027-01-01T00:29:08.5471017Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
-2027-01-01T00:29:08.5471848Z  /usr/bin/mkdir -p '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib'
-2027-01-01T00:29:08.5473536Z  /bin/bash ./libtool   --mode=install /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c   libgmp.la '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib'
-2027-01-01T00:29:08.5475150Z OpenWrt-libtool: install: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c .libs/libgmp.so.10.5.0 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/libgmp.so.10.5.0
-2027-01-01T00:29:08.5476656Z OpenWrt-libtool: install: (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib && { ln -s -f libgmp.so.10.5.0 libgmp.so.10 || { rm -f libgmp.so.10 && ln -s libgmp.so.10.5.0 libgmp.so.10; }; })
-2027-01-01T00:29:08.5478000Z OpenWrt-libtool: install: (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib && { ln -s -f libgmp.so.10.5.0 libgmp.so || { rm -f libgmp.so && ln -s libgmp.so.10.5.0 libgmp.so; }; })
-2027-01-01T00:29:08.5479540Z OpenWrt-libtool: install: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c .libs/libgmp.lai /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/libgmp.la
-2027-01-01T00:29:08.5481085Z OpenWrt-libtool: install: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c .libs/libgmp.a /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/libgmp.a
-2027-01-01T00:29:08.5482589Z OpenWrt-libtool: install: chmod 644 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/libgmp.a
-2027-01-01T00:29:08.5483672Z OpenWrt-libtool: install: aarch64-openwrt-linux-musl-gcc-ranlib /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/libgmp.a
-2027-01-01T00:29:08.5484418Z libtool: warning: remember to run 'libtool --finish /usr/lib'
-2027-01-01T00:29:08.5485035Z  /usr/bin/mkdir -p '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/include'
-2027-01-01T00:29:08.5486159Z  /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c -m 644 gmp.h '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/include'
-2027-01-01T00:29:08.5487304Z  /usr/bin/mkdir -p '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/pkgconfig'
-2027-01-01T00:29:08.5488458Z  /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c -m 644 gmp.pc '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/pkgconfig'
-2027-01-01T00:29:08.5489282Z make  install-data-hook
-2027-01-01T00:29:08.5489772Z make[7]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
-2027-01-01T00:29:08.5490207Z 
-2027-01-01T00:29:08.5490335Z +-------------------------------------------------------------+
-2027-01-01T00:29:08.5490634Z | CAUTION:                                                    |
-2027-01-01T00:29:08.5490895Z |                                                             |
-2027-01-01T00:29:08.5491203Z | If you have not already run "make check", then we strongly  |
-2027-01-01T00:29:08.5491515Z | recommend you do so.                                        |
-2027-01-01T00:29:08.5491798Z |                                                             |
-2027-01-01T00:29:08.5492351Z | GMP has been carefully tested by its authors, but compilers |
-2027-01-01T00:29:08.5492688Z | are all too often released with serious bugs.  GMP tends to |
-2027-01-01T00:29:08.5493019Z | explore interesting corners in compilers and has hit bugs   |
-2027-01-01T00:29:08.5493336Z | on quite a few occasions.                                   |
-2027-01-01T00:29:08.5493611Z |                                                             |
-2027-01-01T00:29:08.5493874Z +-------------------------------------------------------------+
-2027-01-01T00:29:08.5494051Z 
-2027-01-01T00:29:08.5494416Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
-2027-01-01T00:29:08.5495199Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
-2027-01-01T00:29:08.5496081Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
-2027-01-01T00:29:08.5496856Z make[4]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
-2027-01-01T00:29:08.5497624Z make[3]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
-2027-01-01T00:29:08.5498393Z removed '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/base/libgmp10-6.3.0-r2.apk'
-2027-01-01T00:29:08.5499300Z rstrip.sh: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-aarch64_cortex-a53/libgmp/usr/lib/libgmp.so.10.5.0: shared object
-2027-01-01T00:29:08.5499973Z time: package/libs/gmp/compile#43.64#23.63#144.44
-2027-01-01T00:29:08.5500268Z ----- zwrt/logs/package/libs/zlib/compile.txt -----
-2027-01-01T00:29:08.5500595Z Not searching for unused variables given on the command line.
-2027-01-01T00:29:08.5500915Z -- The C compiler identification is GNU 14.3.0
-2027-01-01T00:29:08.5501182Z -- Detecting C compiler ABI info
-2027-01-01T00:29:08.5501424Z -- Detecting C compiler ABI info - done
-2027-01-01T00:29:08.5502245Z -- Check for working C compiler: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/bin/aarch64-openwrt-linux-musl-gcc - skipped
-2027-01-01T00:29:08.5502912Z -- Detecting C compile features
-2027-01-01T00:29:08.5503144Z -- Detecting C compile features - done
-2027-01-01T00:29:08.5503378Z -- Looking for sys/types.h
-2027-01-01T00:29:08.5503602Z -- Looking for sys/types.h - found
-2027-01-01T00:29:08.5503819Z -- Looking for stdint.h
-2027-01-01T00:29:08.5504022Z -- Looking for stdint.h - found
-2027-01-01T00:29:08.5504233Z -- Looking for stddef.h
-2027-01-01T00:29:08.5504435Z -- Looking for stddef.h - found
-2027-01-01T00:29:08.5504647Z -- Check size of off64_t
-2027-01-01T00:29:08.5504854Z -- Check size of off64_t - done
-2027-01-01T00:29:08.5505057Z -- Looking for fseeko
-2027-01-01T00:29:08.5505264Z -- Looking for fseeko - found
-2027-01-01T00:29:08.5505478Z -- Looking for stdarg.h
-2027-01-01T00:29:08.5505681Z -- Looking for stdarg.h - found
-2027-01-01T00:29:08.5505904Z -- Looking for unistd.h
-2027-01-01T00:29:08.5506100Z -- Looking for unistd.h - found
-2027-01-01T00:29:08.5506324Z -- Performing Test HAVE___ATTR__VIS_HIDDEN
-2027-01-01T00:29:08.5506608Z -- Performing Test HAVE___ATTR__VIS_HIDDEN - Failed
-2027-01-01T00:29:08.5506876Z -- Configuring done (0.7s)
-2027-01-01T00:29:08.5507089Z -- Generating done (0.0s)
-2027-01-01T00:29:08.5507607Z -- Build files have been written to: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2
-2027-01-01T00:29:08.5508538Z ninja: Entering directory `/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/zlib-1.3.2'
-2027-01-01T00:29:08.5509211Z ninja: warning: Ignoring jobserver: Pipe-based protocol is not supported! [--jobserver-auth=3,4]
-2027-01-01T00:29:08.5509619Z [1/47] Building C object CMakeFiles/zlib.dir/crc32.c.o
-2027-01-01T00:29:08.5509930Z [2/47] Building C object CMakeFiles/zlib.dir/deflate.c.o
-2027-01-01T00:29:08.5510231Z [3/47] Building C object CMakeFiles/zlib.dir/compress.c.o
-2027-01-01T00:29:08.5510524Z [4/47] Building C object CMakeFiles/zlib.dir/adler32.c.o
-2027-01-01T00:29:08.5510820Z [5/47] Building C object CMakeFiles/zlib.dir/gzread.c.o
-2027-01-01T00:29:08.5511104Z [6/47] Building C object CMakeFiles/zlib.dir/gzlib.c.o
-2027-01-01T00:29:08.5511390Z [7/47] Building C object CMakeFiles/zlib.dir/gzclose.c.o
-2027-01-01T00:29:08.5511673Z [8/47] Building C object CMakeFiles/zlib.dir/infback.c.o
-2027-01-01T00:29:08.5511959Z [9/47] Building C object CMakeFiles/zlib.dir/inftrees.c.o
-2027-01-01T00:29:08.5512596Z [10/47] Building C object CMakeFiles/zlib.dir/gzwrite.c.o
-2027-01-01T00:29:08.5512907Z [11/47] Building C object CMakeFiles/zlib.dir/inflate.c.o
-2027-01-01T00:29:08.5513227Z [12/47] Building C object CMakeFiles/zlib.dir/uncompr.c.o
-2027-01-01T00:29:08.5513520Z [13/47] Building C object CMakeFiles/zlib.dir/inffast.c.o
-2027-01-01T00:29:08.5513808Z [14/47] Building C object CMakeFiles/zlib.dir/trees.c.o
-2027-01-01T00:29:08.5514111Z [15/47] Building C object CMakeFiles/zlib.dir/zutil.c.o
-2027-01-01T00:29:08.5514427Z [16/47] Building C object CMakeFiles/zlibstatic.dir/adler32.c.o
-2027-01-01T00:29:08.5514828Z [17/47] Building C object CMakeFiles/zlibstatic.dir/compress.c.o
-2027-01-01T00:29:08.5515269Z [18/47] Building C object CMakeFiles/zlibstatic.dir/gzclose.c.o
-2027-01-01T00:29:08.5515734Z [19/47] Building C object CMakeFiles/zlibstatic.dir/crc32.c.o
-2027-01-01T00:29:08.5516211Z [20/47] Building C object CMakeFiles/zlibstatic.dir/gzlib.c.o
-2027-01-01T00:29:08.5516704Z [21/47] Building C object CMakeFiles/zlibstatic.dir/gzwrite.c.o
-2027-01-01T00:29:08.5517155Z [22/47] Building C object CMakeFiles/zlibstatic.dir/deflate.c.o
-2027-01-01T00:29:08.5517470Z [23/47] Building C object CMakeFiles/zlibstatic.dir/inflate.c.o
-2027-01-01T00:29:08.5517789Z [24/47] Building C object CMakeFiles/zlibstatic.dir/infback.c.o
-2027-01-01T00:29:08.5518103Z [25/47] Building C object CMakeFiles/zlibstatic.dir/inffast.c.o
-2027-01-01T00:29:08.5518394Z [26/47] Linking C shared library libz.so.1.3.2
-2027-01-01T00:29:08.5518690Z [27/47] Building C object CMakeFiles/zlibstatic.dir/trees.c.o
-2027-01-01T00:29:08.5519006Z [28/47] Building C object CMakeFiles/zlibstatic.dir/gzread.c.o
-2027-01-01T00:29:08.5519328Z [29/47] Building C object CMakeFiles/zlibstatic.dir/inftrees.c.o
-2027-01-01T00:29:08.5519637Z [30/47] Creating library symlink libz.so.1 libz.so
-2027-01-01T00:29:08.5519934Z [31/47] Building C object CMakeFiles/zlibstatic.dir/uncompr.c.o
-2027-01-01T00:29:08.5520255Z [32/47] Building C object CMakeFiles/zlibstatic.dir/zutil.c.o
+speedtest_refs=12
+REF line 5450: 2027-01-01T01:16:16.3199574Z Collecting package info: feeds/small/luci-app-speedtest-web
+REF line 5644: 2027-01-01T01:16:18.1577822Z Collecting package info: feeds/small/speedtest-web
+REF line 8195: 2027-01-01T01:16:45.1844427Z Installing package 'luci-app-speedtest-web' from small
+REF line 8196: 2027-01-01T01:16:45.1873984Z Installing package 'speedtest-web' from small
+REF line 8365: 2027-01-01T01:16:45.5424684Z if [ ! -d "feeds/small/speedtest-web" ] || [ ! -f "../patches/speedtest-web/Makefile" ]; then
+REF line 8366: 2027-01-01T01:16:45.5425244Z   echo "::error::缺少 speedtest-web 包目录或仓库内 patches/speedtest-web/Makefile"
+REF line 8369: 2027-01-01T01:16:45.5426226Z install -m 0644 "../patches/speedtest-web/Makefile" "feeds/small/speedtest-web/Makefile"
+REF line 8391: 2027-01-01T01:16:45.5435337Z echo "已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool / netatop / oaf 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 与 speedtestcli 固定 tar 源"
+REF line 8398: 2027-01-01T01:16:45.5664641Z 已应用 Linux 7.3 兼容覆盖：fibocom-qmi-wwan / jool / netatop / oaf 补丁、libpfring 9.4.0（含上游配套补丁）、speedtest-web 与 speedtestcli 固定 tar 源
+REF line 9178: 2027-01-01T01:23:20.9928885Z  make[2] -C feeds/small/luci-app-speedtest-web download
+REF line 9197: 2027-01-01T01:23:22.0520746Z  make[2] -C feeds/small/speedtest-web download
+REF line 9758: 2027-01-01T01:55:43.4868764Z  make[2] -C feeds/small/speedtest-web compile
+WINDOW 9678..10108
+2027-01-01T01:48:32.9684517Z  make[2] -C feeds/packages/libs/avahi compile
+2027-01-01T01:48:44.5918554Z  make[2] -C feeds/luci/applications/luci-app-vlmcsd compile
+2027-01-01T01:48:44.6924431Z  make[2] -C feeds/packages/libs/avahi compile
+2027-01-01T01:48:45.8418475Z [编译进度] █████████░░░░░░░░░░░  46.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:25:09 | 预计剩余 00:28:47 | 已编译 133/1610 包 | 当前 feeds/packages/libs/avahi
+2027-01-01T01:48:48.3213210Z  make[2] -C feeds/packages/net/httping compile
+2027-01-01T01:48:52.4680541Z  make[2] -C feeds/packages/net/iperf3 compile
+2027-01-01T01:48:55.0984529Z  make[2] -C feeds/packages/lang/lua/lua-bit32 compile
+2027-01-01T01:48:57.1411389Z  make[2] -C feeds/packages/admin/netatop compile
+2027-01-01T01:49:06.2196528Z [编译进度] █████████░░░░░░░░░░░  46.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:25:30 | 预计剩余 00:28:59 | 已编译 137/1610 包 | 当前 feeds/packages/admin/netatop
+2027-01-01T01:49:08.0534451Z  make[2] -C feeds/packages/net/openssh compile
+2027-01-01T01:49:15.0384757Z  make[2] -C package/libs/libunwind compile
+2027-01-01T01:49:26.7049064Z [编译进度] █████████░░░░░░░░░░░  47.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:25:50 | 预计剩余 00:29:10 | 已编译 139/1610 包 | 当前 package/libs/libunwind
+2027-01-01T01:49:29.5744235Z  make[2] -C feeds/routing/batctl compile
+2027-01-01T01:49:33.6545166Z  make[2] -C feeds/small/lua-ipops compile
+2027-01-01T01:49:33.8845698Z  make[2] -C package/zte/zte-wlan-caldata compile
+2027-01-01T01:49:34.0086580Z  make[2] -C package/libs/libubox compile
+2027-01-01T01:49:35.2604698Z  make[2] -C package/kernel/linux compile
+2027-01-01T01:49:36.1255036Z  make[2] -C package/libs/ncurses compile
+2027-01-01T01:49:46.6733714Z [编译进度] █████████░░░░░░░░░░░  47.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:26:10 | 预计剩余 00:29:21 | 已编译 145/1610 包 | 当前 package/libs/ncurses
+2027-01-01T01:49:47.9277697Z  make[2] -C package/utils/jsonfilter compile
+2027-01-01T01:49:49.1154607Z  make[2] -C package/libs/pcre2 compile
+2027-01-01T01:49:52.8585900Z  make[2] -C package/system/usign compile
+2027-01-01T01:49:54.6508987Z  make[2] -C package/libs/ustream-ssl compile
+2027-01-01T01:49:55.5707291Z  make[2] -C feeds/packages/net/curl compile
+2027-01-01T01:49:59.8520311Z  make[2] -C feeds/packages/libs/db compile
+2027-01-01T01:49:59.8923745Z  make[2] -C feeds/packages/utils/pv compile
+2027-01-01T01:50:04.5114682Z  make[2] -C feeds/packages/net/wget compile
+2027-01-01T01:50:07.0399563Z [编译进度] █████████░░░░░░░░░░░  47.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:26:31 | 预计剩余 00:29:32 | 已编译 153/1610 包 | 当前 feeds/packages/net/wget
+2027-01-01T01:50:25.1054632Z  make[2] -C feeds/packages/utils/coreutils compile
+2027-01-01T01:50:27.1435555Z [编译进度] █████████░░░░░░░░░░░  47.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:26:51 | 预计剩余 00:29:42 | 已编译 154/1610 包 | 当前 feeds/packages/utils/coreutils
+2027-01-01T01:50:27.1848156Z  make[2] -C feeds/packages/net/adguardhome compile
+2027-01-01T01:50:47.2817316Z [编译进度] ██████████░░░░░░░░░░  47.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:27:11 | 预计剩余 00:29:52 | 已编译 155/1610 包 | 当前 feeds/packages/net/adguardhome
+2027-01-01T01:51:07.4055461Z [编译进度] ██████████░░░░░░░░░░  47.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:27:31 | 预计剩余 00:30:02 | 已编译 155/1610 包 | 当前 feeds/packages/net/adguardhome
+2027-01-01T01:51:27.4504199Z [编译进度] ██████████░░░░░░░░░░  48.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:27:51 | 预计剩余 00:30:12 | 已编译 155/1610 包 | 当前 feeds/packages/net/adguardhome
+2027-01-01T01:51:28.4771045Z  make[2] -C package/libs/libbpf compile
+2027-01-01T01:51:29.4941373Z  make[2] -C feeds/packages/net/cloudflared compile
+2027-01-01T01:51:34.9459712Z  make[2] -C feeds/packages/lang/golang/golang host-compile
+2027-01-01T01:51:35.3845674Z  make[2] -C feeds/packages/libs/gnutls compile
+2027-01-01T01:51:43.0364647Z  make[2] -C feeds/packages/utils/runc compile
+2027-01-01T01:51:47.5945482Z [编译进度] ██████████░░░░░░░░░░  48.1% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:28:11 | 预计剩余 00:30:21 | 已编译 159/1610 包 | 当前 feeds/packages/utils/runc
+2027-01-01T01:52:07.6814106Z [编译进度] ██████████░░░░░░░░░░  48.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:28:31 | 预计剩余 00:30:31 | 已编译 159/1610 包 | 当前 feeds/packages/utils/runc
+2027-01-01T01:52:27.8010353Z [编译进度] ██████████░░░░░░░░░░  48.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:28:51 | 预计剩余 00:30:40 | 已编译 159/1610 包 | 当前 feeds/packages/utils/runc
+2027-01-01T01:52:30.0246304Z  make[2] -C feeds/packages/net/frp compile
+2027-01-01T01:52:48.1045701Z [编译进度] ██████████░░░░░░░░░░  48.6% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:29:12 | 预计剩余 00:30:49 | 已编译 160/1610 包 | 当前 feeds/packages/net/frp
+2027-01-01T01:52:51.1061075Z  make[2] -C feeds/packages/libs/glib2 compile
+2027-01-01T01:53:08.2017217Z [编译进度] ██████████░░░░░░░░░░  48.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:29:32 | 预计剩余 00:30:58 | 已编译 161/1610 包 | 当前 feeds/packages/libs/glib2
+2027-01-01T01:53:24.9047983Z  make[2] -C feeds/packages/lang/python/python-installer host-compile
+2027-01-01T01:53:25.7704653Z  make[2] -C package/network/utils/ipset compile
+2027-01-01T01:53:26.6467631Z  make[2] -C feeds/packages/lang/lua/lua-lsqlite3 compile
+2027-01-01T01:53:27.1755054Z  make[2] -C feeds/packages/net/nlbwmon compile
+2027-01-01T01:53:28.2435594Z [编译进度] ██████████░░░░░░░░░░  49.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:29:52 | 预计剩余 00:31:06 | 已编译 164/1610 包 | 当前 feeds/packages/net/nlbwmon
+2027-01-01T01:53:29.3136528Z  make[2] -C package/network/services/shellsync compile
+2027-01-01T01:53:30.6410646Z  make[2] -C feeds/packages/net/samba4 host-compile
+2027-01-01T01:53:48.6965742Z [编译进度] ██████████░░░░░░░░░░  49.2% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:30:12 | 预计剩余 00:31:15 | 已编译 165/1610 包 | 当前 feeds/packages/net/samba4
+2027-01-01T01:53:59.7314860Z  make[2] -C feeds/luci/applications/luci-app-smartdns compile
+2027-01-01T01:54:00.9153681Z  make[2] -C feeds/packages/libs/libwebsockets compile
+2027-01-01T01:54:08.9720082Z [编译进度] ██████████░░░░░░░░░░  49.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:30:32 | 预计剩余 00:31:23 | 已编译 167/1610 包 | 当前 feeds/packages/libs/libwebsockets
+2027-01-01T01:54:12.2325646Z  make[2] -C package/libs/libnetfilter-conntrack compile
+2027-01-01T01:54:17.9535968Z  make[2] -C feeds/packages/net/xray-core compile
+2027-01-01T01:54:29.0485520Z [编译进度] ██████████░░░░░░░░░░  49.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:30:53 | 预计剩余 00:31:31 | 已编译 169/1610 包 | 当前 feeds/packages/net/xray-core
+2027-01-01T01:54:48.7734645Z  make[2] -C feeds/packages/net/iputils compile
+2027-01-01T01:54:49.3845851Z [编译进度] ██████████░░░░░░░░░░  49.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:31:13 | 预计剩余 00:31:39 | 已编译 170/1610 包 | 当前 feeds/packages/net/iputils
+2027-01-01T01:55:04.3515603Z  make[2] -C package/network/config/gre compile
+2027-01-01T01:55:05.6498963Z  make[2] -C package/network/config/xfrm compile
+2027-01-01T01:55:06.5131480Z  make[2] -C feeds/packages/net/cdnspeedtest compile
+2027-01-01T01:55:09.5551790Z [编译进度] ██████████░░░░░░░░░░  49.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:31:33 | 预计剩余 00:31:46 | 已编译 173/1610 包 | 当前 feeds/packages/net/cdnspeedtest
+2027-01-01T01:55:09.5903944Z  make[2] -C feeds/packages/libs/dmx_usb_module compile
+2027-01-01T01:55:13.1784852Z  make[2] -C feeds/packages/kernel/fibocom-qmi-wwan compile
+2027-01-01T01:55:14.3381078Z  make[2] -C feeds/packages/net/jool compile
+2027-01-01T01:55:14.3582556Z  make[2] -C feeds/packages/lang/lua/luaposix compile
+2027-01-01T01:55:16.8809514Z  make[2] -C feeds/packages/net/nps compile
+2027-01-01T01:55:29.9160455Z [编译进度] ██████████░░░░░░░░░░  50.0% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:31:53 | 预计剩余 00:31:54 | 已编译 178/1610 包 | 当前 feeds/packages/net/nps
+2027-01-01T01:55:33.3576141Z  make[2] -C feeds/small/oaf compile
+2027-01-01T01:55:35.3134452Z  make[2] -C feeds/packages/kernel/ovpn-dco compile
+2027-01-01T01:55:35.4934650Z  make[2] -C feeds/packages/kernel/quectel-qmi-wwan compile
+2027-01-01T01:55:36.6944361Z  make[2] -C feeds/packages/kernel/v4l2loopback compile
+2027-01-01T01:55:36.8724903Z  make[2] -C feeds/small/UnblockNeteaseMusic-Go compile
+2027-01-01T01:55:36.8815465Z DEPRECATION NOTICE: The use of AUTORELEASE has been deprecated. Fix your Makefile.
+2027-01-01T01:55:42.3164902Z  make[2] -C feeds/small/luci-app-autoipsetadder compile
+2027-01-01T01:55:42.9094605Z  make[2] -C feeds/small/luci-app-autoshell compile
+2027-01-01T01:55:43.4868764Z  make[2] -C feeds/small/speedtest-web compile
+2027-01-01T01:55:44.4435789Z  make[2] -C feeds/telephony/libs/dahdi-linux compile
+2027-01-01T01:55:50.0005361Z [编译进度] ██████████░░░░░░░░░░  50.2% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:32:13 | 预计剩余 00:32:01 | 已编译 187/1610 包 | 当前 feeds/telephony/libs/dahdi-linux
+2027-01-01T01:55:55.7695984Z  make[2] -C package/kernel/nnp compile
+2027-01-01T01:56:07.6375036Z     ERROR: package/feeds/telephony/dahdi-linux failed to build.
+2027-01-01T01:56:10.1635630Z [编译进度] ██████████░░░░░░░░░░  50.3% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:32:34 | 预计剩余 00:32:08 | 已编译 188/1610 包 | 当前 package/kernel/nnp
+2027-01-01T01:56:30.2119882Z [编译进度] ██████████░░░░░░░░░░  50.5% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:32:54 | 预计剩余 00:32:15 | 已编译 188/1610 包 | 当前 package/kernel/nnp
+2027-01-01T01:56:50.2349320Z [编译进度] ██████████░░░░░░░░░░  50.7% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:33:14 | 预计剩余 00:32:21 | 已编译 188/1610 包 | 当前 package/kernel/nnp
+2027-01-01T01:57:10.2640242Z [编译进度] ██████████░░░░░░░░░░  50.8% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:33:34 | 预计剩余 00:32:28 | 已编译 188/1610 包 | 当前 package/kernel/nnp
+2027-01-01T01:57:21.9023156Z make -r package/compile: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+2027-01-01T01:57:21.9024764Z make: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/toplevel.mk:240: package/compile] Error 1
+2027-01-01T01:57:21.9203285Z ##[error][编译进度] ██████████░░░░░░░░░░  50.9% | 阶段 3/4 软件包与全量 kmods (package/compile) | 已用 00:33:45 | 预计剩余 00:32:31 | 已编译 188/1610 包 | 失败于 package/feeds/telephony/dahdi-linux
+2027-01-01T01:57:21.9216273Z [编译进度] 构建失败：阶段 3/4 软件包与全量 kmods (package/compile) 退出码 2，总耗时 00:33:45
+2027-01-01T01:57:21.9250760Z ##[error]Process completed with exit code 2.
+2027-01-01T01:57:21.9325410Z ##[group]Run actions/cache/save@v4
+2027-01-01T01:57:21.9325689Z with:
+2027-01-01T01:57:21.9325896Z   path: zwrt/.ccache
+2027-01-01T01:57:21.9326377Z   key: zwrt-ccache-v6-shared-ae810f2-4576453437c75f903c0752bdfd5637520007da3c047cc46d8e2f443567c38acc
+2027-01-01T01:57:21.9326889Z   enableCrossOsArchive: false
+2027-01-01T01:57:21.9327138Z env:
+2027-01-01T01:57:21.9327343Z   CCACHE_COMPILERCHECK: content
+2027-01-01T01:57:21.9327636Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2027-01-01T01:57:21.9327947Z   CCACHE_MAXSIZE: 4G
+2027-01-01T01:57:21.9328164Z ##[endgroup]
+2027-01-01T01:57:22.0400048Z (node:1006403) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-01T01:57:22.0400858Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-01T01:57:22.0559319Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE --files-from manifest.txt --use-compress-program zstdmt
+2027-01-01T01:57:51.7128406Z (node:1006403) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-01T01:57:52.6983914Z Sent 0 of 832851059 (0.0%), 0.0 MBs/sec
+2027-01-01T01:57:53.6994797Z Sent 536870912 of 832851059 (64.5%), 255.9 MBs/sec
+2027-01-01T01:57:54.5658029Z Sent 832851059 of 832851059 (100.0%), 276.8 MBs/sec
+2027-01-01T01:57:54.7605583Z Cache saved with key: zwrt-ccache-v6-shared-ae810f2-4576453437c75f903c0752bdfd5637520007da3c047cc46d8e2f443567c38acc
+2027-01-01T01:57:54.7733175Z ##[group]Run set +e
+2027-01-01T01:57:54.7733851Z set +e
+2027-01-01T01:57:54.7734315Z echo "===== failed package logs ====="
+2027-01-01T01:57:54.7735212Z find zwrt/logs -type f 2>/dev/null | tail -30
+2027-01-01T01:57:54.7735919Z if [ -s zwrt/logs/package/error.txt ]; then
+2027-01-01T01:57:54.7736505Z   echo "----- error.txt -----"
+2027-01-01T01:57:54.7737052Z   cat zwrt/logs/package/error.txt
+2027-01-01T01:57:54.7738017Z   FAILED_REL=$(sed -n 's/.*ERROR: package\/\([^ ]*\) failed to build.*/\1/p' zwrt/logs/package/error.txt | head -n1)
+2027-01-01T01:57:54.7738938Z   if [ -n "${FAILED_REL:-}" ]; then
+2027-01-01T01:57:54.7739922Z     for f in "zwrt/logs/package/${FAILED_REL}/compile.txt" "zwrt/logs/package/${FAILED_REL}/host-compile.txt"; do
+2027-01-01T01:57:54.7740880Z       if [ -s "$f" ]; then
+2027-01-01T01:57:54.7741504Z         echo "===== exact failed package log: $f ====="
+2027-01-01T01:57:54.7742089Z         cat "$f"
+2027-01-01T01:57:54.7742536Z       fi
+2027-01-01T01:57:54.7742925Z     done
+2027-01-01T01:57:54.7743305Z   fi
+2027-01-01T01:57:54.7743902Z fi
+2027-01-01T01:57:54.7744475Z for f in $(find zwrt/logs/package -type f 2>/dev/null); do
+2027-01-01T01:57:54.7745127Z   if [ -s "$f" ]; then
+2027-01-01T01:57:54.7745616Z     echo "----- $f -----"
+2027-01-01T01:57:54.7746129Z     tail -120 "$f"
+2027-01-01T01:57:54.7746596Z   fi
+2027-01-01T01:57:54.7746982Z done | tail -500
+2027-01-01T01:57:54.7865419Z shell: /usr/bin/bash -e {0}
+2027-01-01T01:57:54.7865721Z env:
+2027-01-01T01:57:54.7865956Z   CCACHE_COMPILERCHECK: content
+2027-01-01T01:57:54.7866283Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2027-01-01T01:57:54.7866606Z   CCACHE_MAXSIZE: 4G
+2027-01-01T01:57:54.7866848Z ##[endgroup]
+2027-01-01T01:57:54.7916328Z ===== failed package logs =====
+2027-01-01T01:57:54.8046143Z zwrt/logs/package/libs/libjson-c/host-compile.txt
+2027-01-01T01:57:54.8046928Z zwrt/logs/package/libs/libjson-c/compile.txt
+2027-01-01T01:57:54.8047362Z zwrt/logs/package/libs/libunistring/host-compile.txt
+2027-01-01T01:57:54.8047720Z zwrt/logs/package/libs/libunwind/compile.txt
+2027-01-01T01:57:54.8048085Z zwrt/logs/package/libs/libiconv-full/host-compile.txt
+2027-01-01T01:57:54.8048426Z zwrt/logs/package/libs/libcap/compile.txt
+2027-01-01T01:57:54.8048741Z zwrt/logs/package/libs/mbedtls/compile.txt
+2027-01-01T01:57:54.8049044Z zwrt/logs/package/libs/libpcap/compile.txt
+2027-01-01T01:57:54.8049356Z zwrt/logs/package/libs/popt/compile.txt
+2027-01-01T01:57:54.8049701Z zwrt/logs/package/libs/ustream-ssl/openssl/compile.txt
+2027-01-01T01:57:54.8050054Z zwrt/logs/package/libs/libnftnl/compile.txt
+2027-01-01T01:57:54.8050367Z zwrt/logs/package/libs/readline/compile.txt
+2027-01-01T01:57:54.8050696Z zwrt/logs/package/libs/libselinux/compile.txt
+2027-01-01T01:57:54.8051044Z zwrt/logs/package/libs/libxml2/host-compile.txt
+2027-01-01T01:57:54.8051371Z zwrt/logs/package/libs/libxml2/compile.txt
+2027-01-01T01:57:54.8051684Z zwrt/logs/package/libs/musl-fts/compile.txt
+2027-01-01T01:57:54.8052055Z zwrt/logs/package/libs/libnetfilter-conntrack/compile.txt
+2027-01-01T01:57:54.8052432Z zwrt/logs/package/libs/libubox/host-compile.txt
+2027-01-01T01:57:54.8052764Z zwrt/logs/package/libs/libubox/compile.txt
+2027-01-01T01:57:54.8053074Z zwrt/logs/package/libs/jansson/compile.txt
+2027-01-01T01:57:54.8053617Z zwrt/logs/package/libs/gmp/compile.txt
+2027-01-01T01:57:54.8054028Z zwrt/logs/package/libs/zlib/compile.txt
+2027-01-01T01:57:54.8054331Z zwrt/logs/package/libs/libsepol/compile.txt
+2027-01-01T01:57:54.8054672Z zwrt/logs/package/devel/gperf/host-compile.txt
+2027-01-01T01:57:54.8054989Z zwrt/logs/package/error.txt
+2027-01-01T01:57:54.8055297Z zwrt/logs/package/zte/zte-wlan-caldata/compile.txt
+2027-01-01T01:57:54.8055647Z zwrt/logs/package/zte/zte-iptv-msd/compile.txt
+2027-01-01T01:57:54.8056311Z zwrt/logs/package/zte/zte-iptv-omcproxy/compile.txt
+2027-01-01T01:57:54.8056669Z zwrt/logs/package/zte/zx-sec-ctl/compile.txt
+2027-01-01T01:57:54.8057127Z zwrt/logs/target/linux/compile.txt
+2027-01-01T01:57:54.8061276Z ----- error.txt -----
+2027-01-01T01:57:54.8069171Z    ERROR: package/feeds/telephony/dahdi-linux failed to build.
+2027-01-01T01:57:54.8069888Z    ERROR: package/feeds/telephony/dahdi-linux failed to build.
+2027-01-01T01:57:54.8089954Z ===== exact failed package log: zwrt/logs/package/feeds/telephony/dahdi-linux/compile.txt =====
+2027-01-01T01:57:54.8096615Z 
+2027-01-01T01:57:54.8097581Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/003-fix-oslec-build.patch using plaintext: 
+2027-01-01T01:57:54.8098840Z patching file drivers/dahdi/Kbuild
+2027-01-01T01:57:54.8099231Z 
+2027-01-01T01:57:54.8100450Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/010-eliminate-old-style-declaration.patch using plaintext: 
+2027-01-01T01:57:54.8101980Z patching file drivers/dahdi/wct4xxp/base.c
+2027-01-01T01:57:54.8102359Z 
+2027-01-01T01:57:54.8103582Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/011-rename-max-definition.patch using plaintext: 
+2027-01-01T01:57:54.8104672Z patching file drivers/dahdi/opvxa1200/base.c
+2027-01-01T01:57:54.8105103Z patching file drivers/dahdi/wcaxx-base.c
+2027-01-01T01:57:54.8105573Z patching file drivers/dahdi/wctdm.c
+2027-01-01T01:57:54.8106073Z patching file drivers/dahdi/wctdm24xxp/base.c
+2027-01-01T01:57:54.8106411Z 
+2027-01-01T01:57:54.8107328Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/012-xpp-sysfs-use-const-struct.patch using plaintext: 
+2027-01-01T01:57:54.8108699Z patching file drivers/dahdi/dahdi-sysfs-chan.c
+2027-01-01T01:57:54.8109251Z patching file drivers/dahdi/dahdi-sysfs.c
+2027-01-01T01:57:54.8109811Z patching file drivers/dahdi/xpp/xbus-sysfs.c
+2027-01-01T01:57:54.8110149Z 
+2027-01-01T01:57:54.8111171Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/013-braces-around-empty-stmts.patch using plaintext: 
+2027-01-01T01:57:54.8112533Z patching file drivers/dahdi/xpp/card_fxs.c
+2027-01-01T01:57:54.8112898Z 
+2027-01-01T01:57:54.8113952Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/050-re-enable-ztdummy.patch using plaintext: 
+2027-01-01T01:57:54.8115199Z patching file drivers/dahdi/Kbuild
+2027-01-01T01:57:54.8115535Z 
+2027-01-01T01:57:54.8116559Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/070-no-firmware-blob-download.patch using plaintext: 
+2027-01-01T01:57:54.8117859Z patching file Makefile
+2027-01-01T01:57:54.8118124Z 
+2027-01-01T01:57:54.8119163Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/100-add-support-for-hfc-s-pci.patch using plaintext: 
+2027-01-01T01:57:54.8120572Z patching file drivers/dahdi/Kbuild
+2027-01-01T01:57:54.8121083Z patching file drivers/dahdi/Kconfig
+2027-01-01T01:57:54.8121611Z patching file drivers/dahdi/hfcs/base.c
+2027-01-01T01:57:54.8122170Z patching file drivers/dahdi/hfcs/dahdi_hfcs.h
+2027-01-01T01:57:54.8122757Z patching file drivers/dahdi/hfcs/fifo.c
+2027-01-01T01:57:54.8123280Z patching file drivers/dahdi/hfcs/fifo.h
+2027-01-01T01:57:54.8124170Z patching file drivers/dahdi/hfcs/Kbuild
+2027-01-01T01:57:54.8124524Z 
+2027-01-01T01:57:54.8125538Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/110-fix-uaccess_h-include.patch using plaintext: 
+2027-01-01T01:57:54.8126922Z patching file drivers/dahdi/datamods/syncppp.c
+2027-01-01T01:57:54.8127504Z patching file drivers/dahdi/wcb4xxp/base.c
+2027-01-01T01:57:54.8128343Z patching file drivers/dahdi/xpp/mmapdrv.c
+2027-01-01T01:57:54.8128921Z patching file drivers/dahdi/xpp/xpp_usb.c
+2027-01-01T01:57:54.8129484Z 
+2027-01-01T01:57:54.8130508Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/130-xpp-fix-32-bit-kernel.patch using plaintext: 
+2027-01-01T01:57:54.8131879Z patching file drivers/dahdi/xpp/xbus-core.c
+2027-01-01T01:57:54.8132443Z patching file drivers/dahdi/xpp/xbus-pcm.c
+2027-01-01T01:57:54.8133025Z patching file drivers/dahdi/xpp/xbus-sysfs.c
+2027-01-01T01:57:54.8133740Z patching file drivers/dahdi/xpp/xframe_queue.c
+2027-01-01T01:57:54.8134336Z patching file drivers/dahdi/xpp/xpp_usb.c
+2027-01-01T01:57:54.8134695Z 
+2027-01-01T01:57:54.8135808Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/200-dahdi-use-fallthrough-where-needed.patch using plaintext: 
+2027-01-01T01:57:54.8137293Z patching file drivers/dahdi/dahdi-base.c
+2027-01-01T01:57:54.8137643Z 
+2027-01-01T01:57:54.8138848Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/206-dahdi_echocan_mg2-rename-ABS-define-to-PARA_ABS.patch using plaintext: 
+2027-01-01T01:57:54.8140440Z patching file drivers/dahdi/dahdi_echocan_mg2.c
+2027-01-01T01:57:54.8140842Z 
+2027-01-01T01:57:54.8141892Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/207-opvxa1200-unused-variable.patch using plaintext: 
+2027-01-01T01:57:54.8143311Z patching file drivers/dahdi/opvxa1200/Kbuild
+2027-01-01T01:57:54.8143784Z 
+2027-01-01T01:57:54.8145047Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/208-dahdi-base-fix-potential-underflow-of-unsigned-type.patch using plaintext: 
+2027-01-01T01:57:54.8146526Z patching file drivers/dahdi/dahdi-base.c
+2027-01-01T01:57:54.8146847Z 
+2027-01-01T01:57:54.8147416Z Applying /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/feeds/telephony/libs/dahdi-linux/patches/209-kernel-7.3-kbuild-and-timers.patch using plaintext: 
+2027-01-01T01:57:54.8148298Z patching file drivers/dahdi/dahdi-base.c
+2027-01-01T01:57:54.8148814Z patching file drivers/dahdi/dahdi_dummy.c
+2027-01-01T01:57:54.8149440Z patching file drivers/dahdi/dahdi_dynamic.c
+2027-01-01T01:57:54.8150696Z patching file drivers/dahdi/dahdi_dynamic_ethmf.c
+2027-01-01T01:57:54.8151377Z patching file drivers/dahdi/datamods/hdlc_cisco.c
+2027-01-01T01:57:54.8151927Z patching file drivers/dahdi/datamods/hdlc_fr.c
+2027-01-01T01:57:54.8152495Z patching file drivers/dahdi/datamods/syncppp.c
+2027-01-01T01:57:54.8153029Z patching file drivers/dahdi/hfcs/Kbuild
+2027-01-01T01:57:54.8153647Z patching file drivers/dahdi/Kbuild
+2027-01-01T01:57:54.8154577Z patching file drivers/dahdi/oct612x/Kbuild
+2027-01-01T01:57:54.8154971Z patching file drivers/dahdi/opvxa1200/Kbuild
+2027-01-01T01:57:54.8155309Z patching file drivers/dahdi/voicebus/Kbuild
+2027-01-01T01:57:54.8155992Z patching file drivers/dahdi/voicebus/voicebus.c
+2027-01-01T01:57:54.8156334Z patching file drivers/dahdi/wcb4xxp/Kbuild
+2027-01-01T01:57:54.8156645Z patching file drivers/dahdi/wct4xxp/Kbuild
+2027-01-01T01:57:54.8156963Z patching file drivers/dahdi/wctc4xxp/base.c
+2027-01-01T01:57:54.8157274Z patching file drivers/dahdi/wctc4xxp/Kbuild
+2027-01-01T01:57:54.8157597Z patching file drivers/dahdi/wctdm24xxp/Kbuild
+2027-01-01T01:57:54.8157913Z patching file drivers/dahdi/wcte12xp/base.c
+2027-01-01T01:57:54.8158334Z patching file drivers/dahdi/wcte12xp/Kbuild
+2027-01-01T01:57:54.8158642Z patching file drivers/dahdi/wcte13xp-base.c
+2027-01-01T01:57:54.8158952Z patching file drivers/dahdi/wcte43x-base.c
+2027-01-01T01:57:54.8159258Z patching file drivers/dahdi/xpp/Kbuild
+2027-01-01T01:57:54.8159562Z patching file drivers/dahdi/xpp/xbus-core.c
+2027-01-01T01:57:54.8159866Z patching file drivers/dahdi/xpp/xbus-pcm.c
+2027-01-01T01:57:54.8160807Z make[3]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0'
+2027-01-01T01:57:54.8164342Z make -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10 M=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0/drivers/dahdi DAHDI_INCLUDE=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0/include DAHDI_MODULES_EXTRA=" " HOTPLUG_FIRMWARE=yes modules DAHDI_BUILD_ALL=m
+2027-01-01T01:57:54.8167396Z make[4]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10'
+2027-01-01T01:57:54.8168595Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0/drivers/dahdi'
+2027-01-01T01:57:54.8169507Z Kbuild:126: CPU Architecture 'arm64' does not support VPMADT032 or HPEC. Skipping.
+2027-01-01T01:57:54.8170013Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_adpcm_chan.o
+2027-01-01T01:57:54.8170483Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_channel.o
+2027-01-01T01:57:54.8170935Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_chip_open.o
+2027-01-01T01:57:54.8171395Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_chip_stats.o
+2027-01-01T01:57:54.8171855Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_conf_bridge.o
+2027-01-01T01:57:54.8172455Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_debug.o
+2027-01-01T01:57:54.8172892Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_events.o
+2027-01-01T01:57:54.8173484Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_interrupts.o
+2027-01-01T01:57:54.8174011Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_memory.o
+2027-01-01T01:57:54.8174471Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_miscellaneous.o
+2027-01-01T01:57:54.8174933Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_mixer.o
+2027-01-01T01:57:54.8175540Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_phasing_tsst.o
+2027-01-01T01:57:54.8176143Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_playout_buf.o
+2027-01-01T01:57:54.8176920Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_remote_debug.o
+2027-01-01T01:57:54.8177646Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_tlv.o
+2027-01-01T01:57:54.8178381Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_tone_detection.o
+2027-01-01T01:57:54.8179063Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_tsi_cnct.o
+2027-01-01T01:57:54.8179508Z   CC [M]  oct612x/octdeviceapi/oct6100api/oct6100_api/oct6100_tsst.o
+2027-01-01T01:57:54.8179868Z   CC [M]  oct612x/apilib/bt/octapi_bt0.o
+2027-01-01T01:57:54.8180191Z   CC [M]  oct612x/apilib/largmath/octapi_largmath.o
+2027-01-01T01:57:54.8180521Z   CC [M]  oct612x/apilib/llman/octapi_llman.o
+2027-01-01T01:57:54.8180833Z   CC [M]  oct612x/oct612x-user.o
+2027-01-01T01:57:54.8181097Z   LD [M]  oct612x/oct612x.o
+2027-01-01T01:57:54.8181358Z   CC [M]  wct4xxp/base.o
+2027-01-01T01:57:54.8181602Z   CC [M]  wct4xxp/vpm450m.o
+2027-01-01T01:57:54.8181863Z   LD [M]  wct4xxp/wct4xxp.o
+2027-01-01T01:57:54.8182106Z   CC [M]  wctc4xxp/base.o
+2027-01-01T01:57:54.8182398Z wctc4xxp/base.c: In function 'wctc4xxp_watchdog':
+2027-01-01T01:57:54.8183016Z wctc4xxp/base.c:3657:28: error: implicit declaration of function 'from_timer'; did you mean 'mod_timer'? [-Wimplicit-function-declaration]
+2027-01-01T01:57:54.8183865Z  3657 |         struct wcdte *wc = from_timer(wc, timer, watchdog);
+2027-01-01T01:57:54.8184376Z       |                            ^~~~~~~~~~
+2027-01-01T01:57:54.8184690Z       |                            mod_timer
+2027-01-01T01:57:54.8185377Z wctc4xxp/base.c:3657:50: error: 'watchdog' undeclared (first use in this function); did you mean 'watch'?
+2027-01-01T01:57:54.8186038Z  3657 |         struct wcdte *wc = from_timer(wc, timer, watchdog);
+2027-01-01T01:57:54.8186621Z       |                                                  ^~~~~~~~
+2027-01-01T01:57:54.8187158Z       |                                                  watch
+2027-01-01T01:57:54.8188017Z wctc4xxp/base.c:3657:50: note: each undeclared identifier is reported only once for each function it appears in
+2027-01-01T01:57:54.8189330Z make[8]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:290: wctc4xxp/base.o] Error 1
+2027-01-01T01:57:54.8190666Z make[7]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/scripts/Makefile.build:551: wctc4xxp] Error 2
+2027-01-01T01:57:54.8191894Z make[6]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:2230: .] Error 2
+2027-01-01T01:57:54.8193066Z make[5]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10/Makefile:248: __sub-make] Error 2
+2027-01-01T01:57:54.8194586Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0/drivers/dahdi'
+2027-01-01T01:57:54.8195640Z make[4]: *** [Makefile:248: __sub-make] Error 2
+2027-01-01T01:57:54.8196884Z make[4]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/linux-7.3.10'
+2027-01-01T01:57:54.8198103Z make[3]: *** [Makefile:74: modules] Error 2
+2027-01-01T01:57:54.8198847Z make[3]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0'
+2027-01-01T01:57:54.8200030Z make[2]: *** [Makefile:110: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279133/dahdi-linux-3.4.0/.built] Error 2
+2027-01-01T01:57:54.8201345Z time: package/feeds/telephony/dahdi-linux/compile#17.22#1.77#23.20
+2027-01-01T01:57:55.1429522Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/include/jansson_config.h
+2027-01-01T01:57:55.1431735Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/include/jansson.h
+2027-01-01T01:57:55.1432933Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/pkgconfig/jansson.pc
+2027-01-01T01:57:55.1434977Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/cmake/jansson/janssonConfig.cmake
+2027-01-01T01:57:55.1437446Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/cmake/jansson/janssonConfigVersion.cmake
+2027-01-01T01:57:55.1438974Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/cmake/jansson/janssonTargets.cmake
+2027-01-01T01:57:55.1440439Z -- Installing: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-install/usr/lib/cmake/jansson/janssonTargets-release.cmake
+2027-01-01T01:57:55.1441704Z removed '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/base/jansson4-2.14.1-r1.apk'
+2027-01-01T01:57:55.1442868Z rstrip.sh: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/jansson-2.14.1/ipkg-aarch64_cortex-a53/jansson/usr/lib/libjansson.so.4.14.0: shared object
+2027-01-01T01:57:55.1444024Z time: package/libs/jansson/compile#8.17#3.07#18.03
+2027-01-01T01:57:55.1444388Z ----- zwrt/logs/package/libs/gmp/compile.txt -----
+2027-01-01T01:57:55.1444754Z make[6]: Nothing to be done for 'install-data-am'.
+2027-01-01T01:57:55.1445454Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpq'
+2027-01-01T01:57:55.1446465Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpq'
+2027-01-01T01:57:55.1447112Z Making install in mpf
+2027-01-01T01:57:55.1447720Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpf'
+2027-01-01T01:57:55.1448732Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpf'
+2027-01-01T01:57:55.1449410Z make[6]: Nothing to be done for 'install-exec-am'.
+2027-01-01T01:57:55.1449752Z make[6]: Nothing to be done for 'install-data-am'.
+2027-01-01T01:57:55.1450424Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpf'
+2027-01-01T01:57:55.1451415Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/mpf'
+2027-01-01T01:57:55.1452067Z Making install in printf
+2027-01-01T01:57:55.1452702Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/printf'
+2027-01-01T01:57:55.1454163Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/printf'
+2027-01-01T01:57:55.1454856Z make[6]: Nothing to be done for 'install-exec-am'.
+2027-01-01T01:57:55.1455205Z make[6]: Nothing to be done for 'install-data-am'.
+2027-01-01T01:57:55.1455877Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/printf'
+2027-01-01T01:57:55.1456907Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/printf'
+2027-01-01T01:57:55.1457566Z Making install in scanf
+2027-01-01T01:57:55.1458183Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/scanf'
+2027-01-01T01:57:55.1459201Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/scanf'
+2027-01-01T01:57:55.1459881Z make[6]: Nothing to be done for 'install-exec-am'.
+2027-01-01T01:57:55.1460217Z make[6]: Nothing to be done for 'install-data-am'.
+2027-01-01T01:57:55.1460880Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/scanf'
+2027-01-01T01:57:55.1461886Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/scanf'
+2027-01-01T01:57:55.1462528Z Making install in rand
+2027-01-01T01:57:55.1463266Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/rand'
+2027-01-01T01:57:55.1464639Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/rand'
+2027-01-01T01:57:55.1465311Z make[6]: Nothing to be done for 'install-exec-am'.
+2027-01-01T01:57:55.1465659Z make[6]: Nothing to be done for 'install-data-am'.
+2027-01-01T01:57:55.1466328Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/rand'
+2027-01-01T01:57:55.1467339Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/rand'
+2027-01-01T01:57:55.1467986Z Making install in cxx
+2027-01-01T01:57:55.1468595Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/cxx'
+2027-01-01T01:57:55.1469603Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/cxx'
+2027-01-01T01:57:55.1470275Z make[6]: Nothing to be done for 'install-exec-am'.
+2027-01-01T01:57:55.1470616Z make[6]: Nothing to be done for 'install-data-am'.
+2027-01-01T01:57:55.1471278Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/cxx'
+2027-01-01T01:57:55.1472266Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/cxx'
+2027-01-01T01:57:55.1472922Z Making install in demos
+2027-01-01T01:57:55.1473719Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
+2027-01-01T01:57:55.1474376Z Making install in calc
+2027-01-01T01:57:55.1475001Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
+2027-01-01T01:57:55.1475678Z make  install-am
+2027-01-01T01:57:55.1476284Z make[7]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
+2027-01-01T01:57:55.1477346Z make[8]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
+2027-01-01T01:57:55.1478051Z make[8]: Nothing to be done for 'install-exec-am'.
+2027-01-01T01:57:55.1478392Z make[8]: Nothing to be done for 'install-data-am'.
+2027-01-01T01:57:55.1479094Z make[8]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
+2027-01-01T01:57:55.1480123Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
+2027-01-01T01:57:55.1481161Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/calc'
+2027-01-01T01:57:55.1481829Z Making install in expr
+2027-01-01T01:57:55.1482450Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/expr'
+2027-01-01T01:57:55.1483575Z make[7]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/expr'
+2027-01-01T01:57:55.1484261Z make[7]: Nothing to be done for 'install-exec-am'.
+2027-01-01T01:57:55.1484602Z make[7]: Nothing to be done for 'install-data-am'.
+2027-01-01T01:57:55.1485392Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/expr'
+2027-01-01T01:57:55.1486509Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos/expr'
+2027-01-01T01:57:55.1487534Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
+2027-01-01T01:57:55.1488560Z make[7]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
+2027-01-01T01:57:55.1489245Z make[7]: Nothing to be done for 'install-exec-am'.
+2027-01-01T01:57:55.1489583Z make[7]: Nothing to be done for 'install-data-am'.
+2027-01-01T01:57:55.1490268Z make[7]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
+2027-01-01T01:57:55.1491266Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
+2027-01-01T01:57:55.1492278Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/demos'
+2027-01-01T01:57:55.1492926Z Making install in tune
+2027-01-01T01:57:55.1494114Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/tune'
+2027-01-01T01:57:55.1495137Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/tune'
+2027-01-01T01:57:55.1495815Z make[6]: Nothing to be done for 'install-exec-am'.
+2027-01-01T01:57:55.1496170Z make[6]: Nothing to be done for 'install-data-am'.
+2027-01-01T01:57:55.1496839Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/tune'
+2027-01-01T01:57:55.1497861Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/tune'
+2027-01-01T01:57:55.1498505Z Making install in doc
+2027-01-01T01:57:55.1499113Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/doc'
+2027-01-01T01:57:55.1500124Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/doc'
+2027-01-01T01:57:55.1500791Z make[6]: Nothing to be done for 'install-exec-am'.
+2027-01-01T01:57:55.1501509Z  /usr/bin/mkdir -p '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/info'
+2027-01-01T01:57:55.1502994Z  /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c -m 644 ./gmp.info ./gmp.info-1 ./gmp.info-2 '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/info'
+2027-01-01T01:57:55.1505123Z  install-info --info-dir='/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/info' '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/info/gmp.info'
+2027-01-01T01:57:55.1506685Z make[6]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/doc'
+2027-01-01T01:57:55.1507794Z make[5]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/doc'
+2027-01-01T01:57:55.1508837Z make[5]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
+2027-01-01T01:57:55.1509914Z make[6]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
+2027-01-01T01:57:55.1510937Z  /usr/bin/mkdir -p '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib'
+2027-01-01T01:57:55.1512438Z  /bin/bash ./libtool   --mode=install /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c   libgmp.la '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib'
+2027-01-01T01:57:55.1514601Z OpenWrt-libtool: install: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c .libs/libgmp.so.10.5.0 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/libgmp.so.10.5.0
+2027-01-01T01:57:55.1516506Z OpenWrt-libtool: install: (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib && { ln -s -f libgmp.so.10.5.0 libgmp.so.10 || { rm -f libgmp.so.10 && ln -s libgmp.so.10.5.0 libgmp.so.10; }; })
+2027-01-01T01:57:55.1518243Z OpenWrt-libtool: install: (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib && { ln -s -f libgmp.so.10.5.0 libgmp.so || { rm -f libgmp.so && ln -s libgmp.so.10.5.0 libgmp.so; }; })
+2027-01-01T01:57:55.1520081Z OpenWrt-libtool: install: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c .libs/libgmp.lai /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/libgmp.la
+2027-01-01T01:57:55.1522013Z OpenWrt-libtool: install: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c .libs/libgmp.a /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/libgmp.a
+2027-01-01T01:57:55.1523671Z OpenWrt-libtool: install: chmod 644 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/libgmp.a
+2027-01-01T01:57:55.1525014Z OpenWrt-libtool: install: aarch64-openwrt-linux-musl-gcc-ranlib /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/libgmp.a
+2027-01-01T01:57:55.1525956Z libtool: warning: remember to run 'libtool --finish /usr/lib'
+2027-01-01T01:57:55.1526711Z  /usr/bin/mkdir -p '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/include'
+2027-01-01T01:57:55.1528118Z  /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c -m 644 gmp.h '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/include'
+2027-01-01T01:57:55.1529570Z  /usr/bin/mkdir -p '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/pkgconfig'
+2027-01-01T01:57:55.1531105Z  /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/install -c -m 644 gmp.pc '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0/ipkg-install/usr/lib/pkgconfig'
+2027-01-01T01:57:55.1532119Z make  install-data-hook
+2027-01-01T01:57:55.1532734Z make[7]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/gmp-6.3.0'
+2027-01-01T01:57:55.1533564Z 
+2027-01-01T01:57:55.1533731Z +-------------------------------------------------------------+
+2027-01-01T01:57:55.1534106Z | CAUTION:                                                    |
+2027-01-01T01:57:55.1534455Z |                                                             |
+2027-01-01T01:57:55.1534821Z | If you have not already run "make check", then we strongly  |
