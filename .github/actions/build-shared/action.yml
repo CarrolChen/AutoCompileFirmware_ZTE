@@ -233,6 +233,27 @@ runs:
             raise SystemExit("zzz-luci-app-maofan.json not found")
         print(f"Maofan dashboard kept at admin/dashboard: {maofan[0]}")
         PY
+    - name: Patch kernel crypto chacha20poly1305 dependency for Linux 7.3
+      working-directory: zwrt
+      shell: bash
+      run: |
+        set -euo pipefail
+        PATCH_SRC="../patches/kernel-linux/100-kernel-7.3-crypto-chacha20poly1305-libpoly1305-dep.patch"
+        TARGET="package/kernel/linux/modules/crypto.mk"
+        if [ ! -f "${PATCH_SRC}" ]; then
+          echo "::error::缺少 kernel crypto 兼容补丁 ${PATCH_SRC}"
+          exit 1
+        fi
+        if [ ! -f "${TARGET}" ]; then
+          echo "::error::未找到内核包定义 ${TARGET}"
+          exit 1
+        fi
+        if grep -q 'DEPENDS:=+kmod-crypto-aead +kmod-crypto-manager +kmod-crypto-lib-poly1305' "${TARGET}"; then
+          echo "crypto.mk 已包含 kmod-crypto-lib-poly1305 依赖，跳过补丁"
+        else
+          patch -p1 --forward < "${PATCH_SRC}"
+          echo "已为 kmod-crypto-chacha20poly1305 补充 kmod-crypto-lib-poly1305 依赖"
+        fi
     - name: Apply target .config (device_models_config.json + all_kmods=true + ImageBuilder, 第2阶段)
       env:
         ENABLE_CCACHE: ${{ inputs.enable_ccache }}
