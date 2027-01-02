@@ -1,0 +1,43 @@
+name: diag-build6-logs
+on:
+  push:
+    paths:
+      - .github/workflows/diag-build6-logs.yaml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Dump Build #6 jobs and zx279128 log excerpts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          REPO="${{ github.repository }}"
+          gh api "repos/$REPO/actions/runs/53231697226/jobs?per_page=100" --jq '.jobs[] | "\(.id) \(.name) \(.status) \(.conclusion)"' > /tmp/jobs.txt || true
+          cat /tmp/jobs.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          body=Path('/tmp/jobs.txt').read_text(errors='ignore').replace('%','%25').replace('\r','').replace('\n','%0A')
+          print('::error::DIAGJOBS '+body[:15000])
+          PY
+          gh api --allow-escape-sequences "repos/$REPO/actions/jobs/164846152819/logs" > /tmp/job.log || { echo '::error::LOGFETCH_FAILED'; exit 1; }
+          wc -c /tmp/job.log
+          python3 - <<'PY'
+          from pathlib import Path
+          txt=Path('/tmp/job.log').read_text(errors='ignore')
+          lines=txt.splitlines()
+          tail='\n'.join(lines[-200:])
+          b1=tail.replace('%','%25').replace('\r','').replace('\n','%0A')
+          print('::error::DIAGTAIL '+b1[:16000])
+          idx=[i for i,l in enumerate(lines) if ('ERROR:' in l or 'Error ' in l or 'error:' in l or 'nfs' in l.lower() or 'fs.mk' in l or 'package/kernel/linux' in l or 'make[' in l)]
+          sel=[]; last=-999
+          for i in idx[-80:]:
+              if i-last>1: sel.append('...')
+              sel.append(lines[i]); last=i
+          b2='\n'.join(sel).replace('%','%25').replace('\r','').replace('\n','%0A')
+          print('::error::DIAGERR '+b2[:16000])
+          PY
