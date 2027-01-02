@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Extract exact failed package log
+      - name: Extract raw lines around package install failure
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -26,21 +26,23 @@ jobs:
               s=l.strip()
               s=re.sub(r'^2027-\d\d-\d\dT\S+Z ','',s)
               if '[编译进度]' in s or "removed '" in s: return ''
-              return s[:500]
+              return s[:400]
           idx=None
           for i,l in enumerate(lines):
-              if 'exact failed package log:' in l:
+              if 'make -r package/install: build failed' in l:
                   idx=i; break
-          if idx is None:
-              for i,l in enumerate(lines):
-                  if 'rtpengine/compile.txt' in l and '-----' in l:
-                      idx=i
           sel=[]
           if idx is not None:
-              for l in lines[idx:idx+250]:
+              for l in lines[max(0,idx-120):idx+6]:
                   s=clean(l)
                   if s: sel.append(s)
-          body='\n'.join(sel[:100]).replace('%','%25').replace('\r','').replace('\n','%0A')
-          print('::error::RTPLOG '+body[:3900])
+          errs=[]
+          for i,l in enumerate(lines):
+              if idx is not None and i>=idx-500 and i<=idx:
+                  if re.search(r'(^|[^A-Za-z])(error|Error|ERROR|failed|Failed|No rule|Stop\.|\*\*\*)', l) and 'build failed' not in l:
+                      s=clean(l)
+                      if s: errs.append(s)
+          body='\n'.join(['--- ERRLINES ---']+errs[-25:]+['--- RAW ---']+sel[-45:]).replace('%','%25').replace('\r','').replace('\n','%0A')
+          print('::error::RAWCTX '+body[:3900])
           PY
           rm -f /tmp/job.log
