@@ -1,0 +1,52 @@
+name: diag-build9-kernelcfg
+on:
+  push:
+    paths:
+      - .github/workflows/diag-build9-kernelcfg.yaml
+permissions:
+  actions: read
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost
+      - name: Download and extract kernel config
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          mkdir -p .diag/k128
+          OUT=.diag/build9-kernelcfg-report.txt
+          : > "$OUT"
+          mkdir -p /tmp/st
+          gh run download 53254845567 --repo "${GITHUB_REPOSITORY}" -n zwrt-build-state-zx279128-88db977 -D /tmp/st >> "$OUT" 2>&1
+          echo "download_rc=$?" >> "$OUT"
+          df -h / >> "$OUT"
+          find /tmp/st -maxdepth 2 -type f -exec ls -lh {} \; >> "$OUT" 2>&1
+          TAR=$(find /tmp/st -name '*.tar.zst' | head -1)
+          echo "TAR=$TAR" >> "$OUT"
+          tar --zstd -tvf "$TAR" 2>/dev/null | grep -E 'linux-zx279128_generic/linux-7\.3\.10/(\.config|\.configured|\.prepared|\.modules|\.image)' | cut -c1-240 >> "$OUT"
+          mkdir -p /tmp/ex
+          tar --zstd -xf "$TAR" -C /tmp/ex --wildcards '*/linux-zx279128_generic/linux-7.3.10/.config*' 2>>"$OUT"
+          echo "extract_rc=$?" >> "$OUT"
+          find /tmp/ex -path '*linux-zx279128_generic/linux-7.3.10/.config*' -type f -exec cp -v {} .diag/k128/ \; >> "$OUT" 2>&1
+          ls -la .diag/k128 >> "$OUT"
+          for f in .diag/k128/.config .diag/k128/.config.set .diag/k128/.config.override .diag/k128/.config.target .diag/k128/.config.prev .diag/k128/.config.modules.save; do
+            if [ -f "$f" ]; then echo "==== $f ====" >> "$OUT"; grep -E 'NFS' "$f" | head -30 >> "$OUT"; head -5 "$f" >> "$OUT"; fi
+          done
+          echo DONE >> "$OUT"
+      - if: always()
+        name: Commit report and cleanup workflows
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f .diag/build9-kernelcfg-report.txt .diag/k128
+          git rm -f .github/workflows/diag-build9-kernelcfg.yaml .github/workflows/diag-build9-restore.yaml || true
+          git commit -m "chore: capture Build #9 zx279128 kernel config [skip ci]" || true
+          git pull --rebase origin main || true
+          git push origin HEAD:main || true
