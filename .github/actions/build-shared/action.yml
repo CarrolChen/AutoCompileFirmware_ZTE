@@ -459,6 +459,11 @@ runs:
         fi
         echo "恢复断点构建状态：run ${RUN_ID} artifact ${ARTIFACT}"
         tar --zstd -xf "${STATE_TAR}" -C zwrt
+        # 清理跨运行恢复的旧日志/旧包清单/rootfs 安装 stamp/target_compile stamp
+        rm -rf zwrt/logs
+        find zwrt/staging_dir -maxdepth 2 -type d -name pkginfo -exec rm -rf {} + 2>/dev/null || true
+        find zwrt/staging_dir -type f -path '*/root-*/stamp/*' -delete 2>/dev/null || true
+        find zwrt/staging_dir -type f -path '*/stamp/.target_compile' -delete 2>/dev/null || true
         find zwrt/staging_dir -type f -path '*/stamp/*' -exec touch {} + 2>/dev/null || true
         find zwrt/build_dir -type f \( \
           -name '.built' -o -name '.built_check' -o \
@@ -472,6 +477,7 @@ runs:
         set -euo pipefail
         TARGET="zwrt/target/linux/generic/config-7.3"
         if [ -f "${TARGET}" ]; then
+          sleep 1
           touch "${TARGET}"
           echo "已刷新 ${TARGET} 时间戳，确保断点恢复后内核配置重新合并"
         fi
@@ -487,6 +493,7 @@ runs:
       env:
         ENABLE_CCACHE: ${{ inputs.enable_ccache }}
         BUILD_LOG: "1"
+        OPENWRT_VERBOSE: "s"
       shell: bash
       run: |
         set -euo pipefail
@@ -550,6 +557,9 @@ runs:
         TARGETS=()
         for d in build_dir staging_dir bin logs; do
           [ -d "zwrt/$d" ] && TARGETS+=("$d")
+        done
+        for f in private-key.pem public-key.pem; do
+          [ -f "zwrt/$f" ] && TARGETS+=("$f")
         done
         if [ ${#TARGETS[@]} -eq 0 ]; then
           echo "exists=false" >> "$GITHUB_OUTPUT"

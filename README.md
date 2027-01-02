@@ -167,6 +167,9 @@ Actions → `01. Build` → Run workflow：
 | 第 2 阶段 `kmod-fs-nfs-v3` 报 `fs/nfs/nfsv3.ko is missing` | Linux 7.3 下 `NFS_V3` 为 tristate 且依赖 `NFS_FS`，`target/linux/generic/config-7.3` 基线为 `# CONFIG_NFS_FS is not set` 与 `CONFIG_NFS_V3=y`，仅靠包级 `KCONFIG` 无法把已有的 `y` 降级为 `m`；`build-shared` 在 `make defconfig` 前应用 `patches/kernel-linux/101-kernel-7.3-fs-nfs-v3-enable-module.patch`，将 `generic/config-7.3` 改为 `CONFIG_NFS_FS=m` 与 `CONFIG_NFS_V3=m`，并在断点恢复后刷新该文件时间戳强制重新合并内核配置 |
 | 第 2 阶段 `rtpengine` 报 `linux/netfilter/xt_RTPENGINE.h: No such file or directory` | Linux 7.3 Kbuild 不再读取 `EXTRA_CFLAGS`，`kernel-module/Makefile` 的 `-D__RE_EXTERNAL` 与 `RTPENGINE_VERSION` 未生效；`overlay.mk` 将 `patches/rtpengine/105-kernel-7.3-kbuild-ccflags.patch` 注入 rtpengine 补丁目录，把两处 `EXTRA_CFLAGS` 改为 `ccflags-y` |
 | 第 2 阶段 `target/install` 报 `root.orig-zte: No such file or directory` 或 `root-zte/init` 无法创建 | `package/install` 负责把 rootfs 安装到 `root-zte` 并复制为 `root.orig-<board>`；`build_progress.py` 阶段序列原先缺少 `package/install`，导致 `target/install` 与 ImageBuilder 封装缺少根文件系统基线；现按 `prepare → target/compile → package/compile → package/install → target/install` 顺序执行 |
+| 第 2 阶段断点恢复后 `kmod-fs-nfs-v3` 仍报 `nfsv3.ko is missing` | 恢复 `staging_dir/*/stamp/*` 后与刷新 `config-7.3` 可能同秒，`timestamp.pl` 判定 `target/compile` 仍为最新而跳过内核重编；`build-shared` 现删除恢复状态中的 `.target_compile` stamp，并在刷新 `config-7.3` 时间戳前错开 1 秒，强制重新合并内核配置并编译模块 |
+| 第 2 阶段 `package/install` 失败且 `logs/package/error.txt` 指向历史失败包 | 断点 artifact 同时恢复旧 `logs`、旧 `staging_dir/*/pkginfo/*.install` 与 rootfs 安装 stamp，旧包清单会要求安装本轮未编译的旧包 `.apk`；`build-shared` 恢复时清理 `zwrt/logs`、`staging_dir/*/pkginfo` 与 `root-*/stamp` 文件，并将 `private-key.pem`/`public-key.pem` 纳入断点 artifact 保持 APK 签名一致 |
+| 第 2 阶段编译错误只显示 `make <target>: build failed` 而无具体报错 | `OPENWRT_VERBOSE=s` 写入构建步骤环境，关闭上层 make 对子 make 的静默重定向并保留精简报错输出，真实编译错误可直接在 job 日志中查看 |
 
 ## 7. 安全说明
 
