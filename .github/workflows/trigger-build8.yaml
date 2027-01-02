@@ -1,0 +1,30 @@
+name: trigger-build8
+
+on:
+  push:
+    paths:
+      - '.github/workflows/trigger-build8.yaml'
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dispatch 01. Build and self-delete
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git rm -q .github/workflows/trigger-build8.yaml
+          git commit -m "chore(ci): 清理临时触发工作流"
+          git push origin HEAD:main
+          echo "head=$(git rev-parse HEAD)"
+          gh workflow run build.yaml --repo "${GITHUB_REPOSITORY}" --ref main -f force_build=true -f enable_ccache=true
+          echo "dispatch exit=$?"
+          gh run list --repo "${GITHUB_REPOSITORY}" --workflow build.yaml --limit 3
