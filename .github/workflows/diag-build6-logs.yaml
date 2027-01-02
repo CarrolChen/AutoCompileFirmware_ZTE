@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Extract focused package/install failure for zx279132
+      - name: Extract tail after package/install for zx279132
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -23,17 +23,24 @@ jobs:
           import re
           from pathlib import Path
           lines=Path('/tmp/job.log').read_text(errors='ignore').splitlines()
-          keys=['ERROR: package','failed to build','rtpengine','package/install','make[1]','make[2]','Error 1','Error 2','error:','No such file','cannot ','failed.','ERROR:']
-          sel=[]
+          start=0
           for i,l in enumerate(lines):
+              if 'make[1] package/install' in l: start=i
+          out=[]
+          for l in lines[start:]:
               s=l.strip()
+              s=re.sub(r'^2027-\d\d-\d\dT\S+Z ','',s)
+              if not s: continue
               if '[编译进度]' in s or 'Uploaded bytes' in s or "removed '" in s: continue
-              if any(k in s for k in keys):
-                  s=re.sub(r'^2027-\d\d-\d\dT\S+Z ','',s)
-                  if len(s)>400: s=s[:400]
-                  sel.append(s)
-                  if len(sel)>150: sel=sel[-150:]
-          body='\n'.join(sel[-90:]).replace('%','%25').replace('\r','').replace('\n','%0A')
-          print('::error::PKGINSTFOCUS '+body[:3900])
+              if len(s)>500: s=s[:500]
+              out.append(s)
+          # prepend key errors from whole log
+          errs=[]
+          for l in lines:
+              s=l.strip()
+              if 'ERROR: package' in s and 'echo' not in s:
+                  s=re.sub(r'^2027-\d\d-\d\dT\S+Z ','',s); errs.append(s)
+          body='\n'.join((errs[-15:]+['--- AFTER package/install ---']+out[-70:])).replace('%','%25').replace('\r','').replace('\n','%0A')
+          print('::error::PKGINSTTAIL '+body[:3900])
           PY
           rm -f /tmp/job.log
