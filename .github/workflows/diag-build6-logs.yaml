@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Extract tail after package/install for zx279132
+      - name: Extract lines before package/install failure for zx279132
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -23,24 +23,31 @@ jobs:
           import re
           from pathlib import Path
           lines=Path('/tmp/job.log').read_text(errors='ignore').splitlines()
-          start=0
-          for i,l in enumerate(lines):
-              if 'make[1] package/install' in l: start=i
-          out=[]
-          for l in lines[start:]:
+          bad=['Uploaded bytes','##[','Post job cleanup','DeprecationWarning','git version','git config','[command]','[command]/usr','Temporarily overriding','Artifact ','Beginning upload','Finished uploading','Finalizing artifact','Root directory','With the provided path','Shell:','shell:','env:','CCACHE_','TARGET_ID:','TARGET_BOARD:','TARGET_SUBTARGET:']
+          def clean(l):
               s=l.strip()
               s=re.sub(r'^2027-\d\d-\d\dT\S+Z ','',s)
-              if not s: continue
-              if '[编译进度]' in s or 'Uploaded bytes' in s or "removed '" in s: continue
-              if len(s)>500: s=s[:500]
-              out.append(s)
-          # prepend key errors from whole log
+              if '[编译进度]' in s or "removed '" in s: return ''
+              if any(b in s for b in bad): return ''
+              return s[:500]
+          # find make[1] package/install or failure line index
+          idx=None
+          for i,l in enumerate(lines):
+              if 'make -r package/install: build failed' in l: idx=i; break
+          if idx is None:
+              for i,l in enumerate(lines):
+                  if 'make[1] package/install' in l: idx=i
+          sel=[]
+          if idx is not None:
+              for l in lines[max(0,idx-220):idx+5]:
+                  s=clean(l)
+                  if s: sel.append(s)
           errs=[]
           for l in lines:
-              s=l.strip()
-              if 'ERROR: package' in s and 'echo' not in s:
-                  s=re.sub(r'^2027-\d\d-\d\dT\S+Z ','',s); errs.append(s)
-          body='\n'.join((errs[-15:]+['--- AFTER package/install ---']+out[-70:])).replace('%','%25').replace('\r','').replace('\n','%0A')
-          print('::error::PKGINSTTAIL '+body[:3900])
+              if 'ERROR:' in l and 'echo' not in l and 'sed -n' not in l:
+                  s=clean(l)
+                  if s: errs.append(s)
+          body='\n'.join(errs[-18:]+['--- BEFORE FAILURE ---']+sel[-70:]).replace('%','%25').replace('\r','').replace('\n','%0A')
+          print('::error::PKGINSTPRE '+body[:3900])
           PY
           rm -f /tmp/job.log
