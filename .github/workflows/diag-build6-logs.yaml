@@ -19,47 +19,41 @@ jobs:
           REPO="${{ github.repository }}"
           NAME=$(gh api "repos/$REPO/actions/runs/53231697226/artifacts?per_page=100" --jq '.artifacts[] | select(.name | contains("zx279132")) | .name' | head -1)
           echo "artifact=$NAME"
-          df -h /
           gh run download 53231697226 --repo "$REPO" -n "$NAME" -D /tmp/art || { echo '::error::DLFAIL'; exit 1; }
-          ls -lh /tmp/art
           rm -rf /tmp/logs && mkdir -p /tmp/logs
           TAR=$(find /tmp/art -type f | head -1)
           tar --zstd -xf "$TAR" -C /tmp/logs --wildcards 'logs/*' 2>/tmp/tar.err || true
-          tail -5 /tmp/tar.err
-          rm -rf /tmp/art "$TAR"
-          python3 - <<'PY'
+          rm -rf /tmp/art
+          BODY=$(python3 - <<'PY'
           from pathlib import Path
           import re
           root=Path('/tmp/logs/logs')
           files=[p for p in root.rglob('*') if p.is_file()]
-          print('files',len(files))
+          out=['files '+str(len(files))]
           err=root/'package/error.txt'
-          print('--- error.txt ---')
-          print(err.read_text(errors='ignore')[:1500] if err.exists() else 'MISSING')
-          # files modified newest
+          out.append('--- error.txt ---')
+          out.append(err.read_text(errors='ignore')[:1200] if err.exists() else 'MISSING')
           fs=sorted(files,key=lambda p:p.stat().st_mtime,reverse=True)
-          print('--- newest files ---')
-          for p in fs[:25]: print(p.relative_to(root), p.stat().st_size, int(p.stat().st_mtime))
-          pats=[p for p in files if ('rtpengine' in str(p) or 'install' in p.name or 'error' in p.name)]
-          print('--- rtpengine/install files ---')
-          for p in pats[:40]: print(p.relative_to(root), p.stat().st_size)
-          # print files containing ERROR/fatal
+          out.append('--- newest ---')
+          for p in fs[:18]: out.append(f'{p.relative_to(root)} {p.stat().st_size} mtime={int(p.stat().st_mtime)}')
           hits=[]
-          for p in fs[:80]:
+          for p in fs[:60]:
               try: t=p.read_text(errors='ignore')
               except: continue
               if re.search(r'ERROR|Error [0-9]|error:|failed to build|No rule|not found',t):
                   hits.append((p,t))
-          print('--- hit count',len(hits))
-          out=[]
-          for p,t in hits[:4]:
+          out.append('--- hits '+str(len(hits))+' ---')
+          for p,t in hits[:3]:
               lines=[l for l in t.splitlines() if re.search(r'ERROR|Error [0-9]|error:|failed|No rule|not found',l)]
-              out.append('== '+str(p.relative_to(root))+' ==\n'+'\n'.join(lines[-25:]))
-          print('\n'.join(out)[:2500])
-          # newest file tail
+              out.append('== '+str(p.relative_to(root))+' ==')
+              out.extend(lines[-20:])
           if fs:
               np=fs[0]
-              print('--- newest tail',np.relative_to(root),'---')
-              print('\n'.join(np.read_text(errors='ignore').splitlines()[-40:])[:1800])
+              out.append('--- newest tail '+str(np.relative_to(root))+' ---')
+              out.extend(np.read_text(errors='ignore').splitlines()[-30:])
+          print('\n'.join(out))
           PY
-          rm -rf /tmp/logs
+          )
+          ENC=$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.stdin.read(), safe=""))' <<<"$BODY")
+          echo "::error::ARTIFACTLOG ${ENC:0:3800}"
+          exit 1
