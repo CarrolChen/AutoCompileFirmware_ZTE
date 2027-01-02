@@ -9,42 +9,30 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
     steps:
-      - name: Inspect Build #6 zx279128 target linux compile log and NFS artifacts
+      - name: Read previous diagnostic output and Build #6 job statuses
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           REPO="${{ github.repository }}"
-          gh api --allow-escape-sequences "repos/$REPO/actions/artifacts/18440197605/zip" > /tmp/art.zip || { echo '::error::ARTIFACT_DOWNLOAD_FAILED'; exit 1; }
-          ls -lh /tmp/art.zip
-          rm -rf /tmp/ext && mkdir -p /tmp/ext
-          unzip -p /tmp/art.zip | tar --zstd -xf - -C /tmp/ext --wildcards \
-            'logs/target/linux/compile.txt' \
-            'logs/target/error.txt' \
-            'build_dir/*linux-zx279128_generic*/linux-7.3.10/fs/nfs/*.ko' \
-            'build_dir/*linux-zx279128_generic*/linux-7.3.10/fs/nfs/nfsv3*' \
-            'build_dir/*linux-zx279128_generic*/linux-7.3.10/fs/nfs/Makefile' 2>/tmp/tar.err || tail -5 /tmp/tar.err
+          gh api "repos/$REPO/actions/runs/53231697226/jobs?per_page=100" --jq '.jobs[] | "\(.id) \(.name) \(.status) \(.conclusion)"' > /tmp/jobs.txt || true
+          gh api --allow-escape-sequences "repos/$REPO/actions/jobs/164868175569/logs" > /tmp/diag.log || true
           python3 - <<'PY'
           from pathlib import Path
-          root=Path('/tmp/ext')
-          for p in sorted(root.rglob('*')):
-              if p.is_file() and ('logs/' in str(p)):
-                  print('LOGFILE',p.relative_to(root),p.stat().st_size)
-          kos=[str(p.relative_to(root)) for p in root.rglob('*.ko')]
-          print('KOS',kos[:30])
-          for p in sorted(root.rglob('fs/nfs/nfsv3*'))[:15]: print('NFSV3FILE',p.name,p.stat().st_size)
-          mk=next(root.rglob('fs/nfs/Makefile'),None)
-          if mk:
-              print('--- fs/nfs/Makefile ---')
-              print('\n'.join(mk.read_text(errors='ignore').splitlines()[:35]))
-          for rel in ['logs/target/error.txt','logs/target/linux/compile.txt']:
-              p=root/rel
-              if p.exists():
-                  lines=p.read_text(errors='ignore').splitlines()
-                  print(f'--- {rel} lines={len(lines)} ---')
-                  sel=[l for l in lines if any(k in l for k in ['nfsv3','fs/nfs','NFS_V3','NFS_FS','ERROR','Error','error:'])][-100:]
-                  print('\n'.join(sel)[-3500:])
+          jobs=Path('/tmp/jobs.txt').read_text(errors='ignore')
+          lines=Path('/tmp/diag.log').read_text(errors='ignore').splitlines()
+          out=['JOBS '+jobs.replace('\n',' || ')]
+          keys=['LOGFILE','KOS','NFSV3FILE','fs/nfs/Makefile','nfsv3','NFS_V3','NFS_FS','ERROR','Error','error:','--- logs/']
+          sel=[]
+          for l in lines:
+              if any(k in l for k in keys):
+                  if '##[group]' in l or '##[command]' in l or '::error::' in l: continue
+                  s=l.strip()
+                  if len(s)>450: s=s[:450]
+                  sel.append(s)
+          out.extend(sel[-110:])
+          body='\n'.join(out).replace('%','%25').replace('\r','').replace('\n','%0A')
+          print('::error::DIAG2 '+body[:3900])
           PY
-          rm -f /tmp/art.zip
