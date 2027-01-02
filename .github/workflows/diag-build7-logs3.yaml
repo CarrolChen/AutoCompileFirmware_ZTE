@@ -1,0 +1,81 @@
+name: diag-build7-logs3
+
+on:
+  push:
+    paths:
+      - '.github/workflows/diag-build7-logs3.yaml'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and extract Build #7 job logs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          rm -rf /tmp/logs /tmp/report.txt
+          mkdir -p /tmp/logs
+          for j in 164886297670 164886297673 164886297659; do
+            curl -sS -L -H "Authorization: Bearer ${GITHUB_TOKEN}" -H 'Accept: application/vnd.github+json' -o "/tmp/logs/${j}.log" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/jobs/${j}/logs"
+            ls -lh "/tmp/logs/${j}.log"
+          done
+          python3 - <<'PY'
+          import os, re
+          jobs = {
+              '164886297670': 'zx279128',
+              '164886297673': 'zx279132',
+              '164886297659': 'zx279133',
+          }
+          out = []
+          for jid, name in jobs.items():
+              p = f'/tmp/logs/{jid}.log'
+              txt = open(p, 'r', errors='replace').read()
+              lines = [x.rstrip() for x in re.split(r'[\r\n]+', txt) if x.strip()]
+              out.append(f"\n######## {name} job {jid} total_lines={len(lines)} ########")
+              # grep for GitHub error annotations and common error keywords
+              pats = [
+                  r'##\[error\]', r'Error [0-9]+', r'\berror:', r'\bERROR\b', r'\bfailed\b', r'FAILED',
+                  r'missing', r'No such file', r'not found', r'undefined', r'unrecognized',
+                  r'No rule to make', r'collect2', r'fatal', r'panic', r'Exception', r'Traceback',
+                  r'unbound variable', r'invalid', r'cannot', r'unsupported', r'not enough'
+              ]
+              rx = re.compile('|'.join(pats), re.I)
+              hits = []
+              for i, ln in enumerate(lines):
+                  if '[编译进度]' in ln:
+                      continue
+                  if rx.search(ln):
+                      hits.append(i)
+              sel = []
+              last = -999
+              for i in hits:
+                  if i - last > 2:
+                      sel.append(i)
+                  last = i
+              sel = sel[-220:]
+              out.append(f'-- keyword hits: {len(hits)} total, showing last {len(sel)} --')
+              for i in sel:
+                  out.append(f'{i}: {lines[i][:700]}')
+              out.append('-- tail 400 non-progress lines --')
+              tail = [(i, ln) for i, ln in enumerate(lines) if '[编译进度]' not in ln][-400:]
+              for i, ln in tail:
+                  out.append(f'{i}: {ln[:700]}')
+          open('/tmp/report.txt', 'w').write('\n'.join(out) + '\n')
+          print('report bytes', os.path.getsize('/tmp/report.txt'))
+          PY
+          ls -lh /tmp/report.txt
+          mkdir -p .diag
+          cp /tmp/report.txt .diag/build7-report.txt
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git rm -q .github/workflows/diag-build7-logs3.yaml
+          git add .diag/build7-report.txt
+          git commit -m 'chore: 记录 Build #7 三个基础底座失败日志摘要'
+          git push origin main
