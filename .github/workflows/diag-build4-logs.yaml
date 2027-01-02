@@ -28,19 +28,33 @@ jobs:
           jid=sys.argv[1]
           t=open('/tmp/job.txt',errors='ignore').read()
           t=re.sub(r'\x1b\[[0-9;?]*[A-Za-z]','',t)
-          lines=t.splitlines()
-          pat=re.compile(r'fatal error:|ERROR:|Error [0-9]|failed to build|No such file|is missing|undefined reference|error:|Patch failed|Hunk #', re.I)
-          hits=[i for i,l in enumerate(lines) if pat.search(l)]
+          lines=[]
+          for l in t.splitlines():
+              l=re.sub(r'^\d{4}-\d{2}-\d{2}T[0-9:.]+Z ?','',l)
+              lines.append(l)
+          def ctx(label,pat,pre,post,maxhits):
+              hits=[i for i,l in enumerate(lines) if re.search(pat,l,re.I)]
+              out=[f'### {label} hits={len(hits)}']
+              for h in hits[-maxhits:]:
+                  out.append(f'-- L{h+1}')
+                  out.extend(lines[max(0,h-pre):min(len(lines),h+post)])
+              return out
           out=[]
-          if not hits:
-              out=['NO_ERROR_MATCH lines='+str(len(lines))]+lines[-60:]
+          if jid.endswith('149'):
+              out+=ctx('patch_step',r'Patch kernel fs-nfs-v3|fs\.mk 已为|已为 kmod-fs-nfs-v3|CONFIG_NFS_V3',4,8,6)
+              out+=ctx('nfsv3',r'nfsv3',3,5,6)
+              out+=ctx('module_missing',r'ERROR: module|Error 1|Error 2',8,8,4)
           else:
-              out.append(f'total_lines={len(lines)} hits={len(hits)}')
-              for h in hits[-3:]:
-                  out.append(f'--- match line {h+1} ---')
-                  out.extend(lines[max(0,h-18):min(len(lines),h+18)])
+              idx=-1
+              for i,l in enumerate(lines):
+                  if 'ERROR: target/linux failed to build' in l: idx=i
+              if idx>=0:
+                  out.append(f'### before_target_linux_error L{idx+1}')
+                  out.extend(lines[max(0,idx-80):idx+8])
+              out+=ctx('make_star',r'make\[\d+\]: \*\*\*',10,12,4)
+              out+=ctx('err_lines',r'\bError [0-9]+\b|undefined reference|No such file|fatal error|not found|cannot find|Killed|out of memory|No space left|too big|doesn.t fit|recipe for target',6,10,6)
           body='\n'.join(out)
           body=body.replace('%','%25').replace('\r','').replace('\n','%0A')
-          print(f'::error::DIAG {jid} '+body[:12000])
+          print(f'::error::DIAG {jid} '+body[:15000])
           PY
           done
