@@ -9,12 +9,34 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
-      - name: List Build 4 artifacts
+      - name: Extract target logs from zx279132 artifact
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           REPO="${{ github.repository }}"
-          OUT=$(gh api "repos/$REPO/actions/runs/53219353667/artifacts?per_page=100" --jq '.artifacts[] | "\(.id) \(.name) \(.size_in_bytes)"' | tr '\n' ';')
-          python3 -c "import sys; print('::error::ARTIFACTS '+sys.argv[1][:15000])" "$OUT"
+          df -h / | tail -c 500 || true
+          gh api --allow-escape-sequences "repos/$REPO/actions/artifacts/18437386459/zip" > /tmp/art.zip || { echo '::error::ARTIFACT_DOWNLOAD_FAILED'; exit 1; }
+          ls -lh /tmp/art.zip
+          rm -rf /tmp/ext && mkdir -p /tmp/ext
+          unzip -p /tmp/art.zip | tar --zstd -xf - -C /tmp/ext logs 2>/tmp/tar.err || true
+          tail -5 /tmp/tar.err || true
+          find /tmp/ext/logs/target -maxdepth 3 -type f 2>/dev/null | head -20
+          python3 - <<'PY'
+          from pathlib import Path
+          parts=[]
+          root=Path('/tmp/ext/logs')
+          for rel in ['target/error.txt','target/linux/install.txt','target/linux/compile.txt']:
+              p=root/rel
+              if p.exists():
+                  txt=p.read_text(errors='ignore')
+                  parts.append(f'=== {rel} size={len(txt)} ===\n'+txt[-9000:])
+          if not parts:
+              for p in list(root.glob('target/**/*'))[:20]: parts.append(str(p))
+          body='\n'.join(parts)
+          body=body.replace('%','%25').replace('\r','').replace('\n','%0A')
+          print('::error::TARGETLOG '+body[:20000])
+          PY
+          rm -f /tmp/art.zip
