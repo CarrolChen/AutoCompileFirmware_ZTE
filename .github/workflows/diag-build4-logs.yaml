@@ -10,7 +10,7 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch Build 4 failed job logs
+      - name: Fetch Build 4 failed job log tails
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -28,30 +28,14 @@ jobs:
           jid=sys.argv[1]
           t=open('/tmp/job.txt',errors='ignore').read()
           t=re.sub(r'\x1b\[[0-9;?]*[A-Za-z]','',t)
-          lines=[]
-          for l in t.splitlines():
-              l=re.sub(r'^\d{4}-\d{2}-\d{2}T[0-9:.]+Z ?','',l)
-              lines.append(l)
-          def uniq_ctx(label,pat,pre,post,limit=25):
-              hits=[];seen=set()
-              for i,l in enumerate(lines):
-                  if re.search(pat,l,re.I):
-                      key=l.strip()[:180]
-                      if key in seen: continue
-                      seen.add(key);hits.append(i)
-              out=[f'### {label} unique={len(hits)}']
-              for h in hits[-limit:]:
-                  out.append(f'L{h+1}:'+ ' | '.join(x.strip() for x in lines[max(0,h-pre):min(len(lines),h+post)] if x.strip()))
-              return out
-          out=[]
-          if jid.endswith('149'):
-              out+=uniq_ctx('nfsv3_lines',r'kmod-fs-nfs-v3|nfsv3|CONFIG_NFS_V3',0,0,20)
-              out+=uniq_ctx('errors',r'ERROR:|fatal error|No such file|Error [0-9]+',1,1,20)
-          else:
-              out+=uniq_ctx('make_star',r'make\[\d+\]: \*\*\*',2,1,25)
-              out+=uniq_ctx('errors',r'ERROR:|fatal error|undefined reference|No such file|not found|cannot find|Killed|out of memory|No space left|too big|doesn.t fit|recipe for target|Error [0-9]+',1,2,25)
-          body='\n'.join(out)
+          t=re.sub(r'^\d{4}-\d{2}-\d{2}T[0-9:.]+Z ?','',t,flags=re.M)
+          marks=[]
+          for idx,line in enumerate(t.splitlines()):
+              if 'failed package logs' in line or 'exact failed package log' in line or 'error.txt' in line or 'target/linux failed' in line:
+                  marks.append(f'L{idx+1}:{line.strip()[:160]}')
+          tail=t[-17000:]
+          body='\n'.join(marks[-10:])+'\n---TAIL---\n'+tail
           body=body.replace('%','%25').replace('\r','').replace('\n','%0A')
-          print(f'::error::DIAG {jid} '+body[:18000])
+          print(f'::error::DIAG {jid} '+body[:19500])
           PY
           done
