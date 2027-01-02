@@ -9,30 +9,39 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
-      - name: Read previous diagnostic output and Build #6 job statuses
+      - name: Extract package/install errors for zx279132 and zx279133
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           REPO="${{ github.repository }}"
-          gh api "repos/$REPO/actions/runs/53231697226/jobs?per_page=100" --jq '.jobs[] | "\(.id) \(.name) \(.status) \(.conclusion)"' > /tmp/jobs.txt || true
-          gh api --allow-escape-sequences "repos/$REPO/actions/jobs/164868175569/logs" > /tmp/diag.log || true
-          python3 - <<'PY'
-          from pathlib import Path
-          jobs=Path('/tmp/jobs.txt').read_text(errors='ignore')
-          lines=Path('/tmp/diag.log').read_text(errors='ignore').splitlines()
-          out=['JOBS '+jobs.replace('\n',' || ')]
-          keys=['LOGFILE','KOS','NFSV3FILE','fs/nfs/Makefile','nfsv3','NFS_V3','NFS_FS','ERROR','Error','error:','--- logs/']
-          sel=[]
-          for l in lines:
-              if any(k in l for k in keys):
-                  if '##[group]' in l or '##[command]' in l or '::error::' in l: continue
-                  s=l.strip()
-                  if len(s)>450: s=s[:450]
-                  sel.append(s)
-          out.extend(sel[-110:])
+          for pair in "zx279132:164846152772" "zx279133:164846152800"; do
+            NAME="${pair%%:*}"; JOB="${pair##*:}"
+            gh api --allow-escape-sequences "repos/$REPO/actions/jobs/$JOB/logs" > /tmp/job.log || { echo "::error::LOGFETCH $NAME"; continue; }
+            ls -lh /tmp/job.log
+            python3 - "$NAME" <<'PY'
+          import sys
+          name=sys.argv[1]
+          keys=['ERROR','Error','error:','failed','Failed','No such','cannot','root.orig','root-zte','package/install','apk','opkg','missing','Problem','error!']
+          hits=[]; tail=[]
+          with open('/tmp/job.log','r',errors='ignore') as f:
+              for line in f:
+                  s=line.strip()
+                  if '[编译进度]' in s or 'Uploaded bytes' in s: continue
+                  if len(s)>380: s=s[:380]
+                  tail.append(s)
+                  if len(tail)>120: tail=tail[-120:]
+                  if any(k in s for k in keys) and '##[' not in s and 'echo "' not in s:
+                      hits.append(s)
+                      if len(hits)>100: hits=hits[-100:]
+          out=[f'=== {name} ===']
+          out += hits[-40:]
+          out.append('--- TAIL ---')
+          out += tail[-35:]
           body='\n'.join(out).replace('%','%25').replace('\r','').replace('\n','%0A')
-          print('::error::DIAG2 '+body[:3900])
+          print(f'::error::PKGINST_{name} '+body[:3900])
           PY
+            rm -f /tmp/job.log
+          done
