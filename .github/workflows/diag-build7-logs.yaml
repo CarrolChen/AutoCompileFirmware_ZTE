@@ -1,6 +1,9 @@
 name: diag-build7-logs
 
 on:
+  push:
+    paths:
+      - '.github/workflows/diag-build7-logs.yaml'
   workflow_dispatch:
 
 permissions:
@@ -48,7 +51,6 @@ jobs:
               files.sort()
               for sz, p in files:
                   out.append(f"FILE {sz} {p}")
-              # process largest (main build) and all files for error context
               for sz, p in sorted(files, reverse=True)[:4]:
                   if not p.endswith('.txt'):
                       continue
@@ -58,7 +60,6 @@ jobs:
                       out.append(f'READERR {p} {e}'); continue
                   lines = [x.strip() for x in re.split(r'[\r\n]+', txt) if x.strip()]
                   out.append(f"\n===== {name} {os.path.basename(p)} lines={len(lines)} =====")
-                  # error keyword matches, dedupe consecutive and skip progress noise
                   kw = re.compile(r'(error|failed|FAILED|missing|No such file|not found|undefined reference|cannot find|unrecognized|No rule to make target|collect2|Error [0-9]+|Exception|Traceback|fatal|panic)', re.I)
                   hits = []
                   for i, ln in enumerate(lines):
@@ -66,7 +67,6 @@ jobs:
                           continue
                       if kw.search(ln):
                           hits.append(i)
-                  # dedupe close indexes and cap last 160
                   sel = []
                   last = -999
                   for i in hits:
@@ -87,7 +87,6 @@ jobs:
           ls -lh /tmp/report.txt
           mkdir -p .diag
           cp /tmp/report.txt .diag/build7-report.txt
-          chmod +x -R .diag
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git rm -q .github/workflows/diag-build7-logs.yaml
