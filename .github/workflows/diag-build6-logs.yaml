@@ -9,40 +9,57 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
-      - name: Extract raw lines around package install failure
+      - name: Inspect zx279132 artifact logs
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           REPO="${{ github.repository }}"
-          gh api --allow-escape-sequences "repos/$REPO/actions/jobs/164846152772/logs" > /tmp/job.log || { echo '::error::LOGFETCH_FAILED'; exit 1; }
+          NAME=$(gh api "repos/$REPO/actions/runs/53231697226/artifacts?per_page=100" --jq '.artifacts[] | select(.name | contains("zx279132")) | .name' | head -1)
+          echo "artifact=$NAME"
+          df -h /
+          gh run download 53231697226 --repo "$REPO" -n "$NAME" -D /tmp/art || { echo '::error::DLFAIL'; exit 1; }
+          ls -lh /tmp/art
+          rm -rf /tmp/logs && mkdir -p /tmp/logs
+          TAR=$(find /tmp/art -type f | head -1)
+          tar --zstd -xf "$TAR" -C /tmp/logs --wildcards 'logs/*' 2>/tmp/tar.err || true
+          tail -5 /tmp/tar.err
+          rm -rf /tmp/art "$TAR"
           python3 - <<'PY'
-          import re
           from pathlib import Path
-          lines=Path('/tmp/job.log').read_text(errors='ignore').splitlines()
-          def clean(l):
-              s=l.strip()
-              s=re.sub(r'^2027-\d\d-\d\dT\S+Z ','',s)
-              if '[编译进度]' in s or "removed '" in s: return ''
-              return s[:400]
-          idx=None
-          for i,l in enumerate(lines):
-              if 'make -r package/install: build failed' in l:
-                  idx=i; break
-          sel=[]
-          if idx is not None:
-              for l in lines[max(0,idx-120):idx+6]:
-                  s=clean(l)
-                  if s: sel.append(s)
-          errs=[]
-          for i,l in enumerate(lines):
-              if idx is not None and i>=idx-500 and i<=idx:
-                  if re.search(r'(^|[^A-Za-z])(error|Error|ERROR|failed|Failed|No rule|Stop\.|\*\*\*)', l) and 'build failed' not in l:
-                      s=clean(l)
-                      if s: errs.append(s)
-          body='\n'.join(['--- ERRLINES ---']+errs[-25:]+['--- RAW ---']+sel[-45:]).replace('%','%25').replace('\r','').replace('\n','%0A')
-          print('::error::RAWCTX '+body[:3900])
+          import re
+          root=Path('/tmp/logs/logs')
+          files=[p for p in root.rglob('*') if p.is_file()]
+          print('files',len(files))
+          err=root/'package/error.txt'
+          print('--- error.txt ---')
+          print(err.read_text(errors='ignore')[:1500] if err.exists() else 'MISSING')
+          # files modified newest
+          fs=sorted(files,key=lambda p:p.stat().st_mtime,reverse=True)
+          print('--- newest files ---')
+          for p in fs[:25]: print(p.relative_to(root), p.stat().st_size, int(p.stat().st_mtime))
+          pats=[p for p in files if ('rtpengine' in str(p) or 'install' in p.name or 'error' in p.name)]
+          print('--- rtpengine/install files ---')
+          for p in pats[:40]: print(p.relative_to(root), p.stat().st_size)
+          # print files containing ERROR/fatal
+          hits=[]
+          for p in fs[:80]:
+              try: t=p.read_text(errors='ignore')
+              except: continue
+              if re.search(r'ERROR|Error [0-9]|error:|failed to build|No rule|not found',t):
+                  hits.append((p,t))
+          print('--- hit count',len(hits))
+          out=[]
+          for p,t in hits[:4]:
+              lines=[l for l in t.splitlines() if re.search(r'ERROR|Error [0-9]|error:|failed|No rule|not found',l)]
+              out.append('== '+str(p.relative_to(root))+' ==\n'+'\n'.join(lines[-25:]))
+          print('\n'.join(out)[:2500])
+          # newest file tail
+          if fs:
+              np=fs[0]
+              print('--- newest tail',np.relative_to(root),'---')
+              print('\n'.join(np.read_text(errors='ignore').splitlines()[-40:])[:1800])
           PY
-          rm -f /tmp/job.log
+          rm -rf /tmp/logs
