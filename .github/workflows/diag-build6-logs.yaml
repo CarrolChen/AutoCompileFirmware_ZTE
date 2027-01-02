@@ -11,44 +11,43 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Dump focused zx279128 errors from Build #6 log
+      - name: Dump package/kernel/linux compile failure log
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           REPO="${{ github.repository }}"
           gh api --allow-escape-sequences "repos/$REPO/actions/jobs/164846152819/logs" > /tmp/job.log || { echo '::error::LOGFETCH_FAILED'; exit 1; }
-          wc -c /tmp/job.log
           python3 - <<'PY'
           from pathlib import Path
-          lines=Path('/tmp/job.log').read_text(errors='ignore').splitlines()
+          txt=Path('/tmp/job.log').read_text(errors='ignore')
+          lines=txt.splitlines()
           def clean(l):
-              # drop leading ISO timestamp
               if l and l[:4].isdigit() and 'T' in l[:40]:
                   p=l.find('Z ',0,40)
                   if p!=-1: l=l[p+2:]
-              return l.strip()
-          keys=['ERROR:','error:','Error 1','Error 2','FAILED','failed','nfsv3','fs.mk','NFS_FS','NFS_V3','kmod-fs-nfs','CONFIG_NFS','已启用 CONFIG_NFS','package/kernel/linux','missing.']
-          picked=[]
-          for i,l in enumerate(lines):
-              c=clean(l)
-              if any(k in c for k in keys) and '[编译进度]' not in c:
-                  # add context after hard errors
-                  if any(k in c for k in ['ERROR:','Error 1','Error 2','FAILED','missing.']):
-                      for j in range(i+1,min(len(lines),i+4)):
-                          cj=clean(lines[j])
-                          if cj and '[编译进度]' not in cj: picked.append(cj[:400])
-                  picked.append(c[:450])
-          # dedupe consecutive
-          out=[]
-          for x in picked:
-              if not out or out[-1]!=x: out.append(x)
-          # prioritize last lines
-          out=out[-70:]
-          body=' || '.join(out).replace('%','%25').replace('\r','').replace('\n','%0A')
-          print('::error::DIAGFOCUS '+body[:3800])
-          # also show key apply-patch step lines
-          marks=[clean(l) for l in lines if ('Patch kernel Linux 7.3' in l or 'Refresh Linux 7.3' in l or '已启用 CONFIG_NFS' in l or 'generic/config-7.3' in l or '断点恢复' in l or 'Restore incremental' in l)]
-          mb=' || '.join(marks[-20:]).replace('%','%25').replace('\r','').replace('\n','%0A')
-          print('::error::DIAGPATCH '+mb[:3000])
+              return l.rstrip()
+          # find last exact failed package marker
+          idxs=[i for i,l in enumerate(lines) if '===== exact failed package log' in l]
+          print('markers',len(idxs))
+          if idxs:
+              start=idxs[-1]
+              block=[clean(l) for l in lines[start:start+4000]]
+              # trim at process completed / next step marker
+              for k,l in enumerate(block):
+                  if 'Process completed with exit code' in l or 'Post job cleanup' in l or 'Upload build state' in l:
+                      block=block[:k]; break
+              # print tail last 3400 chars
+              tail='\n'.join([x for x in block if x and '[编译进度]' not in x][-120:])
+              b=tail.replace('%','%25').replace('\r','').replace('\n','%0A')
+              print('::error::PKGLOG '+b[-3700:])
+              # print focused error lines
+              keys=['ERROR:','Error','error:','failed','No such','undefined','modpost','WARNING','nfs','NFS','fs.mk','modprobe','missing']
+              sel=[x for x in block if any(k in x for k in keys)][-80:]
+              b2=(' || '.join(sel)).replace('%','%25').replace('\r','').replace('\n','%0A')
+              print('::error::PKGERR '+b2[:3700])
+          else:
+              sel=[clean(l) for l in lines[-500:] if any(k in l for k in ['ERROR','Error','error','nfs','fs.mk','failed'])]
+              b=' || '.join(sel[-60:]).replace('%','%25').replace('\r','').replace('\n','%0A')
+              print('::error::PKGERR '+b[:3700])
           PY
