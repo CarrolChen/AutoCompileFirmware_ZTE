@@ -20,6 +20,7 @@ jobs:
           gh api --allow-escape-sequences "repos/$REPO/actions/jobs/164846152772/logs" > /tmp/job.log || { echo '::error::LOGFETCH_FAILED'; exit 1; }
           ls -lh /tmp/job.log
           python3 - <<'PY'
+          import re
           from pathlib import Path
           lines=Path('/tmp/job.log').read_text(errors='ignore').splitlines()
           keys=['ERROR: package','failed to build','rtpengine','package/install','make[1]','make[2]','Error 1','Error 2','error:','No such file','cannot ','failed.','ERROR:']
