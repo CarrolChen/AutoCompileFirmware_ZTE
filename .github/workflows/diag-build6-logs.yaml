@@ -9,41 +9,34 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
-      - name: Inspect zx279128 Build #6 kernel config and NFS modules from artifact
+      - name: Search zx279128 Build #6 job log for NFS kernel build outputs
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           REPO="${{ github.repository }}"
-          df -h / | tail -2 || true
-          gh api --allow-escape-sequences "repos/$REPO/actions/artifacts/18440197605/zip" > /tmp/art.zip || { echo '::error::ARTIFACT_DOWNLOAD_FAILED'; exit 1; }
-          ls -lh /tmp/art.zip
-          rm -rf /tmp/ext && mkdir -p /tmp/ext
-          unzip -p /tmp/art.zip | tar --zstd -xf - -C /tmp/ext --wildcards \
-            'build_dir/*linux-zx279128_generic*/linux-7.3.10/.config*' \
-            'build_dir/*linux-zx279128_generic*/linux-7.3.10/fs/nfs/*.ko' \
-            'build_dir/*linux-zx279128_generic*/linux-7.3.10/fs/nfs/nfsv3*' \
-            'logs/package/kernel/linux/compile.txt' 2>/tmp/tar.err || tail -5 /tmp/tar.err
+          gh api --allow-escape-sequences "repos/$REPO/actions/jobs/164846152819/logs" > /tmp/job.log || { echo '::error::LOGFETCH_FAILED'; exit 1; }
+          ls -lh /tmp/job.log
           python3 - <<'PY'
-          from pathlib import Path
-          root=Path('/tmp/ext')
+          import re
+          kos=set(); hit=[]; cfgn=[]
+          pat_obj=re.compile(r'fs/nfs/[A-Za-z0-9_.+-]+\.ko')
+          keys=['fs/nfs/nfsv3','fs/nfs/Makefile','fs/nfs/Kconfig','LD [M] fs/nfs','CC [M] fs/nfs','NFS_V3','NFS_FS','fs/nfs/nfs.ko','fs/nfs/nfsv3.ko','nfsv3.o']
+          with open('/tmp/job.log','r',errors='ignore') as f:
+              for line in f:
+                  for m in pat_obj.finditer(line): kos.add(m.group(0))
+                  if any(k in line for k in keys):
+                      # strip timestamp prefix
+                      s=line.strip()
+                      if len(s)>350: s=s[:350]
+                      hit.append(s)
+                      if len(hit)>120: hit=hit[-120:]
           out=[]
-          for p in sorted(root.rglob('.config*')):
-              if not p.is_file(): continue
-              out.append(f'FILE {p.name} size={p.stat().st_size}')
-              for l in p.read_text(errors='ignore').splitlines():
-                  if 'CONFIG_NFS' in l: out.append('  '+l)
-          kos=[str(p.relative_to(root)) for p in root.rglob('fs/nfs/*.ko')]
-          out.append('KOS '+repr(kos))
-          for p in sorted(root.rglob('fs/nfs/nfsv3*'))[:10]: out.append('NFSV3 '+str(p.relative_to(root))+' '+str(p.stat().st_size))
-          log=root/'logs/package/kernel/linux/compile.txt'
-          if log.exists():
-              lines=log.read_text(errors='ignore').splitlines()
-              out.append('COMPILELOG lines='+str(len(lines)))
-              out += ['  '+l for l in lines if any(k in l for k in ['CONFIG_NFS','nfsv3','NFS_V3','ERROR','Error','error:'])][-30:]
+          out.append('KOS='+repr(sorted(kos)))
+          out.append('HITS='+str(len(hit)))
+          out.extend(hit[-45:])
           body='\n'.join(out).replace('%','%25').replace('\r','').replace('\n','%0A')
-          print('::error::CONFIGINSPECT '+body[:3800])
+          print('::error::NFSBUILD '+body[:3800])
           PY
-          rm -f /tmp/art.zip
