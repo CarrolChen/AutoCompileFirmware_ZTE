@@ -1,0 +1,142 @@
+2027-01-02T06:58:41.6098578Z ##[start-action display=Restore incremental build state (断点续编);id=__self.buildstate]
+2027-01-02T06:58:41.6113931Z ##[group]Run set -euo pipefail
+2027-01-02T06:58:41.6114124Z [36;1mset -euo pipefail[0m
+2027-01-02T06:58:41.6114317Z [36;1mARTIFACT="zwrt-build-state-zx279128-88db977"[0m
+2027-01-02T06:58:41.6114618Z [36;1mRUN_ID=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=${ARTIFACT}&per_page=50" \[0m
+2027-01-02T06:58:41.6115239Z [36;1m  --jq ".artifacts[] | select(.expired == false) | select(.workflow_run.id != ${GITHUB_RUN_ID}) | [.created_at, (.workflow_run.id|tostring)] | @tsv" \[0m
+2027-01-02T06:58:41.6115606Z [36;1m  | sort -r | head -1 | cut -f2 || true)[0m
+2027-01-02T06:58:41.6115786Z [36;1mif [ -z "${RUN_ID:-}" ]; then[0m
+2027-01-02T06:58:41.6115978Z [36;1m  echo "未找到可恢复的断点构建状态 artifact：${ARTIFACT}"[0m
+2027-01-02T06:58:41.6116162Z [36;1m  exit 0[0m
+2027-01-02T06:58:41.6116281Z [36;1mfi[0m
+2027-01-02T06:58:41.6116447Z [36;1mrm -rf /tmp/zwrt-state && mkdir -p /tmp/zwrt-state[0m
+2027-01-02T06:58:41.6116746Z [36;1mgh run download "${RUN_ID}" --repo "${GITHUB_REPOSITORY}" -n "${ARTIFACT}" -D /tmp/zwrt-state[0m
+2027-01-02T06:58:41.6117074Z [36;1mSTATE_TAR="$(find /tmp/zwrt-state -type f -name '*.tar.zst' | head -n1)"[0m
+2027-01-02T06:58:41.6117305Z [36;1mif [ -z "${STATE_TAR}" ]; then[0m
+2027-01-02T06:58:41.6117478Z [36;1m  echo "artifact 内未找到 tar.zst，跳过恢复"[0m
+2027-01-02T06:58:41.6117649Z [36;1m  exit 0[0m
+2027-01-02T06:58:41.6117767Z [36;1mfi[0m
+2027-01-02T06:58:41.6117930Z [36;1mecho "恢复断点构建状态：run ${RUN_ID} artifact ${ARTIFACT}"[0m
+2027-01-02T06:58:41.6118330Z [36;1mtar --zstd -xf "${STATE_TAR}" -C zwrt[0m
+2027-01-02T06:58:41.6118611Z [36;1m# 清理跨运行恢复的旧日志/旧包清单/rootfs 安装 stamp/target_compile stamp 与旧内核 .config.prev[0m
+2027-01-02T06:58:41.6118832Z [36;1mrm -rf zwrt/logs[0m
+2027-01-02T06:58:41.6119093Z [36;1mfind zwrt/staging_dir -maxdepth 2 -type d -name pkginfo -exec rm -rf {} + 2>/dev/null || true[0m
+2027-01-02T06:58:41.6119437Z [36;1mfind zwrt/staging_dir -type f -path '*/root-*/stamp/*' -delete 2>/dev/null || true[0m
+2027-01-02T06:58:41.6119771Z [36;1mfind zwrt/staging_dir -type f -path '*/stamp/.target_compile' -delete 2>/dev/null || true[0m
+2027-01-02T06:58:41.6120099Z [36;1mfind zwrt/staging_dir -type f -path '*/stamp/*' -exec touch {} + 2>/dev/null || true[0m
+2027-01-02T06:58:41.6120447Z [36;1mfind zwrt/build_dir -type f -path '*/linux-*/linux-*/.config.prev' -delete 2>/dev/null || true[0m
+2027-01-02T06:58:41.6120715Z [36;1mfind zwrt/build_dir -type f \( \[0m
+2027-01-02T06:58:41.6120910Z [36;1m  -name '.built' -o -name '.built_check' -o \[0m
+2027-01-02T06:58:41.6121134Z [36;1m  -name '.configured' -o -name '.configured_check' -o \[0m
+2027-01-02T06:58:41.6121357Z [36;1m  -name '.prepared' -o -name '.prepared_check' \[0m
+2027-01-02T06:58:41.6121566Z [36;1m\) -exec touch {} + 2>/dev/null || true[0m
+2027-01-02T06:58:41.6121799Z [36;1mdu -sh zwrt/build_dir zwrt/staging_dir zwrt/bin 2>/dev/null || true[0m
+2027-01-02T06:58:41.6164046Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T06:58:41.6164239Z env:
+2027-01-02T06:58:41.6164367Z   CCACHE_COMPILERCHECK: content
+2027-01-02T06:58:41.6164547Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2027-01-02T06:58:41.6164724Z   CCACHE_MAXSIZE: 4G
+2027-01-02T06:58:41.6164868Z   TARGET_ID: zx279128
+2027-01-02T06:58:41.6165001Z   TARGET_BOARD: zx279128
+2027-01-02T06:58:41.6165141Z   TARGET_SUBTARGET: generic
+2027-01-02T06:58:41.6166884Z   GH_TOKEN: ***
+2027-01-02T06:58:41.6167012Z ##[endgroup]
+2027-01-02T07:00:34.8547350Z 恢复断点构建状态：run 53254685321 artifact zwrt-build-state-zx279128-88db977
+2027-01-02T07:02:38.6490720Z 17G	zwrt/build_dir
+2027-01-02T07:02:38.8677793Z 2.6G	zwrt/staging_dir
+2027-01-02T07:02:38.8690127Z 121M	zwrt/bin
+2027-01-02T07:02:38.8794748Z ##[end-action id=__self.buildstate;outcome=success;conclusion=success;duration_ms=237269]
+2027-01-02T07:02:38.8798613Z ##[start-action display=Refresh Linux 7.3 generic config timestamp after state restore;id=__self.__run_15]
+2027-01-02T07:02:38.8815398Z ##[group]Run set -euo pipefail
+2027-01-02T07:02:38.8815579Z [36;1mset -euo pipefail[0m
+2027-01-02T07:02:38.8815748Z [36;1mTARGET="zwrt/target/linux/generic/config-7.3"[0m
+2027-01-02T07:02:38.8815933Z [36;1mif [ -f "${TARGET}" ]; then[0m
+2027-01-02T07:02:38.8816077Z [36;1m  sleep 1[0m
+2027-01-02T07:02:38.8816202Z [36;1m  touch "${TARGET}"[0m
+2027-01-02T07:02:38.8816551Z [36;1m  echo "已刷新 ${TARGET} 时间戳，确保断点恢复后内核配置重新合并"[0m
+2027-01-02T07:02:38.8816715Z [36;1mfi[0m
+2027-01-02T07:02:38.9532591Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:02:38.9532821Z env:
+2027-01-02T07:02:38.9532951Z   CCACHE_COMPILERCHECK: content
+2027-01-02T07:02:38.9534538Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2027-01-02T07:02:38.9534714Z   CCACHE_MAXSIZE: 4G
+2027-01-02T07:02:38.9534864Z   TARGET_ID: zx279128
+2027-01-02T07:02:38.9535456Z   TARGET_BOARD: zx279128
+2027-01-02T07:02:38.9536485Z   TARGET_SUBTARGET: generic
+2027-01-02T07:02:38.9536622Z ##[endgroup]
+2027-01-02T07:02:39.9731759Z 已刷新 zwrt/target/linux/generic/config-7.3 时间戳，确保断点恢复后内核配置重新合并
+2027-01-02T07:02:39.9737057Z ##[end-action id=__self.__run_15;outcome=success;conclusion=success;duration_ms=1093]
+2027-01-02T07:02:39.9738919Z ##[start-action display=Download sources;id=__self.__run_16]
+2027-01-02T07:02:39.9751637Z ##[group]Run make download -j$(nproc)
+2027-01-02T07:02:39.9751829Z [36;1mmake download -j$(nproc)[0m
+2027-01-02T07:02:39.9752044Z [36;1mfind dl -maxdepth 1 -type f -size -1024c -exec rm -f {} \;[0m
+2027-01-02T07:02:39.9791083Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:02:39.9791291Z env:
+2027-01-02T07:02:39.9791413Z   CCACHE_COMPILERCHECK: content
+2027-01-02T07:02:39.9791582Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2027-01-02T07:02:39.9791766Z   CCACHE_MAXSIZE: 4G
+2027-01-02T07:02:39.9791888Z   TARGET_ID: zx279128
+2027-01-02T07:02:39.9792012Z   TARGET_BOARD: zx279128
+2027-01-02T07:02:39.9792147Z   TARGET_SUBTARGET: generic
+2027-01-02T07:02:39.9792280Z ##[endgroup]
+2027-01-02T07:02:40.0509624Z Checking 'true'... ok.
+2027-01-02T07:02:40.0577665Z Checking 'false'... ok.
+2027-01-02T07:02:40.0637070Z Checking 'working-make'... ok.
+2027-01-02T07:02:40.0698481Z Checking 'case-sensitive-fs'... ok.
+2027-01-02T07:02:40.0758866Z Checking 'proper-umask'... ok.
+2027-01-02T07:02:40.0839592Z Checking 'gcc'... ok.
+2027-01-02T07:02:40.1109733Z Checking 'working-gcc'... ok.
+2027-01-02T07:02:40.1205775Z Checking 'g++'... ok.
+2027-01-02T07:02:40.1956163Z Checking 'working-g++'... ok.
+2027-01-02T07:02:40.2293625Z Checking 'ncurses.h'... ok.
+2027-01-02T07:02:40.2377451Z Checking 'git'... ok.
+2027-01-02T07:02:40.2502602Z Checking 'rsync'... ok.
+2027-01-02T07:02:40.2667314Z Checking 'perl-data-dumper'... ok.
+2027-01-02T07:02:40.2798726Z Checking 'perl-findbin'... ok.
+2027-01-02T07:02:40.2944115Z Checking 'perl-file-copy'... ok.
+2027-01-02T07:02:40.3023142Z Checking 'perl-file-compare'... ok.
+2027-01-02T07:02:40.3139317Z Checking 'perl-thread-queue'... ok.
+2027-01-02T07:02:40.3503059Z Checking 'perl-ipc-cmd'... ok.
+2027-01-02T07:02:40.3580683Z Checking 'tar'... ok.
+2027-01-02T07:02:40.3654301Z Checking 'find'... ok.
+2027-01-02T07:02:40.3726832Z Checking 'bash'... ok.
+---- errors ----
+40218:2027-01-02T07:07:41.9641192Z BEGIN failed--compilation aborted at /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/hostpkg/perl/perl-5.40.0/lib/Pod/Man.pm line 22.
+40219:2027-01-02T07:07:41.9669203Z Compilation failed in require at /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/hostpkg/perl/perl-5.40.0/cpan/ExtUtils-MakeMaker/lib/ExtUtils/Command/MM.pm line 109.
+42908:2027-01-02T07:08:20.0816748Z 	echo "generate-posix-vars failed" ; \
+43017:2027-01-02T07:08:22.8139086Z Checked 112 modules (33 built-in, 59 shared, 2 n/a on linux-x86_64, 15 disabled, 3 missing, 0 failed on import)
+47324:2027-01-02T07:10:24.6281576Z (/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/flock -w 900 9 || { echo perlmod/host/relink: failed to acquire lock; exit 1; }; make -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/hostpkg/perl/perl-5.40.0/relink perl && install -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/hostpkg/perl/perl-5.40.0/relink/perl /home/runner/work/AutoCompile
+54012:2027-01-02T07:11:38.9100151Z -- Check size of __int16 - failed
+54016:2027-01-02T07:11:38.9432969Z -- Check size of __int32 - failed
+54023:2027-01-02T07:11:38.9807810Z -- Check size of __int64 - failed
+54047:2027-01-02T07:11:39.5752825Z -- Check size of fpos_t - failed
+62632:2027-01-02T07:13:56.4618965Z   388 |                         exfat_err("failed to get next dentry offset 0x%lx\n",
+62642:2027-01-02T07:13:56.4652777Z   388 |                         exfat_err("failed to get next dentry offset 0x%lx\n",
+62645:2027-01-02T07:13:56.4653792Z   388 |                         exfat_err("failed to get next dentry offset 0x%lx\n",
+74583:2027-01-02T07:15:30.0679631Z -- Check size of wint_t - failed
+75214:2027-01-02T07:15:34.0928881Z 	echo "generate-posix-vars failed" ; \
+75258:2027-01-02T07:15:34.6970226Z Checked 112 modules (33 built-in, 59 shared, 2 n/a on linux-x86_64, 15 disabled, 3 missing, 0 failed on import)
+75343:2027-01-02T07:15:35.1194640Z Checked 112 modules (33 built-in, 59 shared, 2 n/a on linux-x86_64, 15 disabled, 3 missing, 0 failed on import)
+81377:2027-01-02T07:16:18.3266696Z -- Check size of __int64 - failed
+81399:2027-01-02T07:16:18.6045327Z -- Check size of __int32 - failed
+81447:2027-01-02T07:16:19.1290880Z checking whether getw is declared... -- Check size of __uint32 - failed
+81461:2027-01-02T07:16:19.2455610Z -- Check size of __uint16 - failed
+81469:2027-01-02T07:16:19.3629433Z -- Check size of __uint8 - failed
+81484:2027-01-02T07:16:19.4722095Z checking whether snprintf returns a byte count as in C99... -- Check size of SSIZE_T - failed
+82256:2027-01-02T07:16:23.5152608Z -- Check size of SSIZE_T - failed
+83864:2027-01-02T07:16:31.6082538Z (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/hostpkg/perl/Parse-Yapp-1.21; /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/flock -s -w 300 9 || { echo perlmod/host/Configure: failed to acquire lock; exit 1; }; PERL_MM_USE_DEFAULT=1  /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/hostpkg/usr/bin/perl5.40.0 Makefile.PL  ) 9> /home/runner/work/Au
+83889:2027-01-02T07:16:31.7473376Z checking for working alloca.h... (/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/flock -s -w 300 9 || { echo perlmod/host/Compile: failed to acquire lock; exit 1; };  make -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/hostpkg/perl/Parse-Yapp-1.21  install ) 9> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/.perlmod-perl.flock
+83941:2027-01-02T07:16:32.1923988Z checking for wide-enough struct timeval.tv_sec member... (/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/flock -s -w 300 9 || { echo perlmod/host/Install: failed to acquire lock; exit 1; };  make -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/hostpkg/perl/Parse-Yapp-1.21 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/hostpkg install ) 9> /home/r
+83974:2027-01-02T07:16:32.3723130Z (/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/flock -w 900 9 || { echo perlmod/host/relink: failed to acquire lock; exit 1; }; make -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/hostpkg/perl/Parse-Yapp-1.21 perl && install -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/hostpkg/perl/Parse-Yapp-1.21/perl /home/runner/work/AutoCompileFirmwa
+146440:2027-01-02T07:23:54.7026614Z     ERROR: package/kernel/linux failed to build.
+149387:2027-01-02T07:24:11.2601488Z ##[error][编译进度] ████████░░░░░░░░░░░░  41.5% | 阶段 3/5 软件包与全量 kmods (package/compile) | 已用 00:20:53 | 预计剩余 00:29:24 | 当前编译: 构建项 build_dir/hostpkg/nfs-utils-2.8.4/tools/rpcgen | 已编译 0/1540 包 | 失败于 package/kernel/linux
+149389:2027-01-02T07:24:11.2641484Z ##[error]Process completed with exit code 2.
+149395:2027-01-02T07:24:11.2663008Z ##[start-action display=Show failed package build logs;id=__self.__run_17]
+149398:2027-01-02T07:24:11.2677413Z [36;1mecho "===== failed package logs ====="[0m
+149403:2027-01-02T07:24:11.2678811Z [36;1m  FAILED_REL=$(sed -n 's/.*ERROR: package\/\([^ ]*\) failed to build.*/\1/p' zwrt/logs/package/error.txt | head -n1)[0m
+149407:2027-01-02T07:24:11.2679866Z [36;1m        echo "===== exact failed package log: $f ====="[0m
+149428:2027-01-02T07:24:11.2873798Z ===== failed package logs =====
+149460:2027-01-02T07:24:11.2923362Z    ERROR: package/kernel/linux failed to build.
+149461:2027-01-02T07:24:11.2942237Z ===== exact failed package log: zwrt/logs/package/kernel/linux/compile.txt =====
+155807:2027-01-02T07:24:12.1155037Z    ERROR: package/kernel/linux failed to build.
+DONE
