@@ -5,15 +5,15 @@
 用法（在 zwrt 源码目录执行）：
     python3 "$GITHUB_WORKSPACE/.github/scripts/build_progress.py" \
         --jobs "$(nproc)" --root "$PWD" \
-        prepare target/compile package/compile target/install
+        prepare target/compile package/compile package/install target/install
 
 特性：
   * 依次执行给定的 make 目标（每个目标一次 make -j<N>），原样转发 make 输出；
   * 每 --interval 秒向日志追加一行总进度条，包含：百分比、阶段、已用时间、
     预计剩余时间、当前正在编译的条目（构建工具/工具链/内核/软件包及路径）、
     已完成/总包数；
-  * 阶段按预期耗时加权（prepare 5% → target/compile 30% → package/compile 60%
-    → target/install 5%），包进度通过 .config 启用包数与 OpenWrt
+  * 阶段按预期耗时加权（prepare → target/compile → package/compile
+    → package/install → target/install），包进度通过 .config 启用包数与 OpenWrt
     staging_dir/target-*/stamp/.*_installed 产物数实时估算，作为时间进度的
     提前量校正（最多领先 25 个百分点，避免包统计口径偏差导致虚高）；
   * 任一阶段失败时输出失败标记与当时的进度，并以相同退出码退出。
@@ -35,6 +35,7 @@ PHASES = {
     "prepare": ("准备工具链与元数据 (prepare)", 600.0),
     "target/compile": ("交叉工具链与目标内核 (target/compile)", 3600.0),
     "package/compile": ("软件包与全量 kmods (package/compile)", 7200.0),
+    "package/install": ("安装根文件系统 (package/install)", 900.0),
     "target/install": ("安装目标产物与 ImageBuilder 封装 (target/install)", 600.0),
 }
 DEFAULT_PHASE = ("其他构建阶段", 600.0)

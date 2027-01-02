@@ -254,26 +254,26 @@ runs:
           patch -p1 --forward < "${PATCH_SRC}"
           echo "已为 kmod-crypto-chacha20poly1305 补充 kmod-crypto-lib-poly1305 依赖"
         fi
-    - name: Patch kernel fs-nfs-v3 KCONFIG for Linux 7.3
+    - name: Patch kernel Linux 7.3 NFS FS/V3 config
       working-directory: zwrt
       shell: bash
       run: |
         set -euo pipefail
         PATCH_SRC="../patches/kernel-linux/101-kernel-7.3-fs-nfs-v3-enable-module.patch"
-        TARGET="package/kernel/linux/modules/fs.mk"
+        TARGET="target/linux/generic/config-7.3"
         if [ ! -f "${PATCH_SRC}" ]; then
-          echo "::error::缺少 kernel fs-nfs-v3 兼容补丁 ${PATCH_SRC}"
+          echo "::error::缺少 kernel 7.3 NFS 配置兼容补丁 ${PATCH_SRC}"
           exit 1
         fi
         if [ ! -f "${TARGET}" ]; then
-          echo "::error::未找到内核包定义 ${TARGET}"
+          echo "::error::未找到内核通用配置 ${TARGET}"
           exit 1
         fi
-        if grep -q 'KCONFIG:=CONFIG_NFS_V3=m' "${TARGET}"; then
-          echo "fs.mk 已为 kmod-fs-nfs-v3 启用 CONFIG_NFS_V3=m，跳过补丁"
+        if grep -q '^CONFIG_NFS_FS=m$' "${TARGET}" && grep -q '^CONFIG_NFS_V3=m$' "${TARGET}"; then
+          echo "generic/config-7.3 已启用 CONFIG_NFS_FS=m 与 CONFIG_NFS_V3=m，跳过补丁"
         else
           patch -p1 --forward < "${PATCH_SRC}"
-          echo "已为 kmod-fs-nfs-v3 启用 CONFIG_NFS_V3=m，修复 Linux 7.3 nfsv3.ko 缺失"
+          echo "已启用 CONFIG_NFS_FS=m 与 CONFIG_NFS_V3=m，修复 Linux 7.3 nfsv3.ko 缺失"
         fi
     - name: Patch tools/ninja missing probe message for Linux 7.3
       working-directory: zwrt
@@ -466,6 +466,15 @@ runs:
           -name '.prepared' -o -name '.prepared_check' \
         \) -exec touch {} + 2>/dev/null || true
         du -sh zwrt/build_dir zwrt/staging_dir zwrt/bin 2>/dev/null || true
+    - name: Refresh Linux 7.3 generic config timestamp after state restore
+      shell: bash
+      run: |
+        set -euo pipefail
+        TARGET="zwrt/target/linux/generic/config-7.3"
+        if [ -f "${TARGET}" ]; then
+          touch "${TARGET}"
+          echo "已刷新 ${TARGET} 时间戳，确保断点恢复后内核配置重新合并"
+        fi
     - name: Download sources
       working-directory: zwrt
       shell: bash
@@ -489,7 +498,7 @@ runs:
           --jobs "$(nproc)" \
           --root "$PWD" \
           --interval 5 \
-          prepare target/compile package/compile target/install
+          prepare target/compile package/compile package/install target/install
         if [ "${ENABLE_CCACHE}" = "true" ]; then
           echo "===== 第2阶段 ccache 命中率统计 ====="
           CCACHE_DIR="$PWD/.ccache" ccache -s || true

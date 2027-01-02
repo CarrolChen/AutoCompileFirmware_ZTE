@@ -1,10 +1,17 @@
---- a/package/kernel/linux/modules/fs.mk
-+++ b/package/kernel/linux/modules/fs.mk
-@@ -524,6 +524,7 @@
-   SUBMENU:=$(FS_MENU)
-   TITLE:=NFS3 filesystem client support
-   DEPENDS:=+kmod-fs-nfs
-+  KCONFIG:=CONFIG_NFS_V3=m
-   FILES:= \
- 	$(LINUX_DIR)/fs/nfs/nfsv3.ko
-   AUTOLOAD:=$(call AutoLoad,41,nfsv3)
+--- a/target/linux/generic/config-7.3
++++ b/target/linux/generic/config-7.3
+@@ -4350,12 +4350,12 @@
+ # CONFIG_NFS_ACL_SUPPORT is not set
+ CONFIG_NFS_COMMON=y
+ # CONFIG_NFS_DISABLE_UDP_SUPPORT is not set
+-# CONFIG_NFS_FS is not set
++CONFIG_NFS_FS=m
+ # CONFIG_NFS_FSCACHE is not set
+ # CONFIG_NFS_LOCALIO is not set
+ # CONFIG_NFS_SWAP is not set
+ # CONFIG_NFS_V2 is not set
+-CONFIG_NFS_V3=y
++CONFIG_NFS_V3=m
+ # CONFIG_NFS_V3_ACL is not set
+ # CONFIG_NFS_V4 is not set
+ # CONFIG_NFS_V4_1 is not set
