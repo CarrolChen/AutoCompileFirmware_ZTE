@@ -1,0 +1,141 @@
+name: apply-build6-fix
+on:
+  push:
+    paths:
+      - .github/workflows/apply-build6-fix.yaml
+permissions:
+  contents: write
+  actions: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ github.token }}
+      - name: Apply Build #6 fixes and trigger Build #7
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "CarrolChen"
+          git config user.email "54614118+CarrolChen@users.noreply.github.com"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('.github/actions/build-shared/action.yml')
+          s=p.read_text()
+          old="""        echo \"恢复断点构建状态：run ${RUN_ID} artifact ${ARTIFACT}\"
+                  tar --zstd -xf \"${STATE_TAR}\" -C zwrt
+                  find zwrt/staging_dir -type f -path '*/stamp/*' -exec touch {} + 2>/dev/null || true
+                  find zwrt/build_dir -type f \\( \\
+                    -name '.built' -o -name '.built_check' -o \\
+                    -name '.configured' -o -name '.configured_check' -o \\
+                    -name '.prepared' -o -name '.prepared_check' \\
+                  \\) -exec touch {} + 2>/dev/null || true
+                  du -sh zwrt/build_dir zwrt/staging_dir zwrt/bin 2>/dev/null || true
+          """
+          new="""        echo \"恢复断点构建状态：run ${RUN_ID} artifact ${ARTIFACT}\"
+                  tar --zstd -xf \"${STATE_TAR}\" -C zwrt
+                  # 旧日志不得跨运行复用，否则错误包日志与 error.txt 会指向历史失败包
+                  rm -rf zwrt/logs
+                  # 旧 pkginfo 记录上一轮包选择清单；选择变化后会触发 package/install 安装不存在的 apk
+                  find zwrt/staging_dir -maxdepth 2 -type d -name pkginfo -exec rm -rf {} + 2>/dev/null || true
+                  # 恢复的包根文件系统安装 stamp 会掩盖缺失的 .apk/PACK 产物，删除后由 package/compile 重新校验打包
+                  find zwrt/staging_dir -type f -path '*/root-*/stamp/*' -delete 2>/dev/null || true
+                  find zwrt/staging_dir -type f -path '*/stamp/*' -exec touch {} + 2>/dev/null || true
+                  find zwrt/build_dir -type f \\( \\
+                    -name '.built' -o -name '.built_check' -o \\
+                    -name '.configured' -o -name '.configured_check' -o \\
+                    -name '.prepared' -o -name '.prepared_check' \\
+                  \\) -exec touch {} + 2>/dev/null || true
+                  # 删除 target_compile stamp，避免断点恢复后内核配置变更被 timestamp.pl 判定为最新而跳过重编
+                  find zwrt/staging_dir -type f -path '*/stamp/.target_compile' -delete 2>/dev/null || true
+                  du -sh zwrt/build_dir zwrt/staging_dir zwrt/bin 2>/dev/null || true
+          """
+          assert old in s, 'restore block not found'
+          s=s.replace(old,new)
+          old2="""      run: |
+                  set -euo pipefail
+                  TARGET=\"zwrt/target/linux/generic/config-7.3\"
+                  if [ -f \"${TARGET}\" ]; then
+                    touch \"${TARGET}\"
+                    echo \"已刷新 ${TARGET} 时间戳，确保断点恢复后内核配置重新合并\"
+                  fi
+          """
+          new2="""      run: |
+                  set -euo pipefail
+                  TARGET=\"zwrt/target/linux/generic/config-7.3\"
+                  if [ -f \"${TARGET}\" ]; then
+                    # 与恢复 stamp 错开秒级时间，保证 timestamp.pl 判定目标目录更新并触发 target/compile
+                    sleep 1
+                    touch \"${TARGET}\"
+                    echo \"已刷新 ${TARGET} 时间戳，确保断点恢复后内核配置重新合并\"
+                  fi
+          """
+          assert old2 in s, 'refresh block not found'
+          s=s.replace(old2,new2)
+          old3="""      env:
+                    ENABLE_CCACHE: ${{ inputs.enable_ccache }}
+                    BUILD_LOG: \"1\"
+                  shell: bash
+                  run: |
+                    set -euo pipefail
+                    echo \"目标 ${TARGET_BOARD}/${TARGET_SUBTARGET} · 使用最大线程数 -j$(nproc)\"
+          """
+          new3="""      env:
+                    ENABLE_CCACHE: ${{ inputs.enable_ccache }}
+                    BUILD_LOG: \"1\"
+                    OPENWRT_VERBOSE: \"s\"
+                  shell: bash
+                  run: |
+                    set -euo pipefail
+                    echo \"目标 ${TARGET_BOARD}/${TARGET_SUBTARGET} · 使用最大线程数 -j$(nproc)\"
+          """
+          assert old3 in s, 'build env block not found'
+          s=s.replace(old3,new3)
+          old4="""        TARGETS=()
+                  for d in build_dir staging_dir bin logs; do
+                    [ -d \"zwrt/$d\" ] && TARGETS+=(\"$d\")
+                  done
+                  if [ ${#TARGETS[@]} -eq 0 ]; then
+          """
+          new4="""        TARGETS=()
+                  for d in build_dir staging_dir bin logs; do
+                    [ -d \"zwrt/$d\" ] && TARGETS+=(\"$d\")
+                  done
+                  # APK 签名密钥需随断点持久化，避免跨运行重建密钥导致恢复的 .apk 验签失败
+                  for f in private-key.pem public-key.pem; do
+                    [ -f \"zwrt/$f\" ] && TARGETS+=(\"$f\")
+                  done
+                  if [ ${#TARGETS[@]} -eq 0 ]; then
+          """
+          assert old4 in s, 'save_state block not found'
+          s=s.replace(old4,new4)
+          p.write_text(s)
+
+          r=Path('README.md'); t=r.read_text()
+          oldr="| 第 2 阶段 `target/install` 报 `root.orig-zte: No such file or directory` 或 `root-zte/init` 无法创建 | `package/install` 负责把 rootfs 安装到 `root-zte` 并复制为 `root.orig-<board>`；`build_progress.py` 阶段序列原先缺少 `package/install`，导致 `target/install` 与 ImageBuilder 封装缺少根文件系统基线；现按 `prepare → target/compile → package/compile → package/install → target/install` 顺序执行 |"
+          add="\n| 第 2 阶段断点恢复后 `kmod-fs-nfs-v3` 仍报 `nfsv3.ko is missing` | 恢复 `staging_dir/*/stamp/*` 后与刷新 `config-7.3` 可能同秒，`timestamp.pl` 判定 `target/stamp-compile` 仍为最新而跳过内核重编；`build-shared` 现删除恢复状态中的 `.target_compile` stamp，并在刷新 `config-7.3` 时间戳前错开 1 秒，强制重新合并内核配置并编译模块 |\n| 第 2 阶段 `package/install` 失败且 `logs/package/error.txt` 指向历史失败包 | 断点 artifact 同时恢复旧 `logs`、旧 `staging_dir/*/pkginfo/*.install` 与 rootfs 安装 stamp，旧包清单会要求安装本轮未编译的旧包 `.apk`；`build-shared` 恢复时清理 `zwrt/logs`、`staging_dir/*/pkginfo` 与 `root-*/stamp` 文件，并将 `private-key.pem`/`public-key.pem` 纳入断点 artifact 保持 APK 签名一致 |\n| 第 2 阶段编译错误只显示 `make <target>: build failed` 而无具体报错 | `OPENWRT_VERBOSE=s` 写入构建步骤环境，关闭上层 make 对子 make 的静默重定向并保留精简报错输出，真实编译错误可直接在 job 日志中查看 |"
+          assert oldr in t, 'README row not found'
+          t=t.replace(oldr,oldr+add)
+          r.write_text(t)
+
+          c=Path('configs/my_shared.config')
+          cs=c.read_text()
+          cs += "\n# V0.0.0.1 修复（2027-01-02，Build #6 三个基础底座日志）：断点恢复会携带旧日志、旧 staging_dir/*/pkginfo/*.install 与 rootfs 安装 stamp，"
+          cs += """\n# 导致 package/install 按旧包清单安装本轮未编译的 rtpengine-no-transcode.apk 而静默失败；同时恢复的 .target_compile stamp 与 config-7.3 刷新同秒会跳过内核重编，"
+          cs += """\n# 使 zx279128 仍缺 nfsv3.ko。已在 build-shared 恢复阶段清理旧 logs/pkginfo/root-*/stamp、删除 .target_compile stamp、错开 1 秒刷新 config-7.3，"
+          cs += """\n# 将 APK 签名密钥纳入断点 artifact，并以 OPENWRT_VERBOSE=s 输出真实编译错误；全量 kmod 与无线白名单保持不变。\n"
+          c.write_text(cs)
+          print('files patched')
+          PY
+          rm -f .github/workflows/apply-build6-fix.yaml
+          git add -A
+          git commit -m "fix(build): 修复断点恢复旧状态与内核重编判定" -m "Build #6 三个共用基础底座失败：zx279128 因 .target_compile stamp 与 config-7.3 同秒刷新跳过内核重编导致 nfsv3.ko 缺失；zx279132/zx279133 因恢复旧 pkginfo/rootfs stamp 与旧日志导致 package/install 按旧包清单安装缺失 apk 并误报历史 rtpengine 错误。清理恢复旧状态、删除 .target_compile、错开时间戳、持久化 APK 密钥，并启用 OPENWRT_VERBOSE=s 暴露真实错误。" -m "[skip ci]"
+          git push origin HEAD:main
+          sleep 3
+          gh workflow run build.yaml --repo "$GITHUB_REPOSITORY" --ref main -f force_build=true -f enable_ccache=true
+          sleep 5
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow build.yaml --limit 3 --json databaseId,displayTitle,status,conclusion,headSha,url
