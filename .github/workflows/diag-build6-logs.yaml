@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Raw context around package install failure
+      - name: Exact lines after make package/install
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -20,6 +20,7 @@ jobs:
           gh api --allow-escape-sequences "repos/$REPO/actions/jobs/164846152772/logs" > /tmp/job.log || { echo '::error::LOGFETCH_FAILED'; exit 1; }
           BODY=$(python3 - <<'PY'
           from pathlib import Path
+          import re
           lines=Path('/tmp/job.log').read_text(errors='ignore').splitlines()
           idx=None
           for i,l in enumerate(lines):
@@ -27,14 +28,20 @@ jobs:
                   idx=i; break
           out=[]
           if idx is not None:
-              out.append('idx='+str(idx))
-              for j in range(max(0,idx-35), min(len(lines),idx+4)):
-                  out.append(str(j)+': '+repr(lines[j][:350]))
-          else:
-              out.append('not found')
-          print('\n'.join(out))
+              for j in range(max(0,idx-12), min(len(lines),idx+15)):
+                  s=re.sub(r'^2027-\d\d-\d\dT\S+Z ','',lines[j].strip())
+                  if '[编译进度]' in s: continue
+                  out.append(f'{j}: {s[:600]}')
+              out.append('--- keywords since idx-2000 ---')
+              for j in range(max(0,idx-2000), idx+1):
+                  l=lines[j]
+                  if re.search(r'apk|Makefile|Error|error|Killed|No rule|Stop|missing|not found|Permission|failed', l) and '[编译进度]' not in l:
+                      s=re.sub(r'^2027-\d\d-\d\dT\S+Z ','',l.strip())
+                      if 'build failed' in s: continue
+                      out.append(f'{j}: {s[:300]}')
+          print('\n'.join(out[-35:]))
           PY
           )
           ENC=$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.stdin.read(), safe=""))' <<<"$BODY")
-          echo "::error::RAWRES ${ENC:0:3800}"
+          echo "::error::EXACT ${ENC:0:3800}"
           exit 1
