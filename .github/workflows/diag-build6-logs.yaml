@@ -9,39 +9,50 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
-      - name: Exact lines after make package/install
+      - name: Inspect zx279132 apk list and pkginfo
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           REPO="${{ github.repository }}"
-          gh api --allow-escape-sequences "repos/$REPO/actions/jobs/164846152772/logs" > /tmp/job.log || { echo '::error::LOGFETCH_FAILED'; exit 1; }
+          NAME=$(gh api "repos/$REPO/actions/runs/53231697226/artifacts?per_page=100" --jq '.artifacts[] | select(.name | contains("zx279132")) | .name' | head -1)
+          gh run download 53231697226 --repo "$REPO" -n "$NAME" -D /tmp/art || { echo '::error::DLFAIL'; exit 1; }
+          TAR=$(find /tmp/art -type f | head -1)
+          rm -rf /tmp/x && mkdir -p /tmp/x
+          tar --zstd -xf "$TAR" -C /tmp/x --wildcards 'logs/*' 'staging_dir/*/pkginfo/*' 2>/tmp/tar.err || true
+          tar --zstd -tf "$TAR" 2>/dev/null | grep -E '\.apk$' | sed 's#.*/##' > /tmp/apks.txt || true
+          rm -rf /tmp/art
           BODY=$(python3 - <<'PY'
           from pathlib import Path
-          import re
-          lines=Path('/tmp/job.log').read_text(errors='ignore').splitlines()
-          idx=None
-          for i,l in enumerate(lines):
-              if 'make -r package/install: build failed' in l:
-                  idx=i; break
-          out=[]
-          if idx is not None:
-              for j in range(max(0,idx-12), min(len(lines),idx+15)):
-                  s=re.sub(r'^2027-\d\d-\d\dT\S+Z ','',lines[j].strip())
-                  if '[编译进度]' in s: continue
-                  out.append(f'{j}: {s[:600]}')
-              out.append('--- keywords since idx-2000 ---')
-              for j in range(max(0,idx-2000), idx+1):
-                  l=lines[j]
-                  if re.search(r'apk|Makefile|Error|error|Killed|No rule|Stop|missing|not found|Permission|failed', l) and '[编译进度]' not in l:
-                      s=re.sub(r'^2027-\d\d-\d\dT\S+Z ','',l.strip())
-                      if 'build failed' in s: continue
-                      out.append(f'{j}: {s[:300]}')
-          print('\n'.join(out[-35:]))
+          root=Path('/tmp/x')
+          apks=set(Path('/tmp/apks.txt').read_text(errors='ignore').splitlines())
+          print('apk_count',len(apks))
+          print('rtp apks', sorted([a for a in apks if 'rtpengine' in a])[:10])
+          pk=root/'staging_dir'
+          files=list(pk.glob('*/pkginfo/*.install')) if pk.exists() else []
+          print('pkginfo files',len(files))
+          wanted=[]
+          for f in files:
+              for line in f.read_text(errors='ignore').splitlines():
+                  n=line.strip()
+                  if n: wanted.append(n)
+          print('wanted packages',len(wanted))
+          missing=[]
+          for n in sorted(set(wanted)):
+              # apk filenames start with package name + '-' or maybe name alone
+              if not any(a.startswith(n+'-') or a.startswith(n+'_') for a in apks):
+                  missing.append(n)
+          print('missing_count',len(missing))
+          print('missing_sample',missing[:60])
+          # compare ldd? also list logs containing install
+          logs=[p for p in (root/'logs').rglob('*') if p.is_file()] if (root/'logs').exists() else []
+          print('logfiles',len(logs))
+          print('rtp logs',[str(p.relative_to(root/'logs')) for p in logs if 'rtpengine' in str(p)][:20])
+          print('install logs',[str(p.relative_to(root/'logs')) for p in logs if 'install' in p.name][:20])
           PY
           )
           ENC=$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.stdin.read(), safe=""))' <<<"$BODY")
-          echo "::error::EXACT ${ENC:0:3800}"
+          echo "::error::APKCHK ${ENC:0:3800}"
           exit 1
