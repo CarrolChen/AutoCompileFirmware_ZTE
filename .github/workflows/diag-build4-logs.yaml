@@ -32,29 +32,26 @@ jobs:
           for l in t.splitlines():
               l=re.sub(r'^\d{4}-\d{2}-\d{2}T[0-9:.]+Z ?','',l)
               lines.append(l)
-          def ctx(label,pat,pre,post,maxhits):
-              hits=[i for i,l in enumerate(lines) if re.search(pat,l,re.I)]
-              out=[f'### {label} hits={len(hits)}']
-              for h in hits[-maxhits:]:
-                  out.append(f'-- L{h+1}')
-                  out.extend(lines[max(0,h-pre):min(len(lines),h+post)])
+          def uniq_ctx(label,pat,pre,post,limit=25):
+              hits=[];seen=set()
+              for i,l in enumerate(lines):
+                  if re.search(pat,l,re.I):
+                      key=l.strip()[:180]
+                      if key in seen: continue
+                      seen.add(key);hits.append(i)
+              out=[f'### {label} unique={len(hits)}']
+              for h in hits[-limit:]:
+                  out.append(f'L{h+1}:'+ ' | '.join(x.strip() for x in lines[max(0,h-pre):min(len(lines),h+post)] if x.strip()))
               return out
           out=[]
           if jid.endswith('149'):
-              out+=ctx('patch_step',r'Patch kernel fs-nfs-v3|fs\.mk 已为|已为 kmod-fs-nfs-v3|CONFIG_NFS_V3',4,8,6)
-              out+=ctx('nfsv3',r'nfsv3',3,5,6)
-              out+=ctx('module_missing',r'ERROR: module|Error 1|Error 2',8,8,4)
+              out+=uniq_ctx('nfsv3_lines',r'kmod-fs-nfs-v3|nfsv3|CONFIG_NFS_V3',0,0,20)
+              out+=uniq_ctx('errors',r'ERROR:|fatal error|No such file|Error [0-9]+',1,1,20)
           else:
-              idx=-1
-              for i,l in enumerate(lines):
-                  if 'ERROR: target/linux failed to build' in l: idx=i
-              if idx>=0:
-                  out.append(f'### before_target_linux_error L{idx+1}')
-                  out.extend(lines[max(0,idx-80):idx+8])
-              out+=ctx('make_star',r'make\[\d+\]: \*\*\*',10,12,4)
-              out+=ctx('err_lines',r'\bError [0-9]+\b|undefined reference|No such file|fatal error|not found|cannot find|Killed|out of memory|No space left|too big|doesn.t fit|recipe for target',6,10,6)
+              out+=uniq_ctx('make_star',r'make\[\d+\]: \*\*\*',2,1,25)
+              out+=uniq_ctx('errors',r'ERROR:|fatal error|undefined reference|No such file|not found|cannot find|Killed|out of memory|No space left|too big|doesn.t fit|recipe for target|Error [0-9]+',1,2,25)
           body='\n'.join(out)
           body=body.replace('%','%25').replace('\r','').replace('\n','%0A')
-          print(f'::error::DIAG {jid} '+body[:15000])
+          print(f'::error::DIAG {jid} '+body[:18000])
           PY
           done
