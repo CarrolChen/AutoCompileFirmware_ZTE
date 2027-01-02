@@ -1,0 +1,712 @@
+######## zx279132 job 164944949205 ########
+logbytes=82301809
+---- unable to select packages context ----
+2027-01-02T07:39:27.2834979Z ERROR: unable to select packages:
+2027-01-02T07:39:27.2835528Z   kmod-zte-nnp-wed (no such package):
+2027-01-02T07:39:27.2835972Z     required by: world[kmod-zte-nnp-wed]
+2027-01-02T07:39:27.2836384Z   firewall-2025.10.03~3a65fde5-r2:
+2027-01-02T07:39:27.2836883Z     conflicts: firewall4-2025.03.17~b6e51575-r7[uci-firewall=2025.10.03~3a65fde5-r2]
+2027-01-02T07:39:27.2837396Z     satisfies: world[firewall]
+2027-01-02T07:39:27.2837959Z                dockerd-29.6.1-r1[uci-firewall]
+2027-01-02T07:39:27.2838610Z                luci-app-firewall-27.001.22356~7820df4[uci-firewall]
+2027-01-02T07:39:27.2839053Z   firewall4-2025.03.17~b6e51575-r7:
+2027-01-02T07:39:27.2839616Z     conflicts: firewall-2025.10.03~3a65fde5-r2[uci-firewall=2025.03.17~b6e51575-r7]
+2027-01-02T07:39:27.2840123Z     satisfies: world[firewall4]
+2027-01-02T07:39:27.2840492Z                dockerd-29.6.1-r1[uci-firewall]
+2027-01-02T07:39:27.2841012Z                luci-app-firewall-27.001.22356~7820df4[uci-firewall]
+2027-01-02T07:39:27.2851717Z make[4]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/image.mk:418: target-dir-f72f87c3] Error 16
+2027-01-02T07:39:27.2852425Z make[4]: *** Waiting for unfinished jobs....
+2027-01-02T07:39:27.2878949Z ERROR: unable to select packages:
+2027-01-02T07:39:27.2879419Z   kmod-zte-nnp-wed (no such package):
+2027-01-02T07:39:27.2879683Z     required by: world[kmod-zte-nnp-wed]
+2027-01-02T07:39:27.2879937Z   firewall-2025.10.03~3a65fde5-r2:
+2027-01-02T07:39:27.2880276Z     conflicts: firewall4-2025.03.17~b6e51575-r7[uci-firewall=2025.10.03~3a65fde5-r2]
+2027-01-02T07:39:27.2880609Z     satisfies: world[firewall]
+2027-01-02T07:39:27.2880834Z                dockerd-29.6.1-r1[uci-firewall]
+2027-01-02T07:39:27.2881134Z                luci-app-firewall-27.001.22356~7820df4[uci-firewall]
+2027-01-02T07:39:27.2881437Z   firewall4-2025.03.17~b6e51575-r7:
+2027-01-02T07:39:27.2882887Z     conflicts: firewall-2025.10.03~3a65fde5-r2[uci-firewall=2025.03.17~b6e51575-r7]
+2027-01-02T07:39:27.2883320Z     satisfies: world[firewall4]
+2027-01-02T07:39:27.2883568Z                dockerd-29.6.1-r1[uci-firewall]
+2027-01-02T07:39:27.2883876Z                luci-app-firewall-27.001.22356~7820df4[uci-firewall]
+2027-01-02T07:39:27.2891956Z make[4]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/image.mk:418: target-dir-17be3894] Error 16
+2027-01-02T07:39:27.8612915Z /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/scripts/mkits.sh -D zte_g7615 -o /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte_g7615.itb.its -k /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte_g7615.itb -C gzip   -d /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/image-zx279132-zte-g7615.d
+2027-01-02T07:39:27.8807928Z /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/sed -i -e 's/#address-cells = <1>;/#address-cells = <2>;/' -e 's/load = <\([^>]*\)>;/load = <0x0 \1>;/' -e 's/entry = <\([^>]*\)>;/entry = <0x0 \1>;/' /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte_g7615.itb.its
+2027-01-02T07:39:27.9189000Z SHELL= flock /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/.gen-cpio.17be3894.flock -c 'PATH=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/linux-7.3.10/scripts/dtc:/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/bin:/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/bin:/home/runner/work/AutoCompile
+2027-01-02T07:39:27.9696905Z /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte_g7615.itb.its:48.14-55.5: Warning (unit_address_vs_reg): /configurations/conf@132SG: node has a unit name, but no reg or ranges property
+2027-01-02T07:39:28.0302631Z FIT description: ARM64 OpenWrt FIT (Flattened Image Tree)
+2027-01-02T07:39:28.0303060Z Created:         Fri Jan  1 19:10:19 2027
+2027-01-02T07:39:28.0303458Z  Image 0 (kernel-1)
+2027-01-02T07:39:28.0307800Z   Description:  ARM64 OpenWrt Linux-7.3.10
+2027-01-02T07:39:28.0308251Z   Created:      Fri Jan  1 19:10:19 2027
+2027-01-02T07:39:28.0308488Z   Type:         Kernel Image
+2027-01-02T07:39:28.0308739Z   Compression:  gzip compressed
+2027-01-02T07:39:28.0309001Z   Data Size:    7670884 Bytes = 7491.10 KiB = 7.32 MiB
+2027-01-02T07:39:28.0314797Z   Architecture: AArch64
+2027-01-02T07:39:28.0314928Z   OS:           Linux
+2027-01-02T07:39:28.0315056Z   Load Address: 0x80200000
+2027-01-02T07:39:28.0315190Z   Entry Point:  0x80200000
+2027-01-02T07:39:28.0315406Z   Hash algo:    crc32
+2027-01-02T07:39:28.0315601Z   Hash value:   21ef7334
+2027-01-02T07:39:28.0315795Z   Hash algo:    sha1
+2027-01-02T07:39:28.0316025Z   Hash value:   506a7dcb7def5d0d37606196bcd33a13c99fa066
+2027-01-02T07:39:28.0316360Z  Image 1 (fdt-1)
+2027-01-02T07:39:28.0316509Z   Description:  ARM64 OpenWrt zte_g7615 device tree blob
+2027-01-02T07:39:28.0316692Z   Created:      Fri Jan  1 19:10:19 2027
+2027-01-02T07:39:28.0316844Z   Type:         Flat Device Tree
+2027-01-02T07:39:28.0316994Z   Compression:  uncompressed
+2027-01-02T07:39:28.0317145Z   Data Size:    24479 Bytes = 23.91 KiB = 0.02 MiB
+---- tail 300 excluding upload ----
+2027-01-02T07:40:21.6750519Z rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-client-limits.installed /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-client-limits
+2027-01-02T07:40:21.6751440Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-client-limits
+2027-01-02T07:40:21.6752087Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-client-limits/usr/sbin
+2027-01-02T07:40:21.6753112Z install -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/zte-client-limits /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-client-limits/usr/sbin/zte-client-limits
+2027-01-02T07:40:21.6754119Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-client-limits.installed
+2027-01-02T07:40:21.6755052Z rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-wan-ports.installed /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-wan-ports
+2027-01-02T07:40:21.6755951Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-wan-ports
+2027-01-02T07:40:21.6756886Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-wan-ports/usr/libexec /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-wan-ports/usr/sbin
+2027-01-02T07:40:21.6758227Z install -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/zx279133-wan-ports /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-wan-ports/usr/libexec/zx279133-wan-ports
+2027-01-02T07:40:21.6759254Z ln -sf ../libexec/zx279133-wan-ports /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-wan-ports/usr/sbin/zte-wan-ports
+2027-01-02T07:40:21.6759960Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-wan-ports.installed
+2027-01-02T07:40:21.6760518Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/stamp
+2027-01-02T07:40:21.6761553Z SHELL= flock /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/.root-copy.flock -c 'cp -fpR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-client-limits/. /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/'
+2027-01-02T07:40:21.6762584Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/stamp/.zte-client-limits_installed
+2027-01-02T07:40:21.6763177Z echo "zte-client-limits" >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/zte-core.default.install
+2027-01-02T07:40:21.6763729Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/stamp
+2027-01-02T07:40:21.6764670Z SHELL= flock /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/.root-copy.flock -c 'cp -fpR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/linux-zte_zx279132/zte-core-3.0/.pkgdir/zte-wan-ports/. /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/'
+2027-01-02T07:40:21.6765685Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/stamp/.zte-wan-ports_installed
+2027-01-02T07:40:21.6766299Z echo "zte-wan-ports" >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/zte-core.default.install
+2027-01-02T07:40:21.6766812Z make[2]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/package/zte/zte-core'
+2027-01-02T07:40:21.6767121Z time: package/zte/zte-core/compile#0.33#0.43#1.03
+2027-01-02T07:40:21.6767327Z ----- zwrt/logs/package/zte/sqm-npu-policy/compile.txt -----
+2027-01-02T07:40:21.6767667Z make[2]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/package/zte/sqm-npu-policy'
+2027-01-02T07:40:21.6768331Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.prepared_c4682851760bdb1bb784ceb3978bdba4_6664517399ebbbc92a37c5bb081b5c53_check
+2027-01-02T07:40:21.6768945Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy
+2027-01-02T07:40:21.6769428Z cp -fpR ./src/* /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/
+2027-01-02T07:40:21.6770032Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.prepared_c4682851760bdb1bb784ceb3978bdba4_6664517399ebbbc92a37c5bb081b5c53
+2027-01-02T07:40:21.6770647Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.configured_*
+2027-01-02T07:40:21.6771168Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/stamp/.sqm-npu-policy_installed
+2027-01-02T07:40:21.6778383Z (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/./; if [ -x ./configure ]; then find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ -name config.guess | xargs -r chmod u+w; find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ -name config.guess | xargs -r -n1 cp --remove-destination /home/runner/work/AutoCompileFirmware_ZTE/A
+2027-01-02T07:40:21.6785532Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.configured_68b329da9893e34099c7d8ad5cb9c940
+2027-01-02T07:40:21.6786081Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.built
+2027-01-02T07:40:21.6786575Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.built_check
+2027-01-02T07:40:21.6789337Z make -C /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy CC="ccache aarch64-openwrt-linux-musl-gcc" LD_CC="ccache aarch64-openwrt-linux-musl-gcc" CFLAGS="-Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy=sqm-npu-policy -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -
+2027-01-02T07:40:21.6792137Z make[3]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy'
+2027-01-02T07:40:21.6794169Z ccache aarch64-openwrt-linux-musl-gcc -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy=sqm-npu-policy -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs -std=c11 -D_GNU_SOURCE -g -fno-omit-frame-pointer -Wall -Wextra -ffunction-sections -fdata-sections -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompil
+2027-01-02T07:40:21.6797576Z ccache aarch64-openwrt-linux-musl-gcc -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy=sqm-npu-policy -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs -std=c11 -D_GNU_SOURCE -g -fno-omit-frame-pointer -Wall -Wextra -ffunction-sections -fdata-sections -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompil
+2027-01-02T07:40:21.6801031Z ccache aarch64-openwrt-linux-musl-gcc -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy=sqm-npu-policy -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs -std=c11 -D_GNU_SOURCE -g -fno-omit-frame-pointer -Wall -Wextra -ffunction-sections -fdata-sections -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompil
+2027-01-02T07:40:21.6804432Z ccache aarch64-openwrt-linux-musl-gcc -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy=sqm-npu-policy -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs -std=c11 -D_GNU_SOURCE -g -fno-omit-frame-pointer -Wall -Wextra -ffunction-sections -fdata-sections -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompil
+2027-01-02T07:40:21.6807847Z ccache aarch64-openwrt-linux-musl-gcc -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy=sqm-npu-policy -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs -std=c11 -D_GNU_SOURCE -g -fno-omit-frame-pointer -Wall -Wextra -ffunction-sections -fdata-sections -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompil
+2027-01-02T07:40:21.6811375Z ccache aarch64-openwrt-linux-musl-gcc -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy=sqm-npu-policy -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs -std=c11 -D_GNU_SOURCE -g -fno-omit-frame-pointer -Wall -Wextra -ffunction-sections -fdata-sections -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompil
+2027-01-02T07:40:21.6814908Z ccache aarch64-openwrt-linux-musl-gcc -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy=sqm-npu-policy -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs -std=c11 -D_GNU_SOURCE -g -fno-omit-frame-pointer -Wall -Wextra -ffunction-sections -fdata-sections -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompil
+2027-01-02T07:40:21.6817544Z ccache aarch64-openwrt-linux-musl-gcc -L/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/lib -L/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/lib -fuse-ld=bfd -zmax-page-size=4096 -znow -zrelro -zpack-relative-relocs -Wl,--gc-sections -o sqm-npu-ctl sqm_ctl_common.o sqm_ctl_status.o sqm_ctl_conn.o sqm_ctl_policy.o sqm_ctl_audit.o oaf_db.o sqm_hist.o -lztecore -lubus -lubox -lm
+2027-01-02T07:40:21.6820345Z ccache aarch64-openwrt-linux-musl-gcc -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy=sqm-npu-policy -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs -std=c11 -D_GNU_SOURCE -g -fno-omit-frame-pointer -Wall -Wextra -ffunction-sections -fdata-sections -I/home/runner/work/AutoCompileFirmware_ZTE/AutoCompil
+2027-01-02T07:40:21.6822856Z ccache aarch64-openwrt-linux-musl-gcc -L/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/usr/lib -L/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.3.0_musl/lib -fuse-ld=bfd -zmax-page-size=4096 -znow -zrelro -zpack-relative-relocs -Wl,--gc-sections -o sqm-npu-autorate sqm-npu-autorate.o
+2027-01-02T07:40:21.6823879Z make[3]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy'
+2027-01-02T07:40:21.6824392Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.built
+2027-01-02T07:40:21.6825203Z rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy.installed /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy
+2027-01-02T07:40:21.6826030Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy
+2027-01-02T07:40:21.6828423Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy/etc/config /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy/etc/init.d /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy/etc/sqm-npu /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwr
+2027-01-02T07:40:21.6830915Z install -m0600 ./files/sqm-npu.config /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy/etc/config/sqm-npu
+2027-01-02T07:40:21.6831648Z install -m0600 ./files/custom_oaf.cfg /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy/etc/sqm-npu/custom_oaf.cfg
+2027-01-02T07:40:21.6832374Z install -m0755 ./files/sqm-npu.init /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy/etc/init.d/sqm-npu
+2027-01-02T07:40:21.6833109Z install -m0644 ./files/95-sqm-npu.iface /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy/etc/hotplug.d/iface/95-sqm-npu
+2027-01-02T07:40:21.6833901Z install -m0644 ./files/95-sqm-npu.net /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy/etc/hotplug.d/net/95-sqm-npu
+2027-01-02T07:40:21.6834716Z install -m0644 ./files/etc/hotplug.d/ntp/30-sqm-npu-time-synced /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy/etc/hotplug.d/ntp/30-sqm-npu-time-synced
+2027-01-02T07:40:21.6835762Z install -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/sqm-npu-ctl /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy/usr/sbin/sqm-npu-ctl
+2027-01-02T07:40:21.6836945Z install -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/sqm-npu-autorate /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy/usr/sbin/sqm-npu-autorate
+2027-01-02T07:40:21.6837822Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy.installed
+2027-01-02T07:40:21.6838446Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/stamp
+2027-01-02T07:40:21.6839380Z SHELL= flock /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/.root-copy.flock -c 'cp -fpR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/.pkgdir/sqm-npu-policy/. /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/'
+2027-01-02T07:40:21.6840353Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/stamp/.sqm-npu-policy_installed
+2027-01-02T07:40:21.6840939Z rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy
+2027-01-02T07:40:21.6841940Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/targets/zte/zx279132/packages /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo
+2027-01-02T07:40:21.6844902Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/etc/config /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/etc/init.d /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/etc/sqm-npu /home/runner/work/Aut
+2027-01-02T07:40:21.6847661Z install -m0600 ./files/sqm-npu.config /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/etc/config/sqm-npu
+2027-01-02T07:40:21.6848501Z install -m0600 ./files/custom_oaf.cfg /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/etc/sqm-npu/custom_oaf.cfg
+2027-01-02T07:40:21.6849316Z install -m0755 ./files/sqm-npu.init /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/etc/init.d/sqm-npu
+2027-01-02T07:40:21.6850109Z install -m0644 ./files/95-sqm-npu.iface /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/etc/hotplug.d/iface/95-sqm-npu
+2027-01-02T07:40:21.6850919Z install -m0644 ./files/95-sqm-npu.net /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/etc/hotplug.d/net/95-sqm-npu
+2027-01-02T07:40:21.6851793Z install -m0644 ./files/etc/hotplug.d/ntp/30-sqm-npu-time-synced /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/etc/hotplug.d/ntp/30-sqm-npu-time-synced
+2027-01-02T07:40:21.6852865Z install -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/sqm-npu-ctl /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/usr/sbin/sqm-npu-ctl
+2027-01-02T07:40:21.6854084Z install -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/sqm-npu-autorate /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/usr/sbin/sqm-npu-autorate
+2027-01-02T07:40:21.6855129Z find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy -name 'CVS' -o -name '.svn' -o -name '.#*' -o -name '*~'| xargs -r rm -rf
+2027-01-02T07:40:21.6856781Z export CROSS="aarch64-openwrt-linux-musl-"  NO_RENAME=1 ; NM="aarch64-openwrt-linux-musl-nm" STRIP="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/sstrip -z" STRIP_KMOD="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/scripts/strip-kmod.sh" PATCHELF="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/patchelf" /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/scripts/rstrip.sh /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware
+2027-01-02T07:40:21.6858406Z rstrip.sh: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/usr/sbin/sqm-npu-autorate: executable
+2027-01-02T07:40:21.6859147Z rstrip.sh: /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/usr/sbin/sqm-npu-ctl: executable
+2027-01-02T07:40:21.6859735Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/base
+2027-01-02T07:40:21.6860262Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/apk-aarch64_cortex-a53/sqm-npu-policy/
+2027-01-02T07:40:21.6860946Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/lib/apk/packages/
+2027-01-02T07:40:21.6861745Z (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/apk-aarch64_cortex-a53/sqm-npu-policy; echo "$V_Package_sqm_npu_policy_conffiles" > conffiles; )
+2027-01-02T07:40:21.6863582Z ( echo "#!/bin/sh"; echo "[ \"\${IPKG_NO_SCRIPT}\" = \"1\" ] && exit 0"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo 'export root="${IPKG_INSTROOT}"'; echo 'export pkgname="sqm-npu-policy"'; echo "add_group_and_user"; echo "default_postinst"; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/apk-aarch64_cortex-a53/sqm-npu-policy/postinst-pkg ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompile
+2027-01-02T07:40:21.6866055Z ( echo "#!/bin/sh"; echo 'export PKG_UPGRADE=1'; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/apk-aarch64_cortex-a53/sqm-npu-policy/post-install ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/apk-aarch64_cortex-a53/sqm-npu-policy/post-install"; ) > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/apk-
+2027-01-02T07:40:21.6868469Z ( echo "#!/bin/sh"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo 'export root="${IPKG_INSTROOT}"'; echo 'export pkgname="sqm-npu-policy"'; echo "default_prerm"; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/apk-aarch64_cortex-a53/sqm-npu-policy/prerm-pkg ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/apk-aarch64_
+2027-01-02T07:40:21.6870432Z [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/apk-aarch64_cortex-a53/sqm-npu-policy/postrm ] || sed -zi 's/^\s*#!/#!/' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/apk-aarch64_cortex-a53/sqm-npu-policy/postrm";
+2027-01-02T07:40:21.6871506Z if [ -n "" ]; then echo  > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/lib/apk/packages/sqm-npu-policy.rusers; fi;
+2027-01-02T07:40:21.6872340Z if [ -n "" ]; then echo  > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/lib/apk/packages/sqm-npu-policy.alternatives; fi;
+2027-01-02T07:40:21.6873847Z (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy && find . -type f,l -printf "/%P\n" | sort > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/sqm-npu-policy.list && mv /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/sqm-npu-policy.list /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-p
+2027-01-02T07:40:21.6875044Z # Move conffiles to IDIR and build conffiles_static with csums
+2027-01-02T07:40:21.6877783Z if [ -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/apk-aarch64_cortex-a53/sqm-npu-policy/conffiles ]; then mv -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/apk-aarch64_cortex-a53/sqm-npu-policy/conffiles /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/lib/apk/packages/sqm-npu-policy.c
+2027-01-02T07:40:21.6880651Z # Some package (base-files) manually append stuff to conffiles
+2027-01-02T07:40:21.6880921Z # Append stuff from it and delete the CONTROL directory since everything else should be migrated
+2027-01-02T07:40:21.6883828Z if [ -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/CONTROL/conffiles ]; then echo $(IDIR_sqm-npu-policy)/CONTROL/conffiles >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/lib/apk/packages/sqm-npu-policy.conffiles; for file in $(cat /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64
+2027-01-02T07:40:21.6887821Z if [ -z "$(ls -A /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/CONTROL 2>/dev/null)" ]; then rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/CONTROL; else echo "CONTROL directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-
+2027-01-02T07:40:21.6892044Z /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/fakeroot /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/apk mkpkg --info "name:sqm-npu-policy" --info "version:43" --info "tags:openwrt:section=net" --info "description:Unified ZX279133/ZX279132 NPU hardware SQM v6.1 backend with zero-loss L4S PLCR Yellow -> ECN CE, two-stage Color-Aware H-QoS, inline QUIC SNI, C11 control plane (/usr/sbin/sqm-npu-ctl) and autorate daemon (/usr/sbin/sqm-npu-autorate)." --info "arch:aarch64_cortex-
+2027-01-02T07:40:21.6895357Z echo "sqm-npu-policy" >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/sqm-npu-policy.default.install
+2027-01-02T07:40:21.6895893Z make[2]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/package/zte/sqm-npu-policy'
+2027-01-02T07:40:21.6896219Z time: package/zte/sqm-npu-policy/compile#0.25#0.29#1.94
+2027-01-02T07:40:21.6896438Z ----- zwrt/logs/package/zte/luci-app-zte-audit/compile.txt -----
+2027-01-02T07:40:21.6896657Z 4654: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6896834Z 4660: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6897046Z 4661: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6897277Z 4662: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6897457Z 4663: Invalid property in CSS3.0: grid-column
+2027-01-02T07:40:21.6897626Z 4664: Invalid property in CSS3.0: grid-column
+2027-01-02T07:40:21.6897785Z 4667: Invalid property in CSS3.0: inset
+2027-01-02T07:40:21.6897939Z 4677: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6898158Z 4683: Invalid property in CSS3.0: transform
+2027-01-02T07:40:21.6898316Z 4689: Invalid property in CSS3.0: transform
+2027-01-02T07:40:21.6898492Z 4694: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6898664Z 4694: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6898808Z 4700: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6898953Z 4701: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6899097Z 4702: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6899263Z 4709: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6899433Z 4709: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6899580Z 4710: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6899732Z 4711: Invalid property in CSS3.0: grid-column
+2027-01-02T07:40:21.6899941Z 4726: Invalid property in CSS3.0: grid-column
+2027-01-02T07:40:21.6900096Z 4726: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6900239Z 4763: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6900422Z 4765: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6900580Z 4776: Invalid property in CSS3.0: scrollbar-width
+2027-01-02T07:40:21.6900771Z 4786: Invalid property in CSS3.0: -webkit-line-clamp
+2027-01-02T07:40:21.6900959Z 4787: Invalid property in CSS3.0: -webkit-box-orient
+2027-01-02T07:40:21.6901153Z 4791: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6901325Z 4791: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6901468Z 4805: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6901634Z 4820: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6901824Z 4828: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6902012Z 4834: Invalid property in CSS3.0: -webkit-line-clamp
+2027-01-02T07:40:21.6902198Z 4835: Invalid property in CSS3.0: -webkit-box-orient
+2027-01-02T07:40:21.6902385Z 4858: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6902578Z 4863: Invalid property in CSS3.0: grid-template-areas
+2027-01-02T07:40:21.6902747Z 4864: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6902896Z 4880: Invalid property in CSS3.0: grid-area
+2027-01-02T07:40:21.6903058Z 4884: Invalid property in CSS3.0: grid-area
+2027-01-02T07:40:21.6903214Z 4885: Invalid property in CSS3.0: grid-area
+2027-01-02T07:40:21.6903374Z 4885: Invalid property in CSS3.0: word-break
+2027-01-02T07:40:21.6903530Z 4888: Invalid property in CSS3.0: grid-area
+2027-01-02T07:40:21.6903684Z 4889: Invalid property in CSS3.0: grid-area
+2027-01-02T07:40:21.6903838Z 4891: Invalid property in CSS3.0: grid-area
+2027-01-02T07:40:21.6903991Z 4900: Invalid property in CSS3.0: grid-area
+2027-01-02T07:40:21.6904166Z 4908: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6904340Z 4908: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6904511Z 4915: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6904683Z 4915: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6904848Z 4920: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6905017Z 4920: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6905184Z 4921: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6905352Z 4921: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6905521Z 4922: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6905691Z 4922: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6905854Z 4924: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6906023Z 4924: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6906187Z 4925: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6906421Z 4927: Invalid property in CSS3.0: grid-column
+2027-01-02T07:40:21.6906636Z 4928: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6906823Z 4931: Invalid property in CSS3.0: -webkit-line-clamp
+2027-01-02T07:40:21.6907007Z 4931: Invalid property in CSS3.0: -webkit-box-orient
+2027-01-02T07:40:21.6907192Z 4937: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6907361Z 4938: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6907526Z 4939: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T07:40:21.6907708Z 4947: Invalid property in CSS3.0: scroll-behavior
+2027-01-02T07:40:21.6907875Z 5034: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6908112Z 5038: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6908258Z 5055: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6908406Z 5129: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6908549Z 5135: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6908698Z 5195: Invalid property in CSS3.0: transform
+2027-01-02T07:40:21.6908859Z 5198: Invalid property in CSS3.0: transform
+2027-01-02T07:40:21.6909010Z 5214: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6909201Z 5225: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6909345Z 5248: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6909511Z 5280: Invalid property in CSS3.0: -webkit-mask-image
+2027-01-02T07:40:21.6909730Z 5281: Invalid property in CSS3.0: mask-image
+2027-01-02T07:40:21.6909904Z 5285: Invalid property in CSS3.0: -webkit-mask-image
+2027-01-02T07:40:21.6910079Z 5286: Invalid property in CSS3.0: mask-image
+2027-01-02T07:40:21.6910258Z 5290: Invalid property in CSS3.0: -webkit-mask-image
+2027-01-02T07:40:21.6910431Z 5291: Invalid property in CSS3.0: mask-image
+2027-01-02T07:40:21.6910590Z 5295: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6910735Z 5298: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6910881Z 5302: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6911028Z 5342: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6911174Z 5366: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6911319Z 5371: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6911465Z 5391: Invalid property in CSS3.0: inset
+2027-01-02T07:40:21.6911637Z 5410: Invalid property in CSS3.0: overscroll-behavior
+2027-01-02T07:40:21.6911819Z 5422: Invalid property in CSS3.0: grid-column
+2027-01-02T07:40:21.6911978Z 5425: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6912124Z 5507: Invalid property in CSS3.0: gap
+2027-01-02T07:40:21.6912220Z 
+2027-01-02T07:40:21.6912276Z -----------------------------------
+2027-01-02T07:40:21.6912426Z CSSTidy 1.3 by Florian Schmitz 2005, 2006
+2027-01-02T07:40:21.6912823Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/
+2027-01-02T07:40:21.6913670Z cp -pR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/root/* /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/
+2027-01-02T07:40:21.6914617Z find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit -name 'CVS' -o -name '.svn' -o -name '.#*' -o -name '*~'| xargs -r rm -rf
+2027-01-02T07:40:21.6916251Z export CROSS="aarch64-openwrt-linux-musl-"  NO_RENAME=1 ; NM="aarch64-openwrt-linux-musl-nm" STRIP="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/sstrip -z" STRIP_KMOD="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/scripts/strip-kmod.sh" PATCHELF="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/patchelf" /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/scripts/rstrip.sh /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware
+2027-01-02T07:40:21.6917652Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/base
+2027-01-02T07:40:21.6918253Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/
+2027-01-02T07:40:21.6918881Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/lib/apk/packages/
+2027-01-02T07:40:21.6919648Z (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit; echo "$V_Package_luci_app_zte_audit_postinst" > postinst-pkg; chmod 0755 postinst-pkg;)
+2027-01-02T07:40:21.6921520Z ( echo "#!/bin/sh"; echo "[ \"\${IPKG_NO_SCRIPT}\" = \"1\" ] && exit 0"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo 'export root="${IPKG_INSTROOT}"'; echo 'export pkgname="luci-app-zte-audit"'; echo "add_group_and_user"; echo "default_postinst"; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/postinst-pkg ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFir
+2027-01-02T07:40:21.6923933Z ( echo "#!/bin/sh"; echo 'export PKG_UPGRADE=1'; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/post-install ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/post-install"; ) > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-a
+2027-01-02T07:40:21.6926195Z ( echo "#!/bin/sh"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo 'export root="${IPKG_INSTROOT}"'; echo 'export pkgname="luci-app-zte-audit"'; echo "default_prerm"; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/prerm-pkg ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luc
+2027-01-02T07:40:21.6928144Z [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/postrm ] || sed -zi 's/^\s*#!/#!/' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/postrm";
+2027-01-02T07:40:21.6929158Z if [ -n "" ]; then echo  > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/lib/apk/packages/luci-app-zte-audit.rusers; fi;
+2027-01-02T07:40:21.6930002Z if [ -n "" ]; then echo  > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/lib/apk/packages/luci-app-zte-audit.alternatives; fi;
+2027-01-02T07:40:21.6931527Z (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit && find . -type f,l -printf "/%P\n" | sort > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/luci-app-zte-audit.list && mv /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/luci-app-zte-audit.list /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/
+2027-01-02T07:40:21.6932693Z # Move conffiles to IDIR and build conffiles_static with csums
+2027-01-02T07:40:21.6935434Z if [ -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/conffiles ]; then mv -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/conffiles /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/lib/apk/packages/luci-app-zte-audit.conffiles; for fil
+2027-01-02T07:40:21.6938308Z # Some package (base-files) manually append stuff to conffiles
+2027-01-02T07:40:21.6938579Z # Append stuff from it and delete the CONTROL directory since everything else should be migrated
+2027-01-02T07:40:21.6941426Z if [ -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/CONTROL/conffiles ]; then echo $(IDIR_luci-app-zte-audit)/CONTROL/conffiles >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/lib/apk/packages/luci-app-zte-audit.conffiles; for file in $(cat /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_corte
+2027-01-02T07:40:21.6945317Z if [ -z "$(ls -A /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/CONTROL 2>/dev/null)" ]; then rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/CONTROL; else echo "CONTROL directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/CO
+2027-01-02T07:40:21.6949217Z /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/fakeroot /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/apk mkpkg --info "name:luci-app-zte-audit" --info "version:1.0.0-r18" --info "tags:openwrt:section=luci" --info "description:LuCI Support for ZWRT ZX279133/ZX279132 NPU Behavior Audit" --info "arch:noarch" --info "license:GPL-2.0-only" --info "origin:feeds/base/zte/luci-app-zte-audit" --info "url:https://github.com/openwrt/luci" --info "maintainer:OpenWrt LuCI community" --in
+2027-01-02T07:40:21.6952324Z echo "luci-app-zte-audit" >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-app-zte-audit.default.install
+2027-01-02T07:40:21.6952893Z make[2]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/package/zte/luci-app-zte-audit'
+2027-01-02T07:40:21.6953244Z time: package/zte/luci-app-zte-audit/compile#0.35#0.23#0.70
+2027-01-02T07:40:21.6957032Z ##[end-action id=__self.__run_17;outcome=success;conclusion=success;duration_ms=786]
+2027-01-02T07:40:21.6959340Z ##[start-action display=Prepare incremental build state archive (also on build failure);id=__self.save_state]
+2027-01-02T07:40:21.6977376Z ##[group]Run set -euo pipefail
+2027-01-02T07:40:21.6977650Z [36;1mset -euo pipefail[0m
+2027-01-02T07:40:21.6977867Z [36;1mTARGETS=()[0m
+2027-01-02T07:40:21.6978245Z [36;1mfor d in build_dir staging_dir bin logs; do[0m
+2027-01-02T07:40:21.6978544Z [36;1m  [ -d "zwrt/$d" ] && TARGETS+=("$d")[0m
+2027-01-02T07:40:21.6978791Z [36;1mdone[0m
+2027-01-02T07:40:21.6979017Z [36;1mfor f in private-key.pem public-key.pem; do[0m
+2027-01-02T07:40:21.6979312Z [36;1m  [ -f "zwrt/$f" ] && TARGETS+=("$f")[0m
+2027-01-02T07:40:21.6979554Z [36;1mdone[0m
+2027-01-02T07:40:21.6979748Z [36;1mif [ ${#TARGETS[@]} -eq 0 ]; then[0m
+2027-01-02T07:40:21.6980024Z [36;1m  echo "exists=false" >> "$GITHUB_OUTPUT"[0m
+2027-01-02T07:40:21.6980278Z [36;1m  exit 0[0m
+2027-01-02T07:40:21.6980454Z [36;1mfi[0m
+2027-01-02T07:40:21.6980823Z [36;1mtar -C zwrt --use-compress-program='zstd -T0 -3' -cf /tmp/zwrt-build-state.tar.zst "${TARGETS[@]}"[0m
+2027-01-02T07:40:21.6981368Z [36;1mls -lh /tmp/zwrt-build-state.tar.zst[0m
+2027-01-02T07:40:21.6981696Z [36;1mecho "exists=true" >> "$GITHUB_OUTPUT"[0m
+2027-01-02T07:40:21.7020742Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T07:40:21.7020932Z env:
+2027-01-02T07:40:21.7021050Z   CCACHE_COMPILERCHECK: content
+2027-01-02T07:40:21.7021216Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2027-01-02T07:40:21.7021385Z   CCACHE_MAXSIZE: 4G
+2027-01-02T07:40:21.7021505Z   TARGET_ID: zx279132
+2027-01-02T07:40:21.7021626Z   TARGET_BOARD: zte
+2027-01-02T07:40:21.7021746Z   TARGET_SUBTARGET: zx279132
+2027-01-02T07:40:21.7021881Z ##[endgroup]
+2027-01-02T07:43:55.9452606Z -rw-r--r-- 1 runner runner 8.5G Jan  2 07:43 /tmp/zwrt-build-state.tar.zst
+2027-01-02T07:43:55.9465008Z ##[end-action id=__self.save_state;outcome=success;conclusion=success;duration_ms=214250]
+2027-01-02T07:43:55.9466686Z ##[start-action display=Upload incremental build state;id=__self.__actions_upload-artifact]
+2027-01-02T07:43:55.9496921Z ##[group]Run actions/upload-artifact@v4
+2027-01-02T07:43:55.9497090Z with:
+2027-01-02T07:43:55.9497228Z   name: zwrt-build-state-zx279132-88db977
+2027-01-02T07:43:55.9497400Z   path: /tmp/zwrt-build-state.tar.zst
+2027-01-02T07:43:55.9497671Z   if-no-files-found: error
+2027-01-02T07:43:55.9497812Z   retention-days: 7
+2027-01-02T07:43:55.9497937Z   compression-level: 0
+2027-01-02T07:43:55.9498239Z   overwrite: false
+2027-01-02T07:43:55.9498445Z   include-hidden-files: false
+2027-01-02T07:43:55.9498581Z env:
+2027-01-02T07:43:55.9498702Z   CCACHE_COMPILERCHECK: content
+2027-01-02T07:43:55.9498866Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2027-01-02T07:43:55.9499037Z   CCACHE_MAXSIZE: 4G
+2027-01-02T07:43:55.9499167Z   TARGET_ID: zx279132
+2027-01-02T07:43:55.9499288Z   TARGET_BOARD: zte
+2027-01-02T07:43:55.9499412Z   TARGET_SUBTARGET: zx279132
+2027-01-02T07:43:55.9499549Z ##[endgroup]
+2027-01-02T07:43:56.0689509Z (node:1460800) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T07:43:56.0690132Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T07:43:56.0718885Z With the provided path, there will be 1 file uploaded
+2027-01-02T07:43:56.0724784Z Artifact name is valid!
+2027-01-02T07:43:56.0741866Z Root directory input is valid!
+2027-01-02T07:43:56.3325857Z Beginning upload of artifact content to blob storage
+2027-01-02T07:43:56.3629570Z (node:1460800) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T07:44:52.6080008Z Finished uploading artifact content to blob storage!
+2027-01-02T07:44:52.6082131Z SHA256 digest of uploaded artifact zip is c2c252c3c3b27b55cb6169404113d1adc81baf72d95405c438a98263d02f4044
+2027-01-02T07:44:52.6083208Z Finalizing artifact upload
+2027-01-02T07:44:52.9775085Z Artifact zwrt-build-state-zx279132-88db977.zip successfully finalized. Artifact ID 18453372259
+2027-01-02T07:44:52.9775627Z Artifact zwrt-build-state-zx279132-88db977 has been successfully uploaded! Final size is 9115058134 bytes. Artifact ID is 18453372259
+2027-01-02T07:44:52.9781758Z Artifact download URL: https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions/runs/53254845567/artifacts/18453372259
+2027-01-02T07:44:53.0104807Z ##[end-action id=__self.__actions_upload-artifact;outcome=success;conclusion=success;duration_ms=57063]
+2027-01-02T07:44:53.0106634Z ##[start-action display=Collect shared plugin + ImageBuilder artifacts;id=__self.__run_18]
+2027-01-02T07:44:53.0109032Z ##[end-action id=__self.__run_18;outcome=skipped;conclusion=skipped;duration_ms=0]
+2027-01-02T07:44:53.0110059Z ##[start-action display=Upload shared plugin + ImageBuilder artifacts;id=__self.__actions_upload-artifact_2]
+2027-01-02T07:44:53.0111116Z ##[end-action id=__self.__actions_upload-artifact_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2027-01-02T07:44:53.0199160Z Post job cleanup.
+2027-01-02T07:44:53.0795642Z [command]/usr/bin/git version
+2027-01-02T07:44:53.0826771Z git version 2.56.1
+2027-01-02T07:44:53.0851102Z Temporarily overriding HOME='/home/runner/work/_temp/3927885a-7b66-4c8f-8440-bf002b190280' before making global git config changes
+2027-01-02T07:44:53.0851657Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T07:44:53.0854700Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
+2027-01-02T07:44:53.0896583Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T07:44:53.0923726Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T07:44:53.1136546Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T07:44:53.1167218Z http.https://github.com/.extraheader
+2027-01-02T07:44:53.1174970Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T07:44:53.1203364Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T07:44:53.1398322Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T07:44:53.1471520Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T07:44:53.1774650Z Cleaning up orphan processes
+2027-01-02T07:44:53.2140446Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+######## zx279133 job 164944949195 ########
+logbytes=83195600
+---- unable to select packages context ----
+2027-01-02T08:01:19.9888293Z ERROR: unable to select packages:
+2027-01-02T08:01:19.9919630Z ERROR: unable to select packages:
+2027-01-02T08:01:19.9921289Z ERROR: unable to select packages:
+2027-01-02T08:01:19.9922115Z   firewall-2025.10.03~3a65fde5-r2:
+2027-01-02T08:01:19.9922821Z     conflicts: firewall4-2025.03.17~b6e51575-r7[uci-firewall=2025.10.03~3a65fde5-r2]
+2027-01-02T08:01:19.9923526Z     satisfies: world[firewall]
+2027-01-02T08:01:19.9923963Z                dockerd-29.6.1-r1[uci-firewall]
+2027-01-02T08:01:19.9924532Z                luci-app-firewall-27.001.22356~7820df4[uci-firewall]
+2027-01-02T08:01:19.9925039Z ERROR: unable to select packages:
+2027-01-02T08:01:19.9925501Z   kmod-zte-nnp-wed (no such package):
+2027-01-02T08:01:19.9926172Z     required by: world[kmod-zte-nnp-wed]
+2027-01-02T08:01:19.9926682Z   firewall-2025.10.03~3a65fde5-r2:
+2027-01-02T08:01:19.9927093Z   firewall4-2025.03.17~b6e51575-r7:
+2027-01-02T08:01:19.9927641Z     conflicts: firewall-2025.10.03~3a65fde5-r2[uci-firewall=2025.03.17~b6e51575-r7]
+2027-01-02T08:01:19.9928260Z     satisfies: world[firewall4]
+2027-01-02T08:01:19.9928553Z                dockerd-29.6.1-r1[uci-firewall]
+2027-01-02T08:01:19.9928894Z                luci-app-firewall-27.001.22356~7820df4[uci-firewall]
+2027-01-02T08:01:19.9929329Z     conflicts: firewall4-2025.03.17~b6e51575-r7[uci-firewall=2025.10.03~3a65fde5-r2]
+2027-01-02T08:01:19.9929852Z     satisfies: world[firewall]
+2027-01-02T08:01:19.9930134Z                dockerd-29.6.1-r1[uci-firewall]
+2027-01-02T08:01:19.9930455Z                luci-app-firewall-27.001.22356~7820df4[uci-firewall]
+2027-01-02T08:01:19.9930773Z   firewall4-2025.03.17~b6e51575-r7:
+2027-01-02T08:01:19.9931039Z   firewall-2025.10.03~3a65fde5-r2:
+2027-01-02T08:01:19.9931396Z     conflicts: firewall4-2025.03.17~b6e51575-r7[uci-firewall=2025.10.03~3a65fde5-r2]
+2027-01-02T08:01:19.9931949Z     conflicts: firewall-2025.10.03~3a65fde5-r2[uci-firewall=2025.03.17~b6e51575-r7]
+2027-01-02T08:01:19.9932326Z     satisfies: world[firewall]
+2027-01-02T08:01:19.9932579Z                dockerd-29.6.1-r1[uci-firewall]
+2027-01-02T08:01:19.9932899Z                luci-app-firewall-27.001.22356~7820df4[uci-firewall]
+2027-01-02T08:01:19.9933216Z     satisfies: world[firewall4]
+2027-01-02T08:01:19.9933479Z                dockerd-29.6.1-r1[uci-firewall]
+2027-01-02T08:01:19.9933800Z                luci-app-firewall-27.001.22356~7820df4[uci-firewall]
+2027-01-02T08:01:19.9934113Z   firewall-2025.10.03~3a65fde5-r2:
+2027-01-02T08:01:19.9934511Z     conflicts: firewall4-2025.03.17~b6e51575-r7[uci-firewall=2025.10.03~3a65fde5-r2]
+2027-01-02T08:01:19.9934895Z     satisfies: world[firewall]
+2027-01-02T08:01:19.9935143Z                dockerd-29.6.1-r1[uci-firewall]
+2027-01-02T08:01:19.9935453Z                luci-app-firewall-27.001.22356~7820df4[uci-firewall]
+2027-01-02T08:01:19.9935822Z   firewall4-2025.03.17~b6e51575-r7:
+2027-01-02T08:01:19.9936403Z     conflicts: firewall-2025.10.03~3a65fde5-r2[uci-firewall=2025.03.17~b6e51575-r7]
+2027-01-02T08:01:19.9936776Z     satisfies: world[firewall4]
+2027-01-02T08:01:19.9937029Z                dockerd-29.6.1-r1[uci-firewall]
+2027-01-02T08:01:19.9937350Z                luci-app-firewall-27.001.22356~7820df4[uci-firewall]
+2027-01-02T08:01:19.9937743Z   firewall4-2025.03.17~b6e51575-r7:
+2027-01-02T08:01:19.9938271Z     conflicts: firewall-2025.10.03~3a65fde5-r2[uci-firewall=2025.03.17~b6e51575-r7]
+2027-01-02T08:01:19.9938799Z     satisfies: world[firewall4]
+2027-01-02T08:01:19.9939154Z                dockerd-29.6.1-r1[uci-firewall]
+2027-01-02T08:01:19.9939576Z                luci-app-firewall-27.001.22356~7820df4[uci-firewall]
+2027-01-02T08:01:19.9940436Z make[4]: *** [/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/include/image.mk:418: target-dir-96f55f9c] Error 15
+2027-01-02T08:01:19.9941279Z make[4]: *** Waiting for unfinished jobs....
+---- tail 300 excluding upload ----
+2027-01-02T08:01:21.0440190Z if [ -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/CONTROL/conffiles ]; then echo $(IDIR_sqm-npu-policy)/CONTROL/conffiles >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/lib/apk/packages/sqm-npu-policy.conffiles; for file in $(cat /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64
+2027-01-02T08:01:21.0446882Z if [ -z "$(ls -A /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/CONTROL 2>/dev/null)" ]; then rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-a53/sqm-npu-policy/CONTROL; else echo "CONTROL directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/sqm-npu-policy/ipkg-aarch64_cortex-
+2027-01-02T08:01:21.0453678Z /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/fakeroot /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/apk mkpkg --info "name:sqm-npu-policy" --info "version:43" --info "tags:openwrt:section=net" --info "description:Unified ZX279133/ZX279132 NPU hardware SQM v6.1 backend with zero-loss L4S PLCR Yellow -> ECN CE, two-stage Color-Aware H-QoS, inline QUIC SNI, C11 control plane (/usr/sbin/sqm-npu-ctl) and autorate daemon (/usr/sbin/sqm-npu-autorate)." --info "arch:aarch64_cortex-
+2027-01-02T08:01:21.0459412Z echo "sqm-npu-policy" >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/sqm-npu-policy.default.install
+2027-01-02T08:01:21.0460377Z make[2]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/package/zte/sqm-npu-policy'
+2027-01-02T08:01:21.0460940Z time: package/zte/sqm-npu-policy/compile#0.32#0.32#0.73
+2027-01-02T08:01:21.0461339Z ----- zwrt/logs/package/zte/luci-app-zte-audit/compile.txt -----
+2027-01-02T08:01:21.0461728Z 4654: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0462053Z 4660: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0462374Z 4661: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0462712Z 4662: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0463037Z 4663: Invalid property in CSS3.0: grid-column
+2027-01-02T08:01:21.0463334Z 4664: Invalid property in CSS3.0: grid-column
+2027-01-02T08:01:21.0463614Z 4667: Invalid property in CSS3.0: inset
+2027-01-02T08:01:21.0463894Z 4677: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0464165Z 4683: Invalid property in CSS3.0: transform
+2027-01-02T08:01:21.0464453Z 4689: Invalid property in CSS3.0: transform
+2027-01-02T08:01:21.0464794Z 4694: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0465107Z 4694: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0465387Z 4700: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0465658Z 4701: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0465990Z 4702: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0466306Z 4709: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0466609Z 4709: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0466866Z 4710: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0467143Z 4711: Invalid property in CSS3.0: grid-column
+2027-01-02T08:01:21.0467432Z 4726: Invalid property in CSS3.0: grid-column
+2027-01-02T08:01:21.0467711Z 4726: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0467972Z 4763: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0468225Z 4765: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0468519Z 4776: Invalid property in CSS3.0: scrollbar-width
+2027-01-02T08:01:21.0468850Z 4786: Invalid property in CSS3.0: -webkit-line-clamp
+2027-01-02T08:01:21.0469187Z 4787: Invalid property in CSS3.0: -webkit-box-orient
+2027-01-02T08:01:21.0469519Z 4791: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0469812Z 4791: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0470078Z 4805: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0470366Z 4820: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0470701Z 4828: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0471053Z 4834: Invalid property in CSS3.0: -webkit-line-clamp
+2027-01-02T08:01:21.0471374Z 4835: Invalid property in CSS3.0: -webkit-box-orient
+2027-01-02T08:01:21.0471704Z 4858: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0472032Z 4863: Invalid property in CSS3.0: grid-template-areas
+2027-01-02T08:01:21.0472329Z 4864: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0472598Z 4880: Invalid property in CSS3.0: grid-area
+2027-01-02T08:01:21.0472879Z 4884: Invalid property in CSS3.0: grid-area
+2027-01-02T08:01:21.0473161Z 4885: Invalid property in CSS3.0: grid-area
+2027-01-02T08:01:21.0473443Z 4885: Invalid property in CSS3.0: word-break
+2027-01-02T08:01:21.0473721Z 4888: Invalid property in CSS3.0: grid-area
+2027-01-02T08:01:21.0473998Z 4889: Invalid property in CSS3.0: grid-area
+2027-01-02T08:01:21.0474266Z 4891: Invalid property in CSS3.0: grid-area
+2027-01-02T08:01:21.0474574Z 4900: Invalid property in CSS3.0: grid-area
+2027-01-02T08:01:21.0474878Z 4908: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0475174Z 4908: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0475465Z 4915: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0475763Z 4915: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0476130Z 4920: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0476479Z 4920: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0476765Z 4921: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0477065Z 4921: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0477382Z 4922: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0477685Z 4922: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0477979Z 4924: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0478290Z 4924: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0478578Z 4925: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0478901Z 4927: Invalid property in CSS3.0: grid-column
+2027-01-02T08:01:21.0479209Z 4928: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0479537Z 4931: Invalid property in CSS3.0: -webkit-line-clamp
+2027-01-02T08:01:21.0479875Z 4931: Invalid property in CSS3.0: -webkit-box-orient
+2027-01-02T08:01:21.0480206Z 4937: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0480511Z 4938: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0480800Z 4939: Invalid property in CSS3.0: grid-template-columns
+2027-01-02T08:01:21.0481154Z 4947: Invalid property in CSS3.0: scroll-behavior
+2027-01-02T08:01:21.0481453Z 5034: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0481709Z 5038: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0481971Z 5055: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0482222Z 5129: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0482477Z 5135: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0482747Z 5195: Invalid property in CSS3.0: transform
+2027-01-02T08:01:21.0483021Z 5198: Invalid property in CSS3.0: transform
+2027-01-02T08:01:21.0483292Z 5214: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0483551Z 5225: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0483802Z 5248: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0484088Z 5280: Invalid property in CSS3.0: -webkit-mask-image
+2027-01-02T08:01:21.0484392Z 5281: Invalid property in CSS3.0: mask-image
+2027-01-02T08:01:21.0484699Z 5285: Invalid property in CSS3.0: -webkit-mask-image
+2027-01-02T08:01:21.0485011Z 5286: Invalid property in CSS3.0: mask-image
+2027-01-02T08:01:21.0485316Z 5290: Invalid property in CSS3.0: -webkit-mask-image
+2027-01-02T08:01:21.0485626Z 5291: Invalid property in CSS3.0: mask-image
+2027-01-02T08:01:21.0485900Z 5295: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0486244Z 5298: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0486510Z 5302: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0486767Z 5342: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0487017Z 5366: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0487323Z 5371: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0487584Z 5391: Invalid property in CSS3.0: inset
+2027-01-02T08:01:21.0487887Z 5410: Invalid property in CSS3.0: overscroll-behavior
+2027-01-02T08:01:21.0488198Z 5422: Invalid property in CSS3.0: grid-column
+2027-01-02T08:01:21.0488474Z 5425: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0488729Z 5507: Invalid property in CSS3.0: gap
+2027-01-02T08:01:21.0488888Z 
+2027-01-02T08:01:21.0488997Z -----------------------------------
+2027-01-02T08:01:21.0489264Z CSSTidy 1.3 by Florian Schmitz 2005, 2006
+2027-01-02T08:01:21.0489964Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/
+2027-01-02T08:01:21.0491388Z cp -pR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/root/* /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/
+2027-01-02T08:01:21.0493019Z find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit -name 'CVS' -o -name '.svn' -o -name '.#*' -o -name '*~'| xargs -r rm -rf
+2027-01-02T08:01:21.0495751Z export CROSS="aarch64-openwrt-linux-musl-"  NO_RENAME=1 ; NM="aarch64-openwrt-linux-musl-nm" STRIP="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/sstrip -z" STRIP_KMOD="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/scripts/strip-kmod.sh" PATCHELF="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/patchelf" /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/scripts/rstrip.sh /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware
+2027-01-02T08:01:21.0498101Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/base
+2027-01-02T08:01:21.0498997Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/
+2027-01-02T08:01:21.0500069Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/lib/apk/packages/
+2027-01-02T08:01:21.0501368Z (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit; echo "$V_Package_luci_app_zte_audit_postinst" > postinst-pkg; chmod 0755 postinst-pkg;)
+2027-01-02T08:01:21.0504477Z ( echo "#!/bin/sh"; echo "[ \"\${IPKG_NO_SCRIPT}\" = \"1\" ] && exit 0"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo 'export root="${IPKG_INSTROOT}"'; echo 'export pkgname="luci-app-zte-audit"'; echo "add_group_and_user"; echo "default_postinst"; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/postinst-pkg ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFir
+2027-01-02T08:01:21.0508638Z ( echo "#!/bin/sh"; echo 'export PKG_UPGRADE=1'; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/post-install ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/post-install"; ) > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-a
+2027-01-02T08:01:21.0512425Z ( echo "#!/bin/sh"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo 'export root="${IPKG_INSTROOT}"'; echo 'export pkgname="luci-app-zte-audit"'; echo "default_prerm"; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/prerm-pkg ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luc
+2027-01-02T08:01:21.0515499Z [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/postrm ] || sed -zi 's/^\s*#!/#!/' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/postrm";
+2027-01-02T08:01:21.0517293Z if [ -n "" ]; then echo  > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/lib/apk/packages/luci-app-zte-audit.rusers; fi;
+2027-01-02T08:01:21.0518652Z if [ -n "" ]; then echo  > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/lib/apk/packages/luci-app-zte-audit.alternatives; fi;
+2027-01-02T08:01:21.0521150Z (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit && find . -type f,l -printf "/%P\n" | sort > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/luci-app-zte-audit.list && mv /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/luci-app-zte-audit.list /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/
+2027-01-02T08:01:21.0523076Z # Move conffiles to IDIR and build conffiles_static with csums
+2027-01-02T08:01:21.0527689Z if [ -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/conffiles ]; then mv -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/apk-all/luci-app-zte-audit/conffiles /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/lib/apk/packages/luci-app-zte-audit.conffiles; for fil
+2027-01-02T08:01:21.0532334Z # Some package (base-files) manually append stuff to conffiles
+2027-01-02T08:01:21.0532810Z # Append stuff from it and delete the CONTROL directory since everything else should be migrated
+2027-01-02T08:01:21.0537587Z if [ -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/CONTROL/conffiles ]; then echo $(IDIR_luci-app-zte-audit)/CONTROL/conffiles >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/lib/apk/packages/luci-app-zte-audit.conffiles; for file in $(cat /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_corte
+2027-01-02T08:01:21.0544109Z if [ -z "$(ls -A /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/CONTROL 2>/dev/null)" ]; then rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/CONTROL; else echo "CONTROL directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-audit/ipkg-all/luci-app-zte-audit/CO
+2027-01-02T08:01:21.0550617Z /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/fakeroot /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/apk mkpkg --info "name:luci-app-zte-audit" --info "version:1.0.0-r18" --info "tags:openwrt:section=luci" --info "description:LuCI Support for ZWRT ZX279133/ZX279132 NPU Behavior Audit" --info "arch:noarch" --info "license:GPL-2.0-only" --info "origin:feeds/base/zte/luci-app-zte-audit" --info "url:https://github.com/openwrt/luci" --info "maintainer:OpenWrt LuCI community" --in
+2027-01-02T08:01:21.0555830Z echo "luci-app-zte-audit" >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-app-zte-audit.default.install
+2027-01-02T08:01:21.0556934Z make[2]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/package/zte/luci-app-zte-audit'
+2027-01-02T08:01:21.0557533Z time: package/zte/luci-app-zte-audit/compile#0.59#0.27#2.10
+2027-01-02T08:01:21.0557937Z ----- zwrt/logs/package/zte/luci-app-zte-fwslot/compile.txt -----
+2027-01-02T08:01:21.0558544Z make[2]: Entering directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/package/zte/luci-app-zte-fwslot'
+2027-01-02T08:01:21.0559628Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.prepared_57a57606233fd9090511a2f8e36b4613_6664517399ebbbc92a37c5bb081b5c53_check
+2027-01-02T08:01:21.0561304Z for d in luasrc ucode htdocs root src; do if [ -d ./$d ]; then mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/$d; cp -fpR ./$d/* /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/$d/; fi; done
+2027-01-02T08:01:21.0562485Z true
+2027-01-02T08:01:21.0563702Z find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot -mindepth 1 -type f -not -name '.*' -not -name 'version.date' -printf '%T@\n' 2>/dev/null | cut -d. -f1 | sort -n | tail -n1 > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/version.date
+2027-01-02T08:01:21.0565295Z [ ! -d ./src/ ] || cp -fpR ./src/. /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot
+2027-01-02T08:01:21.0566455Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.prepared_57a57606233fd9090511a2f8e36b4613_6664517399ebbbc92a37c5bb081b5c53
+2027-01-02T08:01:21.0567593Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.configured_*
+2027-01-02T08:01:21.0568510Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/stamp/.luci-app-zte-fwslot_installed
+2027-01-02T08:01:21.0569514Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.configured_811dc2f0ccfbe4b68a068320f8578dbe
+2027-01-02T08:01:21.0570482Z rm -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.built
+2027-01-02T08:01:21.0571335Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.built_check
+2027-01-02T08:01:21.0572218Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.built
+2027-01-02T08:01:21.0573637Z rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-app-zte-fwslot.installed /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-app-zte-fwslot
+2027-01-02T08:01:21.0575160Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-app-zte-fwslot
+2027-01-02T08:01:21.0576261Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-app-zte-fwslot/www
+2027-01-02T08:01:21.0577790Z cp -pR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/htdocs/* /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-app-zte-fwslot/www/
+2027-01-02T08:01:21.0579480Z find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-app-zte-fwslot/www/ -type f -name '*.js' | while read src; do if jsmin < "$src" > "$src.o"; then mv "$src.o" "$src"; fi; done
+2027-01-02T08:01:21.0581180Z find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-app-zte-fwslot/www/ -type f -name '*.css' | while read src; do if csstidy "$src" --template=highest --remove_last_semicolon=true "$src.o"; then mv "$src.o" "$src"; fi; done
+2027-01-02T08:01:21.0582639Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-app-zte-fwslot/
+2027-01-02T08:01:21.0584074Z cp -pR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/root/* /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-app-zte-fwslot/
+2027-01-02T08:01:21.0585505Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-app-zte-fwslot.installed
+2027-01-02T08:01:21.0586528Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/stamp
+2027-01-02T08:01:21.0588150Z SHELL= flock /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/.root-copy.flock -c 'cp -fpR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-app-zte-fwslot/. /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/'
+2027-01-02T08:01:21.0589813Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/stamp/.luci-app-zte-fwslot_installed
+2027-01-02T08:01:21.0590806Z rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot
+2027-01-02T08:01:21.0592441Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/targets/zte/zx279133/packages /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo
+2027-01-02T08:01:21.0594131Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot/www
+2027-01-02T08:01:21.0595571Z cp -pR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/htdocs/* /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot/www/
+2027-01-02T08:01:21.0597342Z find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot/www/ -type f -name '*.js' | while read src; do if jsmin < "$src" > "$src.o"; then mv "$src.o" "$src"; fi; done
+2027-01-02T08:01:21.0599002Z find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot/www/ -type f -name '*.css' | while read src; do if csstidy "$src" --template=highest --remove_last_semicolon=true "$src.o"; then mv "$src.o" "$src"; fi; done
+2027-01-02T08:01:21.0600422Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot/
+2027-01-02T08:01:21.0601847Z cp -pR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/root/* /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot/
+2027-01-02T08:01:21.0603457Z find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot -name 'CVS' -o -name '.svn' -o -name '.#*' -o -name '*~'| xargs -r rm -rf
+2027-01-02T08:01:21.0606187Z export CROSS="aarch64-openwrt-linux-musl-"  NO_RENAME=1 ; NM="aarch64-openwrt-linux-musl-nm" STRIP="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/sstrip -z" STRIP_KMOD="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/scripts/strip-kmod.sh" PATCHELF="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/patchelf" /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/scripts/rstrip.sh /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware
+2027-01-02T08:01:21.0608520Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/base
+2027-01-02T08:01:21.0609408Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-app-zte-fwslot/
+2027-01-02T08:01:21.0610497Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot/lib/apk/packages/
+2027-01-02T08:01:21.0611812Z (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-app-zte-fwslot; echo "$V_Package_luci_app_zte_fwslot_postinst" > postinst-pkg; chmod 0755 postinst-pkg;)
+2027-01-02T08:01:21.0614929Z ( echo "#!/bin/sh"; echo "[ \"\${IPKG_NO_SCRIPT}\" = \"1\" ] && exit 0"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo 'export root="${IPKG_INSTROOT}"'; echo 'export pkgname="luci-app-zte-fwslot"'; echo "add_group_and_user"; echo "default_postinst"; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-app-zte-fwslot/postinst-pkg ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompile
+2027-01-02T08:01:21.0619063Z ( echo "#!/bin/sh"; echo 'export PKG_UPGRADE=1'; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-app-zte-fwslot/post-install ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-app-zte-fwslot/post-install"; ) > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/l
+2027-01-02T08:01:21.0622894Z ( echo "#!/bin/sh"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo 'export root="${IPKG_INSTROOT}"'; echo 'export pkgname="luci-app-zte-fwslot"'; echo "default_prerm"; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-app-zte-fwslot/prerm-pkg ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all
+2027-01-02T08:01:21.0626131Z [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-app-zte-fwslot/postrm ] || sed -zi 's/^\s*#!/#!/' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-app-zte-fwslot/postrm";
+2027-01-02T08:01:21.0627977Z if [ -n "" ]; then echo  > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot/lib/apk/packages/luci-app-zte-fwslot.rusers; fi;
+2027-01-02T08:01:21.0629352Z if [ -n "" ]; then echo  > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot/lib/apk/packages/luci-app-zte-fwslot.alternatives; fi;
+2027-01-02T08:01:21.0631858Z (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot && find . -type f,l -printf "/%P\n" | sort > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/luci-app-zte-fwslot.list && mv /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/luci-app-zte-fwslot.list /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-f
+2027-01-02T08:01:21.0633818Z # Move conffiles to IDIR and build conffiles_static with csums
+2027-01-02T08:01:21.0638504Z if [ -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-app-zte-fwslot/conffiles ]; then mv -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-app-zte-fwslot/conffiles /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot/lib/apk/packages/luci-app-zte-fwslot.conffiles; 
+2027-01-02T08:01:21.0643267Z # Some package (base-files) manually append stuff to conffiles
+2027-01-02T08:01:21.0643738Z # Append stuff from it and delete the CONTROL directory since everything else should be migrated
+2027-01-02T08:01:21.0648544Z if [ -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot/CONTROL/conffiles ]; then echo $(IDIR_luci-app-zte-fwslot)/CONTROL/conffiles >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot/lib/apk/packages/luci-app-zte-fwslot.conffiles; for file in $(cat /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64
+2027-01-02T08:01:21.0655073Z if [ -z "$(ls -A /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot/CONTROL 2>/dev/null)" ]; then rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fwslot/CONTROL; else echo "CONTROL directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-app-zte-fws
+2027-01-02T08:01:21.0661745Z /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/fakeroot /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/apk mkpkg --info "name:luci-app-zte-fwslot" --info "version:27.001.69019~88db977" --info "tags:openwrt:section=luci" --info "description:LuCI page to switch the firmware slot of the ZTE SR1010/SR7420" --info "arch:noarch" --info "license:GPL-2.0-only" --info "origin:feeds/base/zte/luci-app-zte-fwslot" --info "url:https://github.com/openwrt/luci" --info "maintainer:OpenWrt LuC
+2027-01-02T08:01:21.0667193Z rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn
+2027-01-02T08:01:21.0668871Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/targets/zte/zx279133/packages /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo
+2027-01-02T08:01:21.0670688Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn/etc/uci-defaults
+2027-01-02T08:01:21.0672568Z echo "uci set luci.languages.zh_cn='简体中文 (Simplified Chinese)'; uci commit luci" > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn/etc/uci-defaults/luci-i18n-zte-fwslot-zh-cn
+2027-01-02T08:01:21.0674061Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn/usr/lib/lua/luci/i18n
+2027-01-02T08:01:21.0675697Z po2lmo /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/package/zte/luci-app-zte-fwslot/po/zh_Hans/zte-fwslot.po /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn/usr/lib/lua/luci/i18n/zte-fwslot.zh-cn.lmo;
+2027-01-02T08:01:21.0677553Z find /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn -name 'CVS' -o -name '.svn' -o -name '.#*' -o -name '*~'| xargs -r rm -rf
+2027-01-02T08:01:21.0680246Z export CROSS="aarch64-openwrt-linux-musl-"  NO_RENAME=1 ; NM="aarch64-openwrt-linux-musl-nm" STRIP="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/sstrip -z" STRIP_KMOD="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/scripts/strip-kmod.sh" PATCHELF="/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/patchelf" /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/scripts/rstrip.sh /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware
+2027-01-02T08:01:21.0682535Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/bin/packages/aarch64_cortex-a53/base
+2027-01-02T08:01:21.0683445Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-i18n-zte-fwslot-zh-cn/
+2027-01-02T08:01:21.0684557Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn/lib/apk/packages/
+2027-01-02T08:01:21.0685648Z (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-i18n-zte-fwslot-zh-cn; )
+2027-01-02T08:01:21.0688705Z ( echo "#!/bin/sh"; echo "[ \"\${IPKG_NO_SCRIPT}\" = \"1\" ] && exit 0"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo 'export root="${IPKG_INSTROOT}"'; echo 'export pkgname="luci-i18n-zte-fwslot-zh-cn"'; echo "add_group_and_user"; echo "default_postinst"; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-i18n-zte-fwslot-zh-cn/postinst-pkg ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_Z
+2027-01-02T08:01:21.0692854Z ( echo "#!/bin/sh"; echo 'export PKG_UPGRADE=1'; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-i18n-zte-fwslot-zh-cn/post-install ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-i18n-zte-fwslot-zh-cn/post-install"; ) > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fw
+2027-01-02T08:01:21.0697003Z ( echo "#!/bin/sh"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo 'export root="${IPKG_INSTROOT}"'; echo 'export pkgname="luci-i18n-zte-fwslot-zh-cn"'; echo "default_prerm"; [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-i18n-zte-fwslot-zh-cn/prerm-pkg ] || sed '/^\s*#!/d' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-
+2027-01-02T08:01:21.0700286Z [ ! -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-i18n-zte-fwslot-zh-cn/postrm ] || sed -zi 's/^\s*#!/#!/' "/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-i18n-zte-fwslot-zh-cn/postrm";
+2027-01-02T08:01:21.0702091Z if [ -n "" ]; then echo  > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn/lib/apk/packages/luci-i18n-zte-fwslot-zh-cn.rusers; fi;
+2027-01-02T08:01:21.0703545Z if [ -n "" ]; then echo  > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn/lib/apk/packages/luci-i18n-zte-fwslot-zh-cn.alternatives; fi;
+2027-01-02T08:01:21.0706232Z (cd /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn && find . -type f,l -printf "/%P\n" | sort > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/luci-i18n-zte-fwslot-zh-cn.list && mv /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/luci-i18n-zte-fwslot-zh-cn.list /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ip
+2027-01-02T08:01:21.0708286Z # Move conffiles to IDIR and build conffiles_static with csums
+2027-01-02T08:01:21.0713085Z if [ -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-i18n-zte-fwslot-zh-cn/conffiles ]; then mv -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/apk-all/luci-i18n-zte-fwslot-zh-cn/conffiles /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn/lib/apk/packages/luci-i18n-
+2027-01-02T08:01:21.0718241Z # Some package (base-files) manually append stuff to conffiles
+2027-01-02T08:01:21.0718722Z # Append stuff from it and delete the CONTROL directory since everything else should be migrated
+2027-01-02T08:01:21.0723734Z if [ -f /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn/CONTROL/conffiles ]; then echo $(IDIR_luci-i18n-zte-fwslot-zh-cn)/CONTROL/conffiles >> /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn/lib/apk/packages/luci-i18n-zte-fwslot-zh-cn.conffiles; for file in $(cat /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/z
+2027-01-02T08:01:21.0730657Z if [ -z "$(ls -A /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn/CONTROL 2>/dev/null)" ]; then rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/luci-i18n-zte-fwslot-zh-cn/CONTROL; else echo "CONTROL directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/ipkg-all/lu
+2027-01-02T08:01:21.0738215Z /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/fakeroot /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/host/bin/apk mkpkg --info "name:luci-i18n-zte-fwslot-zh-cn" --info "version:27.001.69019~88db977" --info "tags:openwrt:section=luci" --info "description:Translation for luci-app-zte-fwslot - 简体中文 (Simplified Chinese)" --info "arch:noarch" --info "license:GPL-2.0-only" --info "origin:feeds/base/zte/luci-app-zte-fwslot" --info "url:" --info "maintainer:" --info "provides:luci-i18n-zte-f
+2027-01-02T08:01:21.0744057Z rm -rf /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-i18n-zte-fwslot-zh-cn.installed /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-i18n-zte-fwslot-zh-cn
+2027-01-02T08:01:21.0745630Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-i18n-zte-fwslot-zh-cn
+2027-01-02T08:01:21.0746823Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-i18n-zte-fwslot-zh-cn/etc/uci-defaults
+2027-01-02T08:01:21.0748508Z echo "uci set luci.languages.zh_cn='简体中文 (Simplified Chinese)'; uci commit luci" > /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-i18n-zte-fwslot-zh-cn/etc/uci-defaults/luci-i18n-zte-fwslot-zh-cn
+2027-01-02T08:01:21.0749951Z install -d -m0755 /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-i18n-zte-fwslot-zh-cn/usr/lib/lua/luci/i18n
+2027-01-02T08:01:21.0751552Z po2lmo /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/package/zte/luci-app-zte-fwslot/po/zh_Hans/zte-fwslot.po /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-i18n-zte-fwslot-zh-cn/usr/lib/lua/luci/i18n/zte-fwslot.zh-cn.lmo;
+2027-01-02T08:01:21.0753113Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-i18n-zte-fwslot-zh-cn.installed
+2027-01-02T08:01:21.0754055Z mkdir -p /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/stamp
+2027-01-02T08:01:21.0755673Z SHELL= flock /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/tmp/.root-copy.flock -c 'cp -fpR /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-zte-fwslot/.pkgdir/luci-i18n-zte-fwslot-zh-cn/. /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/'
+2027-01-02T08:01:21.0757433Z touch /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/staging_dir/target-aarch64_cortex-a53_musl/root-zte/stamp/.luci-i18n-zte-fwslot-zh-cn_installed
+2027-01-02T08:01:21.0758357Z make[2]: Leaving directory '/home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE/zwrt/package/zte/luci-app-zte-fwslot'
+2027-01-02T08:01:21.0758944Z time: package/zte/luci-app-zte-fwslot/compile#0.33#0.44#2.46
+2027-01-02T08:01:21.0763876Z ##[end-action id=__self.__run_17;outcome=success;conclusion=success;duration_ms=1064]
+2027-01-02T08:01:21.0766345Z ##[start-action display=Prepare incremental build state archive (also on build failure);id=__self.save_state]
+2027-01-02T08:01:21.0794605Z ##[group]Run set -euo pipefail
+2027-01-02T08:01:21.0795193Z [36;1mset -euo pipefail[0m
+2027-01-02T08:01:21.0795539Z [36;1mTARGETS=()[0m
+2027-01-02T08:01:21.0795910Z [36;1mfor d in build_dir staging_dir bin logs; do[0m
+2027-01-02T08:01:21.0796561Z [36;1m  [ -d "zwrt/$d" ] && TARGETS+=("$d")[0m
+2027-01-02T08:01:21.0796948Z [36;1mdone[0m
+2027-01-02T08:01:21.0797318Z [36;1mfor f in private-key.pem public-key.pem; do[0m
+2027-01-02T08:01:21.0797930Z [36;1m  [ -f "zwrt/$f" ] && TARGETS+=("$f")[0m
+2027-01-02T08:01:21.0798330Z [36;1mdone[0m
+2027-01-02T08:01:21.0798673Z [36;1mif [ ${#TARGETS[@]} -eq 0 ]; then[0m
+2027-01-02T08:01:21.0799130Z [36;1m  echo "exists=false" >> "$GITHUB_OUTPUT"[0m
+2027-01-02T08:01:21.0799566Z [36;1m  exit 0[0m
+2027-01-02T08:01:21.0799853Z [36;1mfi[0m
+2027-01-02T08:01:21.0800512Z [36;1mtar -C zwrt --use-compress-program='zstd -T0 -3' -cf /tmp/zwrt-build-state.tar.zst "${TARGETS[@]}"[0m
+2027-01-02T08:01:21.0801274Z [36;1mls -lh /tmp/zwrt-build-state.tar.zst[0m
+2027-01-02T08:01:21.0801740Z [36;1mecho "exists=true" >> "$GITHUB_OUTPUT"[0m
+2027-01-02T08:01:21.0836458Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:01:21.0836808Z env:
+2027-01-02T08:01:21.0837029Z   CCACHE_COMPILERCHECK: content
+2027-01-02T08:01:21.0837343Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2027-01-02T08:01:21.0837633Z   CCACHE_MAXSIZE: 4G
+2027-01-02T08:01:21.0837848Z   TARGET_ID: zx279133
+2027-01-02T08:01:21.0838073Z   TARGET_BOARD: zte
+2027-01-02T08:01:21.0838285Z   TARGET_SUBTARGET: zx279133
+2027-01-02T08:01:21.0838520Z ##[endgroup]
+2027-01-02T08:07:07.2522103Z -rw-r--r-- 1 runner runner 8.8G Jan  2 08:07 /tmp/zwrt-build-state.tar.zst
+2027-01-02T08:07:07.2540025Z ##[end-action id=__self.save_state;outcome=success;conclusion=success;duration_ms=346177]
+2027-01-02T08:07:07.2543313Z ##[start-action display=Upload incremental build state;id=__self.__actions_upload-artifact]
+2027-01-02T08:07:07.2604371Z ##[group]Run actions/upload-artifact@v4
+2027-01-02T08:07:07.2604734Z with:
+2027-01-02T08:07:07.2605064Z   name: zwrt-build-state-zx279133-88db977
+2027-01-02T08:07:07.2605488Z   path: /tmp/zwrt-build-state.tar.zst
+2027-01-02T08:07:07.2605898Z   if-no-files-found: error
+2027-01-02T08:07:07.2606469Z   retention-days: 7
+2027-01-02T08:07:07.2606797Z   compression-level: 0
+2027-01-02T08:07:07.2607138Z   overwrite: false
+2027-01-02T08:07:07.2607448Z   include-hidden-files: false
+2027-01-02T08:07:07.2607858Z env:
+2027-01-02T08:07:07.2608166Z   CCACHE_COMPILERCHECK: content
+2027-01-02T08:07:07.2608583Z   CCACHE_SLOPPINESS: file_macro,locale,time_macros
+2027-01-02T08:07:07.2609047Z   CCACHE_MAXSIZE: 4G
+2027-01-02T08:07:07.2609373Z   TARGET_ID: zx279133
+2027-01-02T08:07:07.2609687Z   TARGET_BOARD: zte
+2027-01-02T08:07:07.2610014Z   TARGET_SUBTARGET: zx279133
+2027-01-02T08:07:07.2610360Z ##[endgroup]
+2027-01-02T08:07:07.4476181Z (node:1469195) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T08:07:07.4476904Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T08:07:07.4521788Z With the provided path, there will be 1 file uploaded
+2027-01-02T08:07:07.4554334Z Artifact name is valid!
+2027-01-02T08:07:07.4556929Z Root directory input is valid!
+2027-01-02T08:07:07.7521400Z Beginning upload of artifact content to blob storage
+2027-01-02T08:07:07.8054125Z (node:1469195) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T08:08:15.3351349Z Finished uploading artifact content to blob storage!
+2027-01-02T08:08:15.3354225Z SHA256 digest of uploaded artifact zip is 3805faf80fc3f2a6b917565efc9c43f038a26869c6c3abce83a319f4f2f245fb
+2027-01-02T08:08:15.3357139Z Finalizing artifact upload
+2027-01-02T08:08:15.7600169Z Artifact zwrt-build-state-zx279133-88db977.zip successfully finalized. Artifact ID 18454915366
+2027-01-02T08:08:15.7601432Z Artifact zwrt-build-state-zx279133-88db977 has been successfully uploaded! Final size is 9407909575 bytes. Artifact ID is 18454915366
+2027-01-02T08:08:15.7608537Z Artifact download URL: https://github.com/CarrolChen/AutoCompileFirmware_ZTE/actions/runs/53254845567/artifacts/18454915366
+2027-01-02T08:08:15.7841833Z ##[end-action id=__self.__actions_upload-artifact;outcome=success;conclusion=success;duration_ms=68529]
+2027-01-02T08:08:15.7844205Z ##[start-action display=Collect shared plugin + ImageBuilder artifacts;id=__self.__run_18]
+2027-01-02T08:08:15.7846707Z ##[end-action id=__self.__run_18;outcome=skipped;conclusion=skipped;duration_ms=0]
+2027-01-02T08:08:15.7850593Z ##[start-action display=Upload shared plugin + ImageBuilder artifacts;id=__self.__actions_upload-artifact_2]
+2027-01-02T08:08:15.7852545Z ##[end-action id=__self.__actions_upload-artifact_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2027-01-02T08:08:15.7972107Z Post job cleanup.
+2027-01-02T08:08:15.8896440Z [command]/usr/bin/git version
+2027-01-02T08:08:15.8944271Z git version 2.56.1
+2027-01-02T08:08:15.8987019Z Temporarily overriding HOME='/home/runner/work/_temp/51e95303-1bb0-46c1-b8c0-ec9f3aa19963' before making global git config changes
+2027-01-02T08:08:15.8988076Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T08:08:15.8993584Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AutoCompileFirmware_ZTE/AutoCompileFirmware_ZTE
+2027-01-02T08:08:15.9041383Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T08:08:15.9078486Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T08:08:15.9332148Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T08:08:15.9382223Z http.https://github.com/.extraheader
+2027-01-02T08:08:15.9395399Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T08:08:15.9442806Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T08:08:15.9702803Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T08:08:15.9739239Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T08:08:16.0108748Z Cleaning up orphan processes
+2027-01-02T08:08:16.0705747Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+DONE
