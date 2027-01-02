@@ -9,51 +9,32 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
-      - name: Inspect zx279132 artifact logs
+      - name: Raw context around package install failure
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           REPO="${{ github.repository }}"
-          NAME=$(gh api "repos/$REPO/actions/runs/53231697226/artifacts?per_page=100" --jq '.artifacts[] | select(.name | contains("zx279132")) | .name' | head -1)
-          echo "artifact=$NAME"
-          gh run download 53231697226 --repo "$REPO" -n "$NAME" -D /tmp/art || { echo '::error::DLFAIL'; exit 1; }
-          rm -rf /tmp/logs && mkdir -p /tmp/logs
-          TAR=$(find /tmp/art -type f | head -1)
-          tar --zstd -xf "$TAR" -C /tmp/logs --wildcards 'logs/*' 2>/tmp/tar.err || true
-          rm -rf /tmp/art
+          gh api --allow-escape-sequences "repos/$REPO/actions/jobs/164846152772/logs" > /tmp/job.log || { echo '::error::LOGFETCH_FAILED'; exit 1; }
           BODY=$(python3 - <<'PY'
           from pathlib import Path
-          import re
-          root=Path('/tmp/logs/logs')
-          files=[p for p in root.rglob('*') if p.is_file()]
-          out=['files '+str(len(files))]
-          err=root/'package/error.txt'
-          out.append('--- error.txt ---')
-          out.append(err.read_text(errors='ignore')[:1200] if err.exists() else 'MISSING')
-          fs=sorted(files,key=lambda p:p.stat().st_mtime,reverse=True)
-          out.append('--- newest ---')
-          for p in fs[:18]: out.append(f'{p.relative_to(root)} {p.stat().st_size} mtime={int(p.stat().st_mtime)}')
-          hits=[]
-          for p in fs[:60]:
-              try: t=p.read_text(errors='ignore')
-              except: continue
-              if re.search(r'ERROR|Error [0-9]|error:|failed to build|No rule|not found',t):
-                  hits.append((p,t))
-          out.append('--- hits '+str(len(hits))+' ---')
-          for p,t in hits[:3]:
-              lines=[l for l in t.splitlines() if re.search(r'ERROR|Error [0-9]|error:|failed|No rule|not found',l)]
-              out.append('== '+str(p.relative_to(root))+' ==')
-              out.extend(lines[-20:])
-          if fs:
-              np=fs[0]
-              out.append('--- newest tail '+str(np.relative_to(root))+' ---')
-              out.extend(np.read_text(errors='ignore').splitlines()[-30:])
+          lines=Path('/tmp/job.log').read_text(errors='ignore').splitlines()
+          idx=None
+          for i,l in enumerate(lines):
+              if 'make -r package/install: build failed' in l:
+                  idx=i; break
+          out=[]
+          if idx is not None:
+              out.append('idx='+str(idx))
+              for j in range(max(0,idx-35), min(len(lines),idx+4)):
+                  out.append(str(j)+': '+repr(lines[j][:350]))
+          else:
+              out.append('not found')
           print('\n'.join(out))
           PY
           )
           ENC=$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.stdin.read(), safe=""))' <<<"$BODY")
-          echo "::error::ARTIFACTLOG ${ENC:0:3800}"
+          echo "::error::RAWRES ${ENC:0:3800}"
           exit 1
