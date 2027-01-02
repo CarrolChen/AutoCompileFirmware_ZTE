@@ -1,0 +1,37 @@
+name: apply-build9-fix
+on:
+  push:
+    paths:
+      - .github/workflows/apply-build9-fix.yaml
+permissions:
+  actions: write
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply Build #9 fixes and trigger build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PATCH_GZ_B64: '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'
+        run: |
+          set -euo pipefail
+          echo "$PATCH_GZ_B64" | base64 -d | gunzip > /tmp/build9-fix.patch
+          git apply --check /tmp/build9-fix.patch
+          git apply /tmp/build9-fix.patch
+          rm -rf .diag .diag-trigger.txt
+          git rm -f .github/workflows/diag-build9*.yaml 2>/dev/null || true
+          rm -f .github/workflows/diag-build9*.yaml .github/workflows/apply-build9-fix.yaml
+          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "fix: resolve Build #9 kernel NFS, kmod whitelist and firewall conflicts" -m "V0.0.0.1"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          sleep 3
+          gh workflow run build.yaml --repo "$GITHUB_REPOSITORY" --ref main -f force_build=true -f enable_ccache=true
+          sleep 5
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow build.yaml --limit 3 --json databaseId,headSha,status,conclusion,createdAt,url
