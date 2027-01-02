@@ -9,39 +9,30 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
-      - name: Extract package/install errors for zx279132 and zx279133
+      - name: Extract focused package/install failure for zx279132
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           REPO="${{ github.repository }}"
-          for pair in "zx279132:164846152772" "zx279133:164846152800"; do
-            NAME="${pair%%:*}"; JOB="${pair##*:}"
-            gh api --allow-escape-sequences "repos/$REPO/actions/jobs/$JOB/logs" > /tmp/job.log || { echo "::error::LOGFETCH $NAME"; continue; }
-            ls -lh /tmp/job.log
-            python3 - "$NAME" <<'PY'
-          import sys
-          name=sys.argv[1]
-          keys=['ERROR','Error','error:','failed','Failed','No such','cannot','root.orig','root-zte','package/install','apk','opkg','missing','Problem','error!']
-          hits=[]; tail=[]
-          with open('/tmp/job.log','r',errors='ignore') as f:
-              for line in f:
-                  s=line.strip()
-                  if '[编译进度]' in s or 'Uploaded bytes' in s: continue
-                  if len(s)>380: s=s[:380]
-                  tail.append(s)
-                  if len(tail)>120: tail=tail[-120:]
-                  if any(k in s for k in keys) and '##[' not in s and 'echo "' not in s:
-                      hits.append(s)
-                      if len(hits)>100: hits=hits[-100:]
-          out=[f'=== {name} ===']
-          out += hits[-40:]
-          out.append('--- TAIL ---')
-          out += tail[-35:]
-          body='\n'.join(out).replace('%','%25').replace('\r','').replace('\n','%0A')
-          print(f'::error::PKGINST_{name} '+body[:3900])
+          gh api --allow-escape-sequences "repos/$REPO/actions/jobs/164846152772/logs" > /tmp/job.log || { echo '::error::LOGFETCH_FAILED'; exit 1; }
+          ls -lh /tmp/job.log
+          python3 - <<'PY'
+          from pathlib import Path
+          lines=Path('/tmp/job.log').read_text(errors='ignore').splitlines()
+          keys=['ERROR: package','failed to build','rtpengine','package/install','make[1]','make[2]','Error 1','Error 2','error:','No such file','cannot ','failed.','ERROR:']
+          sel=[]
+          for i,l in enumerate(lines):
+              s=l.strip()
+              if '[编译进度]' in s or 'Uploaded bytes' in s or "removed '" in s: continue
+              if any(k in s for k in keys):
+                  s=re.sub(r'^2027-\d\d-\d\dT\S+Z ','',s)
+                  if len(s)>400: s=s[:400]
+                  sel.append(s)
+                  if len(sel)>150: sel=sel[-150:]
+          body='\n'.join(sel[-90:]).replace('%','%25').replace('\r','').replace('\n','%0A')
+          print('::error::PKGINSTFOCUS '+body[:3900])
           PY
-            rm -f /tmp/job.log
-          done
+          rm -f /tmp/job.log
