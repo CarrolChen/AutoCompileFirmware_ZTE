@@ -287,6 +287,24 @@ runs:
           patch -p1 --forward < "${PATCH_SRC}"
           echo "已启用 CONFIG_NFS_FS=m 与 CONFIG_NFS_V3=m，修复 Linux 7.3 nfsv3.ko 缺失"
         fi
+        TARGET_CFG="target/linux/zx279128/config-7.3"
+        if [ ! -f "${TARGET_CFG}" ]; then
+          echo "::error::未找到 zx279128 目标内核配置 ${TARGET_CFG}"
+          exit 1
+        fi
+        if grep -q '^CONFIG_NETWORK_FILESYSTEMS=y$' "${TARGET_CFG}"; then
+          echo "zx279128 target config-7.3 已启用 CONFIG_NETWORK_FILESYSTEMS=y，跳过"
+        elif grep -q '^# CONFIG_NETWORK_FILESYSTEMS is not set$' "${TARGET_CFG}"; then
+          sed -i 's/^# CONFIG_NETWORK_FILESYSTEMS is not set$/CONFIG_NETWORK_FILESYSTEMS=y/' "${TARGET_CFG}"
+          echo "已为 zx279128 target config-7.3 启用 CONFIG_NETWORK_FILESYSTEMS=y，避免 Kbuild 丢弃 NFS_FS/NFS_V3"
+        else
+          printf 'CONFIG_NETWORK_FILESYSTEMS=y\n' >> "${TARGET_CFG}"
+          echo "已向 zx279128 target config-7.3 追加 CONFIG_NETWORK_FILESYSTEMS=y"
+        fi
+        if ! grep -q '^CONFIG_NETWORK_FILESYSTEMS=y$' "${TARGET_CFG}"; then
+          echo "::error::zx279128 target config-7.3 未能启用 CONFIG_NETWORK_FILESYSTEMS=y"
+          exit 1
+        fi
     - name: Patch tools/ninja missing probe message for Linux 7.3
       working-directory: zwrt
       shell: bash
@@ -355,6 +373,8 @@ runs:
         KEEP_WIFI_KMODS="kmod-cfg80211 kmod-mac80211 kmod-mt76-core kmod-mt76-connac kmod-mt7915e kmod-mt7915-firmware kmod-mt7916-firmware kmod-ath kmod-qcom-qmi-helpers kmod-ath12k"
         if [ "${TARGET_ID}" = "zx279128" ]; then
           KEEP_WIFI_KMODS="${KEEP_WIFI_KMODS} kmod-mt7603 kmod-mt7615e kmod-mt7615-firmware kmod-mt7663-firmware-ap"
+        else
+          KEEP_WIFI_KMODS="${KEEP_WIFI_KMODS} kmod-zte-nnp-wed"
         fi
         if [ ! -f tmp/.config-package.in ]; then
           echo "::error::缺少 tmp/.config-package.in，无法枚举 Wireless Drivers 子菜单"
@@ -396,6 +416,16 @@ runs:
           sed -i -e "/^CONFIG_PACKAGE_${pkg}=/d" -e "/^# CONFIG_PACKAGE_${pkg} is not set$/d" .config
           printf '# CONFIG_PACKAGE_%s is not set\n' "${pkg}" >> .config
         done
+        if grep -qE '^CONFIG_PACKAGE_firewall=[ym]$' .config; then
+          sed -i -e '/^CONFIG_PACKAGE_firewall=/d' -e '/^# CONFIG_PACKAGE_firewall is not set$/d' .config
+          printf '# CONFIG_PACKAGE_firewall is not set\n' >> .config
+          echo "检测到旧版 firewall 被自动选中（与默认 firewall4 冲突），已取消并保留 firewall4 作为唯一 uci-firewall 提供者"
+        fi
+        if ! grep -q '^CONFIG_PACKAGE_firewall4=y$' .config; then
+          sed -i -e '/^CONFIG_PACKAGE_firewall4=/d' -e '/^# CONFIG_PACKAGE_firewall4 is not set$/d' .config
+          printf 'CONFIG_PACKAGE_firewall4=y\n' >> .config
+          echo "已显式启用 CONFIG_PACKAGE_firewall4=y，避免 luci-app-firewall 的 uci-firewall 虚拟依赖误选旧 firewall"
+        fi
         if ! grep -q '^CONFIG_ALL_KMODS=y$' .config; then
           echo "::error::第 2 阶段 make defconfig 后 CONFIG_ALL_KMODS 未生效"
           exit 1
