@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Extract lines before package/install failure for zx279132
+      - name: Extract rtpengine error context
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -28,26 +28,23 @@ jobs:
               s=l.strip()
               s=re.sub(r'^2027-\d\d-\d\dT\S+Z ','',s)
               if '[编译进度]' in s or "removed '" in s: return ''
+              if s.startswith('make[2] -C '): return ''
+              if s.startswith('WARNING: Makefile'): return ''
               if any(b in s for b in bad): return ''
               return s[:500]
-          # find make[1] package/install or failure line index
-          idx=None
-          for i,l in enumerate(lines):
-              if 'make -r package/install: build failed' in l: idx=i; break
-          if idx is None:
-              for i,l in enumerate(lines):
-                  if 'make[1] package/install' in l: idx=i
+          idxs=[i for i,l in enumerate(lines) if 'rtpengine failed to build' in l]
+          idx=idxs[0] if idxs else len(lines)-1
           sel=[]
-          if idx is not None:
-              for l in lines[max(0,idx-220):idx+5]:
-                  s=clean(l)
-                  if s: sel.append(s)
-          errs=[]
-          for l in lines:
-              if 'ERROR:' in l and 'echo' not in l and 'sed -n' not in l:
-                  s=clean(l)
-                  if s: errs.append(s)
-          body='\n'.join(errs[-18:]+['--- BEFORE FAILURE ---']+sel[-70:]).replace('%','%25').replace('\r','').replace('\n','%0A')
-          print('::error::PKGINSTPRE '+body[:3900])
+          for l in lines[max(0,idx-300):idx+5]:
+              s=clean(l)
+              if s: sel.append(s)
+          matches=[]
+          for i,l in enumerate(lines):
+              if ('rtpengine' in l and ('error' in l.lower() or 'fail' in l.lower() or 'Error ' in l)) or 'no-transcode' in l:
+                  for x in lines[max(0,i-3):i+4]:
+                      s=clean(x)
+                      if s: matches.append(s)
+          body='\n'.join(['--- MATCHES ---']+matches[-25:]+['--- BEFORE ERROR ---']+sel[-80:]).replace('%','%25').replace('\r','').replace('\n','%0A')
+          print('::error::RTPCTX '+body[:3900])
           PY
           rm -f /tmp/job.log
