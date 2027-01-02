@@ -1,0 +1,46 @@
+name: diag-build4-logs
+on:
+  push:
+    paths:
+      - .github/workflows/diag-build4-logs.yaml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch Build 4 failed job logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          REPO="${{ github.repository }}"
+          for JOB in 164806139098 164806139103 164806139149; do
+            echo "== $JOB =="
+            if ! gh api --allow-escape-sequences "repos/$REPO/actions/jobs/$JOB/logs" > /tmp/job.zip; then
+              python3 -c "print('::error::DIAG $JOB fetch_logs_failed')"
+              continue
+            fi
+            unzip -p /tmp/job.zip > /tmp/job.txt 2>/dev/null || cp /tmp/job.zip /tmp/job.txt
+            python3 - "$JOB" <<'PY'
+          import sys,re
+          jid=sys.argv[1]
+          t=open('/tmp/job.txt',errors='ignore').read()
+          t=re.sub(r'\x1b\[[0-9;?]*[A-Za-z]','',t)
+          lines=t.splitlines()
+          pat=re.compile(r'fatal error:|ERROR:|Error [0-9]|failed to build|No such file|is missing|undefined reference|error:|Patch failed|Hunk #', re.I)
+          hits=[i for i,l in enumerate(lines) if pat.search(l)]
+          out=[]
+          if not hits:
+              out=['NO_ERROR_MATCH lines='+str(len(lines))]+lines[-60:]
+          else:
+              out.append(f'total_lines={len(lines)} hits={len(hits)}')
+              for h in hits[-3:]:
+                  out.append(f'--- match line {h+1} ---')
+                  out.extend(lines[max(0,h-18):min(len(lines),h+18)])
+          body='\n'.join(out)
+          body=body.replace('%','%25').replace('\r','').replace('\n','%0A')
+          print(f'::error::DIAG {jid} '+body[:12000])
+          PY
+          done
