@@ -1,3 +1,65 @@
+=== DOWNLOAD DEBUG ===
+--- job 164886297670 ---
+curl_code=200 size=40908990
+2027-01-02T03:48:51.0403643Z Current runner version: '2.338.2'
+2027-01-02T03:48:51.0427525Z ##[group]Runner Image Provisioner
+2027-01-02T03:48:51.0428340Z Hosted Compute Agent
+2027-01-02T03:48:51.0428834Z Version: 20261111.635
+2027-01-02T03:48:51.0429360Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+stderr:
+HTTP/2 302 
+content-type: text/html;charset=utf-8
+content-length: 0
+HTTP/1.1 200 OK
+Content-Length: 40908990
+Content-Type: text/plain
+/tmp/logs/164886297670.zip: Unicode text, UTF-8 (with BOM) text, with escape sequences
+[/tmp/logs/164886297670.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+--- job 164886297673 ---
+curl_code=200 size=82208410
+2027-01-02T03:48:51.4384207Z Current runner version: '2.338.2'
+2027-01-02T03:48:51.4402197Z ##[group]Runner Image Provisioner
+2027-01-02T03:48:51.4402904Z Hosted Compute Agent
+2027-01-02T03:48:51.4403331Z Version: 20261111.635
+2027-01-02T03:48:51.4403813Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+stderr:
+HTTP/2 302 
+content-type: text/html;charset=utf-8
+content-length: 0
+HTTP/1.1 200 OK
+Content-Length: 82208410
+Content-Type: text/plain
+/tmp/logs/164886297673.zip: Unicode text, UTF-8 (with BOM) text, with escape sequences
+[/tmp/logs/164886297673.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+--- job 164886297659 ---
+curl_code=200 size=82526946
+2027-01-02T03:48:51.4952973Z Current runner version: '2.338.2'
+2027-01-02T03:48:51.4977261Z ##[group]Runner Image Provisioner
+2027-01-02T03:48:51.4978305Z Hosted Compute Agent
+2027-01-02T03:48:51.4978903Z Version: 20261111.635
+2027-01-02T03:48:51.4979600Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+stderr:
+HTTP/2 302 
+content-type: text/html;charset=utf-8
+content-length: 0
+HTTP/1.1 200 OK
+Content-Length: 82526946
+Content-Type: text/plain
+/tmp/logs/164886297659.zip: Unicode text, UTF-8 (with BOM) text, with escape sequences
+[/tmp/logs/164886297659.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+
 
 ######## zx279128 job 164886297670 ########
 
