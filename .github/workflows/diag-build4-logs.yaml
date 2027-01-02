@@ -10,31 +10,42 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch Build 4 failed job log tails
+      - name: Fetch Build 4 failed job log error windows
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           REPO="${{ github.repository }}"
-          for JOB in 164806139098 164806139103 164806139149; do
+          for JOB in 164806139098 164806139103; do
             echo "== $JOB =="
-            if ! gh api --allow-escape-sequences "repos/$REPO/actions/jobs/$JOB/logs" > /tmp/job.zip; then
-              python3 -c "print('::error::DIAG $JOB fetch_logs_failed')"
-              continue
-            fi
+            gh api --allow-escape-sequences "repos/$REPO/actions/jobs/$JOB/logs" > /tmp/job.zip || continue
             unzip -p /tmp/job.zip > /tmp/job.txt 2>/dev/null || cp /tmp/job.zip /tmp/job.txt
             python3 - "$JOB" <<'PY'
           import sys,re
           jid=sys.argv[1]
           t=open('/tmp/job.txt',errors='ignore').read()
           t=re.sub(r'\x1b\[[0-9;?]*[A-Za-z]','',t)
-          t=re.sub(r'^\d{4}-\d{2}-\d{2}T[0-9:.]+Z ?','',t,flags=re.M)
-          marks=[]
-          for idx,line in enumerate(t.splitlines()):
-              if 'failed package logs' in line or 'exact failed package log' in line or 'error.txt' in line or 'target/linux failed' in line:
-                  marks.append(f'L{idx+1}:{line.strip()[:160]}')
-          tail=t[-17000:]
-          body='\n'.join(marks[-10:])+'\n---TAIL---\n'+tail
+          lines=[]
+          for l in t.splitlines():
+              l=re.sub(r'^\d{4}-\d{2}-\d{2}T[0-9:.]+Z ?','',l)
+              lines.append(l)
+          # locate failed package logs marker and target error marker
+          marks={}
+          for i,l in enumerate(lines):
+              if '===== failed package logs =====' in l: marks['failed_logs']=i
+              if '----- zwrt/logs/target/error.txt -----' in l: marks['target_err']=i
+              if 'ERROR: target/linux failed to build' in l: marks['target_fail']=i
+          out=[f'lines={len(lines)} marks={marks}']
+          if 'failed_logs' in marks:
+              a=marks['failed_logs']; b=min(a+180,len(lines))
+              out+=['--- failed_logs_start ---']+lines[a:b]
+          if 'target_err' in marks:
+              a=marks['target_err']; b=min(a+140,len(lines))
+              out+=['--- target_error_tail ---']+lines[a:b]
+          if 'target_fail' in marks:
+              a=max(0,marks['target_fail']-30); b=min(len(lines),marks['target_fail']+15)
+              out+=['--- target_fail_ctx ---']+lines[a:b]
+          body='\n'.join(out)
           body=body.replace('%','%25').replace('\r','').replace('\n','%0A')
           print(f'::error::DIAG {jid} '+body[:19500])
           PY
