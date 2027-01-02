@@ -124,6 +124,18 @@ runs:
         mv feeds/luci/applications/luci-app-rtp2httpd/Makefile.versioned feeds/luci/applications/luci-app-rtp2httpd/Makefile
         ./scripts/feeds install -a
         rm -rf package/feeds/small/openwrt-natmap package/feeds/small/luci-app-natmap
+    - name: Resolve external LuCI package file conflicts
+      working-directory: zwrt
+      shell: bash
+      run: |
+        set -euo pipefail
+        SCRIPT="../patches/luci-package-conflicts/fix_conflicts.py"
+        if [ ! -f "${SCRIPT}" ]; then
+          echo "::error::缺少 LuCI 包文件冲突修复脚本 ${SCRIPT}"
+          exit 1
+        fi
+        python3 "${SCRIPT}"
+        echo "已清理外部 LuCI 包重复安装的 autoreboot / design 文件，避免 package/install 覆盖冲突"
     - name: Patch macremapper for Linux 7.3 (strncpy -> strscpy)
       working-directory: zwrt
       shell: bash
@@ -459,12 +471,13 @@ runs:
         fi
         echo "恢复断点构建状态：run ${RUN_ID} artifact ${ARTIFACT}"
         tar --zstd -xf "${STATE_TAR}" -C zwrt
-        # 清理跨运行恢复的旧日志/旧包清单/rootfs 安装 stamp/target_compile stamp
+        # 清理跨运行恢复的旧日志/旧包清单/rootfs 安装 stamp/target_compile stamp 与旧内核 .config.prev
         rm -rf zwrt/logs
         find zwrt/staging_dir -maxdepth 2 -type d -name pkginfo -exec rm -rf {} + 2>/dev/null || true
         find zwrt/staging_dir -type f -path '*/root-*/stamp/*' -delete 2>/dev/null || true
         find zwrt/staging_dir -type f -path '*/stamp/.target_compile' -delete 2>/dev/null || true
         find zwrt/staging_dir -type f -path '*/stamp/*' -exec touch {} + 2>/dev/null || true
+        find zwrt/build_dir -type f -path '*/linux-*/linux-*/.config.prev' -delete 2>/dev/null || true
         find zwrt/build_dir -type f \( \
           -name '.built' -o -name '.built_check' -o \
           -name '.configured' -o -name '.configured_check' -o \
