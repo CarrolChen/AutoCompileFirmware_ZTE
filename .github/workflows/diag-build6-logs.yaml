@@ -9,34 +9,42 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
-      - name: Search zx279128 Build #6 job log for NFS kernel build outputs
+      - name: Inspect Build #6 zx279128 target linux compile log and NFS artifacts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           REPO="${{ github.repository }}"
-          gh api --allow-escape-sequences "repos/$REPO/actions/jobs/164846152819/logs" > /tmp/job.log || { echo '::error::LOGFETCH_FAILED'; exit 1; }
-          ls -lh /tmp/job.log
+          gh api --allow-escape-sequences "repos/$REPO/actions/artifacts/18440197605/zip" > /tmp/art.zip || { echo '::error::ARTIFACT_DOWNLOAD_FAILED'; exit 1; }
+          ls -lh /tmp/art.zip
+          rm -rf /tmp/ext && mkdir -p /tmp/ext
+          unzip -p /tmp/art.zip | tar --zstd -xf - -C /tmp/ext --wildcards \
+            'logs/target/linux/compile.txt' \
+            'logs/target/error.txt' \
+            'build_dir/*linux-zx279128_generic*/linux-7.3.10/fs/nfs/*.ko' \
+            'build_dir/*linux-zx279128_generic*/linux-7.3.10/fs/nfs/nfsv3*' \
+            'build_dir/*linux-zx279128_generic*/linux-7.3.10/fs/nfs/Makefile' 2>/tmp/tar.err || tail -5 /tmp/tar.err
           python3 - <<'PY'
-          import re
-          kos=set(); hit=[]; cfgn=[]
-          pat_obj=re.compile(r'fs/nfs/[A-Za-z0-9_.+-]+\.ko')
-          keys=['fs/nfs/nfsv3','fs/nfs/Makefile','fs/nfs/Kconfig','LD [M] fs/nfs','CC [M] fs/nfs','NFS_V3','NFS_FS','fs/nfs/nfs.ko','fs/nfs/nfsv3.ko','nfsv3.o']
-          with open('/tmp/job.log','r',errors='ignore') as f:
-              for line in f:
-                  for m in pat_obj.finditer(line): kos.add(m.group(0))
-                  if any(k in line for k in keys):
-                      # strip timestamp prefix
-                      s=line.strip()
-                      if len(s)>350: s=s[:350]
-                      hit.append(s)
-                      if len(hit)>120: hit=hit[-120:]
-          out=[]
-          out.append('KOS='+repr(sorted(kos)))
-          out.append('HITS='+str(len(hit)))
-          out.extend(hit[-45:])
-          body='\n'.join(out).replace('%','%25').replace('\r','').replace('\n','%0A')
-          print('::error::NFSBUILD '+body[:3800])
+          from pathlib import Path
+          root=Path('/tmp/ext')
+          for p in sorted(root.rglob('*')):
+              if p.is_file() and ('logs/' in str(p)):
+                  print('LOGFILE',p.relative_to(root),p.stat().st_size)
+          kos=[str(p.relative_to(root)) for p in root.rglob('*.ko')]
+          print('KOS',kos[:30])
+          for p in sorted(root.rglob('fs/nfs/nfsv3*'))[:15]: print('NFSV3FILE',p.name,p.stat().st_size)
+          mk=next(root.rglob('fs/nfs/Makefile'),None)
+          if mk:
+              print('--- fs/nfs/Makefile ---')
+              print('\n'.join(mk.read_text(errors='ignore').splitlines()[:35]))
+          for rel in ['logs/target/error.txt','logs/target/linux/compile.txt']:
+              p=root/rel
+              if p.exists():
+                  lines=p.read_text(errors='ignore').splitlines()
+                  print(f'--- {rel} lines={len(lines)} ---')
+                  sel=[l for l in lines if any(k in l for k in ['nfsv3','fs/nfs','NFS_V3','NFS_FS','ERROR','Error','error:'])][-100:]
+                  print('\n'.join(sel)[-3500:])
           PY
+          rm -f /tmp/art.zip
